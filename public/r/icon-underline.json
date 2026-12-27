@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-underline",
+  "title": "Underline icon",
+  "description": "The letter hops and the line is drawn under it again.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/underline.tsx",
+      "content": "import { Icon, draw, hop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"letter\", as: \"line\", d: \"M4 1.75V6.5a4 4 0 0 0 8 0V1.75\" },\n  { part: \"line\", as: \"line\", d: \"M3 13.75h10\", stone: true },\n]\n\n/* The letter hops and the line is drawn under it again. */\nconst motion: IconMotion = {\n  letter: hop(1.2, \"8px 10.8px\"),\n  line: draw({ delay: 60 }),\n}\n\nfunction UnderlineIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { UnderlineIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/underline.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

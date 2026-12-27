@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-sun",
+  "title": "Sun icon",
+  "description": "The rays turn on by two, run a little past and rock into place while the middle glows.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/sun.tsx",
+      "content": "import { Icon, pop, turn, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"sun\", as: \"body\", d: \"M11 8a3 3 0 1 1 -6 0a3 3 0 1 1 6 0Z\" },\n  { part: \"rays\", as: \"line\", d: \"M8 1.25V2.5M8 13.5v1.25M1.25 8H2.5M13.5 8h1.25M3.25 3.25l.85.85M11.9 11.9l.85.85M3.25 12.75l.85-.85M11.9 4.1l.85-.85\", low: true, stone: true },\n]\n\n/* The rays turn on by two, run a little past and rock into place while the middle glows. */\nconst motion: IconMotion = {\n  rays: turn(90, \"8px 8px\", { duration: 700 }),\n  sun: pop(0.75),\n}\n\nfunction SunIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { SunIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/sun.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

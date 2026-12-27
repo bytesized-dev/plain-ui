@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-chevron-up",
+  "title": "Chevron up icon",
+  "description": "A nudge the way it points, and a spring back.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/chevron-up.tsx",
+      "content": "import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"chevron\", as: \"line\", d: \"M4.25 9.75L7.55 6.45Q8 5.84 8.45 6.45L11.75 9.75\", stone: true },\n]\n\n/* A nudge the way it points, and a spring back. */\nconst motion: IconMotion = {\n  chevron: nudge(0, -1.5),\n}\n\nfunction ChevronUpIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { ChevronUpIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/chevron-up.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

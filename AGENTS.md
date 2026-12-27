@@ -1,0 +1,97 @@
+# Plain
+
+Plain is a white and black UI kit (tokens, components, screens and icons), shipped as a
+shadcn registry and built on Radix. This repository is the free kit and nothing else. The
+website at https://plain.cjjutba.dev and its MCP server are made from it, and their code is
+not here.
+
+Read `DESIGN.md` before building or restyling anything. `README.md` has the folders and
+the commands.
+
+`preview/` runs on a version of Next.js that is newer than what you may know. Read the guide in
+`node_modules/next/dist/docs/` before you change how it works.
+
+## Where things live
+
+- `registry/plain/tokens.css`: every colour, corner and density value.
+- `components/ui/`: the components. Each one is an item in `registry.json`.
+- `components/screens/`: the screens, one file each, built from `components/ui/`. Their names
+  end in `-screen`, so they never clash with a component.
+- `components/blocks/`: what several screens share, which is the sign in buttons and the logo.
+- `components/icons/`: the animated icons, one file each. An icon is one list of shapes and a
+  motion. `icon-frame.tsx` plays it, `icon-styles.tsx` paints it in every style, `icon-motion.ts`
+  has the moves, and `icon.tsx` brings them together.
+- `registry.json`: what an install brings. `pnpm registry:build` writes `public/r/` from it.
+- `lib/catalog.ts`, `lib/screens.ts`, `lib/icons.ts`: every component, screen and icon, with its
+  description, usage and props. `lib/details/` has the longer guide of each component.
+  `lib/design-tokens.ts` lists the tokens. The website prints them, and so does the MCP server.
+- `lib/utils.ts`, `block-utils.ts`, `block-hooks.ts`, `use-saved-list.ts`, `read-number.ts`,
+  `event-time.ts`, `code-tokens.ts`, `use-drag.ts`: the helpers that ship with the parts.
+- `lib/install.ts`: the install steps, and the file names Plain shares with shadcn.
+- `lib/whole-screen.ts`: a screen with all its parts in one file, as the website serves it.
+- `docs/demos/`: one live demo for each component. `docs/examples/`: two to four examples of
+  each. `docs/screen-demos/`: the demo of each screen, with its sample data in `docs/samples/`.
+- `docs/icon-drawings.ts`: maps the name of each icon to its drawing.
+- `preview/`: a small app to try the parts in. It has no design and is never deployed.
+
+## Rules
+
+- Use tokens through Tailwind (`bg-fill`, `text-ink-2`, `rounded-full`, `border-line`,
+  `h-control`), never raw hex values. The two exceptions are the logos of sign in providers, and
+  the `look` at the top of a screen that has its own.
+- White and black with one blue accent, `--brand`. `DESIGN.md` says where it goes. The main
+  button stays ink. Don't add colour presets.
+- In `components/` write sizes, corners and shadows in the form a class merger knows:
+  `h-(--control)`, `rounded-(--card-radius)`, `shadow-(--elev-card)`. `cn("h-control", "h-9")`
+  keeps both, so a `className` on the component would do nothing.
+- Write the interface font size as `text-[length:var(--fs-ui)]`. A named size like `text-ui`
+  looks like a colour to `cn()`, which then drops the real one.
+- Focus is `focus-ring` or `focus-ring-inset`, never a ring utility.
+- A component that takes `ref`, `onClick` or another handler it also needs itself merges the two:
+  the caller's runs first, and its own only if the event was not prevented. A button inside a
+  component has `type="button"`.
+- Built-in words (Close, Clear, Remove) are props with English defaults.
+- Every callback that saves something may be async and is awaited. It fails by throwing or by
+  answering `{ error: "Say why" }`, which `attempt` in `lib/block-utils.ts` reads. On failure the
+  part puts back what it showed and says so. A control whose callback is missing is not drawn.
+- Radix is the primitive library. Use Base UI only for a part Radix does not have. Don't add a
+  library before checking that CSS or Radix cannot do it. Components animate with CSS only.
+- Every component works in light, dark and both densities, with the keyboard, and with less motion.
+- Icons are Plain's own. Never add an icon package. If one is missing, draw it: `DESIGN.md` has
+  the grid, the line and the motion.
+- Never copy code from paid kits. MIT sources like shadcn may be adapted.
+- Never name a company or product as the reference of a design, in code, comments, docs, tests,
+  branch names or pull requests. No name, logo, picture, copy or paid font of another company ships.
+- A screen never ships sample people, bills or messages. Its data props start empty, and the
+  samples live in `docs/samples/`. The brand on it is Plain.
+- Only the free kit goes here. Plain Pro is a separate, private product, and none of its code
+  belongs in this repository, on any branch.
+- Plain words and sentence case in everything people read. No em or en dashes.
+
+## Adding something
+
+`pnpm check:consistency` fails when a place is missed.
+
+- **A component:** a file in `components/ui/`, an item in `registry.json` with the Plain parts it
+  needs as `@plain/<name>` and its npm packages with a range, an entry in `lib/catalog.ts`, a demo in
+  `docs/demos/`, a guide in `lib/details/` and two to four examples in `docs/examples/`. Add its line
+  to `docs/demos/index.tsx` and `docs/example.tsx`.
+- **A screen:** a file in `components/screens/`, an item in `registry.json`, an entry in
+  `lib/screens.ts` and a demo in `docs/screen-demos/`. It covers the whole flow, with its errors, waits
+  and last step. Its look is a list of Plain's tokens set again on its outer element. A font comes
+  from an `@fontsource-variable` package.
+- **An icon:** a file in `components/icons/`, and its line in `lib/icons.ts`,
+  `docs/icon-drawings.ts` and `registry.json`. What uses it lists `@plain/icon-<name>`.
+
+Then run `pnpm registry:build` and commit `public/r/`.
+
+## Before calling work done
+
+1. Run `pnpm check`. While you are still fixing, run only the part that fails.
+2. Try to break what you changed in the preview app: light, dark, compact, 390 pixels wide, only
+   the keyboard, no data, a very long name, a save that fails.
+3. Run the browser tests of it: `pnpm test:browsers --project=chromium -g <name>`. Never make a
+   test pass with a retry, a fixed wait or a skip.
+4. If people who use Plain will notice, add a note in `.changes/unreleased/`.
+   `.changes/README.md` has the types. Never change the version. Only a release does.
+5. Every change goes through a pull request into `main`, one change in each.

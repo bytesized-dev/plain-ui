@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-heatmap",
+  "title": "Heatmap icon",
+  "description": "The cells light up.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/heatmap.tsx",
+      "content": "import { Icon, pop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"cells\", as: \"body\", d: \"M2.55 1.62h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"cells\", as: \"body\", d: \"M7.3 6.37h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"cells\", as: \"body\", d: \"M12.05 1.62h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"cells\", as: \"body\", d: \"M2.55 11.12h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"cells\", as: \"body\", d: \"M7.3 11.12h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"cells\", as: \"body\", d: \"M12.05 6.37h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", low: true },\n  { part: \"one\", as: \"body\", d: \"M7.3 1.62h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", stone: true },\n  { part: \"two\", as: \"body\", d: \"M2.55 6.37h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", stone: true },\n  { part: \"three\", as: \"body\", d: \"M12.05 11.12h1.4c.58 0 .93 .35 .93 .93v1.4c0 .58 -.35 .93 -.93 .93h-1.4c-.58 0 -.93 -.35 -.93 -.93v-1.4c0 -.58 .35 -.93 .93 -.93Z\", stone: true },\n]\n\n/* The cells light up, one after the other. */\nconst motion: IconMotion = {\n  one: pop(0.6, \"8px 3.25px\"),\n  two: pop(0.6, \"3.25px 8px\", { delay: 100 }),\n  three: pop(0.6, \"12.75px 12.75px\", { delay: 200 }),\n}\n\nfunction HeatmapIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { HeatmapIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/heatmap.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

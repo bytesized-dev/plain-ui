@@ -1,0 +1,206 @@
+name: Browsers
+
+# Opens the built preview app in the engines of Chrome, Safari and Firefox and uses it
+# the way a person would (e2e/). A pull request opens what it
+# changes, in Chrome. A risky one, such as a change to a part
+# that many screens share, opens it in all three. At night every step of
+# everything opens on main in all three, and so does a release. To run that by hand, press "Run
+# workflow" on this page. A night that fails opens one issue labelled
+# nightly-browsers, or comments on the open one; a night that passes closes it.
+
+on:
+  pull_request:
+  schedule:
+    - cron: "30 19 * * *" # 03:30 in Manila
+  workflow_dispatch:
+
+concurrency:
+  group: browsers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  E2E_STEPS: ${{ (github.event_name != 'pull_request') && 'all' || 'changed' }}
+  # The checkout is the pull request merged into its base. The first parent
+  # is the base it was merged with.
+  E2E_BASE: HEAD^1
+
+jobs:
+  build:
+    name: Build the preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      playwright: ${{ steps.playwright.outputs.version }}
+      browsers: ${{ steps.plan.outputs.browsers }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Which browsers, and why
+        id: plan
+        run: pnpm exec tsx scripts/browser-plan.ts >> "$GITHUB_OUTPUT"
+
+      - run: pnpm build
+        if: steps.plan.outputs.browsers != '[]'
+
+      # gzip, because the image below has no zstd.
+      - run: tar --exclude=preview/.next/cache -c preview/.next | gzip -1 > site.tar.gz
+        if: steps.plan.outputs.browsers != '[]'
+
+      - uses: actions/upload-artifact@v7
+        if: steps.plan.outputs.browsers != '[]'
+        with:
+          name: site
+          path: site.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+      # The browsers have to be the ones this version of Playwright expects.
+      - id: playwright
+        run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
+
+  use:
+    name: ${{ matrix.browser }} ${{ matrix.part }}
+    needs: build
+    if: needs.build.outputs.browsers != '[]'
+    runs-on: ubuntu-latest
+    # Playwright's own image has the browsers and the system packages they need.
+    # Installing those on the runner took up to 20 minutes on days when Ubuntu's
+    # package server was slow.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.build.outputs.playwright }}-noble
+      options: --init --ipc=host
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(needs.build.outputs.browsers) }}
+        part: ${{ fromJSON(needs.build.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The files belong to the runner's user, and the image runs as root. Without
+      # this, git refuses to say which files changed.
+      - run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+
+      - run: tar -xzf site.tar.gz
+
+      - name: Test
+        id: test
+        env:
+          HOME: /root # Firefox only starts in a home folder that its user owns
+        run: pnpm test:browsers --project=${{ matrix.browser }} --shard=${{ matrix.part }}
+
+      # An agent in the cloud can read this log, and can't download the files below.
+      - name: What was on the page
+        if: failure() && steps.test.outcome == 'failure'
+        run: find test-results -name error-context.md | head -10 | xargs -I{} head -c 12000 {}
+
+      # Recording slows every test down, so only what failed is run again to be
+      # recorded. It can't turn the job green.
+      - name: Record what failed
+        if: failure() && steps.test.outcome == 'failure'
+        continue-on-error: true
+        env:
+          HOME: /root
+        run: |
+          cp -r test-results first-run
+          pnpm test:browsers --project=${{ matrix.browser }} --last-failed --trace=on --max-failures=10 --reporter=list
+
+      - name: Name the pictures and recordings
+        if: failure()
+        id: name
+        env:
+          PART: ${{ matrix.part }}
+        run: echo "part=${PART%/*}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browsers-${{ matrix.browser }}-${{ steps.name.outputs.part }}
+          path: |
+            first-run
+            test-results
+          retention-days: 7
+
+  # One name for all of them, so the check that main can require stays the same
+  # when a browser or a part is added.
+  passed:
+    name: Works in every browser
+    needs: [build, use]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BUILD: ${{ needs.build.result }}
+      BROWSERS: ${{ needs.build.outputs.browsers }}
+      RESULT: ${{ needs.use.result }}
+    steps:
+      - run: |
+          echo "Build: $BUILD. Browsers: ${BROWSERS:-not known}. Tests: $RESULT."
+          [ "$BUILD" = success ] || exit 1
+          # Nothing in the change can be seen in a browser.
+          [ "$BROWSERS" = "[]" ] && [ "$RESULT" = skipped ] && exit 0
+          [ "$RESULT" = success ]
+
+  report:
+    name: Open or close the issue
+    needs: use
+    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      RESULT: ${{ needs.use.result }}
+    steps:
+      - name: Open, update or close the nightly-browsers issue
+        run: |
+          open=$(gh issue list --label nightly-browsers --state open --json number --jq '.[0].number // empty')
+          if [ "$RESULT" = "cancelled" ]; then exit 0; fi
+          if [ "$RESULT" = "success" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --comment "Every step works in every browser again: $RUN_URL"
+            fi
+            exit 0
+          fi
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Still failing ($RESULT): $RUN_URL"
+          else
+            gh label create nightly-browsers --color 000000 --description "A screen does not work in one of the browsers" --force
+            gh issue create --title "Nightly browser test is failing" --label nightly-browsers --body "The nightly browser test failed ($RESULT): $RUN_URL
+
+          It opens every step of every screen in the engines of Chrome, Safari and Firefox. The names of the jobs say which browser it is, and each failed job uploads pictures and recordings."
+          fi

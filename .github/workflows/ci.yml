@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, types, lists, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Committed files match the build
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The build changed committed files. Run pnpm registry:build and commit public/r."
+            git status --short
+            exit 1
+          fi
+
+  install:
+    name: Install every item into a fresh Next app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:install
+        env:
+          PLAIN_E2E_DIR: ${{ runner.temp }}/plain-e2e
+      - name: Upload the app and the logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: plain-e2e-next
+          path: |
+            ${{ runner.temp }}/plain-e2e
+            !${{ runner.temp }}/plain-e2e/**/node_modules
+            !${{ runner.temp }}/plain-e2e/**/.next
+          include-hidden-files: true
+          retention-days: 7

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-circle-check",
+  "title": "Circle check icon",
+  "description": "The ring takes a breath as the tick is drawn again.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/circle-check.tsx",
+      "content": "import { Icon, draw, pop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"ring\", as: \"body\", d: \"M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z\", low: true },\n  { part: \"tick\", as: \"line\", d: \"M5.25 8.25l2 2L11 6\", cut: true, stone: true },\n]\n\n/* The ring takes a breath as the tick is drawn again. */\nconst motion: IconMotion = {\n  ring: pop(0.93),\n  tick: draw(),\n}\n\nfunction CircleCheckIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { CircleCheckIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/circle-check.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

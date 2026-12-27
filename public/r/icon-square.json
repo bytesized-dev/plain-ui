@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-square",
+  "title": "Stop icon",
+  "description": "It presses in and springs back out.",
+  "registryDependencies": [
+    "@plain/icon"
+  ],
+  "files": [
+    {
+      "path": "components/icons/square.tsx",
+      "content": "import { Icon, pop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"square\", as: \"body\", d: \"M5.5 2.5h5c1.86 0 3 1.14 3 3v5c0 1.86-1.14 3-3 3h-5c-1.86 0-3-1.14-3-3v-5c0-1.86 1.14-3 3-3Z\", stone: true },\n]\n\n/* It presses in and springs back out. */\nconst motion: IconMotion = {\n  square: pop(0.82),\n}\n\nfunction SquareIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} {...props} />\n}\n\nexport { SquareIcon }\n",
+      "type": "registry:component",
+      "target": "@components/icons/square.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
