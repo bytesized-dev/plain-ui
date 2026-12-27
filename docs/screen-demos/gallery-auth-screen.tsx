@@ -22,13 +22,13 @@ const STEPS: { value: GalleryAuthStep; label: string }[] = [
 
 /* The first and the last are the wide ones, and the others are tall. */
 const IMAGES: GalleryImage[] = [
-  ["lamp", "A lamp on a small table in a pale room"],
-  ["room", "A corner of a dining room with three framed prints"],
-  ["flowers", "Pink peonies in a stone pot"],
-  ["dunes", "Sand dunes at sunset"],
-  ["plants", "Green plants in pots by a pale wall"],
-  ["steps", "A staircase seen from above"],
-  ["fruit", "A bowl of fruit"],
+  ["table", "A round table with a book and dried flowers beside a grey sofa"],
+  ["lamp", "A desk lamp on a small wooden table in a white room"],
+  ["flowers", "Pink flowers in a stone pot"],
+  ["dunes", "Sand dunes in the evening"],
+  ["plants", "A greenhouse full of plants"],
+  ["door", "A pale blue door in an orange wall"],
+  ["fruit", "A blue bowl of cherries on a white table"],
   ["shore", "A sandy beach and green water from above"],
 ].map(([name, alt], n) => ({ src: photoAt(`gallery-${name}`), alt, ...(n % 7 ? { width: 600, height: 800 } : { width: 800, height: 640 }) }));
 

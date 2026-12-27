@@ -62,7 +62,7 @@ const STUDIO = photo("studio-evening")
 export const wallpapers: Wallpaper[] = [
   { id: "dawn", name: "Dawn", background: photo("wall-dawn") },
   { id: "aurora", name: "Night sky", background: photo("wall-night") },
-  { id: "dunes", name: "Dunes", background: photo("wall-dunes") },
+  { id: "dunes", name: "Dunes", background: photo("wall-dunes"), tone: "light" },
   { id: "tide", name: "Tide", background: photo("wall-tide") },
   { id: "bloom", name: "Bloom", background: photo("wall-bloom") },
   { id: "frost", name: "Frost", background: photo("wall-frost"), tone: "light" },
