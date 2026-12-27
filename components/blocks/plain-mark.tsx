@@ -27,7 +27,7 @@ type PlainMarkProps = {
 function PlainMark({ small = true, mono = false, className }: PlainMarkProps) {
   const { body, stone } = small ? MARK.small : MARK
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-[1em] shrink-0 fill-current", className)}>
+    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-[1em] shrink-0 overflow-visible fill-current", className)}>
       <path d={body} />
       <path d={stone} className={cn(!mono && "fill-brand")} />
     </svg>
