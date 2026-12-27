@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils"
  */
 
 const COLUMNS = 8
+/** How long the question has to stand before an answer counts, in milliseconds. */
+const READ = 400
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"
 
 export type KeyRevealLabels = {
@@ -68,6 +70,8 @@ export function KeyReveal({ name = "Secret key", prefix = "", secret, hideAfter 
   const [from, setFrom] = React.useState(0)
   const [lens, setLens] = React.useState<readonly number[]>([])
   const [asks, setAsks] = React.useState(false)
+  /* The question stood long enough to be read. */
+  const read = React.useRef(false)
   const [rolling, setRolling] = React.useState(false)
   const [scramble, setScramble] = React.useState<string | null>(null)
   const [problem, setProblem] = React.useState("")
@@ -96,8 +100,13 @@ export function KeyReveal({ name = "Secret key", prefix = "", secret, hideAfter 
   }, [])
   React.useEffect(() => {
     if (!asks) return
+    read.current = false
+    const soon = setTimeout(() => (read.current = true), READ)
     const timer = setTimeout(() => setAsks(false), 4000)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(soon)
+      clearTimeout(timer)
+    }
   }, [asks])
 
   function peek(event: React.PointerEvent) {
@@ -132,6 +141,8 @@ export function KeyReveal({ name = "Secret key", prefix = "", secret, hideAfter 
   async function roll() {
     if (rolling) return
     if (!asks) return setAsks(true)
+    /* The second half of a double click is not an answer. */
+    if (!read.current) return
     setAsks(false)
     setProblem("")
     setRolling(true)
@@ -161,7 +172,9 @@ export function KeyReveal({ name = "Secret key", prefix = "", secret, hideAfter 
     if (!alive.current) return
     setScramble(null)
     setRolling(false)
-    show(true, 0)
+    /* Nobody asked to see it in a tab that is at the back. */
+    if (document.hidden) setOpen(false)
+    else show(true, 0)
   }
 
   return (
@@ -218,7 +231,7 @@ export function KeyReveal({ name = "Secret key", prefix = "", secret, hideAfter 
       </div>
       <div className="flex gap-2 px-3 pt-4 pb-3">
         {onRoll && (
-          <Button type="button" size="lg" variant={asks ? "destructive" : "secondary"} className="flex-1" aria-disabled={rolling || undefined} onClick={roll}>
+          <Button type="button" size="lg" variant={asks ? "destructive" : "secondary"} className="flex-1" aria-disabled={rolling || undefined} onKeyDown={(event) => event.repeat && event.preventDefault()} onClick={roll}>
             {!asks && <RefreshCwIcon />}
             {rolling ? words.rolling : asks ? words.confirm : words.roll}
           </Button>

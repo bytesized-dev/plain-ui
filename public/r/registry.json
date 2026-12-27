@@ -1510,7 +1510,7 @@
       "name": "upload-tray",
       "type": "registry:ui",
       "title": "Upload tray",
-      "description": "Uploads files one by one into a folder. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
+      "description": "Uploads files into a folder, three at a time. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
       "registryDependencies": [
         "utils",
         "@plain/tokens",

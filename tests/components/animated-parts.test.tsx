@@ -36,9 +36,13 @@ describe("KeyReveal", () => {
     const onRoll = vi.fn(async () => ({ error: "Only an owner can do that." }));
     render(<KeyReveal secret="abcdefghij" onRoll={onRoll} />);
     await userEvent.click(screen.getByRole("button", { name: "New key" }));
-    expect(onRoll).not.toHaveBeenCalled();
+    /* A double click is over before anyone can read the question. */
     await userEvent.click(screen.getByRole("button", { name: "Stop the old key?" }));
-    expect(onRoll).toHaveBeenCalledTimes(1);
+    expect(onRoll).not.toHaveBeenCalled();
+    await waitFor(() => {
+      fireEvent.click(screen.getByRole("button", { name: "Stop the old key?" }));
+      expect(onRoll).toHaveBeenCalledTimes(1);
+    });
     expect(await screen.findByText("Only an owner can do that.")).toBeTruthy();
     expect(letters()).toBe("");
   });
@@ -71,6 +75,19 @@ describe("SetupSteps", () => {
     await userEvent.click(screen.getByRole("button", { name: "Do one" }));
     expect(await screen.findByText("Not yet.")).toBeTruthy();
     expect(screen.getByText("0 of 3 done")).toBeTruthy();
+  });
+
+  it("follows the steps the app says are done, and moves the focus to the end when the app is faster", async () => {
+    const { rerender } = render(<SetupSteps steps={steps} done={[]} />);
+    rerender(<SetupSteps steps={steps} done={["one", "two"]} />);
+    expect(screen.getByText("Title three")).toBeTruthy();
+    const onDo = () => rerender(<SetupSteps steps={steps} done={["one", "two", "three"]} onDo={onDo} />);
+    rerender(<SetupSteps steps={steps} done={["one", "two"]} onDo={onDo} />);
+    screen.getByRole("button", { name: "Do three" }).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement).toBe(await screen.findByText("You are all set"));
+    rerender(<SetupSteps steps={steps} done={[]} onDo={onDo} />);
+    expect(screen.getByText("Title one")).toBeTruthy();
   });
 
   it("draws nothing without steps", () => {
@@ -112,6 +129,30 @@ describe("UploadTray", () => {
     fireEvent.drop(document.querySelector('[data-slot="upload-tray"]')!, { dataTransfer: { types: ["Files"], files: [file("notes.txt")] } });
     expect(await screen.findByText("notes.txt is of another kind.")).toBeTruthy();
     expect(onUpload).not.toHaveBeenCalled();
+  });
+
+  it("sends three at a time, and takes one away by the id the server gave it", async () => {
+    const ends: ((answer: unknown) => void)[] = [];
+    const onUpload = vi.fn(() => new Promise((end) => ends.push(end)));
+    const onRemove = vi.fn();
+    render(<UploadTray accept="*/*" onUpload={onUpload} onRemove={onRemove} />);
+    await userEvent.setup({ applyAccept: false }).upload(input(), ["a", "b", "c", "d", "e"].map((name) => file(name, "image/png")));
+    expect(onUpload).toHaveBeenCalledTimes(3);
+    await act(async () => ends[0]({ id: 42 }));
+    expect(onUpload).toHaveBeenCalledTimes(4);
+    await userEvent.click(screen.getByRole("button", { name: "Stop b" }));
+    expect(onUpload).toHaveBeenCalledTimes(5);
+    await userEvent.click(screen.getByRole("button", { name: "Remove a" }));
+    expect(onRemove).toHaveBeenCalledWith({ id: "42", name: "a", size: 5 });
+  });
+
+  it("keeps the focus in the row of a file that is tried again", async () => {
+    const onUpload = vi.fn().mockResolvedValueOnce({ error: "Lost." }).mockReturnValue(new Promise(() => {}));
+    render(<UploadTray onUpload={onUpload} />);
+    await userEvent.upload(input(), file("a.txt"));
+    (await screen.findByRole("button", { name: "Try a.txt again" })).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Stop a.txt" }));
   });
 
   it("moves the focus to the file beside the one that is removed", async () => {

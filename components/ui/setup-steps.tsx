@@ -82,6 +82,15 @@ export function SetupSteps({ title = "Get set up", steps, done, defaultDone = NO
   const all = count === steps.length
   const step = steps[Math.min(at, steps.length - 1)]
 
+  /* The app can know more than the card, such as when its list arrives late or starts over. Then the card goes to a step that is left. */
+  const [seen, setSeen] = React.useState(ready)
+  if (seen !== ready && (seen.length !== ready.length || seen.some((id, n) => id !== ready[n]))) {
+    setSeen(ready)
+    const left = [...steps.keys()].filter((n) => !isDone(steps[n]))
+    const again = seen.some((id) => !ready.includes(id))
+    if (left.length && (again || isDone(step))) setAt((!again && left.find((n) => n > at)) || left[0])
+  }
+
   function go(to: number) {
     if (busy || to < 0 || to >= steps.length) return
     setProblem("")
@@ -92,23 +101,30 @@ export function SetupSteps({ title = "Get set up", steps, done, defaultDone = NO
     if (busy || isDone(step)) return
     setBusy(true)
     setProblem("")
+    /* Read before the app answers: it may take the last button away by itself. */
+    pressed.current = action.current === document.activeElement
     const answer = await attempt(() => onDo?.(step), words.failed)
     setBusy(false)
-    pressed.current = action.current === document.activeElement
-    if (!answer.ok) return setProblem(answer.message)
+    if (!answer.ok) {
+      pressed.current = false
+      return setProblem(answer.message)
+    }
     const now = [...ready, step.id]
     setInner(now)
     /* On to the next one that is left, or back to one that was skipped. */
     const left = [...steps.keys()].filter((n) => !now.includes(steps[n].id))
     const next = left.find((n) => n > at) ?? left[0]
-    if (next !== undefined) setAt(next)
+    if (next === undefined) return
+    pressed.current = false
+    setAt(next)
   }
 
   /* The button that was pressed is gone after the last step, so the focus goes to what is said instead. */
   const end = React.useRef<HTMLParagraphElement>(null)
   const pressed = React.useRef(false)
   React.useEffect(() => {
-    if (all && pressed.current) end.current?.focus({ preventScroll: true })
+    if (!all) return
+    if (pressed.current && (!document.activeElement || document.activeElement === document.body)) end.current?.focus({ preventScroll: true })
     pressed.current = false
   }, [all])
 
