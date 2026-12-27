@@ -164,6 +164,7 @@ async function animated(page: Page, { press }: Person) {
   await open(page, "/components/upload-tray");
   const tray = page.locator('[data-slot="upload-tray"]').first();
   await tray.locator("input").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("words") });
+  await expect(tray.getByText("notes.txt")).toBeVisible();
   await expect(tray.getByText("3 files, 2.4 MB")).toBeVisible();
   await press(tray.getByRole("button", { name: "Remove notes.txt" }));
   await expect(tray.getByText("notes.txt")).toHaveCount(0);

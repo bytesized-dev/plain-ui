@@ -103,7 +103,8 @@ the mode and the density.
 
 ## Pull requests
 
-1. Fork the repository and make a branch, such as `fix-select-focus`.
+1. Fork the repository and make a branch, such as `fix/select-focus`. The types are under
+   Branches in [AGENTS.md](AGENTS.md).
 2. Keep each pull request to one change. Write the title in sentence case, saying what
    it does, such as "Add a rating component".
 3. Fill in the template, and link the issue it closes.
