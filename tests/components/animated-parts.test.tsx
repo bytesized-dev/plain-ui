@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { Activity } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { KeyReveal } from "@/components/ui/key-reveal";
@@ -144,6 +145,29 @@ describe("UploadTray", () => {
     expect(onUpload).toHaveBeenCalledTimes(5);
     await userEvent.click(screen.getByRole("button", { name: "Remove a" }));
     expect(onRemove).toHaveBeenCalledWith({ id: "42", name: "a", size: 5 });
+  });
+
+  it("sends the files again that were cut off when its page was hidden", async () => {
+    const ends: (() => void)[] = [];
+    const signals: AbortSignal[] = [];
+    const onUpload = vi.fn((_: File, { signal }: { signal: AbortSignal }) => new Promise<void>((end) => void (ends.push(end), signals.push(signal))));
+    const page = (mode: "visible" | "hidden") => (
+      <Activity mode={mode}>
+        <UploadTray onUpload={onUpload} />
+      </Activity>
+    );
+    const { rerender } = render(page("visible"));
+    await userEvent.upload(input(), ["a.txt", "b.txt", "c.txt", "d.txt"].map((name) => file(name)));
+    rerender(page("hidden"));
+    expect(signals.map((signal) => signal.aborted)).toEqual([true, true, true]);
+    await act(async () => ends.forEach((end) => end()));
+    expect(onUpload).toHaveBeenCalledTimes(3);
+    rerender(page("visible"));
+    expect(onUpload.mock.calls.slice(3).map(([sent]) => sent.name)).toEqual(["a.txt", "b.txt", "c.txt"]);
+    await act(async () => ends[3]());
+    await act(async () => ends.slice(4).forEach((end) => end()));
+    expect(screen.getByText("4 files, 1 KB")).toBeTruthy();
+    expect(onUpload.mock.calls.slice(3).map(([sent]) => sent.name)).toEqual(["a.txt", "b.txt", "c.txt", "d.txt"]);
   });
 
   it("keeps the focus in the row of a file that is tried again", async () => {

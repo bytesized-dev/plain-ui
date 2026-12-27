@@ -111,6 +111,7 @@ export const DETAILS: Record<string, Details> = {
     ],
     ai: [
       "Pass signal on to fetch or call abort on your request, or Stop only hides the file.",
+      "When an app hides the page during an upload, signal stops it, and the file is sent again from the start when the page comes back.",
       "fetch gives no progress of an upload. Use XMLHttpRequest or the client of your storage for onProgress, or leave it out.",
       "Check the size and the type again on your server.",
       "Without onRemove a file that has arrived can't be taken away. Pass it only if your server can delete the file.",
