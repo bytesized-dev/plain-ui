@@ -25,7 +25,7 @@ export default function InputGroupDemo() {
         <InputGroupAddon align="inline-end">USD</InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput defaultValue="plain.cjjutba.dev/r/button" readOnly aria-label="Link" />
+        <InputGroupInput defaultValue="plainui.dev/r/button" readOnly aria-label="Link" />
         <InputGroupAddon align="inline-end">
           <Button variant="ghost" size="icon-sm" aria-label="Copy link" onClick={() => toast("Link copied")}>
             <CopyIcon />

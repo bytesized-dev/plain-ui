@@ -1,11 +1,11 @@
 name: MCP server issue
-description: A problem with the MCP server at plain.cjjutba.dev/mcp, /llms.txt or the markdown pages.
+description: A problem with the MCP server at plainui.dev/mcp, /llms.txt or the markdown pages.
 labels: ["mcp"]
 body:
   - type: markdown
     attributes:
       value: |
-        The MCP server is read only and needs no key. The setup for each client is at https://plain.cjjutba.dev/docs/mcp.
+        The MCP server is read only and needs no key. The setup for each client is at https://plainui.dev/docs/mcp.
   - type: input
     id: client
     attributes:
