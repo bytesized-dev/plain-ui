@@ -83,16 +83,11 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   return <ul data-slot="sidebar-menu" className={cn("flex flex-col gap-0.5", className)} {...props} />
 }
 
-/* The count lies over the end of the button, so a button beside one keeps that room free and
-   its label is cut before it. The rail shows a dot instead and needs no room. */
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="sidebar-menu-item"
-      className={cn(
-        "relative group-data-[collapsed=false]/sidebar:has-[>[data-slot=sidebar-menu-badge]]:[&>:first-child]:pe-11",
-        className
-      )}
+      className={cn("relative", className)}
       {...props}
     />
   )
@@ -102,6 +97,10 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
  * One nav item. Put the icon or a small avatar first and wrap the label in a
  * span. On the rail everything but that first icon fades, and stays readable
  * to a screen reader.
+ *
+ * A count lies over the end of the button, so a button beside one keeps that room free and its label is cut
+ * before it. The rail shows a dot instead and needs no room. The button asks for that itself: asked from the
+ * item, the browser works out the whole page again each time something is added to it.
  */
 function SidebarMenuButton({
   className,
@@ -120,7 +119,7 @@ function SidebarMenuButton({
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex h-(--nav) w-full min-w-10 items-center gap-2.5 overflow-hidden rounded-lg px-3 text-start text-ink/70 transition-[background-color,color,box-shadow] duration-(--motion-fast) ease-plain hover:bg-hover hover:text-ink focus-ring data-[active=true]:bg-raised data-[active=true]:font-medium data-[active=true]:text-ink data-[active=true]:shadow-(--elev-raised) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-ink-2 [&_svg:not([class*='size-'])]:size-4 [&>span]:truncate has-[>[data-slot=avatar][data-size=sm]]:px-2",
+        "flex h-(--nav) w-full min-w-10 items-center gap-2.5 overflow-hidden rounded-lg px-3 text-start text-ink/70 transition-[background-color,color,box-shadow] duration-(--motion-fast) ease-plain hover:bg-hover hover:text-ink focus-ring data-[active=true]:bg-raised data-[active=true]:font-medium data-[active=true]:text-ink data-[active=true]:shadow-(--elev-raised) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-ink-2 [&_svg:not([class*='size-'])]:size-4 [&>span]:truncate has-[>[data-slot=avatar][data-size=sm]]:px-2 group-data-[collapsed=false]/sidebar:has-[~[data-slot=sidebar-menu-badge]]:pe-11",
         "[&>*]:transition-[opacity,rotate] [&>*]:duration-(--motion-base) [&>*]:ease-plain motion-reduce:[&>*]:transition-none group-data-[collapsed=true]/sidebar:[&>*:not(:first-child)]:opacity-0 group-data-[collapsed=true]/sidebar:[&>span:not([data-slot=avatar])]:opacity-0",
         className
       )}
