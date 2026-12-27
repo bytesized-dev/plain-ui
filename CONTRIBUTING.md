@@ -37,7 +37,7 @@ screen at `/view/<name>` and every icon at `/icons`.
 
 | Command | What it does |
 | --- | --- |
-| `pnpm lint` | ESLint. After the first run it only reads the files you changed |
+| `pnpm lint` | ESLint. It keeps what it found, so only the first run is slow. A new worktree starts from what another one kept |
 | `pnpm typecheck` | The types, with TypeScript 7. ESLint and Next need the older `typescript` beside it |
 | `pnpm check:consistency` | Checks that `registry.json`, `public/r/` and the lists of components, screens, icons, demos, examples and tokens agree |
 | `pnpm test` | The tests (vitest) |
