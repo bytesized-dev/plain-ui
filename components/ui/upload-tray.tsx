@@ -95,18 +95,13 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
   const [over, setOver] = React.useState(false)
   const [problem, setProblem] = React.useState("")
   /* The ones on their way, and the ones that wait. */
-  const stops = React.useRef(new Map<string, AbortController>())
+  const stops = React.useRef(new Map<string, { stop: AbortController; file: File }>())
   const queue = React.useRef<{ id: string; file: File }[]>([])
   const input = React.useRef<HTMLInputElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
   const adder = React.useRef<HTMLButtonElement>(null)
   const inside = React.useRef(0)
   const id = React.useId()
-  React.useEffect(() => {
-    const all = stops.current
-    return () => all.forEach((stop) => stop.abort())
-  }, [])
-
   const change = (id: string, next: Partial<Row>) => setRows((all) => all.map((row) => (row.id === id ? { ...row, ...next } : row)))
 
   /* A file can start long after it was added, so it asks for the callback of today. */
@@ -130,7 +125,8 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
 
   async function start(id: string, file: File) {
     const stop = new AbortController()
-    stops.current.set(id, stop)
+    stops.current.set(id, { stop, file })
+    change(id, { part: 0 })
     const answer = await attempt(
       () => upload.current(file, { signal: stop.signal, onProgress: (part) => !stop.signal.aborted && change(id, { part: Math.max(0, Math.min(1, part)) }) }),
       words.failed
@@ -142,6 +138,18 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
     const saved = (answer.value as { id?: unknown } | null | undefined)?.id
     change(id, { part: 1, state: "done", saved: typeof saved === "string" || typeof saved === "number" ? String(saved) : undefined })
   }
+
+  /* An app may only hide this when someone goes to another page. What was cut off then is sent again when they come back. */
+  React.useEffect(() => {
+    const all = stops.current
+    next()
+    return () => {
+      all.forEach(({ stop }) => stop.abort())
+      queue.current.unshift(...[...all].map(([id, { file }]) => ({ id, file })))
+      all.clear()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function add(files: File[]) {
     const wrong = files.filter((file) => !accepts(file, accept) || (maxSize && file.size > maxSize))
@@ -162,7 +170,7 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
       const near = lines[lines.indexOf(line) + 1] ?? lines[lines.indexOf(line) - 1]
       ;(near?.querySelector<HTMLElement>("button:last-of-type") ?? adder.current)?.focus({ preventScroll: true })
     }
-    stops.current.get(row.id)?.abort()
+    stops.current.get(row.id)?.stop.abort()
     stops.current.delete(row.id)
     queue.current = queue.current.filter((one) => one.id !== row.id)
     next()
