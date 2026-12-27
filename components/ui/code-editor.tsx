@@ -987,6 +987,8 @@ function CodeEditor({
             }}
             className={cn(
               "absolute inset-0 z-1 block size-full resize-none overflow-hidden border-0 bg-transparent py-(--_py) pe-(--_pad-x) ps-[calc(var(--_gutter)_+_var(--_pad-x))] text-transparent outline-none [tab-size:var(--_tab)] caret-[var(--code-caret,var(--ink))] placeholder:text-ink-3 selection:bg-[var(--code-selection,color-mix(in_srgb,var(--brand)_22%,transparent))] selection:text-transparent forced-colors:text-[CanvasText]",
+              /* What is around it never changes with its text. A browser puts many lines in one at a time, and would lay out the whole editor again for each. */
+              "contain-strict",
               /* The same size as the layer under it, said again because a textarea does not take it from around it. */
               TYPE,
               wrap ? "whitespace-pre-wrap wrap-break-word" : "whitespace-pre"
