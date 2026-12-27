@@ -35,11 +35,11 @@ jobs:
         include:
           - name: Next app from the live site
             template: next
-            registry: https://plain.cjjutba.dev/r/{name}.json
+            registry: https://plainui.dev/r/{name}.json
             shadcn: local
           - name: Vite app from the live site
             template: vite
-            registry: https://plain.cjjutba.dev/r/{name}.json
+            registry: https://plainui.dev/r/{name}.json
             shadcn: local
           - name: Vite app from this commit
             template: vite
