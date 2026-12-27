@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { PlainMark } from "@/components/blocks/plain-mark";
-import { board, boards, cards, covers, events, labels, lists, me, now, people, planned } from "@/docs/samples/wallpaper-board-screen";
+import { board, boards, cards, covers, events, labels, lists, me, now, people, planned, wallpapers } from "@/docs/samples/wallpaper-board-screen";
 import { WallpaperBoardScreen, type WallpaperBoardScreenProps } from "@/components/screens/wallpaper-board-screen";
 import { toast } from "@/components/ui/toast";
 
@@ -63,6 +63,7 @@ export default function WallpaperBoardScreenPreview() {
         me={me}
         events={events}
         covers={covers}
+        wallpapers={wallpapers}
         now={now}
         logo={<PlainMark className="size-6" />}
         homeHref="/boards"

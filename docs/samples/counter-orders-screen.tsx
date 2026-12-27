@@ -11,6 +11,8 @@ import {
   type OrderView,
 } from "@/components/screens/counter-orders-screen";
 
+import { FreePhoto } from "./free-photo";
+
 /* A made up paper shop. The people, the places and the tracking numbers are invented. */
 
 export const NOW = "2026-12-24T14:30:00";
@@ -25,96 +27,46 @@ export const RATES = [
 export const ME: OrderStaff = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev" };
 export const STAFF: OrderStaff[] = [ME, { id: "tadej", name: "Tadej Novak" }, { id: "amara", name: "Amara Obi" }, { id: "linh", name: "Linh Tran" }];
 
-/* Small drawings of the products, 40 by 40. */
-const Art = ({ back, children }: { back: string; children: React.ReactNode }) => (
-  <svg viewBox="0 0 40 40" strokeLinejoin="round" strokeLinecap="round">
-    <rect width="40" height="40" fill={back} />
-    {children}
-  </svg>
-);
-const book = (back: string, cover: string, band: string) => (
-  <Art back={back}>
-    <rect x="11" y="7" width="20" height="27" rx="2" fill="#00000022" />
-    <rect x="10" y="6" width="20" height="27" rx="2" fill={cover} />
-    <path d="M13.5 6v27" stroke="#ffffff55" />
-    <path d="M26 6v27" stroke={band} strokeWidth="1.6" />
-  </Art>
-);
-const pen = (back: string, body: string) => (
-  <Art back={back}>
-    <path d="m11 30 2-6 14-15 4 4-14 15z" fill={body} />
-    <path d="m11 30 2-6 4 4z" fill="#2b2b2b" />
-    <path d="m24 12 4 4" stroke="#00000055" strokeWidth="1.5" />
-  </Art>
-);
-const roll = (back: string, tape: string) => (
-  <Art back={back}>
-    <circle cx="20" cy="20" r="12" fill={tape} />
-    <circle cx="20" cy="20" r="6.5" fill={back} stroke="#00000033" />
-    <path d="M20 32h13v-3" stroke={tape} strokeWidth="2.5" fill="none" />
-  </Art>
-);
-const bottle = (back: string, ink: string) => (
-  <Art back={back}>
-    <rect x="16" y="6" width="8" height="6" rx="1" fill="#2b2b2b" />
-    <path d="M11 17q0-4 5-4h8q5 0 5 4v13q0 3-3 3H14q-3 0-3-3z" fill={ink} />
-    <rect x="14" y="19" width="12" height="8" fill="#fffdf5" />
-  </Art>
-);
-const flat = (back: string, sheet: string, line: string) => (
-  <Art back={back}>
-    <rect x="6" y="11" width="28" height="19" rx="1.5" fill={sheet} />
-    <path d="m6.5 12 13.5 10 13.5-10" stroke={line} fill="none" strokeWidth="1.3" />
-  </Art>
-);
-const page = (back: string, top: string) => (
-  <Art back={back}>
-    <rect x="8" y="7" width="24" height="27" rx="1.5" fill="#fffdf8" />
-    <path d="M8 8.5Q8 7 9.5 7h21Q32 7 32 8.5V13H8z" fill={top} />
-    <path d="M12 18h4m4 0h4m4 0h1M12 23h4m4 0h4m4 0h1M12 28h4m4 0h4" stroke="#8c8578" strokeWidth="1.5" />
-  </Art>
-);
-
-const product = (id: string, title: string, image: React.ReactNode, variants: [id: string, title: string, sku: string, price: number, stock: number, weight: number][]): OrderProduct => ({
+const product = (id: string, title: string, variants: [id: string, title: string, sku: string, price: number, stock: number, weight: number][]): OrderProduct => ({
   id,
   title,
-  image,
+  image: <FreePhoto name={`shop-${id}`} />,
   variants: variants.map(([v, name, sku, price, stock, weight]) => ({ id: v, title: name, sku, price, stock, weight })),
 });
 
 export const PRODUCTS: OrderProduct[] = [
-  product("dot", "Dot grid notebook, sewn binding", book("#e9e2d3", "#31483f", "#e0a13b"), [
+  product("dot", "Dot grid notebook, sewn binding", [
     ["dot-ink", "A5, Pine", "NB-A5-PN", 1800, 64, 0.7],
     ["dot-clay", "A5, Clay", "NB-A5-CL", 1800, 12, 0.7],
     ["dot-a4", "A4, Pine", "NB-A4-PN", 2600, 23, 1.3],
   ]),
-  product("pocket", "Pocket notebooks, set of 3", book("#dfe7ee", "#c65f3d", "#f3ddb8"), [["pocket-3", "Set of 3", "NB-PK-03", 1400, 88, 0.4]]),
-  product("brass", "Brass rollerball pen with refill", pen("#eee7f0", "#c79a3e"), [["brass-1", "One size", "PN-BR-01", 4200, 9, 0.2]]),
-  product("gel", "Gel pens, pack of 5", pen("#e2ecdf", "#3569a8"), [
+  product("pocket", "Pocket notebooks, set of 3", [["pocket-3", "Set of 3", "NB-PK-03", 1400, 88, 0.4]]),
+  product("brass", "Brass rollerball pen with refill", [["brass-1", "One size", "PN-BR-01", 4200, 9, 0.2]]),
+  product("gel", "Gel pens, pack of 5", [
     ["gel-black", "Black", "PN-GL-BK", 1250, 140, 0.2],
     ["gel-mixed", "Mixed", "PN-GL-MX", 1250, 72, 0.2],
   ]),
-  product("env", "Kraft envelopes, pack of 25", flat("#efe9de", "#c79f6d", "#8c683d"), [
+  product("env", "Kraft envelopes, pack of 25", [
     ["env-c6", "C6", "EN-KR-C6", 900, 210, 0.6],
     ["env-dl", "DL", "EN-KR-DL", 950, 160, 0.7],
   ]),
-  product("washi", "Washi tape", roll("#f4ebe4", "#6f8f5d"), [
+  product("washi", "Washi tape", [
     ["washi-moss", "Moss", "WT-MS", 600, 55, 0.1],
     ["washi-rust", "Rust", "WT-RS", 600, 0, 0.1],
     ["washi-sky", "Sky", "WT-SK", 600, 41, 0.1],
   ]),
-  product("ink", "Bottled ink, 50 ml", bottle("#e4e8ef", "#26345e"), [
+  product("ink", "Bottled ink, 50 ml", [
     ["ink-night", "Night blue", "IN-50-NB", 1600, 37, 0.5],
     ["ink-fern", "Fern", "IN-50-FR", 1600, 18, 0.5],
   ]),
-  product("desk", "Weekly desk pad, 60 sheets", page("#e6e1ea", "#5a5170"), [["desk-1", "One size", "DP-WK-60", 1500, 46, 1.1]]),
-  product("cal", "2027 wall calendar", page("#e1ebe9", "#b4472f"), [["cal-27", "One size", "CL-27", 2400, 31, 0.9]]),
-  product("cards", "Letterpress cards, box of 8", flat("#efe3e3", "#fffaf2", "#b98c80"), [
+  product("desk", "Weekly desk pad, 60 sheets", [["desk-1", "One size", "DP-WK-60", 1500, 46, 1.1]]),
+  product("cal", "2027 wall calendar", [["cal-27", "One size", "CL-27", 2400, 31, 0.9]]),
+  product("cards", "Letterpress cards, box of 8", [
     ["cards-thanks", "Thank you", "CD-LP-TY", 2200, 27, 0.6],
     ["cards-blank", "Blank", "CD-LP-BL", 2000, 33, 0.6],
   ]),
-  product("wax", "Wax seal kit", bottle("#eee6dc", "#8d2f2b"), [["wax-1", "One size", "WX-KIT", 3400, 14, 1.4]]),
-  product("wrap", "Gift wrap, 5 m roll", roll("#e8e6dc", "#b4472f"), [["wrap-5", "Holly", "GW-05-HL", 1100, 6, 0.8]]),
+  product("wax", "Wax seal kit", [["wax-1", "One size", "WX-KIT", 3400, 14, 1.4]]),
+  product("wrap", "Gift wrap, 5 m roll", [["wrap-5", "Holly", "GW-05-HL", 1100, 6, 0.8]]),
 ];
 
 const person = (id: string, name: string, mail: string | undefined, phone: string | undefined, line1: string, city: string, region: string, code: string, country = "United States"): OrderCustomer => ({

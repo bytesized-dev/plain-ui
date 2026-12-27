@@ -9,9 +9,11 @@ import type {
   StoneFilesUpload,
 } from "@/components/screens/stone-files-screen";
 
+import { FreePhoto, photoAt } from "./free-photo";
+
 /*
- * Fernhollow is a made up pottery with six people. Every picture, page and
- * film below is drawn in code, so the demo loads no images.
+ * Fernhollow is a made up pottery with six people. The pages, sheets, plans and
+ * marks below are drawn in code. The photos are files, and a film is a photo that moves.
  */
 
 export const NOW = "2026-12-09T15:40:00";
@@ -117,82 +119,6 @@ export const UPLOADS: StoneFilesUpload[] = [
 
 /* The drawings. Each one fills the width it gets. */
 
-type Glaze = [light: string, mid: string, dark: string];
-const ASH: Glaze = ["#d9d4c4", "#a9a492", "#5f5b4e"];
-const COBALT: Glaze = ["#7f9fd0", "#2f5191", "#14264d"];
-const MILK: Glaze = ["#fdfbf5", "#e3dccd", "#a39a88"];
-const IRON: Glaze = ["#b77a4d", "#7a4224", "#381b0e"];
-const CELADON: Glaze = ["#d6e5d5", "#97b5a0", "#4c6a58"];
-const INKY: Glaze = ["#6c6a68", "#34322f", "#121110"];
-const CLAY: Glaze = ["#cf9b7c", "#a56c4c", "#643a25"];
-
-/** A smooth outline through points that turn around x. */
-function outline(x: number, base: number, height: number, radii: number[]) {
-  const points = radii.map((r, n) => [r, base - (height * n) / (radii.length - 1)] as const);
-  const side = (sign: 1 | -1, list: readonly (readonly [number, number])[]) => {
-    const at = (n: number) => list[Math.max(0, Math.min(list.length - 1, n))];
-    const spot = (r: number, y: number) => `${(x + sign * r).toFixed(1)} ${y.toFixed(1)}`;
-    return list
-      .slice(1)
-      .map(([r, y], n) => {
-        const [before, beforeY] = list[n];
-        return `C${spot(before + (r - at(n - 1)[0]) / 6, beforeY + (y - at(n - 1)[1]) / 6)} ${spot(r - (at(n + 2)[0] - before) / 6, y - (at(n + 2)[1] - beforeY) / 6)} ${spot(r, y)}`;
-      })
-      .join("");
-  };
-  const up = side(1, points);
-  const down = side(-1, [...points].reverse());
-  const top = points[points.length - 1];
-  return `M${x + points[0][0]} ${base}${up}L${x - top[0]} ${top[1].toFixed(1)}${down}Q${x} ${base + points[0][0] * 0.16} ${x + points[0][0]} ${base}Z`;
-}
-
-function Pot({ x, base, height, radii, glaze, dip, dipGlaze = MILK, speckle = false }: { x: number; base: number; height: number; radii: number[]; glaze: Glaze; dip?: number; dipGlaze?: Glaze; speckle?: boolean }) {
-  const id = React.useId();
-  const path = outline(x, base, height, radii);
-  const top = radii[radii.length - 1];
-  const wide = Math.max(...radii);
-  const shade = ([light, mid, dark]: Glaze, name: string) => (
-    <linearGradient id={`${id}${name}`} gradientUnits="userSpaceOnUse" x1={x - wide} x2={x + wide} y1="0" y2="0">
-      <stop offset="0" stopColor={mid} />
-      <stop offset=".28" stopColor={light} />
-      <stop offset=".62" stopColor={mid} />
-      <stop offset="1" stopColor={dark} />
-    </linearGradient>
-  );
-  return (
-    <g>
-      <defs>
-        {shade(glaze, "g")}
-        {dip !== undefined && shade(dipGlaze, "d")}
-        <clipPath id={`${id}c`}>
-          <path d={path} />
-        </clipPath>
-        <radialGradient id={`${id}s`}>
-          <stop offset="0" stopColor="#1a120b" stopOpacity=".5" />
-          <stop offset="1" stopColor="#1a120b" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx={x + wide * 0.35} cy={base + 2} rx={wide * 1.35} ry={wide * 0.24} fill={`url(#${id}s)`} />
-      <path d={path} fill={`url(#${id}g)`} />
-      <g clipPath={`url(#${id}c)`}>
-        {dip !== undefined && (
-          <path
-            d={`M${x - wide} ${base - height}H${x + wide}V${base - height * dip}Q${x + wide * 0.5} ${base - height * dip + 10} ${x} ${base - height * dip + 2}T${x - wide} ${base - height * dip + 5}Z`}
-            fill={`url(#${id}d)`}
-          />
-        )}
-        {speckle &&
-          Array.from({ length: 46 }, (_, n) => (
-            <circle key={n} cx={x - wide + ((n * 61.8 + n * n * 3) % 100) * 0.02 * wide} cy={base - ((n * 37 + n * n * 7) % 100) * 0.01 * height} r={(n % 3) * 0.35 + 0.5} fill="#2b1d12" opacity=".5" />
-          ))}
-        <ellipse cx={x - wide * 0.42} cy={base - height * 0.55} rx={wide * 0.09} ry={height * 0.22} fill="#fff" opacity=".28" />
-      </g>
-      <ellipse cx={x} cy={base - height} rx={top} ry={Math.max(1.5, top * 0.17)} fill={(dip === undefined ? glaze : dipGlaze)[1]} />
-      <ellipse cx={x} cy={base - height + top * 0.03} rx={top * 0.88} ry={Math.max(1, top * 0.12)} fill={glaze[2]} />
-    </g>
-  );
-}
-
 function Picture({ w, h, children, from, to }: { w: number; h: number; children: React.ReactNode; from: string; to: string }) {
   const id = React.useId();
   return (
@@ -208,207 +134,6 @@ function Picture({ w, h, children, from, to }: { w: number; h: number; children:
     </svg>
   );
 }
-
-const MOON = [26, 44, 74, 92, 96, 88, 66, 38, 34, 36];
-const VASE = [30, 36, 42, 44, 40, 30, 20, 16, 17, 22];
-const BOWL = [26, 30, 58, 84, 98, 106, 108];
-const CUP = [15, 19, 21, 22, 22, 23];
-const JUG = [28, 40, 47, 46, 36, 27, 25, 28];
-const TEAPOT = [28, 46, 56, 54, 40, 24, 20];
-
-const MoonJar = () => (
-  <Picture w={320} h={400} from="#e9e2d5" to="#c7b9a4">
-    <path d="M0 292H320V400H0Z" fill="#8d6a4c" />
-    <path d="M0 292H320V298H0Z" fill="#a98463" />
-    <path d="M210 0L320 0V210Z" fill="#fff" opacity=".22" />
-    <Pot x={160} base={322} height={196} radii={MOON} glaze={MILK} speckle />
-  </Picture>
-);
-
-const TallVase = () => (
-  <Picture w={320} h={480} from="#5d6b62" to="#35413a">
-    <path d="M0 390H320V480H0Z" fill="#211a15" />
-    <path d="M0 390H320V394H0Z" fill="#4a3b30" />
-    <g fill="none" stroke="#3b2a1e" strokeWidth="4" strokeLinecap="round">
-      <path d="M160 214C156 160 176 120 150 60" />
-      <path d="M160 170C190 140 204 120 226 104" strokeWidth="3" />
-      <path d="M157 130C130 110 118 96 104 70" strokeWidth="2.5" />
-    </g>
-    {[
-      [150, 58],
-      [226, 102],
-      [208, 120],
-      [104, 68],
-      [122, 98],
-      [168, 96],
-      [190, 142],
-      [146, 84],
-      [238, 92],
-      [92, 58],
-    ].map(([x, y], n) => (
-      <g key={n}>
-        <circle cx={x} cy={y} r="9" fill="#f3d9d3" />
-        <circle cx={x + 6} cy={y + 5} r="7" fill="#e6b9b1" />
-        <circle cx={x} cy={y + 1} r="2.4" fill="#a84c46" />
-      </g>
-    ))}
-    <Pot x={160} base={424} height={214} radii={VASE.map((r) => r * 1.35)} glaze={CELADON} dip={0.72} dipGlaze={IRON} />
-  </Picture>
-);
-
-function Plate({ x, y, r, glaze }: { x: number; y: number; r: number; glaze: Glaze }) {
-  const id = React.useId();
-  return (
-    <g>
-      <defs>
-        <radialGradient id={id} cx=".38" cy=".34">
-          <stop offset="0" stopColor={glaze[0]} />
-          <stop offset=".6" stopColor={glaze[1]} />
-          <stop offset="1" stopColor={glaze[2]} />
-        </radialGradient>
-      </defs>
-      <circle cx={x + r * 0.07} cy={y + r * 0.1} r={r} fill="#20160e" opacity=".32" />
-      <circle cx={x} cy={y} r={r} fill={glaze[1]} />
-      <circle cx={x} cy={y} r={r * 0.96} fill={`url(#${id})`} />
-      <circle cx={x} cy={y} r={r * 0.68} fill="none" stroke={glaze[2]} strokeWidth="1.6" opacity=".55" />
-      <circle cx={x} cy={y} r={r * 0.65} fill="none" stroke={glaze[0]} strokeWidth="1" opacity=".7" />
-      <path d={`M${x - r * 0.72} ${y - r * 0.38}A${r * 0.82} ${r * 0.82} 0 0 1 ${x - r * 0.2} ${y - r * 0.79}`} fill="none" stroke="#fff" strokeWidth={r * 0.05} strokeLinecap="round" opacity=".45" />
-    </g>
-  );
-}
-
-const BluePlates = () => (
-  <Picture w={400} h={400} from="#d8cdbb" to="#b9a78e">
-    <path d="M-20 240L420 150V178L-20 270Z" fill="#f2ece0" opacity=".7" />
-    <Plate x={150} y={150} r={112} glaze={COBALT} />
-    <Plate x={296} y={286} r={84} glaze={MILK} />
-    <Plate x={110} y={318} r={56} glaze={CELADON} />
-    <g transform="rotate(38 330 100)" fill="#c9c3b8">
-      <rect x="326" y="40" width="7" height="116" rx="3.5" />
-      <path d="M320 34h19v30a9.5 9.5 0 0 1-19 0Z" />
-    </g>
-  </Picture>
-);
-
-const TeaSet = () => (
-  <Picture w={420} h={300} from="#cdbfae" to="#9c8873">
-    <path d="M0 206H420V300H0Z" fill="#5b3d29" />
-    <path d="M0 206H420V211H0Z" fill="#7b563c" />
-    <path d="M104 190C72 172 60 140 44 106L62 98C76 126 88 142 126 152Z" fill="#34322f" />
-    <path d="M166 134C226 98 268 158 200 190" fill="none" stroke="#1f1d1b" strokeWidth="10" />
-    <Pot x={152} base={232} height={118} radii={TEAPOT.map((r) => r * 1.12)} glaze={INKY} />
-    <ellipse cx="152" cy="113" rx="26" ry="8" fill="#4b4946" />
-    <circle cx="152" cy="102" r="7" fill="#6c6a68" />
-    <Pot x={276} base={246} height={56} radii={CUP.map((r) => r * 1.2)} glaze={INKY} dip={0.7} dipGlaze={MILK} />
-    <Pot x={346} base={240} height={56} radii={CUP.map((r) => r * 1.2)} glaze={INKY} dip={0.7} dipGlaze={MILK} />
-  </Picture>
-);
-
-const AshBowl = () => (
-  <Picture w={400} h={300} from="#e8e6e1" to="#bcb8b0">
-    <path d="M0 214H400V300H0Z" fill="#d5cfc4" />
-    <Pot x={200} base={246} height={104} radii={BOWL} glaze={ASH} speckle />
-    {[
-      [160, 136, "#c2452d"],
-      [196, 128, "#d96b3a"],
-      [236, 136, "#b83a28"],
-      [214, 118, "#cf5a33"],
-    ].map(([x, y, fill], n) => (
-      <g key={n}>
-        <circle cx={x} cy={y} r="22" fill={`${fill}`} />
-        <circle cx={Number(x) - 7} cy={Number(y) - 7} r="6" fill="#fff" opacity=".35" />
-      </g>
-    ))}
-    <path d="M94 146C140 162 260 162 306 146C304 158 292 176 282 184C230 194 170 194 118 184C108 176 96 158 94 146Z" fill="#a9a492" />
-    <path d="M94 146C140 162 260 162 306 146" fill="none" stroke="#d9d4c4" strokeWidth="3" />
-  </Picture>
-);
-
-function Shelves({ x = 0 }: { x?: number }) {
-  const rows: [number, number[][], Glaze[]][] = [
-    [110, [JUG, CUP, CUP, MOON.map((r) => r * 0.36), VASE], [CELADON, MILK, MILK, IRON, COBALT]],
-    [220, [BOWL.map((r) => r * 0.42), VASE, JUG, CUP, BOWL.map((r) => r * 0.42)], [ASH, IRON, MILK, INKY, CLAY]],
-    [330, [MOON.map((r) => r * 0.42), CUP, CUP, JUG, VASE], [MILK, COBALT, COBALT, CLAY, CELADON]],
-  ];
-  return (
-    <g transform={`translate(${x} 0)`}>
-      {rows.map(([y, pots, glazes]) => (
-        <g key={y}>
-          {[0, 1].map((half) =>
-            pots.map((radii, n) => (
-              <Pot key={`${half}${n}`} x={56 + n * 96 + half * 480} base={y} height={radii === CUP ? 34 : Math.max(...radii) > 44 ? 40 : 66} radii={radii.map((r) => r * 0.72)} glaze={glazes[(n + half * 2) % 5]} />
-            ))
-          )}
-          <path d={`M0 ${y + 3}H960V${y + 13}H0Z`} fill="#a77d55" />
-          <path d={`M0 ${y + 13}H960V${y + 17}H0Z`} fill="#6a4a2f" />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-const StudioShelf = () => (
-  <Picture w={480} h={360} from="#efe8dc" to="#cfc2ae">
-    <Shelves />
-  </Picture>
-);
-
-/** A chair by a shelf of pots, tall. */
-const CosyCorner = () => (
-  <Picture w={320} h={480} from="#e9e0d1" to="#c9b99f">
-    <path d="M250 0H320V360H250Z" fill="#f7f3ea" />
-    {[262, 278, 294, 310].map((x) => (
-      <path key={x} d={`M${x} 0V360`} stroke="#ded5c5" strokeWidth="3" />
-    ))}
-    <path d="M36 40H236V366H36Z" fill="#d9ccb6" />
-    <path d="M36 40H236V366H36Z" fill="none" stroke="#b39c7a" strokeWidth="6" />
-    {[108, 176, 244, 312].map((y, row) => (
-      <g key={y}>
-        {[0, 1, 2, 3, 4].map((n) => (
-          <Pot key={n} x={62 + n * 37} base={y} height={[42, 30, 46, 24, 38][(n + row) % 5]} radii={[JUG, CUP, VASE, BOWL.map((r) => r * 0.4), MOON.map((r) => r * 0.42)][(n * 2 + row) % 5].map((r) => r * 0.36)} glaze={[MILK, IRON, CELADON, ASH, COBALT, CLAY][(n + row * 2) % 6]} />
-        ))}
-        <path d={`M36 ${y + 1}H236V${y + 8}H36Z`} fill="#8f6a45" />
-      </g>
-    ))}
-    <path d="M0 366H320V480H0Z" fill="#b08a62" />
-    {[386, 412, 444].map((y) => (
-      <path key={y} d={`M0 ${y}H320`} stroke="#96734f" strokeWidth="1.5" />
-    ))}
-    <path d="M8 290Q10 274 28 276L104 288Q118 292 118 306V372H4Z" fill="#f1eadc" />
-    <path d="M0 362Q60 342 138 362L132 410Q66 426 0 412Z" fill="#e2d8c5" />
-    <path d="M14 410L8 452M126 408L134 450" stroke="#6b4a2e" strokeWidth="7" strokeLinecap="round" />
-    <ellipse cx="222" cy="398" rx="62" ry="15" fill="#6d4427" />
-    <ellipse cx="222" cy="394" rx="62" ry="15" fill="#8d5b37" />
-    <path d="M178 402L166 462M266 402L280 462M222 410V470" stroke="#5a371f" strokeWidth="6" strokeLinecap="round" />
-    <Pot x={236} base={394} height={40} radii={JUG.map((r) => r * 0.4)} glaze={COBALT} />
-    <Pot x={196} base={396} height={18} radii={CUP.map((r) => r * 0.5)} glaze={MILK} />
-  </Picture>
-);
-
-const GlazeTests = () => {
-  const colours = ["#2f5191", "#7a4224", "#97b5a0", "#e3dccd", "#34322f", "#a56c4c", "#c9a646", "#5d7f8c", "#8c3b2f", "#b7c4a3"];
-  return (
-    <Picture w={500} h={400} from="#d9d2c5" to="#b8ae9d">
-      {Array.from({ length: 20 }, (_, n) => {
-        const x = 28 + (n % 5) * 92;
-        const y = 26 + Math.floor(n / 5) * 92;
-        const colour = colours[(n * 3) % 10];
-        return (
-          <g key={n} transform={`rotate(${((n * 7) % 5) - 2} ${x + 38} ${y + 38})`}>
-            <rect x={x + 3} y={y + 5} width="76" height="76" rx="5" fill="#4b3f31" opacity=".35" />
-            <rect x={x} y={y} width="76" height="76" rx="5" fill="#cda784" />
-            <path d={`M${x} ${y + 5}q0-5 5-5h66q5 0 5 5v44q-14 ${6 + (n % 4) * 3}-26 2t-24 3t-26-2Z`} fill={colour} />
-            <path d={`M${x} ${y + 5}q0-5 5-5h66q5 0 5 5v18q-20 9-38 3t-38 1Z`} fill="#fff" opacity=".16" />
-            <text x={x + 7} y={y + 69} fontSize="9" fontFamily="ui-monospace, monospace" fill="#3f2716">
-              {String.fromCharCode(65 + Math.floor(n / 5))}
-              {(n % 5) + 1} cone 9
-            </text>
-          </g>
-        );
-      })}
-    </Picture>
-  );
-};
 
 const StallPlan = () => (
   <svg viewBox="0 0 480 360" className="block size-full bg-[#fdfcf8]" fontFamily="ui-sans-serif, system-ui, sans-serif">
@@ -460,161 +185,6 @@ const Marks = () => (
     <path d="M294 322v-60M294 282c-20 0-28-12-28-26 18 0 28 10 28 26Zm0 16c18 0 26-10 26-24-18 0-26 10-26 24Z" fill="none" stroke="#ebe8df" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-
-/* The films. `time` is in seconds and moves what is in them. */
-
-function Harbour({ time = 0 }: { time?: number }) {
-  const id = React.useId();
-  const bob = Math.sin(time * 1.6) * 3;
-  const flap = Math.sin(time * 2.4) * 5;
-  return (
-    <svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" className="block size-full">
-      <defs>
-        <linearGradient id={`${id}a`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#5d97cf" />
-          <stop offset="1" stopColor="#dceaf2" />
-        </linearGradient>
-        <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2f6288" />
-          <stop offset="1" stopColor="#6aa0ae" />
-        </linearGradient>
-      </defs>
-      <rect width="360" height="420" fill={`url(#${id}a)`} />
-      <path d="M0 330L70 306L128 320L206 296L286 318L360 300V360H0Z" fill="#7f97a5" opacity=".7" />
-      <rect y="340" width="360" height="150" fill={`url(#${id}b)`} />
-      {Array.from({ length: 7 }, (_, n) => (
-        <path key={n} d={`M${-40 + ((n * 67 + time * (6 + n)) % 440)} ${356 + n * 18}q14-5 28 0t28 0`} fill="none" stroke="#dff0f2" strokeWidth={1 + n * 0.35} opacity=".7" />
-      ))}
-      <g transform={`translate(${((time * 5) % 90) - 6} ${bob})`}>
-        <path d="M196 356h84l-14 22h-56Z" fill="#8c2f27" />
-        <path d="M236 352V262l40 82Z" fill="#fbf7ee" />
-        <path d="M230 352V276l-28 66Z" fill="#e9dfcb" />
-      </g>
-      <path d="M0 470H360V640H0Z" fill="#8a7059" />
-      {[492, 522, 560, 604].map((y) => (
-        <path key={y} d={`M0 ${y}H360`} stroke="#6d5744" strokeWidth="3" />
-      ))}
-      <path d="M22 160V566M338 128V566" stroke="#4a3626" strokeWidth="9" />
-      <path d={`M-20 0H380V150Q${340 + flap * 0.4} ${184 + flap} 300 ${156 + flap * 0.6}Q262 ${194 - flap} 222 ${164 + flap * 0.4}Q184 ${202 + flap} 142 ${174 - flap * 0.4}Q104 ${212 - flap} 62 ${184 + flap * 0.4}Q22 ${220 + flap} -20 190Z`} fill="#c2321f" />
-      {[-20, 62, 142, 222, 300].map((x, n) =>
-        n % 2 ? <path key={x} d={`M${x + 34} 0H${x + 96}L${x + 80} ${176 - n * 7}Q${x + 40} ${212 - n * 8 - flap} ${x} ${186 - n * 6}Z`} fill="#f4e9d6" /> : null
-      )}
-      <path d="M-20 0H380V40L-20 70Z" fill="#000" opacity=".14" />
-      <path d="M10 480H350V500H10Z" fill="#d8b88f" />
-      <path d="M18 500H342V600H18Z" fill="#b08a5f" />
-      <path d="M18 500H342V514H18Z" fill="#7d5d3b" opacity=".6" />
-      <Pot x={62} base={482} height={78} radii={JUG.map((r) => r * 0.72)} glaze={COBALT} />
-      <Pot x={126} base={482} height={36} radii={BOWL.map((r) => r * 0.33)} glaze={CELADON} />
-      <Pot x={186} base={482} height={96} radii={VASE.map((r) => r * 0.72)} glaze={MILK} dip={0.68} dipGlaze={IRON} />
-      <Pot x={244} base={482} height={34} radii={CUP} glaze={INKY} dip={0.6} />
-      <Pot x={302} base={482} height={68} radii={MOON.map((r) => r * 0.42)} glaze={MILK} speckle />
-      <path d="M126 540h108v36H126Z" fill="#f4ecdd" />
-      <text x="180" y="564" textAnchor="middle" fontSize="17" fontWeight="650" fill="#3b2a1e" fontFamily="Georgia, serif">
-        Fernhollow
-      </text>
-      <g fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" transform={`translate(${time * 7} ${-bob * 2})`}>
-        <path d={`M60 ${250 - flap * 0.4}q10-10 18 0q8-10 18 0`} />
-        <path d={`M120 ${276 + flap * 0.4}q7-7 13 0q6-7 13 0`} strokeWidth="2" />
-      </g>
-    </svg>
-  );
-}
-
-function GardenBowls({ time = 0 }: { time?: number }) {
-  const ring = (time * 0.7) % 3;
-  return (
-    <svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" className="block size-full bg-[#1d2f22]">
-      {Array.from({ length: 34 }, (_, n) => {
-        const x = (n * 97) % 380;
-        const y = (n * 61) % 400;
-        const sway = Math.sin(time * 1.2 + n) * 5;
-        return <path key={n} d={`M${x} ${y + 120}q${-24 + sway}-60 ${sway * 2}-120q${26 + sway} 60 ${-sway * 2} 120Z`} fill={["#2f5136", "#3f6a42", "#274630", "#557f4a"][n % 4]} opacity={0.6 + (n % 4) * 0.1} />;
-      })}
-      <path d="M0 470Q180 420 360 470V640H0Z" fill="#3a2d22" />
-      <ellipse cx="180" cy="438" rx="164" ry="60" fill="#5f5b4e" />
-      <path d="M16 438C24 540 90 590 180 590S336 540 344 438Z" fill="#8a8574" />
-      <path d="M16 438C24 540 90 590 180 590C80 560 50 500 44 446Z" fill="#c8c3b2" opacity=".5" />
-      <ellipse cx="180" cy="438" rx="150" ry="50" fill="#1f3a3a" />
-      {[0, 1, 2].map((n) => {
-        const r = ((ring + n) % 3) * 26;
-        return <ellipse key={n} cx="214" cy="436" rx={r} ry={r * 0.33} fill="none" stroke="#a9cfc8" strokeWidth="2" opacity={Math.max(0, 0.7 - r / 110)} />;
-      })}
-      {[
-        [96, 430, 34],
-        [148, 458, 26],
-        [252, 462, 30],
-        [120, 412, 20],
-        [286, 428, 24],
-      ].map(([x, y, r], n) => (
-        <g key={n} transform={`translate(${Math.sin(time * 0.8 + n) * 3} 0)`}>
-          <path d={`M${x} ${y}L${x + r} ${y - r * 0.12}A${r} ${r * 0.36} 0 1 1 ${x + r * 0.8} ${y - r * 0.26}Z`} fill={n % 2 ? "#5e9150" : "#477a45"} />
-        </g>
-      ))}
-      <path d="M150 428q14-34 28 0q-14 12-28 0M140 430q8-22 22-4M190 426q-6-22-20-2" fill="#f1d5de" stroke="#cf94a8" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function Throwing({ time = 0 }: { time?: number }) {
-  const id = React.useId();
-  const grown = Math.min(1, time / 16);
-  const radii = [58, 60 - grown * 6, 58 - grown * 2, 54 + grown * 2, 50 - grown * 6, 46 - grown * 18, 44 - grown * 16];
-  const height = 70 + grown * 190;
-  const wobble = Math.sin(time * 9) * 1.4;
-  return (
-    <svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" className="block size-full">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#cbbda9" />
-          <stop offset="1" stopColor="#7d6b57" />
-        </linearGradient>
-      </defs>
-      <rect width="360" height="640" fill={`url(#${id})`} />
-      <path d="M30 60H150V230H30Z" fill="#eef3f2" />
-      <path d="M90 60V230M30 145H150" stroke="#9b8a73" strokeWidth="6" />
-      <path d="M210 150H360V162H210Z" fill="#7d5d3b" />
-      <Pot x={248} base={150} height={56} radii={JUG.map((r) => r * 0.5)} glaze={CLAY} />
-      <Pot x={312} base={150} height={36} radii={BOWL.map((r) => r * 0.28)} glaze={CLAY} />
-      <path d="M0 520H360V640H0Z" fill="#3e3026" />
-      <ellipse cx="180" cy="522" rx="158" ry="40" fill="#5c4a3b" />
-      <ellipse cx="180" cy="512" rx="122" ry="29" fill="#a8a29a" />
-      <ellipse cx="180" cy="508" rx="122" ry="29" fill="#cfcac2" />
-      {[0, 1, 2].map((n) => {
-        const a = time * 7 + (n * Math.PI * 2) / 3;
-        return <path key={n} d={`M180 508L${180 + Math.cos(a) * 118} ${508 + Math.sin(a) * 27}`} stroke="#a8a29a" strokeWidth="2" />;
-      })}
-      <g transform={`translate(${wobble} 0)`}>
-        <Pot x={180} base={508} height={height} radii={radii} glaze={CLAY} />
-        {[0.3, 0.5, 0.7, 0.86].map((at) => (
-          <path key={at} d={`M${134 + at * 10} ${508 - height * at}q46 10 ${92 - at * 20} 0`} fill="none" stroke="#7f4d33" strokeWidth="1.5" opacity=".5" />
-        ))}
-      </g>
-      <g fill="#c98f6d">
-        <path d={`M0 ${540 - height * 0.62}Q70 ${520 - height * 0.62} 120 ${506 - height * 0.6}q22-4 20 10t-26 16Q60 ${556 - height * 0.6} 0 ${600 - height * 0.62}Z`} />
-        <path d={`M360 ${548 - height * 0.62}Q290 ${524 - height * 0.62} 242 ${506 - height * 0.58}q-22-4-20 10t26 16Q300 ${560 - height * 0.6} 360 ${606 - height * 0.62}Z`} fill="#b57a59" />
-      </g>
-    </svg>
-  );
-}
-
-function StudioTour({ time = 0 }: { time?: number }) {
-  const id = React.useId();
-  return (
-    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" className="block size-full">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f1ebe0" />
-          <stop offset="1" stopColor="#c8baa4" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="360" fill={`url(#${id})`} />
-      <g transform="translate(0 -4) scale(1.02)">
-        <Shelves x={-time * 9} />
-      </g>
-      <path d="M0 0H640V360H0Z" fill="#3a2414" opacity=".08" />
-    </svg>
-  );
-}
 
 /* The pages. */
 
@@ -702,9 +272,7 @@ function Handbook({ page = 1 }: { page?: number }) {
   return (
     <Paper>
       <path d="M0 0H612V270H0Z" fill="#7a4224" />
-      <svg x="206" y="34" width="200" height="236" viewBox="30 60 260 270">
-        <Pot x={160} base={322} height={196} radii={MOON} glaze={MILK} speckle />
-      </svg>
+      <image href={photoAt("moon-jar")} width="612" height="270" preserveAspectRatio="xMidYMid slice" />
       <text x="64" y="336" fontSize="34" fontWeight="650">
         Studio handbook
       </text>
@@ -819,12 +387,8 @@ function Draft({ page = 1 }: { page?: number }) {
   if (page === 2)
     return (
       <Paper>
-        <svg x="64" y="64" width="232" height="290" viewBox="0 0 320 400">
-          <MoonJar />
-        </svg>
-        <svg x="316" y="64" width="232" height="290" viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice">
-          <TallVase />
-        </svg>
+        <image href={photoAt("moon-jar")} x="64" y="64" width="232" height="290" preserveAspectRatio="xMidYMid slice" />
+        <image href={photoAt("vase-celadon")} x="316" y="64" width="232" height="290" preserveAspectRatio="xMidYMid slice" />
         <text x="64" y="384" fontSize="14" fontWeight="650">
           Moon jar
         </text>
@@ -833,9 +397,7 @@ function Draft({ page = 1 }: { page?: number }) {
           Tall vase
         </text>
         <Lines x={316} y={404} fill={GREY}>{["38 cm, pale green with", "an iron collar. $140"]}</Lines>
-        <svg x="64" y="454" width="484" height="270" viewBox="0 20 480 268">
-          <StudioShelf />
-        </svg>
+        <image href={photoAt("studio-shelf")} x="64" y="454" width="484" height="270" preserveAspectRatio="xMidYMid slice" />
       </Paper>
     );
   if (page === 3)
@@ -844,17 +406,13 @@ function Draft({ page = 1 }: { page?: number }) {
         <text x="64" y="96" fontSize="24" fontWeight="650">
           For the table
         </text>
-        <svg x="64" y="124" width="484" height="330" viewBox="0 40 420 286">
-          <TeaSet />
-        </svg>
+        <image href={photoAt("tea-set")} x="64" y="124" width="484" height="330" preserveAspectRatio="xMidYMid slice" />
         <Table y={488} widths={[244, 120, 120]} height={30} rows={[["Piece", "Size", "Price"], ["Teapot, ink black", "0.8 l", "$95"], ["Cup, dipped", "180 ml", "$24"], ["Bowl, ash", "22 cm", "$48"], ["Plate, harbour blue", "26 cm", "$42"]]} />
       </Paper>
     );
   return (
     <Paper>
-      <svg x="0" y="0" width="612" height="792" viewBox="0 0 320 414" preserveAspectRatio="xMidYMid slice">
-        <TallVase />
-      </svg>
+      <image href={photoAt("vase-celadon")} width="612" height="792" preserveAspectRatio="xMidYMid slice" />
       <text x="48" y="700" fontSize="46" fontWeight="650" fill="#f6efe2">
         Spring
       </text>
@@ -962,25 +520,6 @@ const Firing = () => (
 
 /* The five files on their way up. */
 
-const Dawn = () => (
-  <Picture w={420} h={280} from="#35466e" to="#f3b48a">
-    <circle cx="286" cy="150" r="20" fill="#fff0cf" />
-    <path d="M0 150L60 132L122 146L198 126L262 148L340 134L420 148V176H0Z" fill="#5b5d7c" opacity=".8" />
-    <path d="M0 168H420V280H0Z" fill="#4c6485" />
-    {Array.from({ length: 9 }, (_, n) => (
-      <path key={n} d={`M${286 - 8 - n * 4} ${174 + n * 10}h${16 + n * 8}`} stroke="#f8d3a4" strokeWidth="3" strokeLinecap="round" opacity={0.85 - n * 0.07} />
-    ))}
-    {[60, 124, 196].map((x, n) => (
-      <g key={x} transform={`translate(${x} ${186 + n * 12}) scale(${0.8 + n * 0.25})`}>
-        <path d="M-26 0H28L18 12H-18Z" fill="#1f2a3d" />
-        <path d="M0 0V-46M0 -40L22 -4M0 -40L-20 -4" stroke="#1f2a3d" strokeWidth="2" fill="none" />
-      </g>
-    ))}
-    <path d="M300 280V214H420V280Z" fill="#2a2430" />
-    <path d="M290 214H420V206H290ZM316 206V186M360 206V186M404 206V186" fill="#3b3140" stroke="#3b3140" strokeWidth="6" />
-  </Picture>
-);
-
 const StallSign = () => (
   <Picture w={360} h={270} from="#b9cfc6" to="#9ab5ab">
     <path d="M92 0V58M268 0V58" stroke="#3f3a33" strokeWidth="4" />
@@ -1029,52 +568,47 @@ const PackingTheVan = ({ time = 0 }: { time?: number }) => {
   );
 };
 
-const SpringColours = () => (
-  <Picture w={400} h={300} from="#f3eee4" to="#dfd6c6">
-    {["#a9c3a2", "#e7b7a5", "#f0d58c", "#9fbdd3", "#c9b2d2", "#5f8a77", "#c5654c", "#33548a"].map((fill, n) => (
-      <g key={fill} transform={`translate(${42 + (n % 4) * 82} ${42 + Math.floor(n / 4) * 116})`}>
-        <path d="M3 5H73V101H3Z" fill="#5c4a36" opacity=".18" />
-        <path d="M0 0H70V96H0Z" fill="#f7f1e6" />
-        <path d="M0 0H70V66Q52 74 36 67T0 70Z" fill={fill} />
-        <path d="M8 6H30V10H8Z" fill="#fff" opacity=".45" />
-        <circle cx="35" cy="86" r="3.5" fill="#5c4a36" opacity=".5" />
-      </g>
-    ))}
-  </Picture>
-);
+/** A photo as a file of its own. */
+const shot = (name: string, at?: string) => function Shot() {
+  return <FreePhoto name={name} at={at} />;
+};
+/** A film, as a photo that comes closer while it plays. */
+const film = (name: string) => function Film({ time = 0 }: { time?: number }) {
+  return <FreePhoto name={name} zoom={1 + time * 0.008} />;
+};
 
 const DRAWINGS: Record<string, React.ComponentType<{ page?: number; time?: number }>> = {
   handbook: Handbook,
   prices: Prices,
-  tour: StudioTour,
+  tour: film("studio-shelf"),
   "receipt-clay": () => <Receipt title="Receipt 4471" from="Northbank Clay, 27 November 2026" rows={[["Stoneware, buff", "250 kg", "$310.00"], ["Porcelain", "50 kg", "$142.00"], ["Delivery", "1", "$35.00"]]} total="$487.00" />,
   "receipt-power": () => <Receipt title="Power, November" from="Meter 2, the kiln room" rows={[["Day rate", "412 kWh", "$123.60"], ["Night rate", "1,180 kWh", "$188.80"]]} total="$312.40" />,
   "clay-pit": ClayPit,
-  "glaze-tests": GlazeTests,
+  "glaze-tests": shot("glaze-tests"),
   recipes: Recipes,
   firing: Firing,
   rules: Rules,
-  "throwing-vase": Throwing,
-  shelf: CosyCorner,
-  garden: GardenBowls,
-  harbour: Harbour,
+  "throwing-vase": film("throwing"),
+  shelf: shot("cosy-corner"),
+  garden: film("garden-bowls"),
+  harbour: film("harbour-stall"),
   "stall-plan": StallPlan,
   "gone-plan": StallPlan,
-  "moon-jar": MoonJar,
-  "gone-blurry": MoonJar,
-  "tall-vase": TallVase,
-  "blue-plates": BluePlates,
-  "tea-set": TeaSet,
-  "ash-bowl": AshBowl,
-  "studio-shelf": StudioShelf,
+  "moon-jar": shot("moon-jar"),
+  "gone-blurry": () => <div className="size-full overflow-hidden *:blur-[6px]"><FreePhoto name="moon-jar" /></div>,
+  "tall-vase": shot("vase-celadon"),
+  "blue-plates": shot("blue-plates"),
+  "tea-set": shot("tea-set"),
+  "ash-bowl": shot("ash-bowl"),
+  "studio-shelf": shot("studio-shelf"),
   draft: Draft,
   "order-form": OrderForm,
   marks: Marks,
-  u1: Dawn,
+  u1: shot("harbour-dawn"),
   u2: StallSign,
   u3: () => <Receipt title="Order 1182" from="Tallow Paper, 9 December 2026" rows={[["Wrapping paper, 50 cm", "4 rolls", "$96.00"], ["Paper string", "6", "$27.00"], ["Stickers, round", "500", "$41.00"]]} total="$164.00" />,
   u4: PackingTheVan,
-  u5: SpringColours,
+  u5: shot("spring-colours"),
 };
 
 /** What is known about an upload once it is through. */
