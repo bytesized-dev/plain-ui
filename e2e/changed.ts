@@ -28,7 +28,7 @@ function changedFiles() {
 const UNDER_ALL = /^(registry\/|public\/r\/index|preview\/(app\/(globals\.css|fonts)|next\.config)|package\.json|pnpm-lock|tsconfig|playwright\.config|e2e\/(changed|open\.spec|pages|test)\.ts)/;
 
 /** No page is made from these. Anything that is not here counts, so a new folder is tested. */
-const QUIET = /^(tests|scripts|public\/r|\.claude|\.changes|\.github|\.vscode)\/|^[^/]+\.md$|^(LICENSE|\.gitignore|eslint\.config\.mjs|vitest\.config\.mts)$/;
+const QUIET = /^(tests|scripts|public\/r|\.claude|\.changes|\.github|\.vscode)\/|^[^/]+\.md$|^(LICENSE|\.gitignore|eslint(\.links)?\.config\.mjs|vitest\.config\.mts)$/;
 
 /*
  * These name every component, screen or icon. Following them would say that each
