@@ -68,6 +68,14 @@ the commands.
   belongs in this repository, on any branch.
 - Plain words and sentence case in everything people read. No em or en dashes.
 
+## Branches
+
+Name a branch the way an engineering team does: a type, a slash, then two to five words that say
+what changes, such as `fix/select-focus-ring`. The types are `feat/` (something new), `fix/` (a
+bug), `hotfix/` (an urgent fix), `chore/` (upkeep), `docs/`, `refactor/`, `perf/` (speed or size)
+and `test/`. Never start a branch with `claude/`. A cloud session is often handed such a name:
+don't use it, make one by this rule.
+
 ## Adding something
 
 `pnpm check:consistency` fails when a place is missed.
