@@ -88,6 +88,9 @@ const EXAMPLES: Record<string, ComponentType<{ id: string }>> = {
   "toggle-group": dynamic(() => import("./examples/toggle-group").then(pick)),
   tooltip: dynamic(() => import("./examples/tooltip").then(pick)),
   "tree-view": dynamic(() => import("./examples/tree-view").then(pick)),
+  "key-reveal": dynamic(() => import("./examples/key-reveal").then(pick)),
+  "setup-steps": dynamic(() => import("./examples/setup-steps").then(pick)),
+  "upload-tray": dynamic(() => import("./examples/upload-tray").then(pick)),
 };
 
 /** One live example of a component, by the component's registry name and the name of the exported function. */

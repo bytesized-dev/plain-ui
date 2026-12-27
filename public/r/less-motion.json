@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "less-motion",
+  "title": "Less motion",
+  "description": "One question, for parts that move with a script: did someone ask their computer for less motion.",
+  "files": [
+    {
+      "path": "lib/less-motion.ts",
+      "content": "const LESS = \"(prefers-reduced-motion: reduce)\"\n\n/** Someone asked their computer for less motion. Ask when something is about to move, never while drawing the page. */\nexport const lessMotion = () => window.matchMedia(LESS).matches\n",
+      "type": "registry:lib",
+      "target": "@lib/less-motion.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

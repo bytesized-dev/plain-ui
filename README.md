@@ -11,7 +11,7 @@ part to try, is at https://plain.cjjutba.dev.
 - **Tokens.** One file, `registry/plain/tokens.css`, holds every colour (light
   and dark), radius and density size, plus `--brand`, the accent, blue
   until you set your own.
-- **71 components.** Actions: button, button group, copy button, toggle, toggle
+- **74 components.** Actions: button, button group, copy button, toggle, toggle
   group, kbd. Forms: field, input, textarea, label, select, checkbox, radio
   group, switch, slider, number field, input OTP, input group, search field,
   combobox, autocomplete, tag input, composer, calendar, date picker, file
@@ -21,7 +21,8 @@ part to try, is at https://plain.cjjutba.dev.
   Data and layout: badge, avatar, card, alert, accordion, collapsible, code
   block, log view, diff view, code editor, JSON tree, data grid, skeleton,
   separator, scroll area, table, data table, spinner, progress, meter, empty
-  state, stat, timeline, tree view, carousel, resizable.
+  state, stat, timeline, tree view, carousel, resizable. Animated: key reveal,
+  setup steps, upload tray.
 - **Screens.** Whole pages, each with a look of its own: ten sign in and sign
   up flows, fifteen onboarding flows and sixteen workspace screens (issues,
   boards, projects, a calendar, documents, a CRM, team chat, mail, support,
