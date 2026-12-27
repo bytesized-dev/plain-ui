@@ -1,5 +1,7 @@
 import type { WorkbookTable, TableComment, TableFile, TableNote, TablePerson, TableRecord, TableView } from "@/components/screens/apricot-table-screen";
 
+import { FreePhoto } from "./free-photo";
+
 /* A small pottery that makes and sells its own pieces. All of it is made up. */
 
 export const TODAY = "2026-12-08";
@@ -14,96 +16,17 @@ export const PEOPLE: TablePerson[] = [
 ];
 
 type Shape = "bowl" | "mug" | "vase" | "plate" | "jug" | "planter" | "tile" | "candle";
-const GLAZE_COLORS: Record<string, [body: string, dark: string, ground: string]> = {
-  celadon: ["#9cc7ad", "#6d9f84", "#eef3e4"],
-  oatmeal: ["#e6d8c0", "#c2ae8c", "#a9bccb"],
-  cobalt: ["#3a62b5", "#26437f", "#f3d9b8"],
-  rust: ["#c4643a", "#8f4424", "#dbe6e3"],
-  ink: ["#3b3f4a", "#22252d", "#ecc9b6"],
-  honey: ["#e2a93b", "#b07d1f", "#dcd6ee"],
-  blush: ["#eab4a8", "#c98a7c", "#d5e3d0"],
-  snow: ["#f7f5ef", "#d6d1c4", "#c98f6b"],
-};
+const GLAZES = ["celadon", "oatmeal", "cobalt", "rust", "ink", "honey", "blush", "snow"];
+/** The pieces with a second photo, from closer by. */
+const CLOSER = ["mug.oatmeal", "planter.honey", "mug.ink", "mug.blush", "bowl.cobalt"];
 
 const photo = (shape: Shape, glaze: string, n = 1): TableFile => ({ id: `${shape}.${glaze}.${n}`, name: `${shape}-${glaze}-${n}.png`, type: "image/png" });
 
-/** Every photo of a piece is drawn here, from the shape and the glaze in its id. */
+/** The photo of a piece, from the shape and the glaze in its id. */
 export function drawFile(file: TableFile) {
   const [shape, glaze, n] = file.id.split(".");
-  const colors = GLAZE_COLORS[glaze];
-  if (!colors) return undefined;
-  const [body, dark, ground] = colors;
-  const flip = n === "2";
-  return (
-    <svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <rect width="120" height="84" fill={ground} />
-      <path d={flip ? "M0 50 120 62V84H0z" : "M0 60H120V84H0z"} fill={dark} opacity=".22" />
-      <ellipse cx="62" cy="69" rx="30" ry="4.500" fill="#1d1f25" opacity=".16" />
-      <g transform={flip ? "translate(120 0) scale(-1 1)" : undefined}>
-        {shape === "bowl" && (
-          <>
-            <path d="M28 36h64c0 20-14 32-32 32S28 56 28 36z" fill={body} />
-            <path d="M70 66c14-4 22-15 22-30H80c0 14-4 24-10 30z" fill={dark} opacity=".5" />
-            <ellipse cx="60" cy="36" rx="32" ry="7" fill={dark} />
-          </>
-        )}
-        {shape === "mug" && (
-          <>
-            <path d="M80 34h8a11 11 0 0 1 0 22h-8" fill="none" stroke={dark} strokeWidth="6" />
-            <path d="M38 24h44v38a7 7 0 0 1-7 7H45a7 7 0 0 1-7-7z" fill={body} />
-            <path d="M72 24h10v38a7 7 0 0 1-7 7h-6c3-10 3-30 3-45z" fill={dark} opacity=".45" />
-            <ellipse cx="60" cy="24" rx="22" ry="5" fill={dark} />
-          </>
-        )}
-        {shape === "vase" && (
-          <>
-            <path d="M52 10h16v10c0 8 14 14 14 28 0 13-8 21-22 21S38 61 38 48c0-14 14-20 14-28z" fill={body} />
-            <path d="M62 10h6v10c0 8 14 14 14 28 0 13-8 21-18 21 8-10 8-38-2-59z" fill={dark} opacity=".45" />
-            <ellipse cx="60" cy="10" rx="8" ry="2.500" fill={dark} />
-          </>
-        )}
-        {shape === "plate" && (
-          <>
-            <circle cx="60" cy="42" r="31" fill={body} />
-            <circle cx="60" cy="42" r="20" fill="none" stroke={dark} strokeWidth="2.500" opacity=".7" />
-            <circle cx="60" cy="42" r="31" fill="none" stroke={dark} strokeWidth="1.500" opacity=".5" />
-          </>
-        )}
-        {shape === "jug" && (
-          <>
-            <path d="M78 26c14-2 18 22 2 28" fill="none" stroke={dark} strokeWidth="6" />
-            <path d="M42 14l-6 5 8 5c0 8-6 14-6 27 0 12 8 18 22 18s22-6 22-18c0-13-8-19-8-37z" fill={body} />
-            <path d="M66 14h8c0 18 8 24 8 37 0 12-8 18-18 18 8-14 8-36 2-55z" fill={dark} opacity=".45" />
-          </>
-        )}
-        {shape === "planter" && (
-          <>
-            <path d="M60 30c-4-14-16-18-24-14 4 10 12 16 24 14zm0 0c0-16 10-22 20-20 0 12-8 20-20 20z" fill="#5d8a5a" />
-            <path d="M34 30h52l-6 36a4 4 0 0 1-4 3H44a4 4 0 0 1-4-3z" fill={body} />
-            <path d="M74 30h12l-6 36a4 4 0 0 1-4 3h-8c4-10 6-26 6-39z" fill={dark} opacity=".45" />
-          </>
-        )}
-        {shape === "tile" && (
-          <>
-            {[0, 1, 2, 3].map((i) => (
-              <g key={i} transform={`translate(${31 + (i % 2) * 30} ${13 + Math.floor(i / 2) * 30})`}>
-                <rect width="28" height="28" rx="2" fill={body} />
-                <path d="M0 28A28 28 0 0 1 28 0v12a16 16 0 0 0-16 16z" fill={dark} opacity=".7" transform={i % 3 ? "rotate(90 14 14)" : undefined} />
-              </g>
-            ))}
-          </>
-        )}
-        {shape === "candle" && (
-          <>
-            <rect x="56" y="16" width="8" height="28" rx="2" fill="#fffdf6" />
-            <path d="M60 6c4 5 3 8 0 9-3-1-4-4 0-9z" fill="#e8a200" />
-            <path d="M50 42h20v10c0 4 16 5 16 12v5H34v-5c0-7 16-8 16-12z" fill={body} />
-            <path d="M64 42h6v10c0 4 16 5 16 12v5H68c2-8-1-18-4-27z" fill={dark} opacity=".45" />
-          </>
-        )}
-      </g>
-    </svg>
-  );
+  if (!GLAZES.includes(glaze)) return undefined;
+  return <FreePhoto name={`${shape}-${glaze}${n === "2" ? "-close" : ""}`} />;
 }
 
 const said = (id: string, who: string, at: string, text: string): TableComment => ({ id, who, at, text });
@@ -149,7 +72,6 @@ const PIECES: Piece[] = [
 ];
 
 const pieceId = (n: number) => `piece-${n + 1}`;
-const GLAZES = Object.keys(GLAZE_COLORS);
 
 const pieces: TableRecord[] = PIECES.map(([name, started, launch, stage, stock, shape, glazes, makers, price, rating, safe, uses, notes], n) => ({
   id: pieceId(n),
@@ -159,7 +81,7 @@ const pieces: TableRecord[] = PIECES.map(([name, started, launch, stage, stock, 
     launch,
     stage,
     stock,
-    photo: shape ? [photo(shape, glazes[0]), ...(n % 4 === 1 ? [photo(shape, glazes[0], 2)] : [])] : [],
+    photo: shape ? [photo(shape, glazes[0]), ...(CLOSER.includes(`${shape}.${glazes[0]}`) ? [photo(shape, glazes[0], 2)] : [])] : [],
     glazes,
     makers,
     price,

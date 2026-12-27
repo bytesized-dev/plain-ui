@@ -44,3 +44,13 @@ it, under this license:
 
 The portraits in `preview/public/people/` were drawn for this repo as SVG files. They
 show nobody, and are MIT licensed like the rest of it.
+
+## The photos of the samples
+
+The files in `preview/public/photos/` are only for the demos. No registry item brings them.
+
+Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner`, `throwing`,
+`harbour-dawn` and `spring-colours`, are stock photos under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to use, change and sell, with no
+credit needed. The others were made for Plain with an AI image model. They show no real person,
+product or place.
