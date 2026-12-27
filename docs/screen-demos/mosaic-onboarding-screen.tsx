@@ -1,7 +1,7 @@
 "use client";
 
 import { PlainMark } from "@/components/blocks/plain-mark";
-import { drawn, type Kind } from "@/docs/samples/mosaic-pictures";
+import { picture, type Kind } from "@/docs/samples/mosaic-pictures";
 import { MosaicOnboardingScreen, type MosaicInterest, type MosaicOnboardingStep } from "@/components/screens/mosaic-onboarding-screen";
 
 import { later, useSteps } from "./shared";
@@ -16,7 +16,7 @@ const STEPS: { value: MosaicOnboardingStep; label: string }[] = [
   { value: "ready", label: "Ready" },
 ];
 
-/* The pictures are drawn for this demo. Your app gives the address of a photo. */
+/* Your app gives the address of a photo the same way. */
 const TOPICS: [Kind, string][] = [
   ["pottery", "Ceramics"],
   ["mountains", "Mountains"],
@@ -43,15 +43,15 @@ const TOPICS: [Kind, string][] = [
 const INTERESTS: MosaicInterest[] = TOPICS.map(([kind, label]) => ({
   value: kind,
   label,
-  picture: drawn(kind),
-  more: [drawn(kind, true)],
+  picture: picture(kind),
+  more: [picture(kind, true)],
 }));
 
 /* What the wall shows before anything is picked. The first ones are beside the card. */
 const WALL = [
-  ...(["forests", "coffee", "gardens", "pools", "steps", "hats", "prints", "balloons", "cities", "drawing"] as const).map((kind) => drawn(kind)),
-  ...(["drawing", "prints", "pools", "cities", "forests", "balloons", "coffee", "gardens", "hats", "steps"] as const).map((kind) => drawn(kind, true)),
-  ...(["fruit", "coast", "books", "bikes", "mountains", "quilts", "plants", "records"] as const).map((kind) => drawn(kind)),
+  ...(["forests", "coffee", "gardens", "pools", "steps", "hats", "prints", "balloons", "cities", "drawing"] as const).map((kind) => picture(kind)),
+  ...(["drawing", "prints", "pools", "cities", "forests", "balloons", "coffee", "gardens", "hats", "steps"] as const).map((kind) => picture(kind, true)),
+  ...(["fruit", "coast", "books", "bikes", "mountains", "quilts", "plants", "records"] as const).map((kind) => picture(kind)),
 ];
 
 export default function MosaicOnboardingScreenPreview() {

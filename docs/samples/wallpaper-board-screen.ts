@@ -1,8 +1,10 @@
-import type { BoardLabel, BoardList, BoardPerson, PlannerEvent, WallpaperBoard, WallpaperCard } from "@/components/screens/wallpaper-board-screen"
+import type { BoardLabel, BoardList, BoardPerson, PlannerEvent, WallpaperBoard, Wallpaper, WallpaperCard } from "@/components/screens/wallpaper-board-screen"
+
+import { photoAt } from "./free-photo"
 
 /*
  * Sample data for the demo of wallpaper-board-screen: a small studio that
- * makes tableware by hand. The pictures on the cards are drawn here too.
+ * makes tableware by hand. The pictures on the cards and behind them are photos.
  */
 
 export const now = "2026-12-16T10:30"
@@ -49,21 +51,26 @@ export const lists: BoardList[] = [
 
 /* ---- Pictures ---- */
 
-const art = (body: string) => `url("data:image/svg+xml,${`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 288' preserveAspectRatio='xMidYMid slice'>${body}</svg>`.replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E")}") center / cover`
-const rows = (n: number, draw: (i: number) => string) => Array.from({ length: n }, (_, i) => draw(i)).join("")
+const photo = (name: string) => `url(${photoAt(name)}) center / cover`
 
-const VASES = art(
-  `<defs><linearGradient id='w' x2='0' y2='1'><stop offset='0' stop-color='#f3d9c3'/><stop offset='1' stop-color='#e9bfa4'/></linearGradient><linearGradient id='a' x2='1'><stop offset='0' stop-color='#2c5a63'/><stop offset='.45' stop-color='#4f8a90'/><stop offset='1' stop-color='#1d4048'/></linearGradient><linearGradient id='b' x2='1'><stop offset='0' stop-color='#b4532f'/><stop offset='.4' stop-color='#dd8052'/><stop offset='1' stop-color='#8a3a20'/></linearGradient><linearGradient id='c' x2='1'><stop offset='0' stop-color='#d9cdb8'/><stop offset='.4' stop-color='#fbf5e8'/><stop offset='1' stop-color='#bcae95'/></linearGradient></defs><path fill='url(#w)' d='M0 0h512v288H0z'/><path fill='#c98f6d' d='M0 226h512v62H0z'/><g fill='#000' opacity='.13'><ellipse cx='176' cy='242' rx='66' ry='9'/><ellipse cx='292' cy='246' rx='58' ry='9'/><ellipse cx='392' cy='242' rx='46' ry='8'/></g><path fill='url(#a)' d='M148 62h36c-2 20-3 34 8 52 18 28 30 50 24 82-4 24-14 42-26 46h-48c-12-4-22-22-26-46-6-32 6-54 24-82 11-18 10-32 8-52z'/><path fill='url(#b)' d='M262 118h52c-4 12 2 20 14 34 16 20 16 62-6 92h-68c-22-30-22-72-6-92 12-14 18-22 14-34z'/><path fill='url(#c)' d='M372 92h28c-2 26 0 40 12 58 14 22 14 66-2 92h-48c-16-26-16-70-2-92 12-18 14-32 12-58z'/><path fill='none' stroke='#5e7a4a' stroke-width='3' d='M160 62C158 40 150 22 138 8M168 62c2-24 8-40 20-54'/><path fill='#7d9a5f' d='M138 8c-14 2-20 12-20 24 14 0 22-10 20-24zM188 8c14 4 18 14 16 26-14-2-20-12-16-26z'/>`
-)
-const PLATES = art(
-  `<path fill='#22384a' d='M0 0h512v288H0z'/>${rows(3, (i) => `<g transform='translate(${110 + i * 146} 144)'><circle r='92' cy='6' fill='#000' opacity='.22'/><circle r='90' fill='${["#e8ddc9", "#8fb3a8", "#d98f63"][i]}'/><circle r='64' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='3'/><circle r='58' fill='#000' opacity='.05'/>${rows(16, (k) => `<path d='M0 -84v10' stroke='${["#a8683f", "#2f5b55", "#7a3a1f"][i]}' stroke-width='5' stroke-linecap='round' transform='rotate(${k * 22.5})'/>`)}</g>`)}`
-)
-const GLAZE = art(
-  `<path fill='#efe7da' d='M0 0h512v288H0z'/>${rows(24, (i) => `<rect x='${26 + (i % 6) * 78}' y='${18 + Math.floor(i / 6) * 66}' width='66' height='54' rx='5' fill='${["#14454f", "#1f6470", "#2f8790", "#57aaa9", "#8cc7bd", "#c3e0d2", "#6b3a1c", "#96552a", "#bf7a3c", "#d99f5b", "#e9c58a", "#f3e0b8", "#33284f", "#53407a", "#7a63a3", "#a48fc4", "#c9bbde", "#e5dcee", "#54331f", "#7a2f2a", "#a6433b", "#c9695a", "#e09a86", "#f1c9b8"][i]}'/><rect x='${26 + (i % 6) * 78}' y='${18 + Math.floor(i / 6) * 66}' width='66' height='20' rx='5' fill='#fff' opacity='.16'/>`)}`
-)
-const STUDIO = art(
-  `<defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='#f6e3b4'/><stop offset='1' stop-color='#f0b98a'/></linearGradient></defs><path fill='#3c2f45' d='M0 0h512v288H0z'/><path fill='url(#s)' d='M60 36h170v150H60zM282 36h170v150H282z'/><path stroke='#3c2f45' stroke-width='6' d='M145 36v150M60 110h170M367 36v150M282 110h170'/><path fill='#6d4a52' d='M0 214h512v74H0z'/><g fill='#1f1829'><path d='M90 214v-40h40v40zM150 214c-12-18-8-34 4-46h20c12 12 16 28 4 46zM330 214c-14-10-16-26-8-40h44c8 14 6 30-8 40zM390 214v-58h22v58z'/></g><path fill='#ffdf9e' opacity='.12' d='M60 186h170l80 102H40zM282 186h170l60 102H290z'/>`
-)
+const VASES = photo("three-vases")
+const PLATES = photo("three-plates")
+const GLAZE = photo("glaze-tests")
+const STUDIO = photo("studio-evening")
+
+/** Photos where the screen has drawings, and its four plain colours. */
+export const wallpapers: Wallpaper[] = [
+  { id: "dawn", name: "Dawn", background: photo("wall-dawn") },
+  { id: "aurora", name: "Night sky", background: photo("wall-night") },
+  { id: "dunes", name: "Dunes", background: photo("wall-dunes") },
+  { id: "tide", name: "Tide", background: photo("wall-tide") },
+  { id: "bloom", name: "Bloom", background: photo("wall-bloom") },
+  { id: "frost", name: "Frost", background: photo("wall-frost"), tone: "light" },
+  { id: "plum", name: "Plum", background: "radial-gradient(120% 120% at 100% 0%, #e0689a 0%, transparent 60%), linear-gradient(160deg, #4b2a8c, #8a3a96)" },
+  { id: "ocean", name: "Ocean", background: "radial-gradient(110% 120% at 0% 100%, #1fa3a8 0%, transparent 60%), linear-gradient(200deg, #12305f, #1768a0)" },
+  { id: "moss", name: "Moss", background: "radial-gradient(120% 110% at 100% 100%, #a3b545 0%, transparent 58%), linear-gradient(150deg, #12423c, #2f7452)" },
+  { id: "ember", name: "Ember", background: "radial-gradient(120% 120% at 0% 0%, #f0934a 0%, transparent 60%), linear-gradient(150deg, #a83445, #6a1f4c)" },
+]
 
 export const covers = [
   { id: "vases", name: "Three vases", background: VASES },

@@ -1,5 +1,7 @@
 import type { ChatChannel, ChatFile, ChatMessage, ChatPerson, ChatSaved, ChatScheduled } from "@/components/screens/plum-chat-screen";
 
+import { FreePhoto } from "./free-photo";
+
 /*
  * Acme makes cargo bikes. Nobody and nothing here is real. The clock in the
  * demo starts at NOW, a Tuesday afternoon.
@@ -76,25 +78,6 @@ function Plan() {
   );
 }
 
-function Bike({ sky, ground, frame }: { sky: string; ground: string; frame: string }) {
-  return (
-    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
-      <rect width="320" height="200" fill={sky} />
-      <circle cx="262" cy="46" r="20" fill="#ffffff" opacity=".7" />
-      <rect y="152" width="320" height="48" fill={ground} />
-      <g fill="none" stroke="#1d1c1d" strokeWidth="4">
-        <circle cx="92" cy="138" r="26" />
-        <circle cx="236" cy="144" r="20" />
-      </g>
-      <g fill="none" stroke={frame} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M92 138l26-44 24 40h-50M118 94h30l-6 40 70 10h24M148 94l-6-16" />
-      </g>
-      <path d="M152 104h66l-8 34h-54z" fill={frame} />
-      <path d="M108 88h22M134 76h18" stroke="#1d1c1d" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const PLAN: ChatFile = { id: "f-plan", name: "Spring launch plan.pdf", kind: "pdf", size: 482000, href: "#plan", preview: <Plan /> };
 const CODE: ChatFile = {
   id: "f-code",
@@ -121,7 +104,7 @@ export const MESSAGES: ChatMessage[] = [
     { at: "17T09:22", from: "sofia", text: "Thank you! On my way 🎨", reactions: [{ emoji: "👋", by: ["mara", "jo", "tunde", "kenji"] }] },
     { at: "18T11:05", from: "tunde", text: "Second frame is off the jig. The front end is 340 g lighter and it does not flex with two kids and a week of shopping.", reactions: [{ emoji: "💪", by: ["mara", "jo"] }, { emoji: "🔥", by: ["kenji"] }] },
     { at: "18T11:09", from: "tunde", text: "Weld drawings are in the usual folder." },
-    { at: "18T16:40", from: "ines", text: "First light test for the brochure. Left the background plain so we can still pick a colour.", files: [{ id: "f-photo", name: "long-john-light-test.png", kind: "image", size: 2140000, href: "#photo", preview: <Bike sky="#f3d9c6" ground="#d9a98a" frame="#7a2f3b" /> }], reactions: [{ emoji: "😍", by: ["mara", "noor", "sofia"] }] },
+    { at: "18T16:40", from: "ines", text: "First light test for the brochure. Left the background plain so we can still pick a colour.", files: [{ id: "f-photo", name: "long-john-light-test.png", kind: "image", size: 2140000, href: "#photo", preview: <FreePhoto name="cargo-bike" /> }], reactions: [{ emoji: "😍", by: ["mara", "noor", "sofia"] }] },
     { at: "21T10:14", from: "mara", id: "design-colours", text: "We are down to three colours for spring:\n- **Rust**, for people who want to be seen\n- **Moss**, which hides a winter of mud\n- **Chalk**, if <#workshop> can keep it clean\nPick one each by tonight and say why. No ties 🙂", reactions: [{ emoji: "👀", by: ["tunde", "kenji", "jo"] }, { emoji: "✅", by: ["sofia"] }], pinnedBy: "mara" },
     { at: "21T10:31", from: "kenji", replyTo: "design-colours", text: "Moss. It is the only one that looks right next to the grey of the shop page." },
     { at: "21T10:36", from: "jo", replyTo: "design-colours", text: "Rust. You can find it in a row of forty bikes at the school gate." },
