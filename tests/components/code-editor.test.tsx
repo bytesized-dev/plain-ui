@@ -216,6 +216,11 @@ describe("CodeEditor", () => {
     expect(document.querySelectorAll("[data-slot=code-editor-line]").length).toBeLessThan(300);
   });
 
+  /* A browser puts many lines in one at a time, and lays out all that the field can reach after each. */
+  it("lays the field out apart from the editor around it", () => {
+    expect(open("a").classList).toContain("contain-strict");
+  });
+
   it("gives the field to a ref and keeps the caller's key handler", async () => {
     const ref = createRef<HTMLTextAreaElement>();
     const area = open("a", { ref, onKeyDown: (event) => event.key === "Tab" && event.preventDefault() });
