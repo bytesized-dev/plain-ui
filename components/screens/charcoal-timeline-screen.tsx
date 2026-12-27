@@ -1376,6 +1376,15 @@ function Timeline({
     return px > box.left + (backwards() ? 0 : column) && px < box.right - (backwards() ? column : 0) && py > box.top + HEAD && py < box.bottom
   }
 
+  /* Said on the bars that move and not on the layer, or the browser works out the styles of every bar again with each step. */
+  function shift(g: Gesture, by: Record<"--dx" | "--dy", string | null>) {
+    const moving = new Set(g.ids)
+    for (const bar of layer.current?.querySelectorAll<HTMLElement>("[data-bar]") ?? []) {
+      if (!moving.has(bar.dataset.bar!)) continue
+      bar.style.setProperty("--dx", by["--dx"])
+      bar.style.setProperty("--dy", by["--dy"])
+    }
+  }
   function follow(g: Gesture) {
     const { dw, origin, boxes } = latest.current
     const { x, y } = pointAt(g.px, g.py)
@@ -1385,8 +1394,7 @@ function Timeline({
     const put = (next: Drag) => setDrag((old) => (old && old.by === next.by && old.s === next.s && old.e === next.e && old.lane === next.lane && old.over === next.over ? old : next))
     const day = Math.floor(x / dw) + origin
     if (g.mode === "move" && box) {
-      layer.current!.style.setProperty("--dx", `${backwards() ? -dx : dx}px`)
-      layer.current!.style.setProperty("--dy", `${dy}px`)
+      shift(g, { "--dx": `${backwards() ? -dx : dx}px`, "--dy": `${dy}px` })
       const by = Math.round(dx / dw)
       const lane = latest.current.flat || box.parent ? undefined : laneAt(y)?.id
       put({ mode: "move", id: g.id, ids: g.ids, by, s: box.s + by, e: box.e + by, lane: lane === g.lane ? undefined : lane })
@@ -1428,8 +1436,7 @@ function Timeline({
     gesture.current = null
     const at = pointAt(g.px, g.py)
     setDrag(null)
-    layer.current?.style.removeProperty("--dx")
-    layer.current?.style.removeProperty("--dy")
+    shift(g, { "--dx": null, "--dy": null })
     if (g.moved) {
       skipClick.current = true
       setTimeout(() => (skipClick.current = false))
