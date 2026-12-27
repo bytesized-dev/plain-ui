@@ -425,6 +425,11 @@ export function LinenSupportScreen({
   /* New conversations that did not start. Each waits to fill the form again. */
   const [unstarted, setUnstarted] = React.useState<SupportConversation[]>(NONE)
   const [leaving, setLeaving] = React.useState<{ conversation: SupportConversation; index: number }[]>(NONE)
+  React.useEffect(() => {
+    if (!leaving.length) return
+    const gone = window.setTimeout(() => setLeaving(NONE), 280)
+    return () => window.clearTimeout(gone)
+  }, [leaving])
   const [notice, setNotice] = React.useState<Notice | null>(null)
   const [said, setSaid] = React.useState("")
 
@@ -517,7 +522,6 @@ export function LinenSupportScreen({
     if (layout === "list" && page === "inbox") {
       const going = rows.map((conversation, index) => ({ conversation, index })).filter(({ conversation }) => gone.includes(conversation.id))
       setLeaving(going)
-      window.setTimeout(() => setLeaving((now) => (now === going ? NONE : now)), 280)
     }
     if (!open || !gone.includes(open.id)) return
     const at = rows.findIndex((one) => one.id === open.id)
