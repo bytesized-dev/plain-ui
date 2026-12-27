@@ -3,7 +3,7 @@
 ## Supported versions
 
 Only the latest release gets security fixes. It is what the site, the registry
-and the MCP server at https://plain.cjjutba.dev serve. `main` holds changes
+and the MCP server at https://plainui.dev serve. `main` holds changes
 that are not released yet, and a fix goes live with a new release. If you
 installed components through the registry, update them by running the install
 again.
@@ -28,8 +28,8 @@ In scope:
 
 - The code in this repository: the components, screens and icons that ship
   through the registry, and the install files in `public/r/`.
-- The site at https://plain.cjjutba.dev.
-- The MCP server at https://plain.cjjutba.dev/mcp, as well as `/llms.txt`
+- The site at https://plainui.dev.
+- The MCP server at https://plainui.dev/mcp, as well as `/llms.txt`
   and the markdown pages.
 
 Out of scope:

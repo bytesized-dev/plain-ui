@@ -12,7 +12,7 @@ body:
     attributes:
       label: Where
       description: The component, screen or icon, or the page on the site.
-      placeholder: "@plain/select, or https://plain.cjjutba.dev/components/select"
+      placeholder: "@plain/select, or https://plainui.dev/components/select"
     validations:
       required: true
   - type: textarea

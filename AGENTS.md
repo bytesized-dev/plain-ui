@@ -2,7 +2,7 @@
 
 Plain is a white and black UI kit (tokens, components, screens and icons), shipped as a
 shadcn registry and built on Radix. This repository is the free kit and nothing else. The
-website at https://plain.cjjutba.dev and its MCP server are made from it, and their code is
+website at https://plainui.dev and its MCP server are made from it, and their code is
 not here.
 
 Read `DESIGN.md` before building or restyling anything. `README.md` has the folders and

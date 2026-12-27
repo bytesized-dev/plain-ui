@@ -11,7 +11,7 @@ export default function CopyButtonDemo() {
         <CopyButton value={command} label="Copy command" />
       </div>
       <div className="flex items-center gap-2">
-        <CopyButton value="https://plain.cjjutba.dev" variant="secondary" size="default" className="text-ink">
+        <CopyButton value="https://plainui.dev" variant="secondary" size="default" className="text-ink">
           Copy link
         </CopyButton>
         <CopyButton value="pk_live_51HqY" variant="outline" size="default" className="text-ink">

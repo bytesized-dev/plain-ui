@@ -4,7 +4,7 @@ A white and black UI kit for web apps, with one accent colour. Tokens and compon
 installed with the shadcn CLI, restyled with a few CSS variables.
 
 Everything here is free and open source under the MIT license. The website, with every
-part to try, is at https://plain.cjjutba.dev.
+part to try, is at https://plainui.dev.
 
 ## What's in it
 
@@ -31,7 +31,7 @@ part to try, is at https://plain.cjjutba.dev.
 - **250 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
 - **Two densities.** `data-density="compact"` on `<html>` or any container.
-- **An MCP server.** `https://plain.cjjutba.dev/mcp` gives a coding agent
+- **An MCP server.** `https://plainui.dev/mcp` gives a coding agent
   every component, screen and icon: search, props, usage, source and
   the install command. No key. There is also `/llms.txt`, and each page as
   markdown, for example `/components/<name>.md` and `/screens/<name>.md`.
@@ -51,12 +51,12 @@ same name: 49 of its components, Button, Dialog and Select among them, share one
 with shadcn. Sidebar, Form and Carousel have a different API, and twelve others,
 Field, Popover and Combobox among them, leave out parts that shadcn's files
 export. The CLI asks about each file. `--dry-run` lists what a command would write, and `--diff` shows
-the changes. [The names and the differences](https://plain.cjjutba.dev/docs/installation#existing).
+the changes. [The names and the differences](https://plainui.dev/docs/installation#existing).
 
 1. Add the registry, once per project:
 
    ```bash
-   npx shadcn@latest registry add "@plain=https://plain.cjjutba.dev/r/{name}.json"
+   npx shadcn@latest registry add "@plain=https://plainui.dev/r/{name}.json"
    ```
 
 2. Add pieces by name. Each one brings what it depends on, the tokens included:
@@ -76,7 +76,7 @@ the changes. [The names and the differences](https://plain.cjjutba.dev/docs/inst
    ```
 
 4. Set the fonts. The registry installs none. The site uses Instrument Sans and
-   Geist Mono, and [the docs](https://plain.cjjutba.dev/docs/installation#install) have the lines for Next.js.
+   Geist Mono, and [the docs](https://plainui.dev/docs/installation#install) have the lines for Next.js.
 
 To change a colour, the radius or the accent, write your own value below that
 import and leave `styles/plain.css` alone, so you can take a newer one later:
@@ -103,16 +103,16 @@ Each release has a git tag. To stay on one, use
 as the registry URL.
 
 Put `class="dark"` on `<html>` for dark mode. The full guide is at
-https://plain.cjjutba.dev/docs.
+https://plainui.dev/docs.
 
 To let a coding agent find and install any part of the kit, connect the MCP server.
 For Claude Code:
 
 ```bash
-claude mcp add --transport http plain https://plain.cjjutba.dev/mcp
+claude mcp add --transport http plain https://plainui.dev/mcp
 ```
 
-https://plain.cjjutba.dev/docs/mcp has the setup for Grok Build (formerly
+https://plainui.dev/docs/mcp has the setup for Grok Build (formerly
 Cursor), VS Code, Codex, Devin Desktop, Gemini CLI, Claude and ChatGPT.
 
 ## Work on the kit
