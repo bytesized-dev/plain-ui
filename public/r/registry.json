@@ -1461,6 +1461,73 @@
       ]
     },
     {
+      "name": "key-reveal",
+      "type": "registry:ui",
+      "title": "Key reveal",
+      "description": "A secret key as tiles that lie face down. They turn under the pointer, or all at once for a few seconds, and copying needs neither.",
+      "registryDependencies": [
+        "utils",
+        "@plain/tokens",
+        "@plain/icon-eye",
+        "@plain/icon-eye-off",
+        "@plain/icon-refresh-cw",
+        "@plain/button",
+        "@plain/copy-button",
+        "@plain/block-utils",
+        "@plain/less-motion"
+      ],
+      "files": [
+        {
+          "path": "components/ui/key-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "setup-steps",
+      "type": "registry:ui",
+      "title": "Setup steps",
+      "description": "The first things to do in a new account, as a staircase with a ball that hops to the next step when one is done.",
+      "registryDependencies": [
+        "utils",
+        "@plain/tokens",
+        "@plain/icon-arrow-left",
+        "@plain/icon-arrow-right",
+        "@plain/icon-check",
+        "@plain/button",
+        "@plain/spinner",
+        "@plain/block-utils",
+        "@plain/less-motion"
+      ],
+      "files": [
+        {
+          "path": "components/ui/setup-steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "upload-tray",
+      "type": "registry:ui",
+      "title": "Upload tray",
+      "description": "Uploads files one by one into a folder. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
+      "registryDependencies": [
+        "utils",
+        "@plain/tokens",
+        "@plain/icon-check",
+        "@plain/icon-rotate-cw",
+        "@plain/icon-x",
+        "@plain/button",
+        "@plain/block-utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/upload-tray.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "code-tokens",
       "type": "registry:lib",
       "title": "Code tokens",
@@ -1528,6 +1595,19 @@
           "path": "lib/read-number.ts",
           "type": "registry:lib",
           "target": "@lib/read-number.ts"
+        }
+      ]
+    },
+    {
+      "name": "less-motion",
+      "type": "registry:lib",
+      "title": "Less motion",
+      "description": "One question, for parts that move with a script: did someone ask their computer for less motion.",
+      "files": [
+        {
+          "path": "lib/less-motion.ts",
+          "type": "registry:lib",
+          "target": "@lib/less-motion.ts"
         }
       ]
     },

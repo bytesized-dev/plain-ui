@@ -90,6 +90,9 @@ const DEMOS: Record<string, ComponentType> = {
   "tree-view": demo(() => import("./tree-view"), dynamic(() => import("./tree-view"))),
   carousel: demo(() => import("./carousel"), dynamic(() => import("./carousel"))),
   resizable: demo(() => import("./resizable"), dynamic(() => import("./resizable"))),
+  "key-reveal": demo(() => import("./key-reveal"), dynamic(() => import("./key-reveal"))),
+  "setup-steps": demo(() => import("./setup-steps"), dynamic(() => import("./setup-steps"))),
+  "upload-tray": demo(() => import("./upload-tray"), dynamic(() => import("./upload-tray"))),
 };
 
 /** The live preview for one component, by registry name. The page opens without waiting for its code. */

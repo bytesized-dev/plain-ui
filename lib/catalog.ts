@@ -5,7 +5,7 @@
  * The live preview of each one is in docs/demos/.
  */
 
-export type Category = "actions" | "forms" | "overlays" | "navigation" | "display";
+export type Category = "actions" | "forms" | "overlays" | "navigation" | "display" | "animated";
 
 export const CATEGORIES: { id: Category; label: string; text: string }[] = [
   { id: "actions", label: "Actions", text: "Things you press." },
@@ -13,6 +13,7 @@ export const CATEGORIES: { id: Category; label: string; text: string }[] = [
   { id: "overlays", label: "Overlays", text: "Panels that open above the page." },
   { id: "navigation", label: "Navigation", text: "Ways to move between views." },
   { id: "display", label: "Data and layout", text: "Surfaces and the content on them." },
+  { id: "animated", label: "Animated", text: "Parts that move when you use them." },
 ];
 
 /** name, type, default, what it does */
@@ -2695,6 +2696,108 @@ export function Workspace() {
       ["withHandle", "boolean", "false", "On ResizableHandle. Shows a small grip on the line."],
     ],
     primitive: { label: "react-resizable-panels", href: "https://github.com/bvaughn/react-resizable-panels" },
+  },
+
+  /* animated */
+  {
+    name: "key-reveal",
+    title: "Key reveal",
+    category: "animated",
+    description: "A secret key as tiles that lie face down. They turn under the pointer, or all at once for a few seconds, and copying needs neither.",
+    summary: "A secret key that stays face down until you need it.",
+    usage: `"use client"
+
+import { KeyReveal } from "@/components/ui/key-reveal"
+
+export function ApiKey({ secret, onRoll }: { secret: string; onRoll: () => Promise<string> }) {
+  return <KeyReveal name="Live key" prefix="live_" secret={secret} onRoll={onRoll} />
+}`,
+    notes: [
+      "Copy works while the key is hidden, so most people never have to show it.",
+      "Load the secret only for someone who may see it. The tiles hide it from the eye, not from the page's code.",
+      "onRoll makes a new key and answers it. Pass that key back as secret too. The button asks once more first, because the old key stops.",
+      "It hides again after hideAfter seconds, and when the tab goes to the back.",
+    ],
+    props: [
+      ["secret", "string", "", "The hidden part of the key."],
+      ["prefix", "string", '""', "The part everyone may see, such as live_. It is copied too."],
+      ["name", "string", '"Secret key"', "What the key is for."],
+      ["hideAfter", "number", "10", "How long the whole key stays open, in seconds."],
+      ["onRoll", "() => string | { error } | Promise", "", "Makes a new key and answers it. Without it there is no New key button."],
+      ["labels", "Partial<KeyRevealLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "setup-steps",
+    title: "Setup steps",
+    category: "animated",
+    description: "The first things to do in a new account, as a staircase with a ball that hops to the next step when one is done.",
+    summary: "The first things to do in a new account, one stair each.",
+    usage: `"use client"
+
+import { SetupSteps, type SetupStep } from "@/components/ui/setup-steps"
+
+const steps: SetupStep[] = [
+  { id: "name", title: "Name your workspace", text: "Your team sees it on every page.", action: "Name it" },
+  { id: "team", title: "Invite your team", text: "They get an email.", action: "Send invites" },
+  { id: "live", title: "Go live", text: "Turn it on for your customers.", action: "Go live" },
+]
+
+export function GetStarted({ onDo }: { onDo: (step: SetupStep) => Promise<void> }) {
+  return <SetupSteps steps={steps} defaultDone={["name"]} onDo={onDo} />
+}`,
+    notes: [
+      "Use three to six steps, each one something people can finish in a minute.",
+      "A step counts as done when onDo ends well. When it fails, the card says why and stays on that step.",
+      "People can look ahead and do the steps in any order.",
+      "Pass done when your server knows which steps are done. Otherwise the card keeps them itself, from defaultDone.",
+    ],
+    props: [
+      ["steps", "SetupStep[]", "", "Each has an id, a title, a text and the words on its button, action."],
+      ["done", "string[]", "", "The ids of the steps that are done, when you control them."],
+      ["defaultDone", "string[]", "[]", "The ids that are done at the start."],
+      ["onDo", "(step: SetupStep) => SaveAnswer | Promise<SaveAnswer>", "", "Does the step. It may be async, and answers { error } when it did not work."],
+      ["onClose", "() => void", "", "Shows a Close button once every step is done."],
+      ["title", "string", '"Get set up"', "The line above the steps."],
+      ["labels", "Partial<SetupStepsLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "upload-tray",
+    title: "Upload tray",
+    category: "animated",
+    description: "Uploads files one by one into a folder. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
+    summary: "Files that slide into a folder as they upload.",
+    usage: `"use client"
+
+import { UploadTray } from "@/components/ui/upload-tray"
+
+export function Documents() {
+  return (
+    <UploadTray
+      maxSize={20 * 1024 * 1024}
+      onUpload={async (file, { signal }) => {
+        const answer = await fetch("/api/files?name=" + encodeURIComponent(file.name), { method: "PUT", body: file, signal })
+        if (!answer.ok) return { error: "The server did not take it." }
+      }}
+    />
+  )
+}`,
+    notes: [
+      "It sends each file as soon as it is added. To collect files and send them with a form, use File upload.",
+      "Call onProgress with 0 to 1 and the page fills. Pass signal on to your request, so Stop really stops it.",
+      "A file that did not arrive stays on the list with the reason and a button to try again.",
+      "maxSize and accept are checked on a drop as well as in the chooser. Check both again on your server.",
+    ],
+    props: [
+      ["onUpload", "(file: File, tools: { signal, onProgress }) => SaveAnswer | Promise<SaveAnswer>", "", "Sends one file. It answers { error } when it did not work."],
+      ["onRemove", "(file: TrayFile) => SaveAnswer | Promise<SaveAnswer>", "", "Deletes a file that was uploaded. Without it those have no remove button."],
+      ["defaultFiles", "TrayFile[]", "[]", "The files that are there already, each with an id, a name and a size in bytes."],
+      ["accept", "string", "", "File types, as on a file input."],
+      ["maxSize", "number", "", "The largest file allowed, in bytes."],
+      ["title", "string", '"Files"', "The heading of the card."],
+      ["labels", "Partial<UploadTrayLabels>", "", "Its words, for another language."],
+    ],
   },
 ];
 

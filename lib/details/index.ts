@@ -1,4 +1,5 @@
 import { DETAILS as actions } from "./actions";
+import { DETAILS as animated } from "./animated";
 import { DETAILS as code } from "./code";
 import { DETAILS as display } from "./display";
 import { DETAILS as displayMore } from "./display-more";
@@ -10,7 +11,7 @@ import type { Details } from "./types";
 
 export type { Details, Example } from "./types";
 
-const ALL: Record<string, Details> = { ...actions, ...forms, ...formsMore, ...overlays, ...navigation, ...display, ...displayMore, ...code };
+const ALL: Record<string, Details> = { ...actions, ...forms, ...formsMore, ...overlays, ...navigation, ...display, ...displayMore, ...code, ...animated };
 
 /** The longer guide for one component, or undefined if it has none yet. */
 export function componentDetails(name: string): Details | undefined {

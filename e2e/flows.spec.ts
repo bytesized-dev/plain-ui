@@ -140,6 +140,35 @@ async function icon(page: Page, { press }: Person, keys: boolean) {
   await expect(second).toBeChecked();
 }
 
+/** The animated parts, with their motion on: the ball gets to its step, a key opens and hides, and a file goes in and out. */
+async function animated(page: Page, { press }: Person) {
+  await open(page, "/components/setup-steps");
+  const steps = page.locator('[data-slot="setup-steps"]').first();
+  const ball = steps.locator("[aria-hidden] > span").last();
+  const third = steps.locator("[aria-hidden] > span").nth(2);
+  await press(steps.getByRole("button", { name: "Send invites" }));
+  await expect(steps.getByText("2 of 5 done")).toBeVisible();
+  const off = async () => {
+    const [a, b] = [await ball.boundingBox(), await third.boundingBox()];
+    return Math.round(Math.abs(a!.x + a!.width / 2 - b!.x - b!.width / 2) + Math.abs(a!.y + a!.height - b!.y));
+  };
+  await expect.poll(off).toBeLessThan(3);
+
+  await open(page, "/components/key-reveal");
+  const key = page.locator('[data-slot="key-reveal"]').first();
+  await press(key.getByRole("button", { name: "Show the key" }));
+  await expect(key.getByText("The key is live_tR7mKq2VxBn8Hs4WpZc6Yd9LfJg3Ea5u")).toBeAttached();
+  await press(key.getByRole("button", { name: "Hide the key" }));
+  await expect(key.locator("[aria-hidden]").getByText("K", { exact: true })).toHaveCount(0);
+
+  await open(page, "/components/upload-tray");
+  const tray = page.locator('[data-slot="upload-tray"]').first();
+  await tray.locator("input").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("words") });
+  await expect(tray.getByText("3 files, 2.4 MB")).toBeVisible();
+  await press(tray.getByRole("button", { name: "Remove notes.txt" }));
+  await expect(tray.getByText("notes.txt")).toHaveCount(0);
+}
+
 for (const { name, person, use } of WAYS) {
   test.describe(name, () => {
     test.use(use);
@@ -147,5 +176,6 @@ for (const { name, person, use } of WAYS) {
     test("set up a workspace, with Back, a taken address and a wrong invite", ({ page }) => setUp(page, person(page)));
     test("choose an icon for a workspace", ({ page }) => icon(page, person(page), name === "keyboard"));
     test("delete a company twice, and undo both", ({ page }) => work(page, person(page), name));
+    test("use the animated parts", ({ page }) => animated(page, person(page)));
   });
 }
