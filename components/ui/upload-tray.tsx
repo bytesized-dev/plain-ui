@@ -17,11 +17,13 @@ import { cn } from "@/lib/utils"
 
 export type TrayFile = { id: string; name: string; size: number }
 
-type Row = TrayFile & { file?: File; part: number; state: "going" | "done" | "failed" | "gone"; why?: string }
+type Row = TrayFile & { /** What the server calls it, for taking it away again. */ saved?: string; file?: File; part: number; state: "going" | "done" | "failed" | "gone"; why?: string }
 
 const NONE: TrayFile[] = []
 /** How many pages stand in the folder at once. The older ones are behind them. */
 const PAGES = 5
+/** How many files are sent at once. The others wait for their turn. */
+const AT_ONCE = 3
 
 export type UploadTrayLabels = {
   add: string
@@ -69,7 +71,7 @@ type UploadTrayProps = Omit<React.ComponentProps<"section">, "title"> & {
   accept?: string
   /** In bytes. */
   maxSize?: number
-  /** Sends one file. Call `onProgress` with 0 to 1, and stop when `signal` says so. It answers `{ error }` when it did not work. */
+  /** Sends one file. Call `onProgress` with 0 to 1, and stop when `signal` says so. It answers `{ error }` when it did not work, and may answer the saved file: its `id` is the one `onRemove` gets. */
   onUpload: (file: File, tools: { signal: AbortSignal; onProgress: (part: number) => void }) => SaveAnswer | Promise<SaveAnswer>
   /** Takes away one that was uploaded. Without it those stay. */
   onRemove?: (file: TrayFile) => SaveAnswer | Promise<SaveAnswer>
@@ -84,7 +86,7 @@ const kindOf = (name: string) => (name.includes(".") ? name.split(".").pop()!.sl
 function accepts(file: File, accept = "") {
   const rules = accept.split(",").map((rule) => rule.trim().toLowerCase()).filter(Boolean)
   const type = file.type.toLowerCase()
-  return !rules.length || rules.some((rule) => (rule.startsWith(".") ? file.name.toLowerCase().endsWith(rule) : rule.endsWith("/*") ? type.startsWith(rule.slice(0, -1)) : type === rule))
+  return !rules.length || rules.some((rule) => (rule === "*" || rule === "*/*" || (rule.startsWith(".") ? file.name.toLowerCase().endsWith(rule) : rule.endsWith("/*") ? type.startsWith(rule.slice(0, -1)) : type === rule)))
 }
 
 export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSize, onUpload, onRemove, labels, onDragEnter, onDragOver, onDragLeave, onDrop, className, ...props }: UploadTrayProps) {
@@ -92,7 +94,9 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
   const [rows, setRows] = React.useState<Row[]>(() => defaultFiles.map((file) => ({ ...file, part: 1, state: "done" })))
   const [over, setOver] = React.useState(false)
   const [problem, setProblem] = React.useState("")
+  /* The ones on their way, and the ones that wait. */
   const stops = React.useRef(new Map<string, AbortController>())
+  const queue = React.useRef<{ id: string; file: File }[]>([])
   const input = React.useRef<HTMLInputElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
   const adder = React.useRef<HTMLButtonElement>(null)
@@ -105,17 +109,38 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
 
   const change = (id: string, next: Partial<Row>) => setRows((all) => all.map((row) => (row.id === id ? { ...row, ...next } : row)))
 
-  async function send(id: string, file: File) {
+  /* A file can start long after it was added, so it asks for the callback of today. */
+  const upload = React.useRef(onUpload)
+  React.useEffect(() => {
+    upload.current = onUpload
+  })
+
+  function send(id: string, file: File) {
+    change(id, { part: 0, state: "going", why: undefined })
+    queue.current.push({ id, file })
+    next()
+  }
+
+  function next() {
+    while (queue.current.length && stops.current.size < AT_ONCE) {
+      const { id, file } = queue.current.shift()!
+      void start(id, file)
+    }
+  }
+
+  async function start(id: string, file: File) {
     const stop = new AbortController()
     stops.current.set(id, stop)
-    change(id, { part: 0, state: "going", why: undefined })
     const answer = await attempt(
-      () => onUpload(file, { signal: stop.signal, onProgress: (part) => !stop.signal.aborted && change(id, { part: Math.max(0, Math.min(1, part)) }) }),
+      () => upload.current(file, { signal: stop.signal, onProgress: (part) => !stop.signal.aborted && change(id, { part: Math.max(0, Math.min(1, part)) }) }),
       words.failed
     )
     if (stop.signal.aborted) return
     stops.current.delete(id)
-    change(id, answer.ok ? { part: 1, state: "done" } : { state: "failed", why: answer.message })
+    next()
+    if (!answer.ok) return change(id, { state: "failed", why: answer.message })
+    const saved = (answer.value as { id?: unknown } | null | undefined)?.id
+    change(id, { part: 1, state: "done", saved: typeof saved === "string" || typeof saved === "number" ? String(saved) : undefined })
   }
 
   function add(files: File[]) {
@@ -126,8 +151,7 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
     )
     const fresh = good.map((file): Row & { file: File } => ({ id: newId("file"), name: file.name, size: file.size, file, part: 0, state: "going" }))
     setRows((all) => [...all, ...fresh])
-    /* One after the other, so they fall in like a hand lays them down. */
-    fresh.forEach((row) => void send(row.id, row.file))
+    fresh.forEach((row) => send(row.id, row.file))
   }
 
   async function remove(row: Row) {
@@ -140,10 +164,12 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
     }
     stops.current.get(row.id)?.abort()
     stops.current.delete(row.id)
+    queue.current = queue.current.filter((one) => one.id !== row.id)
+    next()
     setProblem("")
     change(row.id, { state: "gone" })
     if (row.state === "done") {
-      const answer = await attempt(() => onRemove?.({ id: row.id, name: row.name, size: row.size }), words.removeFailed(row.name))
+      const answer = await attempt(() => onRemove?.({ id: row.saved ?? row.id, name: row.name, size: row.size }), words.removeFailed(row.name))
       if (!answer.ok) {
         change(row.id, { state: "done" })
         return setProblem(answer.message)
@@ -236,7 +262,17 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
                   </div>
                   {row.state === "done" && <CheckIcon play="mount" className="size-4 shrink-0 text-ok-ink" />}
                   {row.state === "failed" && row.file && (
-                    <Button type="button" variant="ghost" size="icon-sm" aria-label={words.retry(row.name)} onClick={() => send(row.id, row.file!)}>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={words.retry(row.name)}
+                      onClick={(event) => {
+                        /* This button goes away, so the focus moves to Stop beside it. */
+                        if (event.currentTarget === document.activeElement) (event.currentTarget.nextElementSibling as HTMLElement | null)?.focus({ preventScroll: true })
+                        send(row.id, row.file!)
+                      }}
+                    >
                       <RotateCwIcon />
                     </Button>
                   )}

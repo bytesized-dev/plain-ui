@@ -2766,7 +2766,7 @@ export function GetStarted({ onDo }: { onDo: (step: SetupStep) => Promise<void> 
     name: "upload-tray",
     title: "Upload tray",
     category: "animated",
-    description: "Uploads files one by one into a folder. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
+    description: "Uploads files into a folder, three at a time. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
     summary: "Files that slide into a folder as they upload.",
     usage: `"use client"
 
@@ -2790,7 +2790,7 @@ export function Documents() {
       "maxSize and accept are checked on a drop as well as in the chooser. Check both again on your server.",
     ],
     props: [
-      ["onUpload", "(file: File, tools: { signal, onProgress }) => SaveAnswer | Promise<SaveAnswer>", "", "Sends one file. It answers { error } when it did not work."],
+      ["onUpload", "(file: File, tools: { signal, onProgress }) => SaveAnswer | Promise<SaveAnswer>", "", "Sends one file. It answers { error } when it did not work, or the saved file, whose id onRemove then gets."],
       ["onRemove", "(file: TrayFile) => SaveAnswer | Promise<SaveAnswer>", "", "Deletes a file that was uploaded. Without it those have no remove button."],
       ["defaultFiles", "TrayFile[]", "[]", "The files that are there already, each with an id, a name and a size in bytes."],
       ["accept", "string", "", "File types, as on a file input."],
