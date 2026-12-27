@@ -18,6 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # Only a branch of this repository: what a fork calls its own is its business.
+      - name: Check the branch name
+        if: startsWith(github.head_ref, 'claude/') && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          echo "::error::Please rename $HEAD_REF. A branch never starts with claude/. Push the same commits as fix/a-few-words or feat/a-few-words with git push origin HEAD:refs/heads/<new name>, then open the pull request from that branch. AGENTS.md has the rule."
+          exit 1
+
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
