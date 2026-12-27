@@ -47,7 +47,7 @@ export function UndoArchive() {
   }
 
   return (
-    <ul className="grid w-full max-w-sm gap-1.5">
+    <ul className="grid w-full max-w-sm grid-cols-1 gap-1.5">
       {visible.map((issue) => (
         <li
           key={issue.id}
