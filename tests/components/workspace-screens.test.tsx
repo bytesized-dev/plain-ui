@@ -1,12 +1,8 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 
-import { ApricotTableScreen } from "@/components/screens/apricot-table-screen";
-import { CharcoalTimelineScreen, type TimelineTask } from "@/components/screens/charcoal-timeline-screen";
 import { CounterOrdersScreen, type Order } from "@/components/screens/counter-orders-screen";
-import { PaperDocsScreen } from "@/components/screens/paper-docs-screen";
 import { PastelCalendarScreen } from "@/components/screens/pastel-calendar-screen";
-import { PlumChatScreen } from "@/components/screens/plum-chat-screen";
 import { RecordCrmScreen } from "@/components/screens/record-crm-screen";
 import { StoneFilesScreen } from "@/components/screens/stone-files-screen";
 import { ThreadIssueScreen } from "@/components/screens/thread-issue-screen";
@@ -44,67 +40,6 @@ test.each([
 
 test("a guest with an accent in the name is found, and signs in a name do no harm", async () => {
   expect(await typeEvent("Lunch with José fri 1pm")).toMatchObject({ guests: [expect.objectContaining({ who: "jose" })] });
-});
-
-/* ------------------------------------------------------------ Timeline */
-
-test("a task that waits for two others is moved past the later one", async () => {
-  const day = (n: number) => `2026-12-${String(n).padStart(2, "0")}`;
-  const task = (id: string, start: number, due: number, after?: string[]): TimelineTask => ({ id, name: id, sectionId: "now", start: day(start), due: day(due), after });
-  const onTaskUpdate = vi.fn();
-  render(
-    <CharcoalTimelineScreen
-      project={{ id: "p", name: "Site" }}
-      today={day(1)}
-      defaultSections={[{ id: "now", title: "Now" }]}
-      defaultTasks={[task("a", 1, 2), task("b", 2, 5, ["a"]), task("c", 2, 6, ["a"]), task("d", 6, 7, ["b", "c"])]}
-      defaultSettings={{ shift: "clash" }}
-      onTaskUpdate={onTaskUpdate}
-    />,
-    { wrapper: TooltipProvider },
-  );
-  const bar = document.querySelector('[data-open="a"]')!;
-  await act(async () => void fireEvent.keyDown(bar, { key: "ArrowRight", altKey: true }));
-  await soon();
-  const last = Object.fromEntries(onTaskUpdate.mock.calls.map(([id, values]) => [id, values]));
-  expect(last.d).toMatchObject({ start: day(9), due: day(10) });
-});
-
-/* ---------------------------------------------------------------- Chat */
-
-const CHAT = {
-  me: "jo",
-  now: "2026-12-22T15:00:00Z",
-  people: [{ id: "jo", name: "Jo Rivera" }, { id: "mara", name: "Mara Lind" }],
-  channels: [{ id: "all", name: "all", kind: "channel" as const, people: ["jo", "mara"] }],
-};
-
-test("Send now sends nothing when the message could not be taken off the list", async () => {
-  const onSend = vi.fn();
-  render(<PlumChatScreen {...CHAT} defaultView="drafts" scheduled={[{ id: "s", channel: "all", text: "Later", at: "2026-12-23T09:00:00Z" }]} onSchedule={vi.fn()} onSend={onSend} onUnschedule={async () => ({ error: "No" })} />);
-  await act(async () => void fireEvent.mouseDown(screen.getByRole("tab", { name: /scheduled/i })));
-  await press(screen.getByRole("button", { name: "Send now" }));
-  expect(onSend).not.toHaveBeenCalled();
-  expect(screen.getByRole("button", { name: "Send now" })).toBeTruthy();
-});
-
-test("a message in a new conversation waits for the id from the server", async () => {
-  let made: (room: { id: string }) => void = () => {};
-  const onSend = vi.fn();
-  render(<PlumChatScreen {...CHAT} defaultView="new" onSend={onSend} onCreateChannel={() => new Promise((yes) => void (made = yes))} />);
-  await act(async () => void fireEvent.change(screen.getByRole("combobox"), { target: { value: "Mara" } }));
-  await press(screen.getByRole("option", { name: /Mara Lind/ }));
-  const box = screen.getByRole("textbox", { name: /Message/ });
-  box.textContent = "Hello";
-  await act(async () => void fireEvent.input(box));
-  await act(async () => void fireEvent.keyDown(box, { key: "Enter" }));
-  await soon();
-  expect(onSend).not.toHaveBeenCalled();
-  expect(screen.getByText("Hello")).toBeTruthy();
-  await act(async () => made({ id: "server-id" }));
-  await soon();
-  expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ channel: "server-id", text: "Hello" }));
-  expect(screen.getByText("Hello")).toBeTruthy();
 });
 
 /* -------------------------------------------------------------- Orders */
@@ -147,50 +82,6 @@ test("a task has no delete button without its callback, and undo opens it again"
   await act(async () => void fireEvent.keyDown(document.body, { key: "z", ctrlKey: true }));
   await soon();
   expect(onTaskSave).toHaveBeenLastCalledWith(expect.objectContaining({ id: "t", done: false }));
-});
-
-/* ------------------------------------------------------------ Table */
-
-test("two edits of one cell that both fail go back to what was saved", async () => {
-  const answers: ((answer: { error: string }) => void)[] = [];
-  const onUpdateRecords = vi.fn(() => new Promise<{ error: string }>((yes) => void answers.push(yes)));
-  render(
-    <ApricotTableScreen
-      tables={[{ id: "t", name: "Pots", fields: [{ id: "n", name: "Name", type: "text" }, { id: "c", name: "Glaze", type: "text" }], views: [{ id: "v", name: "All", kind: "grid" }], records: [{ id: "r", values: { n: "Bowl", c: "red" } }] }]}
-      defaultRecord="r"
-      onUpdateRecords={onUpdateRecords}
-    />,
-    { wrapper: TooltipProvider },
-  );
-  await soon();
-  const box = () => within(screen.getByRole("dialog")).getByLabelText<HTMLInputElement>("Glaze");
-  for (const value of ["green", "blue"]) {
-    await act(async () => void fireEvent.focus(box()));
-    await act(async () => void fireEvent.change(box(), { target: { value } }));
-    await act(async () => void fireEvent.blur(box()));
-    await soon();
-  }
-  expect(box().value).toBe("blue");
-  await act(async () => answers[0]({ error: "No" }));
-  await soon();
-  expect(box().value).toBe("blue");
-  await act(async () => answers[1]({ error: "No" }));
-  await soon();
-  expect(onUpdateRecords).toHaveBeenCalledTimes(2);
-  expect(box().value).toBe("red");
-});
-
-/* ------------------------------------------------------------ Pages */
-
-test("the pages inside a page that is deleted for good go with it", async () => {
-  const page = (id: string, more = {}) => ({ id, title: id, blocks: [], space: "private", editedAt: "2026-12-01T10:00:00Z", ...more });
-  const onPageDelete = vi.fn();
-  render(<PaperDocsScreen now="2026-12-15T10:00:00Z" pages={[page("Home"), page("Old", { trashed: true }), page("Child", { parent: "Old" })]} onPageChange={vi.fn()} onPageDelete={onPageDelete} />, { wrapper: TooltipProvider });
-  await press(screen.getByRole("button", { name: "Trash" }));
-  await press(screen.getByRole("button", { name: "Delete Old for good" }));
-  await press(within(screen.getByRole("dialog", { name: "Delete this page for good?" })).getByRole("button", { name: "Delete page" }));
-  expect(onPageDelete).toHaveBeenCalledWith("Old");
-  expect(document.body.textContent).not.toContain("Child");
 });
 
 /* ------------------------------------------------------------ One of a repeating event */

@@ -51,7 +51,7 @@ test("tokens and packages reach everything, and are risky", async () => {
   for (const file of ["registry/plain/tokens.css", "preview/app/globals.css", "pnpm-lock.yaml"]) {
     const { lists, screens, risks } = await plan(file);
     expect(lists).toContain("/icons");
-    expect(screens.length).toBeGreaterThan(40);
+    expect(screens.length).toBeGreaterThan(30);
     expect(risks).toHaveLength(1);
   }
 });

@@ -1,11 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { ApricotTableScreen, type TableField } from "@/components/screens/apricot-table-screen";
-import { CharcoalTimelineScreen } from "@/components/screens/charcoal-timeline-screen";
 import { LinenSupportScreen, type SupportConversation } from "@/components/screens/linen-support-screen";
 import { MeadowHomeScreen } from "@/components/screens/meadow-home-screen";
-import { PaperDocsScreen, type DocPage } from "@/components/screens/paper-docs-screen";
 import { StoneFilesScreen } from "@/components/screens/stone-files-screen";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -69,51 +66,8 @@ test("stone files: the first pick", async () => {
   expect(pick.getAttribute("aria-checked")).toBe("true");
 });
 
-test("charcoal timeline: opening a task in the list", async () => {
-  await show(<CharcoalTimelineScreen project={{ id: "p", name: "Site" }} today="2026-12-16" defaultView="list" defaultSections={[{ id: "s", title: "Now" }]} defaultTasks={many((n) => ({ id: `t${n}`, name: `Task ${n}`, sectionId: "s" }))} onTaskMove={vi.fn()} />);
-  expect(await draws(() => fireEvent.click(document.querySelector("[data-row=t7] [data-open]")!))).toBeLessThan(FEW);
-  expect(document.querySelector("[data-pane]")).toBeTruthy();
-});
-
 test("meadow home: a letter in the filter of the to-dos", async () => {
   await show(<MeadowHomeScreen me={{ id: "jo", name: "Jo" }} defaultProjects={[{ id: "p", name: "Bench", people: ["jo"] }]} defaultLists={[{ id: "l", projectId: "p", name: "Work" }]} defaultTodos={many((n) => ({ id: `t${n}`, listId: "l", title: `Task ${n}` }))} defaultPlace={{ page: "todos", id: "p" }} onUpdateTodo={vi.fn()} onDeleteTodo={vi.fn()} now={NOW} />);
   expect(await draws(() => fireEvent.change(screen.getByRole("textbox", { name: "Filter the to-dos" }), { target: { value: "t" } }))).toBeLessThan(FEW);
   expect(screen.getAllByRole("button", { name: /^Task / }).length).toBeGreaterThanOrEqual(ROWS);
-});
-
-test("apricot table: a search makes no number format for each number", async () => {
-  const format = vi.spyOn(Intl, "NumberFormat");
-  const local = vi.spyOn(Number.prototype, "toLocaleString");
-  const fields: TableField[] = [
-    { id: "name", name: "Name", type: "text" },
-    { id: "size", name: "Size", type: "number" },
-    { id: "price", name: "Price", type: "currency" },
-    { id: "share", name: "Share", type: "percent", decimals: 1 },
-  ];
-  render(<ApricotTableScreen tables={[{ id: "t", name: "Pots", fields, records: many((n) => ({ id: `r${n}`, values: { name: `Pot ${n}`, size: -1234.56789, price: 1234.5, share: 12.34 } })), views: [{ id: "v", name: "All", kind: "grid" }] }]} />, { wrapper: TooltipProvider });
-  await settle();
-  for (const text of ["-1234.5679", "$1,234.50", "12.3%"]) expect(screen.getAllByText(text).length).toBeGreaterThan(0);
-  format.mockClear();
-  local.mockClear();
-  await act(async () => void fireEvent.keyDown(document.body, { key: "f", ctrlKey: true }));
-  await settle();
-  await act(async () => void fireEvent.change(document.querySelector('input[aria-label="Find in this view"]')!, { target: { value: "1234" } }));
-  await settle();
-  expect(format.mock.calls.length + local.mock.calls.length).toBeLessThan(ROWS / 2);
-  vi.restoreAllMocks();
-});
-
-test("paper docs: the list of headings reads the page once", async () => {
-  const page: DocPage = { id: "home", title: "Home", space: "private", editedAt: NOW, blocks: many((n) => ({ id: `h${n}`, type: "h2", text: [{ text: `Part ${n}` }] })) };
-  render(<PaperDocsScreen pages={[page]} defaultPage="home" now={NOW} />, { wrapper: TooltipProvider });
-  await settle();
-  const nav = screen.getByRole("navigation", { name: "On this page" });
-  const pane = nav.closest("[data-pane]")!;
-  /* Without layout every heading is at the top, so the last one is where you are. */
-  expect(nav.querySelector("[aria-current]")!.textContent).toBe(`Part ${ROWS - 1}`);
-  const one = vi.spyOn(pane, "querySelector");
-  const all = vi.spyOn(pane, "querySelectorAll");
-  await act(async () => void fireEvent.scroll(pane));
-  await settle();
-  expect(one.mock.calls.length + all.mock.calls.length).toBe(1);
 });

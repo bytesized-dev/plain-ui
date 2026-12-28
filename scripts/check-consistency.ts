@@ -177,16 +177,14 @@ same("screens", "lib/screens.ts", screenNames, "registry.json", blockItems.filte
 same("screens", "lib/screens.ts", screenNames, "docs/screen-demos/index.tsx", objectKeys("docs/screen-demos/index.tsx", "const DEMOS"));
 
 /*
- * The logo: drawn once, in components/blocks/plain-mark.tsx. Every screen that takes a logo is shown with it,
- * except where the place belongs to the workspace of a customer.
+ * The logo: drawn once, in components/blocks/plain-mark.tsx. Every screen that takes a logo is shown with it.
  */
-const OF_A_CUSTOMER = ["paper-docs-screen", "plum-chat-screen"];
 for (const name of screenNames) {
   const screen = read(`components/screens/${name}.tsx`);
   const demo = read(`docs/screen-demos/${name}.tsx`);
   const given = [...demo.matchAll(/\blogo(?:=\{|: )\s*(<\w*|\w+)/g)].map((m) => m[1]);
   for (const one of given) if (!/^<Plain(Mark|Tile)$/.test(one)) fail("logo", `the demo of ${name} has a logo of its own, use PlainMark from components/blocks/plain-mark.tsx`);
-  if (/^ {2}logo\?: /m.test(screen) && !given.length && !OF_A_CUSTOMER.includes(name)) fail("logo", `the demo of ${name} gives no logo, use PlainMark from components/blocks/plain-mark.tsx`);
+  if (/^ {2}logo\?: /m.test(screen) && !given.length) fail("logo", `the demo of ${name} gives no logo, use PlainMark from components/blocks/plain-mark.tsx`);
   if ([MARK.body, MARK.small.body].some((path) => screen.includes(path) || demo.includes(path))) fail("logo", `${name} has a copy of the logo, use PlainMark from components/blocks/plain-mark.tsx`);
 }
 
