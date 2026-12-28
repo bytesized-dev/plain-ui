@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "plain-mark",
-  "title": "Plain mark",
-  "description": "The Plain logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
+  "title": "Plain UI mark",
+  "description": "The Plain UI logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
   "registryDependencies": [
     "utils",
     "@plain/tokens"

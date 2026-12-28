@@ -1,6 +1,6 @@
 # Third party notices
 
-Plain is MIT licensed (see [LICENSE](LICENSE)). These parts of the repo come
+Plain UI is MIT licensed (see [LICENSE](LICENSE)). These parts of the repo come
 from other projects and keep their own terms.
 
 ## Provider logos

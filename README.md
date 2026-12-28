@@ -1,6 +1,6 @@
-# Plain
+# Plain UI
 
-A white and black UI kit for web apps, with one accent colour. Tokens and components built on Radix,
+Plain UI is a white and black UI kit for web apps, with one accent colour. Tokens and components built on Radix,
 installed with the shadcn CLI, restyled with a few CSS variables.
 
 Everything here is free and open source under the MIT license. The website, with every

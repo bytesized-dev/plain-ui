@@ -1,6 +1,6 @@
-# Contributing to Plain
+# Contributing to Plain UI
 
-Thanks for helping. Plain is a white and black UI kit for web apps: tokens,
+Thanks for helping. Plain UI is a white and black UI kit for web apps: tokens,
 components, screens and icons built on Radix and shipped as a shadcn
 registry. This repository is the kit. The website at https://plainui.dev and its
 MCP server are made from it, and their code is not here.
@@ -112,5 +112,5 @@ the mode and the density.
 
 ## License
 
-Plain is MIT licensed. By contributing you agree that your contribution is
+Plain UI is MIT licensed. By contributing you agree that your contribution is
 licensed under the [MIT License](LICENSE).

@@ -6,9 +6,9 @@
     {
       "name": "tokens",
       "type": "registry:file",
-      "title": "Plain tokens",
-      "description": "Colours, sizes, radii and density for the Plain kit, with Tailwind names (bg-fill, text-ink-2, rounded-pill, h-control). Import the file from your global CSS, after the other imports.",
-      "docs": "Plain needs its tokens. The first time, import styles/plain.css in your global stylesheet, after the other imports: @import \"../styles/plain.css\"; (from src/app/globals.css it is \"../../styles/plain.css\"). Without it the components have no colours and no sizes. To change a value, write it in your own CSS below that line, not in plain.css. Setup: https://plainui.dev/docs/installation",
+      "title": "Plain UI tokens",
+      "description": "Colours, sizes, radii and density for the Plain UI kit, with Tailwind names (bg-fill, text-ink-2, rounded-pill, h-control). Import the file from your global CSS, after the other imports.",
+      "docs": "Plain UI needs its tokens. The first time, import styles/plain.css in your global stylesheet, after the other imports: @import \"../styles/plain.css\"; (from src/app/globals.css it is \"../../styles/plain.css\"). Without it the components have no colours and no sizes. To change a value, write it in your own CSS below that line, not in plain.css. Setup: https://plainui.dev/docs/installation",
       "files": [
         {
           "path": "registry/plain/tokens.css",
@@ -1640,8 +1640,8 @@
     {
       "name": "plain-mark",
       "type": "registry:block",
-      "title": "Plain mark",
-      "description": "The Plain logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
+      "title": "Plain UI mark",
+      "description": "The Plain UI logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
       "registryDependencies": [
         "utils",
         "@plain/tokens"
@@ -8101,7 +8101,7 @@
       "name": "icons",
       "type": "registry:component",
       "title": "All icons",
-      "description": "Every Plain icon, in six styles, with motion.",
+      "description": "Every Plain UI icon, in six styles, with motion.",
       "registryDependencies": [
         "@plain/icon"
       ],
