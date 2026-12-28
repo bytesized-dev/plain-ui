@@ -94,21 +94,49 @@ test("a gradient is never empty while its look changes, and fades into the next 
   await expect.poll(async () => (await look(canvas)).colors).toBeGreaterThan(3);
   await page.evaluate(() => ((window as unknown as { empty: number }).empty = 0));
   for (const name of ["Grain", "Clean"]) {
-    /* Seen in the page on every frame, because a slow machine asks too seldom to see a fade. */
+    /* Seen in the page on every frame, because a slow machine asks too seldom to see a fade. It draws few of them: a cut has two pictures, so a third is one in between. */
     const between = canvas.evaluate(async (node: HTMLCanvasElement) => {
       const pictures = new Set<string>();
       const until = performance.now() + 5000;
-      while (pictures.size < 5 && performance.now() < until) {
+      while (pictures.size < 3 && performance.now() < until) {
         await new Promise(requestAnimationFrame);
         pictures.add(node.getContext("2d")!.getImageData(node.width >> 1, node.height >> 1, 8, 8).data.join());
       }
       return pictures.size;
     });
     await page.getByRole("radio", { name }).click();
-    expect(await between, `${name} comes through pictures in between`).toBe(5);
+    expect(await between, `${name} comes through pictures in between`).toBe(3);
   }
   await page.getByRole("button", { name: "Shuffle" }).click();
   /* It comes to rest again. */
   await expect.poll(async () => (await look(canvas)).sum === (await look(canvas)).sum).toBe(true);
   expect(await page.evaluate(() => (window as unknown as { empty: number }).empty)).toBe(0);
+});
+
+test("a gradient is larger, softer or brighter when asked, and the same as before when not", async ({ context }) => {
+  /* The demo has no sliders for these, so the numbers the picture is drawn with are changed on their way. */
+  const sum = async (change: Record<string, number>) => {
+    const page = await context.newPage();
+    await page.addInitScript((to) => {
+      const names = new WeakMap<WebGLUniformLocation, string>();
+      const find = WebGLRenderingContext.prototype.getUniformLocation;
+      WebGLRenderingContext.prototype.getUniformLocation = function (program, name) {
+        const at = find.call(this, program, name);
+        if (at) names.set(at, name);
+        return at;
+      };
+      const set = WebGLRenderingContext.prototype.uniform1f;
+      WebGLRenderingContext.prototype.uniform1f = function (at, value) {
+        set.call(this, at, (at && to[names.get(at)!]) ?? value);
+      };
+    }, change);
+    await open(page, "/components/gradient");
+    const canvas = page.locator('[data-slot="gradient"] canvas').first();
+    await expect.poll(async () => (await look(canvas)).colors).toBeGreaterThan(3);
+    return (await look(canvas)).sum;
+  };
+  const plain = await sum({});
+  expect(await sum({ zoom: 1, soft: 0.5, light: 1 })).toBe(plain);
+  const others = [await sum({ zoom: 2 }), await sum({ zoom: 1, soft: 0.9 }), await sum({ soft: 0.5, light: 1.6 })];
+  expect(new Set([plain, ...others]).size).toBe(4);
 });

@@ -519,7 +519,7 @@ export const DETAILS: Record<string, Details> = {
     ],
     motion: [
       "It stands still until speed is set. At 1 the light drifts, about 30 frames a second.",
-      "Another shape, surface, seed or list of colours fades in over 420ms. Texture and angle follow at once, so a slider feels direct.",
+      "Another shape, surface, seed or list of colours fades in over 420ms. What a slider sets, such as texture, angle and size, follows at once.",
       "It stops while it is out of view or the tab is in the back.",
       "Under reduced motion it holds one frame, and a new look is there at once.",
     ],
