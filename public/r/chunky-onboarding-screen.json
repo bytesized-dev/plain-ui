@@ -8,14 +8,14 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/block-hooks",
-    "@plain/block-utils",
-    "@plain/icon-arrow-left",
-    "@plain/icon-bell",
-    "@plain/icon-check",
-    "@plain/icon-chevron-down",
-    "@plain/icon-triangle-alert"
+    "@plain-ui/tokens",
+    "@plain-ui/block-hooks",
+    "@plain-ui/block-utils",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/icon-bell",
+    "@plain-ui/icon-check",
+    "@plain-ui/icon-chevron-down",
+    "@plain-ui/icon-triangle-alert"
   ],
   "files": [
     {

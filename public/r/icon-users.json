@@ -4,7 +4,7 @@
   "title": "Users icon",
   "description": "The second person steps out from behind and the first makes room.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

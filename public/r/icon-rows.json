@@ -4,7 +4,7 @@
   "title": "Rows icon",
   "description": "The dividers squeeze together and spring apart.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

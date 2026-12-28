@@ -4,7 +4,7 @@
   "title": "Italic icon",
   "description": "It stands up straight, leans too far and settles into its slant.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

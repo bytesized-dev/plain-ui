@@ -4,7 +4,7 @@
   "title": "Trophy icon",
   "description": "The cup is raised and comes back down onto its foot.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

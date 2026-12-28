@@ -4,7 +4,7 @@
   "title": "Megaphone icon",
   "description": "The horn draws back and kicks up as the sound flies off.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

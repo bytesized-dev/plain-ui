@@ -4,7 +4,7 @@
   "title": "Ticket icon",
   "description": "The stub tears a little and closes again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

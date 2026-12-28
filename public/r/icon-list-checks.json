@@ -4,7 +4,7 @@
   "title": "Checklist icon",
   "description": "The ticks are drawn again, top to bottom.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

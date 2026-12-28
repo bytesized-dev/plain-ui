@@ -5,8 +5,8 @@
   "description": "Where someone is in a fixed sequence. Finished steps show a check, and later steps are grey.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-check"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-check"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Align left icon",
   "description": "The short lines pull away from the left edge, fall back and bounce off it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

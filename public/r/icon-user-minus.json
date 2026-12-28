@@ -4,7 +4,7 @@
   "title": "Remove user icon",
   "description": "The person nods as the minus draws in and springs back out.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

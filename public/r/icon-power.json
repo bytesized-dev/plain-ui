@@ -4,7 +4,7 @@
   "title": "Power icon",
   "description": "The bar is pressed in, and the ring answers.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

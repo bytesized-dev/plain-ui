@@ -4,7 +4,7 @@
   "title": "Shopping cart icon",
   "description": "It is pulled back, rolls off and comes home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

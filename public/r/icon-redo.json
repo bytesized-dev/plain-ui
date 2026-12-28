@@ -4,7 +4,7 @@
   "title": "Redo icon",
   "description": "It winds back and takes a step on round the bend.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

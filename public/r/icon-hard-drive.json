@@ -4,7 +4,7 @@
   "title": "Hard drive icon",
   "description": "The light blinks as it reads.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

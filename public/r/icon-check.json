@@ -4,7 +4,7 @@
   "title": "Check icon",
   "description": "The short stroke goes down and the long one flicks up, the way a hand draws a tick.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

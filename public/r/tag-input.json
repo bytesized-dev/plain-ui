@@ -5,9 +5,9 @@
   "description": "Several short values in one field. Enter or a comma adds one, and Backspace removes the last.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/input",
-    "@plain/icon-x"
+    "@plain-ui/tokens",
+    "@plain-ui/input",
+    "@plain-ui/icon-x"
   ],
   "files": [
     {

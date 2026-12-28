@@ -4,7 +4,7 @@
   "title": "Box icon",
   "description": "The lid lifts off, drops back and the box takes the knock.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

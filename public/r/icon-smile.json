@@ -4,7 +4,7 @@
   "title": "Smile icon",
   "description": "It laughs: the face bobs and rocks, less each time.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

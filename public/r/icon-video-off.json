@@ -4,7 +4,7 @@
   "title": "Video off icon",
   "description": "The line is drawn across the camera.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Move horizontally icon",
   "description": "It pulls both ways.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

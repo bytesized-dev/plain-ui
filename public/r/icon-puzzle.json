@@ -4,7 +4,7 @@
   "title": "Puzzle icon",
   "description": "The piece is lifted out at an angle, drops back into place and is pressed in.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

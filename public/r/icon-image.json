@@ -4,7 +4,7 @@
   "title": "Image icon",
   "description": "The sun dips towards the hill and springs back up.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

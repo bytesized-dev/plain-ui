@@ -4,7 +4,7 @@
   "title": "Trending up icon",
   "description": "The line is drawn again and the tip shoots up.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

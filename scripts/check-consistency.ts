@@ -79,9 +79,9 @@ for (const item of registry.items) {
   if (!existsSync(join(root, "public/r", `${item.name}.json`))) fail("registry", `public/r/${item.name}.json is missing, run pnpm registry:build`);
   const deps = new Set<string>();
   for (const dep of item.registryDependencies ?? []) {
-    if (!dep.startsWith("@plain/")) continue;
-    deps.add(dep.slice("@plain/".length));
-    if (!items.has(dep.slice("@plain/".length))) fail("registry", `${item.name} depends on ${dep}, which is not an item`);
+    if (!dep.startsWith("@plain-ui/")) continue;
+    deps.add(dep.slice("@plain-ui/".length));
+    if (!items.has(dep.slice("@plain-ui/".length))) fail("registry", `${item.name} depends on ${dep}, which is not an item`);
   }
   /* npm packages: listed with a range, and exactly the ones the files import. */
   const listed = new Set((item.dependencies ?? []).map(nameOf));
@@ -105,12 +105,12 @@ for (const item of registry.items) {
     for (const [, from] of read(path).matchAll(/(?:from|import) ["']([^"'\s$]+)["']/g))
       if (!from.startsWith("@/") && !from.startsWith(".") && !ALWAYS_THERE.has(packageOf(from))) imported.add(packageOf(from));
     for (const [, file] of read(path).matchAll(/from ["']@\/lib\/([a-z0-9-]+)["']/g))
-      if (file !== "utils" && file !== item.name && !deps.has(file)) fail("registry", `${item.name} imports lib/${file} but does not list @plain/${file}`);
+      if (file !== "utils" && file !== item.name && !deps.has(file)) fail("registry", `${item.name} imports lib/${file} but does not list @plain-ui/${file}`);
     for (const [, kind, file] of read(path).matchAll(/from ["']@\/components\/(ui|blocks|screens|icons)\/([a-z0-9-]+)["']/g)) {
       const name = kind === "icons" ? (file === "icon" ? null : `icon-${file}`) : file;
       const bundled = (item.files ?? []).some((f) => f.path.replace(/\.tsx?$/, "") === `components/${kind}/${file}`);
       if (name && name !== item.name && !bundled && !deps.has(name))
-        fail("registry", `${item.name} imports components/${kind}/${file} but does not list @plain/${name}`);
+        fail("registry", `${item.name} imports components/${kind}/${file} but does not list @plain-ui/${name}`);
     }
   }
   for (const name of imported) if (!listed.has(name)) fail("registry", `${item.name} imports ${name} but does not list it under dependencies`);
@@ -167,7 +167,7 @@ for (const name of componentNames) {
 const blockItems = registry.items.filter((i) => i.type === "registry:block").map((i) => i.name);
 const shared = blockItems.filter((n) => !n.endsWith("-screen"));
 same("blocks", "registry.json", shared, "components/blocks/", filesIn("components/blocks"));
-for (const name of shared) if (!registry.items.some((item) => item.registryDependencies?.includes(`@plain/${name}`))) fail("blocks", `no screen uses components/blocks/${name}.tsx`);
+for (const name of shared) if (!registry.items.some((item) => item.registryDependencies?.includes(`@plain-ui/${name}`))) fail("blocks", `no screen uses components/blocks/${name}.tsx`);
 
 const screenNames = SCREENS.map((s) => s.name);
 duplicates("screens", "lib/screens.ts", screenNames);

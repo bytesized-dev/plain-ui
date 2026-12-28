@@ -4,7 +4,7 @@
   "title": "External link icon",
   "description": "It opens somewhere else.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

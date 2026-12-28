@@ -4,7 +4,7 @@
   "title": "Bell icon",
   "description": "The bell swings from its top and dies down. The clapper trails behind and swings wider.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

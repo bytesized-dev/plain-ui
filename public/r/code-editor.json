@@ -4,10 +4,10 @@
   "title": "Code editor",
   "description": "A small editor for a query, a body or a config: coloured code, line numbers, suggestions and marks under what is wrong.",
   "registryDependencies": [
-    "@plain/tokens",
-    "@plain/popover",
-    "@plain/block-utils",
-    "@plain/code-tokens"
+    "@plain-ui/tokens",
+    "@plain-ui/popover",
+    "@plain-ui/block-utils",
+    "@plain-ui/code-tokens"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Expand icon",
   "description": "The corners pinch in, then pull away from each other.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

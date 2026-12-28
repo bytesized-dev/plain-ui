@@ -4,7 +4,7 @@
   "title": "Wi-Fi icon",
   "description": "The signal climbs from the dot to the outer line.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

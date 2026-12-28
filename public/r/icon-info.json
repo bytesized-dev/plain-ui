@@ -4,7 +4,7 @@
   "title": "Info icon",
   "description": "The dot squats, hops off the stem and lands on it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

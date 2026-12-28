@@ -4,7 +4,7 @@
   "title": "Bluetooth icon",
   "description": "The line is drawn in one go.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

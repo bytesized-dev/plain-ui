@@ -4,7 +4,7 @@
   "title": "Service bell icon",
   "description": "The button is pressed and springs up, and the dome gives.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

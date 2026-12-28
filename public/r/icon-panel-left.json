@@ -4,7 +4,7 @@
   "title": "Sidebar icon",
   "description": "The panel slides shut and springs open.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

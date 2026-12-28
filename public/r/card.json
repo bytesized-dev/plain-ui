@@ -5,7 +5,7 @@
   "description": "Surface card with a header, an action slot, content and right-aligned footer actions.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

@@ -33,7 +33,7 @@ export function wholeScreen(name: string, read = fromDisk): RegistryFile {
   /* A map also walks what is added on the way, and each part once. */
   for (const part of parts.values()) {
     for (const need of part.registryDependencies ?? []) {
-      const plain = /^@plain\/(.+)$/.exec(need)?.[1];
+      const plain = /^@plain-ui\/(.+)$/.exec(need)?.[1];
       if (plain && parts.has(plain)) continue;
       const found = plain ? read(plain) : undefined;
       if (plain && found && Object.keys(found).every((key) => TAKEN.has(key))) parts.set(plain, found);

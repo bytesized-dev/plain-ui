@@ -4,7 +4,7 @@
   "title": "Close icon",
   "description": "Half a turn that runs a little past and rocks back, which leaves a cross where it was.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

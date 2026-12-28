@@ -71,7 +71,7 @@ the commands.
 - Plain words and sentence case in everything people read. No em or en dashes.
 - The brand is Plain UI, two words. Write it in titles, headings, the logo and the first mention on a
   page. "Plain" is fine after that. The app name a screen shows is "Plain UI" too, and its sample
-  addresses are at plainui.dev. The paid product is Plain Pro. The registry is still `@plain`.
+  addresses are at plainui.dev. The paid product is Plain Pro. The registry is still `@plain-ui`.
 
 ## Branches
 
@@ -86,7 +86,7 @@ don't use it, make one by this rule.
 `pnpm check:consistency` fails when a place is missed.
 
 - **A component:** a file in `components/ui/`, an item in `registry.json` with the Plain parts it
-  needs as `@plain/<name>` and its npm packages with a range, an entry in `lib/catalog.ts`, a demo in
+  needs as `@plain-ui/<name>` and its npm packages with a range, an entry in `lib/catalog.ts`, a demo in
   `docs/demos/`, a guide in `lib/details/` and two to four examples in `docs/examples/`. Add its line
   to `docs/demos/index.tsx` and `docs/example.tsx`.
 - **A screen:** a file in `components/screens/`, an item in `registry.json`, an entry in
@@ -94,7 +94,7 @@ don't use it, make one by this rule.
   and last step. Its look is a list of Plain's tokens set again on its outer element. A font comes
   from an `@fontsource-variable` package.
 - **An icon:** a file in `components/icons/`, and its line in `lib/icons.ts`,
-  `docs/icon-drawings.ts` and `registry.json`. What uses it lists `@plain/icon-<name>`.
+  `docs/icon-drawings.ts` and `registry.json`. What uses it lists `@plain-ui/icon-<name>`.
 
 Then run `pnpm registry:build` and commit `public/r/`.
 

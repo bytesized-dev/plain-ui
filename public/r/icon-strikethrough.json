@@ -4,7 +4,7 @@
   "title": "Strikethrough icon",
   "description": "The line is drawn through the letter again and pulls it along a little.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

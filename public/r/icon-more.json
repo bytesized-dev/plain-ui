@@ -4,7 +4,7 @@
   "title": "More icon",
   "description": "The dots rise and sink one after another.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Mail icon",
   "description": "The envelope hops and its flap lifts and snaps shut.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

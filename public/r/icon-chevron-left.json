@@ -4,7 +4,7 @@
   "title": "Chevron left icon",
   "description": "A nudge the way it points, and a spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

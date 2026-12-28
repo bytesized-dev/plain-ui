@@ -5,7 +5,7 @@
   "description": "A ring that turns while something loads. It takes the text colour and sits inside a button.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

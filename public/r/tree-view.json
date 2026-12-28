@@ -5,8 +5,8 @@
   "description": "A nested list with branches that open and close: files, a page outline, categories.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-chevron-right"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-chevron-right"
   ],
   "files": [
     {

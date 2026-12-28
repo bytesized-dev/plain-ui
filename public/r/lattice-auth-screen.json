@@ -9,17 +9,17 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/block-hooks",
-    "@plain/plain-mark",
-    "@plain/provider-buttons",
-    "@plain/button",
-    "@plain/input-otp",
-    "@plain/spinner",
-    "@plain/icon-arrow-right",
-    "@plain/icon-circle-alert",
-    "@plain/icon-eye",
-    "@plain/icon-eye-off"
+    "@plain-ui/tokens",
+    "@plain-ui/block-hooks",
+    "@plain-ui/plain-mark",
+    "@plain-ui/provider-buttons",
+    "@plain-ui/button",
+    "@plain-ui/input-otp",
+    "@plain-ui/spinner",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/icon-circle-alert",
+    "@plain-ui/icon-eye",
+    "@plain-ui/icon-eye-off"
   ],
   "files": [
     {

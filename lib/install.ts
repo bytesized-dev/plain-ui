@@ -16,11 +16,11 @@ export const RUNNERS = {
 export type Runner = keyof typeof RUNNERS;
 
 /** Step 1. The quotes keep every shell away from the braces. */
-export const REGISTRY_ADD = `registry add "@plain=${REGISTRY_URL}"`;
+export const REGISTRY_ADD = `registry add "@plain-ui=${REGISTRY_URL}"`;
 
 /** The same by hand: the one entry to put in components.json, not a whole file. */
 export const REGISTRY_ENTRY = `"registries": {
-  "@plain": "${REGISTRY_URL}"
+  "@plain-ui": "${REGISTRY_URL}"
 }`;
 
 /** Step 3. The first three lines are what shadcn init writes. */
@@ -141,4 +141,4 @@ export const MISSING_PROPS: { name: (typeof SHARED_WITH_SHADCN)[number]; part: s
  * exit code 0, and every file after that one is missing.
  */
 export const OVERWRITE_FOR_AGENTS =
-  "Plain replaces files with the same name. The CLI asks about each one that differs, and with no terminal to answer in it stops at the first question, exits as if it had worked, and leaves out every file after it. So run the command with `--dry-run` first. If it lists a file to overwrite, show the user the change (`--diff`) and ask. Yes: add `--overwrite`. No: put `yes n |` in front of the command, which keeps their files and writes the rest. An older `styles/plain.css` is the exception, because every component needs the tokens in the new one: if it is listed, move the user's own values out of it into their global stylesheet, take it with `add @plain/tokens --overwrite`, then keep the rest. Afterwards check that the output lists the files under Created, Updated or Skipped. Skipped is a file that was kept, or was already the same. If it stops at a question about React 19 and npm, `--overwrite` does not answer it: a package in the project is too old for React 19, often react-day-picker 8. Install `react-day-picker@^10` first, then run the command again.";
+  "Plain replaces files with the same name. The CLI asks about each one that differs, and with no terminal to answer in it stops at the first question, exits as if it had worked, and leaves out every file after it. So run the command with `--dry-run` first. If it lists a file to overwrite, show the user the change (`--diff`) and ask. Yes: add `--overwrite`. No: put `yes n |` in front of the command, which keeps their files and writes the rest. An older `styles/plain.css` is the exception, because every component needs the tokens in the new one: if it is listed, move the user's own values out of it into their global stylesheet, take it with `add @plain-ui/tokens --overwrite`, then keep the rest. Afterwards check that the output lists the files under Created, Updated or Skipped. Skipped is a file that was kept, or was already the same. If it stops at a question about React 19 and npm, `--overwrite` does not answer it: a package in the project is too old for React 19, often react-day-picker 8. Install `react-day-picker@^10` first, then run the command again.";

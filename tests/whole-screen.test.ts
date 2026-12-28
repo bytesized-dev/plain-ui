@@ -19,19 +19,19 @@ test.each(SCREENS.map((screen) => screen.name))("%s brings the same files and pa
   expect(whole.files).toHaveLength(Object.keys(written(parts)).length);
   expect(all([whole], "dependencies")).toEqual(all(parts, "dependencies"));
   /* What is not Plain's, such as utils, still comes from shadcn. */
-  expect(all([whole], "registryDependencies")).toEqual(["@plain/tokens", "utils"]);
+  expect(all([whole], "registryDependencies")).toEqual(["@plain-ui/tokens", "utils"]);
   expect({ ...whole, files: 0, dependencies: 0, registryDependencies: 0 }).toEqual({ ...read(name), files: 0, dependencies: 0, registryDependencies: 0 });
 });
 
 test("a part with something a screen can't take over is still asked for", () => {
   const items: Record<string, RegistryFile & { css?: object }> = {
-    "a-screen": { name: "a-screen", registryDependencies: ["@plain/moving", "@plain/still"], files: [{ path: "a.tsx", type: "registry:component" }] },
-    moving: { name: "moving", css: { "@keyframes x": {} }, registryDependencies: ["@plain/still"], files: [{ path: "moving.tsx", type: "registry:ui" }] },
+    "a-screen": { name: "a-screen", registryDependencies: ["@plain-ui/moving", "@plain-ui/still"], files: [{ path: "a.tsx", type: "registry:component" }] },
+    moving: { name: "moving", css: { "@keyframes x": {} }, registryDependencies: ["@plain-ui/still"], files: [{ path: "moving.tsx", type: "registry:ui" }] },
     /* Two parts that need each other don't go round for ever. */
-    still: { name: "still", registryDependencies: ["@plain/other", "utils"], files: [{ path: "still.tsx", type: "registry:ui" }] },
-    other: { name: "other", registryDependencies: ["@plain/still", "utils"], files: [{ path: "other.tsx", type: "registry:ui" }] },
+    still: { name: "still", registryDependencies: ["@plain-ui/other", "utils"], files: [{ path: "still.tsx", type: "registry:ui" }] },
+    other: { name: "other", registryDependencies: ["@plain-ui/still", "utils"], files: [{ path: "other.tsx", type: "registry:ui" }] },
   };
   const whole = wholeScreen("a-screen", (name) => items[name]);
-  expect(whole.registryDependencies).toEqual(["@plain/moving", "utils"]);
+  expect(whole.registryDependencies).toEqual(["@plain-ui/moving", "utils"]);
   expect(whole.files!.map((file) => file.path)).toEqual(["other.tsx", "still.tsx", "a.tsx"]);
 });

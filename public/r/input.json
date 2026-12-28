@@ -5,7 +5,7 @@
   "description": "Text field with a hairline border and a focus ring. Exports fieldClasses for other fields.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

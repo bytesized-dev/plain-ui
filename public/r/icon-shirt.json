@@ -4,7 +4,7 @@
   "title": "Shirt icon",
   "description": "The print is lifted off and stamped on the front again, and the shirt gives.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

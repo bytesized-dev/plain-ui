@@ -5,14 +5,14 @@
   "description": "The first things to do in a new account, as a staircase with a ball that hops to the next step when one is done.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-arrow-left",
-    "@plain/icon-arrow-right",
-    "@plain/icon-check",
-    "@plain/button",
-    "@plain/spinner",
-    "@plain/block-utils",
-    "@plain/less-motion"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/icon-check",
+    "@plain-ui/button",
+    "@plain-ui/spinner",
+    "@plain-ui/block-utils",
+    "@plain-ui/less-motion"
   ],
   "files": [
     {

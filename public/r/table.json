@@ -5,7 +5,7 @@
   "description": "A plain data table. Hairlines between rows, a small grey header, and a row height that follows the density.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

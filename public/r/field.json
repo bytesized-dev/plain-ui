@@ -5,8 +5,8 @@
   "description": "A label, a control, a hint and an error, laid out as one unit. Stack them, or put a switch on the right.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/label"
+    "@plain-ui/tokens",
+    "@plain-ui/label"
   ],
   "files": [
     {

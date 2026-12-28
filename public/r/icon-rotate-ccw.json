@@ -4,7 +4,7 @@
   "title": "Rotate icon",
   "description": "It winds forward, then goes one full turn back to where it began.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

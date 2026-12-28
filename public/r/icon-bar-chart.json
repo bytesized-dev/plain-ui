@@ -4,7 +4,7 @@
   "title": "Bar chart icon",
   "description": "The bars sink and grow back from the ground, one after the other.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

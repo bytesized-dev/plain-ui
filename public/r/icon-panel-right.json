@@ -4,7 +4,7 @@
   "title": "Panel right icon",
   "description": "The panel slides out.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

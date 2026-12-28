@@ -4,7 +4,7 @@
   "title": "Saved list hook",
   "description": "A list that changes right away, saves behind it, and takes back only the change whose save failed.",
   "registryDependencies": [
-    "@plain/block-utils"
+    "@plain-ui/block-utils"
   ],
   "files": [
     {

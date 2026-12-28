@@ -5,10 +5,10 @@
   "description": "One number with its label and how it moved since last time.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-arrow-down-right",
-    "@plain/icon-arrow-right",
-    "@plain/icon-arrow-up-right"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-arrow-down-right",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/icon-arrow-up-right"
   ],
   "files": [
     {

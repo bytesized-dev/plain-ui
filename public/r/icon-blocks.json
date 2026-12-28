@@ -4,7 +4,7 @@
   "title": "Blocks icon",
   "description": "The loose block lifts, clicks into its corner and lets go. The rest feels the click.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Volume off icon",
   "description": "The cross makes a quarter turn and rocks back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

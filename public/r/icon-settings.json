@@ -4,7 +4,7 @@
   "title": "Settings icon",
   "description": "The gear turns on by two teeth and rocks into place. The stone in the middle gives a little.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Send icon",
   "description": "The plane draws back, flies off and comes in again from behind.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

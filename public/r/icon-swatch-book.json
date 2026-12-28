@@ -4,7 +4,7 @@
   "title": "Swatches icon",
   "description": "The swatches fan out, one after the other, and fold back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {
