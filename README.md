@@ -28,7 +28,7 @@ part to try, is at https://plainui.dev.
   boards, projects, a calendar, documents, a CRM, team chat, mail, support,
   files, analytics, tables, orders and a home page). Free too. Installing one
   brings every part it uses.
-- **250 icons.** Drawn for Plain in six styles, and they move when they are
+- **300 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
   18 of them also have a sound, which is off until you turn it on: see
   [Sound for the icons](#sound-for-the-icons).
