@@ -255,6 +255,77 @@ export const DETAILS: Record<string, Details> = {
     related: ["card", "meter", "badge", "progress", "skeleton", "table"],
   },
 
+  "trend-chart": {
+    avoid: [
+      { text: "For one number and its change.", use: "stat" },
+      { text: "For a level against a limit.", use: "meter" },
+      { text: "For exact values that people compare or copy.", use: "table" },
+    ],
+    examples: [
+      { id: "FollowsTheNumber", title: "The number follows", text: "The picked day shows in the big number above, so the chart needs no tooltip." },
+      { id: "AgainstAPlan", title: "Against a plan", text: "The plan is a dashed line, and the days to come are null, so the line stops at today." },
+      { id: "HeldValues", title: "Steps", text: "A price holds until the day it changes." },
+    ],
+    keyboard: [
+      ["Tab", "Moves to the chart."],
+      ["Arrow Left / Arrow Right", "Picks the point before or after. The first press starts from the newest."],
+      ["Page Up / Page Down", "Moves by ten points."],
+      ["Home / End", "Picks the first or the last point."],
+      ["Escape", "Lets go of the point."],
+    ],
+    a11y: [
+      "The plot has role=\"slider\", named by label. For each point a screen reader hears its label and every line's name and value.",
+      "Lines that differ only in colour are hard to tell apart. Give one a dash, or name them beside the chart.",
+      "Give people the numbers in a table too when they need all of them.",
+    ],
+    motion: ["The drawing fades in over 260ms when the range changes. The crosshair follows at once."],
+    responsive: ["It is as wide as its parent. A finger picks a point by moving sideways, and the page still scrolls up and down.", "Show fewer ticks on a phone."],
+    ai: [
+      "Give it a height with className.",
+      "Pass one value for each label in every line, with null for the ones that are missing.",
+      "Pass min={0} for amounts that people read as a height.",
+      "Use the same format function as the text beside the chart.",
+    ],
+    related: ["stat", "meter", "progress", "table", "card"],
+  },
+
+  "qr-code": {
+    avoid: [
+      { text: "For a link people open on the device they are holding. They can't scan their own screen, so give them a link.", use: "button" },
+      { text: "For a code or a key people type or paste. Show the text with a copy button.", use: "copy-button" },
+      { text: "For long text or a file. Put it on a page and make the code from its link." },
+    ],
+    examples: [
+      { id: "ShareLink", title: "From a field", text: "The code follows the link as you type." },
+      { id: "SetupKey", title: "With the key as text", text: "The key is beside the code and can be copied, for people who can't scan it." },
+      { id: "Levels", title: "Four levels", text: "The same link at each level. The number is how much of the code can be covered and still read." },
+      { id: "TooLong", title: "Too long", text: "The value holds 4,000 characters, so the tile says what to do instead." },
+    ],
+    keyboard: [],
+    a11y: [
+      "The tile has role=\"img\" and its name is label. Say what the code is for, like \"QR code for ticket PLN-4821\". The drawing inside is hidden from screen readers.",
+      "Nobody can scan a code with a screen reader alone, so give the same link or number as text next to it.",
+      "When the value is too long, the tile drops the role and its text is read as normal text.",
+      "The tile keeps its own colours in Windows high contrast mode, so the code still reads.",
+    ],
+    motion: [
+      "It does not move. A new value swaps the picture at once.",
+    ],
+    responsive: [
+      "It is 128px square and does not shrink. Set another size with a class such as size-40. The drawing fills the tile and stays sharp at any size.",
+      "Aim for squares of 3px or more. A link of up to 62 characters at level M gives that at 128px. Make the tile bigger for a longer value or a higher level.",
+    ],
+    ai: [
+      "Always pass label, and print the same link or number as text near the code.",
+      "Keep the white tile in dark mode. If you change it with className, set both colours and keep dark squares on a light ground, like bg-amber-50 text-black. Never use text-ink on it, which turns white in dark mode.",
+      "Leave quietZone at 4. Set it to 0 only when the box around the tile is already light and leaves that much room.",
+      "Use level H only when something will cover part of the code, like a logo or a crease. It needs more squares, so each one gets smaller.",
+      "It needs no package. Do not add a QR code library.",
+      "While you wait for the value, show a Skeleton of the same size. An empty string still draws a code, and it holds nothing.",
+    ],
+    related: ["copy-button", "card", "skeleton", "code-block", "input-otp"],
+  },
+
   timeline: {
     avoid: [
       { text: "For steps that someone still has to do.", use: "stepper" },
