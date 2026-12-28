@@ -4,7 +4,7 @@
   "title": "Upload icon",
   "description": "The arrow and the tray dip together, then the arrow lifts off and both spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

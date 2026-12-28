@@ -4,7 +4,7 @@
   "title": "Credit card icon",
   "description": "The card is pulled back and swiped through.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

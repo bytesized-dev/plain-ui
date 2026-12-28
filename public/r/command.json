@@ -8,9 +8,9 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/dialog",
-    "@plain/icon-search"
+    "@plain-ui/tokens",
+    "@plain-ui/dialog",
+    "@plain-ui/icon-search"
   ],
   "files": [
     {

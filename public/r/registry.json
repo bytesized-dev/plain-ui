@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "plain",
+  "name": "plain-ui",
   "homepage": "https://plainui.dev",
   "items": [
     {
@@ -28,7 +28,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -48,7 +48,7 @@
       "description": "Text field with a hairline border and a focus ring. Exports fieldClasses for other fields.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -64,8 +64,8 @@
       "description": "Multi-line field that grows with its content. Same look as Input.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input"
+        "@plain-ui/tokens",
+        "@plain-ui/input"
       ],
       "files": [
         {
@@ -84,7 +84,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -103,7 +103,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -122,7 +122,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -142,7 +142,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -161,7 +161,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -180,7 +180,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -199,9 +199,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-check",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -220,12 +220,12 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input",
-        "@plain/dropdown-menu",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-up"
+        "@plain-ui/tokens",
+        "@plain-ui/input",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-up"
       ],
       "files": [
         {
@@ -244,9 +244,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -270,7 +270,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -289,7 +289,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -305,7 +305,7 @@
       "description": "A keyboard key in mono, with KbdGroup for keys pressed together.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -321,7 +321,7 @@
       "description": "A grey block that pulses while content loads. Stops under reduced motion.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -337,7 +337,7 @@
       "description": "Surface card with a header, an action slot, content and right-aligned footer actions.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -356,7 +356,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -375,8 +375,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -395,8 +395,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-plus"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-plus"
       ],
       "files": [
         {
@@ -415,7 +415,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -434,7 +434,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -457,7 +457,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -476,9 +476,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -501,7 +501,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -517,9 +517,9 @@
       "description": "A button that copies a value and shows a green check for a moment.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/icon-copy"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/icon-copy"
       ],
       "files": [
         {
@@ -535,8 +535,8 @@
       "description": "A file or terminal snippet in a card with its name and a copy button. Takes highlighted HTML.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/copy-button"
+        "@plain-ui/tokens",
+        "@plain-ui/copy-button"
       ],
       "files": [
         {
@@ -551,20 +551,20 @@
       "title": "Data grid",
       "description": "A spreadsheet of typed cells you edit in place, with ranges, copy and paste, pending changes and thousands of rows.",
       "registryDependencies": [
-        "@plain/tokens",
-        "@plain/block-utils",
-        "@plain/checkbox",
-        "@plain/context-menu",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/skeleton",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-chevron-down",
-        "@plain/icon-copy",
-        "@plain/icon-expand",
-        "@plain/icon-undo"
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/context-menu",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/skeleton",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-undo"
       ],
       "files": [
         {
@@ -579,15 +579,15 @@
       "title": "JSON tree",
       "description": "A JSON value as a tree that folds, searches, copies a value or its path, and tells you which one was picked.",
       "registryDependencies": [
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/input",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-copy",
-        "@plain/icon-search"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/input",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-search"
       ],
       "files": [
         {
@@ -602,10 +602,10 @@
       "title": "Code editor",
       "description": "A small editor for a query, a body or a config: coloured code, line numbers, suggestions and marks under what is wrong.",
       "registryDependencies": [
-        "@plain/tokens",
-        "@plain/popover",
-        "@plain/block-utils",
-        "@plain/code-tokens"
+        "@plain-ui/tokens",
+        "@plain-ui/popover",
+        "@plain-ui/block-utils",
+        "@plain-ui/code-tokens"
       ],
       "files": [
         {
@@ -624,14 +624,14 @@
       "title": "Diff view",
       "description": "The changes in one file, unified or in two columns, with folded context, coloured code and room for comments between the lines.",
       "registryDependencies": [
-        "@plain/tokens",
-        "@plain/code-tokens",
-        "@plain/copy-button",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-up",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-plus",
+        "@plain-ui/tokens",
+        "@plain-ui/code-tokens",
+        "@plain-ui/copy-button",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-plus",
         "utils"
       ],
       "files": [
@@ -648,22 +648,22 @@
       "description": "A log that streams in: levels, times, folding groups, search marks and lines you can pick. It stays quick with ten thousand lines.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/copy-button",
-        "@plain/input",
-        "@plain/spinner",
-        "@plain/icon-arrow-down",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-circle-dashed",
-        "@plain/icon-circle-x",
-        "@plain/icon-minus",
-        "@plain/icon-search",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/copy-button",
+        "@plain-ui/input",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-circle-dashed",
+        "@plain-ui/icon-circle-x",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -682,9 +682,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/dialog",
-        "@plain/icon-search"
+        "@plain-ui/tokens",
+        "@plain-ui/dialog",
+        "@plain-ui/icon-search"
       ],
       "files": [
         {
@@ -703,12 +703,12 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-check",
-        "@plain/icon-info",
-        "@plain/icon-loader",
-        "@plain/icon-triangle-alert"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-loader",
+        "@plain-ui/icon-triangle-alert"
       ],
       "files": [
         {
@@ -727,7 +727,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -743,8 +743,8 @@
       "description": "A label, a control, a hint and an error, laid out as one unit. Stack them, or put a switch on the right.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/label"
+        "@plain-ui/tokens",
+        "@plain-ui/label"
       ],
       "files": [
         {
@@ -763,7 +763,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -782,7 +782,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -801,10 +801,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input",
-        "@plain/icon-minus",
-        "@plain/icon-plus"
+        "@plain-ui/tokens",
+        "@plain-ui/input",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-plus"
       ],
       "files": [
         {
@@ -823,7 +823,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -839,8 +839,8 @@
       "description": "An input with text, an icon or a button inside its border, on either side.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input"
+        "@plain-ui/tokens",
+        "@plain-ui/input"
       ],
       "files": [
         {
@@ -856,10 +856,10 @@
       "description": "A search input with the icon in front, a clear button once there is text, and an optional key hint.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input",
-        "@plain/icon-search",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/input",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -882,11 +882,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/input",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -913,8 +913,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input"
+        "@plain-ui/tokens",
+        "@plain-ui/input"
       ],
       "files": [
         {
@@ -938,9 +938,9 @@
       "description": "Several short values in one field. Enter or a comma adds one, and Backspace removes the last.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/input",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/input",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -959,10 +959,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -978,12 +978,12 @@
       "description": "A field that opens a calendar and closes once a day is picked.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/calendar",
-        "@plain/input",
-        "@plain/popover",
-        "@plain/icon-calendar"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/calendar",
+        "@plain-ui/input",
+        "@plain-ui/popover",
+        "@plain-ui/icon-calendar"
       ],
       "files": [
         {
@@ -999,10 +999,10 @@
       "description": "A drop area that is also a button. Chosen files list below it with their size and a remove button.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-file",
-        "@plain/icon-upload",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -1021,7 +1021,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1037,7 +1037,7 @@
       "description": "Buttons joined into one control. Only the two ends keep their round corners.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1057,7 +1057,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1076,8 +1076,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button"
+        "@plain-ui/tokens",
+        "@plain-ui/button"
       ],
       "files": [
         {
@@ -1100,7 +1100,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1119,7 +1119,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1142,10 +1142,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/dropdown-menu",
-        "@plain/icon-check",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -1164,10 +1164,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-more"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-more"
       ],
       "files": [
         {
@@ -1186,8 +1186,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-chevron-down"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-down"
       ],
       "files": [
         {
@@ -1206,10 +1206,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/dropdown-menu",
-        "@plain/icon-check",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -1225,8 +1225,8 @@
       "description": "Where someone is in a fixed sequence. Finished steps show a check, and later steps are grey.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-check"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check"
       ],
       "files": [
         {
@@ -1242,7 +1242,7 @@
       "description": "A plain data table. Hairlines between rows, a small grey header, and a row height that follows the density.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1258,14 +1258,14 @@
       "description": "A table that sorts, filters, pages and selects on its own. Give it rows and columns.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/table",
-        "@plain/icon-arrow-up",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevrons-up-down"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/table",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevrons-up-down"
       ],
       "files": [
         {
@@ -1281,7 +1281,7 @@
       "description": "A ring that turns while something loads. It takes the text colour and sits inside a button.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1300,7 +1300,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1319,7 +1319,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1338,7 +1338,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1354,10 +1354,10 @@
       "description": "One number with its label and how it moved since last time.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-arrow-down-right",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up-right"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-down-right",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up-right"
       ],
       "files": [
         {
@@ -1373,7 +1373,7 @@
       "description": "Events in order, joined by a line. Each has a mark, a title, a time and an optional body.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1389,8 +1389,8 @@
       "description": "A nested list with branches that open and close: files, a page outline, categories.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -1410,10 +1410,10 @@
       "description": "Slides in a row that scroll sideways and snap into place, with arrows and dots.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right"
       ],
       "files": [
         {
@@ -1432,7 +1432,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1448,10 +1448,10 @@
       "description": "The box people write a message in. It grows with the text, sends on Enter and can stop a reply.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/button",
-        "@plain/icon-arrow-up",
-        "@plain/icon-square"
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-square"
       ],
       "files": [
         {
@@ -1467,14 +1467,14 @@
       "description": "A secret key as tiles that lie face down. They turn under the pointer, or all at once for a few seconds, and copying needs neither.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-refresh-cw",
-        "@plain/button",
-        "@plain/copy-button",
-        "@plain/block-utils",
-        "@plain/less-motion"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-refresh-cw",
+        "@plain-ui/button",
+        "@plain-ui/copy-button",
+        "@plain-ui/block-utils",
+        "@plain-ui/less-motion"
       ],
       "files": [
         {
@@ -1490,14 +1490,14 @@
       "description": "The first things to do in a new account, as a staircase with a ball that hops to the next step when one is done.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-check",
-        "@plain/button",
-        "@plain/spinner",
-        "@plain/block-utils",
-        "@plain/less-motion"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/button",
+        "@plain-ui/spinner",
+        "@plain-ui/block-utils",
+        "@plain-ui/less-motion"
       ],
       "files": [
         {
@@ -1513,12 +1513,12 @@
       "description": "Uploads files into a folder, three at a time. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/icon-check",
-        "@plain/icon-rotate-cw",
-        "@plain/icon-x",
-        "@plain/button",
-        "@plain/block-utils"
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-rotate-cw",
+        "@plain-ui/icon-x",
+        "@plain-ui/button",
+        "@plain-ui/block-utils"
       ],
       "files": [
         {
@@ -1559,7 +1559,7 @@
       "title": "Block hooks",
       "description": "The small hooks the forms and lists of the blocks share: a form that stays locked after a send, a flow that goes from step to step, a button that sends again after a wait, and state that follows fresh data.",
       "registryDependencies": [
-        "@plain/block-utils"
+        "@plain-ui/block-utils"
       ],
       "files": [
         {
@@ -1575,7 +1575,7 @@
       "title": "Saved list hook",
       "description": "A list that changes right away, saves behind it, and takes back only the change whose save failed.",
       "registryDependencies": [
-        "@plain/block-utils"
+        "@plain-ui/block-utils"
       ],
       "files": [
         {
@@ -1644,7 +1644,7 @@
       "description": "The Plain UI logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens"
+        "@plain-ui/tokens"
       ],
       "files": [
         {
@@ -1661,15 +1661,15 @@
       "description": "Google, Apple, Microsoft, GitHub, GitLab, Bitbucket, ChatGPT, a passkey, SSO or email, stacked or side by side, each with its own wait and error.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/button",
-        "@plain/field",
-        "@plain/spinner",
-        "@plain/icon-check",
-        "@plain/icon-key",
-        "@plain/icon-mail",
-        "@plain/icon-shield"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/button",
+        "@plain-ui/field",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-shield"
       ],
       "files": [
         {
@@ -1689,16 +1689,16 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/spinner",
-        "@plain/icon-check",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-check",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off"
       ],
       "files": [
         {
@@ -1718,15 +1718,15 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-circle-alert",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off"
       ],
       "files": [
         {
@@ -1743,23 +1743,23 @@
       "description": "Sign up and log in beside a dark panel with moving slides: email first, SSO, a password with rules, and a new password by link.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-globe",
-        "@plain/icon-pause",
-        "@plain/icon-play",
-        "@plain/icon-triangle-alert"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-pause",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-triangle-alert"
       ],
       "files": [
         {
@@ -1779,21 +1779,21 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/input-otp",
-        "@plain/spinner",
-        "@plain/icon-check",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-circle-alert",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-key",
-        "@plain/icon-message-text",
-        "@plain/icon-smartphone"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/input-otp",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-smartphone"
       ],
       "files": [
         {
@@ -1813,19 +1813,19 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/dialog",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/icon-chevron-left",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-check",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-key"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/dialog",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-key"
       ],
       "files": [
         {
@@ -1845,16 +1845,16 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/plain-mark",
-        "@plain/button",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-check",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-plus"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/plain-mark",
+        "@plain-ui/button",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-plus"
       ],
       "files": [
         {
@@ -1874,23 +1874,23 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/input-otp",
-        "@plain/spinner",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-check",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-key",
-        "@plain/icon-mail",
-        "@plain/icon-pause",
-        "@plain/icon-pencil",
-        "@plain/icon-play",
-        "@plain/icon-shield"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/input-otp",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-pause",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-shield"
       ],
       "files": [
         {
@@ -1911,17 +1911,17 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/plain-mark",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/input-otp",
-        "@plain/spinner",
-        "@plain/icon-arrow-right",
-        "@plain/icon-circle-alert",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/plain-mark",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/input-otp",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off"
       ],
       "files": [
         {
@@ -1943,17 +1943,17 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/plain-mark",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/provider-buttons",
-        "@plain/icon-arrow-right",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/plain-mark",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off"
       ],
       "files": [
         {
@@ -1973,23 +1973,23 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-check",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-key",
-        "@plain/icon-lock",
-        "@plain/icon-printer",
-        "@plain/icon-sparkles",
-        "@plain/icon-triangle-alert"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-printer",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-triangle-alert"
       ],
       "files": [
         {
@@ -2009,61 +2009,61 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/alert-dialog",
-        "@plain/calendar",
-        "@plain/command",
-        "@plain/context-menu",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/select",
-        "@plain/sheet",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bell",
-        "@plain/icon-bell-off",
-        "@plain/icon-box",
-        "@plain/icon-check",
-        "@plain/icon-check-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-filter",
-        "@plain/icon-git-branch",
-        "@plain/icon-grid",
-        "@plain/icon-inbox",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-locate",
-        "@plain/icon-log-out",
-        "@plain/icon-menu",
-        "@plain/icon-message",
-        "@plain/icon-more",
-        "@plain/icon-panel-left",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-rotate-ccw",
-        "@plain/icon-search",
-        "@plain/icon-sliders",
-        "@plain/icon-smile",
-        "@plain/icon-square-pen",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-user",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/calendar",
+        "@plain-ui/command",
+        "@plain-ui/context-menu",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/select",
+        "@plain-ui/sheet",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-bell-off",
+        "@plain-ui/icon-box",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-check-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-git-branch",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-locate",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-panel-left",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2080,76 +2080,76 @@
       "description": "The issues of a project: one issue with comments and events on a timeline, settings with pickers beside it, a markdown composer with a preview, sub-issues, a list you filter by typing, and a page for a new one.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/alert-dialog",
-        "@plain/checkbox",
-        "@plain/command",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/radio-group",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bell",
-        "@plain/icon-bell-off",
-        "@plain/icon-bold",
-        "@plain/icon-book-open",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-x",
-        "@plain/icon-clock",
-        "@plain/icon-code",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-corner-down-left",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-filter",
-        "@plain/icon-git-branch",
-        "@plain/icon-git-commit",
-        "@plain/icon-git-merge",
-        "@plain/icon-git-pull-request",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-info",
-        "@plain/icon-italic",
-        "@plain/icon-key",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-list-checks",
-        "@plain/icon-list-ordered",
-        "@plain/icon-lock",
-        "@plain/icon-menu",
-        "@plain/icon-message",
-        "@plain/icon-more",
-        "@plain/icon-paperclip",
-        "@plain/icon-pencil",
-        "@plain/icon-pin",
-        "@plain/icon-plus",
-        "@plain/icon-quote",
-        "@plain/icon-reply",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-smile",
-        "@plain/icon-sparkles",
-        "@plain/icon-table",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-type",
-        "@plain/icon-user",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/checkbox",
+        "@plain-ui/command",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/radio-group",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-bell-off",
+        "@plain-ui/icon-bold",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-x",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-code",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-corner-down-left",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-git-branch",
+        "@plain-ui/icon-git-commit",
+        "@plain-ui/icon-git-merge",
+        "@plain-ui/icon-git-pull-request",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-italic",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-list-ordered",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-paperclip",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-pin",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-quote",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2169,62 +2169,62 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/icon-align-left",
-        "@plain/icon-archive",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-bell",
-        "@plain/icon-calendar",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevrons-left",
-        "@plain/icon-chevrons-right",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-credit-card",
-        "@plain/icon-expand",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-filter",
-        "@plain/icon-globe",
-        "@plain/icon-grid",
-        "@plain/icon-image",
-        "@plain/icon-inbox",
-        "@plain/icon-kanban",
-        "@plain/icon-layers",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-lock",
-        "@plain/icon-message",
-        "@plain/icon-message-text",
-        "@plain/icon-more",
-        "@plain/icon-paperclip",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-search",
-        "@plain/icon-star",
-        "@plain/icon-table",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/icon-align-left",
+        "@plain-ui/icon-archive",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevrons-left",
+        "@plain-ui/icon-chevrons-right",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-layers",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-paperclip",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2245,71 +2245,71 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/read-number",
-        "@plain/use-saved-list",
-        "@plain/alert-dialog",
-        "@plain/calendar",
-        "@plain/context-menu",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/tooltip",
-        "@plain/toast",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bar-chart",
-        "@plain/icon-bold",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-clock",
-        "@plain/icon-cloud-alert",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-expand",
-        "@plain/icon-eye-off",
-        "@plain/icon-hash",
-        "@plain/icon-home",
-        "@plain/icon-info",
-        "@plain/icon-italic",
-        "@plain/icon-kanban",
-        "@plain/icon-list",
-        "@plain/icon-list-checks",
-        "@plain/icon-list-ordered",
-        "@plain/icon-log-out",
-        "@plain/icon-menu",
-        "@plain/icon-minus",
-        "@plain/icon-palette",
-        "@plain/icon-panel-left",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-reply",
-        "@plain/icon-rows",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-sliders",
-        "@plain/icon-smile",
-        "@plain/icon-star",
-        "@plain/icon-strikethrough",
-        "@plain/icon-table",
-        "@plain/icon-thumbs-up",
-        "@plain/icon-trash",
-        "@plain/icon-type",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/read-number",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/calendar",
+        "@plain-ui/context-menu",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/tooltip",
+        "@plain-ui/toast",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-bold",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-cloud-alert",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-italic",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-list-ordered",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-palette",
+        "@plain-ui/icon-panel-left",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-rows",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-strikethrough",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2326,53 +2326,53 @@
       "description": "A project on a timeline inside a charcoal frame: coloured bars you drag, stretch and link, milestones, four zooms, the same tasks as a list, a task pane with comments, and a status for every project.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/calendar",
-        "@plain/context-menu",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-bell",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-check",
-        "@plain/icon-copy",
-        "@plain/icon-expand",
-        "@plain/icon-filter",
-        "@plain/icon-folder",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-home",
-        "@plain/icon-line-chart",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-lock",
-        "@plain/icon-mail",
-        "@plain/icon-message",
-        "@plain/icon-minus",
-        "@plain/icon-more",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-search",
-        "@plain/icon-sliders",
-        "@plain/icon-star",
-        "@plain/icon-target",
-        "@plain/icon-thumbs-up",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-user",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/calendar",
+        "@plain-ui/context-menu",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-line-chart",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-target",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2392,57 +2392,57 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/event-time",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/calendar",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/skeleton",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bell",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-clipboard",
-        "@plain/icon-clock",
-        "@plain/icon-cloud-alert",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-flag",
-        "@plain/icon-inbox",
-        "@plain/icon-list-checks",
-        "@plain/icon-lock",
-        "@plain/icon-log-out",
-        "@plain/icon-map-pin",
-        "@plain/icon-menu",
-        "@plain/icon-minus",
-        "@plain/icon-more",
-        "@plain/icon-plus",
-        "@plain/icon-rotate-ccw",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-sliders",
-        "@plain/icon-sparkles",
-        "@plain/icon-sun",
-        "@plain/icon-trash",
-        "@plain/icon-user",
-        "@plain/icon-video",
-        "@plain/icon-x",
-        "@plain/icon-zap"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/event-time",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/calendar",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/skeleton",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-clipboard",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-cloud-alert",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-flag",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-map-pin",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-sun",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-video",
+        "@plain-ui/icon-x",
+        "@plain-ui/icon-zap"
       ],
       "files": [
         {
@@ -2459,78 +2459,78 @@
       "description": "A place to write together: a tree of pages, a page made of blocks you edit in place, comments in the margin, versions and a database inside a page.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-utils",
-        "@plain/read-number",
-        "@plain/use-saved-list",
-        "@plain/calendar",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/skeleton",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-bold",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevrons-left",
-        "@plain/icon-chevrons-right",
-        "@plain/icon-clipboard",
-        "@plain/icon-code",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-expand",
-        "@plain/icon-file",
-        "@plain/icon-file-text",
-        "@plain/icon-filter",
-        "@plain/icon-forward",
-        "@plain/icon-globe",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-hash",
-        "@plain/icon-history",
-        "@plain/icon-home",
-        "@plain/icon-inbox",
-        "@plain/icon-info",
-        "@plain/icon-italic",
-        "@plain/icon-kanban",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-list-checks",
-        "@plain/icon-list-ordered",
-        "@plain/icon-lock",
-        "@plain/icon-log-out",
-        "@plain/icon-menu",
-        "@plain/icon-message-text",
-        "@plain/icon-minus",
-        "@plain/icon-more",
-        "@plain/icon-palette",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-quote",
-        "@plain/icon-redo",
-        "@plain/icon-rotate-ccw",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-smile",
-        "@plain/icon-square-pen",
-        "@plain/icon-star",
-        "@plain/icon-strikethrough",
-        "@plain/icon-table",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-type",
-        "@plain/icon-underline",
-        "@plain/icon-undo",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/read-number",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/calendar",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/skeleton",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-bold",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevrons-left",
+        "@plain-ui/icon-chevrons-right",
+        "@plain-ui/icon-clipboard",
+        "@plain-ui/icon-code",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-forward",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-history",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-italic",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-list-ordered",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-palette",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-quote",
+        "@plain-ui/icon-redo",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-strikethrough",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-underline",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2550,77 +2550,77 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/read-number",
-        "@plain/use-saved-list",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-briefcase",
-        "@plain/icon-building",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-chevrons-left",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-corner-down-left",
-        "@plain/icon-dollar-sign",
-        "@plain/icon-download",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-file",
-        "@plain/icon-filter",
-        "@plain/icon-globe",
-        "@plain/icon-grid",
-        "@plain/icon-hash",
-        "@plain/icon-history",
-        "@plain/icon-kanban",
-        "@plain/icon-link",
-        "@plain/icon-list-checks",
-        "@plain/icon-log-out",
-        "@plain/icon-mail",
-        "@plain/icon-map-pin",
-        "@plain/icon-message",
-        "@plain/icon-minus",
-        "@plain/icon-more",
-        "@plain/icon-panel-left",
-        "@plain/icon-pencil",
-        "@plain/icon-phone",
-        "@plain/icon-plus",
-        "@plain/icon-reply",
-        "@plain/icon-rotate-ccw",
-        "@plain/icon-search",
-        "@plain/icon-send",
-        "@plain/icon-sliders",
-        "@plain/icon-sparkles",
-        "@plain/icon-square-pen",
-        "@plain/icon-star",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-type",
-        "@plain/icon-upload",
-        "@plain/icon-user",
-        "@plain/icon-users",
-        "@plain/icon-x",
-        "@plain/icon-zap",
-        "@plain/calendar",
-        "@plain/checkbox",
-        "@plain/command",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/toast",
-        "@plain/tooltip"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/read-number",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-briefcase",
+        "@plain-ui/icon-building",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-chevrons-left",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-corner-down-left",
+        "@plain-ui/icon-dollar-sign",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-history",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-map-pin",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-panel-left",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-phone",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x",
+        "@plain-ui/icon-zap",
+        "@plain-ui/calendar",
+        "@plain-ui/checkbox",
+        "@plain-ui/command",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip"
       ],
       "files": [
         {
@@ -2644,86 +2644,86 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/alert-dialog",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/context-menu",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/input",
-        "@plain/popover",
-        "@plain/radio-group",
-        "@plain/sheet",
-        "@plain/skeleton",
-        "@plain/switch",
-        "@plain/tabs",
-        "@plain/textarea",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bell",
-        "@plain/icon-bell-off",
-        "@plain/icon-bold",
-        "@plain/icon-bookmark",
-        "@plain/icon-braces",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-code",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-file-text",
-        "@plain/icon-file-up",
-        "@plain/icon-forward",
-        "@plain/icon-hash",
-        "@plain/icon-headphones",
-        "@plain/icon-home",
-        "@plain/icon-image",
-        "@plain/icon-italic",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-list-ordered",
-        "@plain/icon-lock",
-        "@plain/icon-mail",
-        "@plain/icon-megaphone",
-        "@plain/icon-message",
-        "@plain/icon-message-text",
-        "@plain/icon-mic",
-        "@plain/icon-moon",
-        "@plain/icon-more",
-        "@plain/icon-palette",
-        "@plain/icon-pencil",
-        "@plain/icon-phone",
-        "@plain/icon-pin",
-        "@plain/icon-plus",
-        "@plain/icon-quote",
-        "@plain/icon-reply",
-        "@plain/icon-search",
-        "@plain/icon-send",
-        "@plain/icon-settings",
-        "@plain/icon-smile",
-        "@plain/icon-square-pen",
-        "@plain/icon-star",
-        "@plain/icon-strikethrough",
-        "@plain/icon-table",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-underline",
-        "@plain/icon-undo",
-        "@plain/icon-user-plus",
-        "@plain/icon-video",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/context-menu",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/input",
+        "@plain-ui/popover",
+        "@plain-ui/radio-group",
+        "@plain-ui/sheet",
+        "@plain-ui/skeleton",
+        "@plain-ui/switch",
+        "@plain-ui/tabs",
+        "@plain-ui/textarea",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-bell-off",
+        "@plain-ui/icon-bold",
+        "@plain-ui/icon-bookmark",
+        "@plain-ui/icon-braces",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-code",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-file-up",
+        "@plain-ui/icon-forward",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-headphones",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-italic",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-list-ordered",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-megaphone",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-mic",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-palette",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-phone",
+        "@plain-ui/icon-pin",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-quote",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-strikethrough",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-underline",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-video",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2748,47 +2748,47 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/tooltip",
-        "@plain/icon-arrow-left",
-        "@plain/icon-bell-off",
-        "@plain/icon-braces",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-check-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-up",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-filter",
-        "@plain/icon-folder",
-        "@plain/icon-forward",
-        "@plain/icon-inbox",
-        "@plain/icon-link",
-        "@plain/icon-mail",
-        "@plain/icon-menu",
-        "@plain/icon-paperclip",
-        "@plain/icon-reply",
-        "@plain/icon-reply-all",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-square-pen",
-        "@plain/icon-star",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-undo",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-x",
-        "@plain/icon-zap"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-bell-off",
+        "@plain-ui/icon-braces",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-check-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-forward",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-paperclip",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-reply-all",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-x",
+        "@plain-ui/icon-zap"
       ],
       "files": [
         {
@@ -2808,64 +2808,64 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/calendar",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/tooltip",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-bar-chart",
-        "@plain/icon-book-open",
-        "@plain/icon-bookmark",
-        "@plain/icon-building",
-        "@plain/icon-check",
-        "@plain/icon-check-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-help",
-        "@plain/icon-clock",
-        "@plain/icon-copy",
-        "@plain/icon-expand",
-        "@plain/icon-file-text",
-        "@plain/icon-forward",
-        "@plain/icon-inbox",
-        "@plain/icon-list",
-        "@plain/icon-mail",
-        "@plain/icon-menu",
-        "@plain/icon-message",
-        "@plain/icon-message-text",
-        "@plain/icon-moon",
-        "@plain/icon-more",
-        "@plain/icon-paperclip",
-        "@plain/icon-pencil",
-        "@plain/icon-phone",
-        "@plain/icon-plus",
-        "@plain/icon-reply",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-smartphone",
-        "@plain/icon-smile",
-        "@plain/icon-sparkles",
-        "@plain/icon-star",
-        "@plain/icon-tag",
-        "@plain/icon-thumbs-up",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-users",
-        "@plain/icon-x",
-        "@plain/icon-zap"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/calendar",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-bookmark",
+        "@plain-ui/icon-building",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-check-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-forward",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-paperclip",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-phone",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-reply",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x",
+        "@plain-ui/icon-zap"
       ],
       "files": [
         {
@@ -2886,78 +2886,78 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/switch",
-        "@plain/tooltip",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-at-sign",
-        "@plain/icon-bell",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-check",
-        "@plain/icon-circle-help",
-        "@plain/icon-circle-x",
-        "@plain/icon-clock",
-        "@plain/icon-columns",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-expand",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-file-text",
-        "@plain/icon-file-up",
-        "@plain/icon-folder",
-        "@plain/icon-folder-open",
-        "@plain/icon-folder-plus",
-        "@plain/icon-globe",
-        "@plain/icon-grid",
-        "@plain/icon-hard-drive",
-        "@plain/icon-hash",
-        "@plain/icon-home",
-        "@plain/icon-info",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-loader",
-        "@plain/icon-lock",
-        "@plain/icon-log-out",
-        "@plain/icon-menu",
-        "@plain/icon-message-text",
-        "@plain/icon-minus",
-        "@plain/icon-monitor",
-        "@plain/icon-more",
-        "@plain/icon-panel-left",
-        "@plain/icon-pause",
-        "@plain/icon-pencil",
-        "@plain/icon-play",
-        "@plain/icon-plus",
-        "@plain/icon-rocket",
-        "@plain/icon-rotate-ccw",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-share",
-        "@plain/icon-star",
-        "@plain/icon-table",
-        "@plain/icon-trash",
-        "@plain/icon-type",
-        "@plain/icon-upload",
-        "@plain/icon-user-plus",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/switch",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-circle-x",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-file-up",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-folder-open",
+        "@plain-ui/icon-folder-plus",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-hard-drive",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-loader",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-panel-left",
+        "@plain-ui/icon-pause",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-rocket",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-share",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -2978,52 +2978,52 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-utils",
-        "@plain/read-number",
-        "@plain/calendar",
-        "@plain/command",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/use-saved-list",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-help",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-filter",
-        "@plain/icon-grid",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-hash",
-        "@plain/icon-home",
-        "@plain/icon-layers",
-        "@plain/icon-link",
-        "@plain/icon-menu",
-        "@plain/icon-more",
-        "@plain/icon-pencil",
-        "@plain/icon-pin",
-        "@plain/icon-plus",
-        "@plain/icon-redo",
-        "@plain/icon-search",
-        "@plain/icon-sliders",
-        "@plain/icon-star",
-        "@plain/icon-table",
-        "@plain/icon-trash",
-        "@plain/icon-type",
-        "@plain/icon-undo",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/read-number",
+        "@plain-ui/calendar",
+        "@plain-ui/command",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-layers",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-pin",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-redo",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3040,75 +3040,75 @@
       "description": "A workbook with table tabs, saved views and a dense grid: typed cells, ranges, copy and paste, fill, grouping, filters, an open record, and kanban and gallery views of the same data.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/plain-mark",
-        "@plain/read-number",
-        "@plain/alert-dialog",
-        "@plain/calendar",
-        "@plain/context-menu",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/select",
-        "@plain/sheet",
-        "@plain/switch",
-        "@plain/toast",
-        "@plain/tooltip",
-        "@plain/icon-align-left",
-        "@plain/icon-app-window",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-bell",
-        "@plain/icon-box",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-up",
-        "@plain/icon-circle-check",
-        "@plain/icon-circle-help",
-        "@plain/icon-columns",
-        "@plain/icon-command",
-        "@plain/icon-copy",
-        "@plain/icon-dollar-sign",
-        "@plain/icon-download",
-        "@plain/icon-expand",
-        "@plain/icon-eye-off",
-        "@plain/icon-file",
-        "@plain/icon-filter",
-        "@plain/icon-forward",
-        "@plain/icon-grid",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-hash",
-        "@plain/icon-history",
-        "@plain/icon-kanban",
-        "@plain/icon-layers",
-        "@plain/icon-link",
-        "@plain/icon-list-checks",
-        "@plain/icon-menu",
-        "@plain/icon-message",
-        "@plain/icon-minus",
-        "@plain/icon-more",
-        "@plain/icon-palette",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-redo",
-        "@plain/icon-rows",
-        "@plain/icon-search",
-        "@plain/icon-star",
-        "@plain/icon-table",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-type",
-        "@plain/icon-undo",
-        "@plain/icon-upload",
-        "@plain/icon-user",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/plain-mark",
+        "@plain-ui/read-number",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/calendar",
+        "@plain-ui/context-menu",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/select",
+        "@plain-ui/sheet",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-align-left",
+        "@plain-ui/icon-app-window",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-box",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-dollar-sign",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-forward",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-history",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-layers",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-palette",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-redo",
+        "@plain-ui/icon-rows",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3132,62 +3132,62 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/read-number",
-        "@plain/use-saved-list",
-        "@plain/checkbox",
-        "@plain/command",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/radio-group",
-        "@plain/select",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/tooltip",
-        "@plain/icon-archive",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-at-sign",
-        "@plain/icon-calendar",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevron-up",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-circle-alert",
-        "@plain/icon-circle-x",
-        "@plain/icon-columns",
-        "@plain/icon-copy",
-        "@plain/icon-download",
-        "@plain/icon-eye",
-        "@plain/icon-eye-off",
-        "@plain/icon-filter",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-hash",
-        "@plain/icon-image",
-        "@plain/icon-inbox",
-        "@plain/icon-mail",
-        "@plain/icon-menu",
-        "@plain/icon-message-text",
-        "@plain/icon-more",
-        "@plain/icon-package-check",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-printer",
-        "@plain/icon-receipt",
-        "@plain/icon-search",
-        "@plain/icon-smile",
-        "@plain/icon-square-pen",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-truck",
-        "@plain/icon-undo",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/read-number",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/checkbox",
+        "@plain-ui/command",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/radio-group",
+        "@plain-ui/select",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-archive",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-x",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-package-check",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-printer",
+        "@plain-ui/icon-receipt",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-truck",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3207,50 +3207,50 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-utils",
-        "@plain/use-saved-list",
-        "@plain/calendar",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/popover",
-        "@plain/tooltip",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-up",
-        "@plain/icon-bell",
-        "@plain/icon-bookmark",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-help",
-        "@plain/icon-cloud-alert",
-        "@plain/icon-columns",
-        "@plain/icon-expand",
-        "@plain/icon-file-text",
-        "@plain/icon-folder",
-        "@plain/icon-folder-plus",
-        "@plain/icon-history",
-        "@plain/icon-home",
-        "@plain/icon-line-chart",
-        "@plain/icon-list",
-        "@plain/icon-list-checks",
-        "@plain/icon-megaphone",
-        "@plain/icon-message",
-        "@plain/icon-more",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-search",
-        "@plain/icon-smile",
-        "@plain/icon-star",
-        "@plain/icon-trash",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/calendar",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/popover",
+        "@plain-ui/tooltip",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-bookmark",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-cloud-alert",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-folder-plus",
+        "@plain-ui/icon-history",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-line-chart",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-megaphone",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-smile",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3270,36 +3270,36 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/provider-buttons",
-        "@plain/alert-dialog",
-        "@plain/button",
-        "@plain/field",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-bell",
-        "@plain/icon-box",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-circle-check",
-        "@plain/icon-clock",
-        "@plain/icon-eye",
-        "@plain/icon-file",
-        "@plain/icon-lock",
-        "@plain/icon-mail",
-        "@plain/icon-more",
-        "@plain/icon-plus",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-sparkles",
-        "@plain/icon-upload",
-        "@plain/icon-user",
-        "@plain/icon-users"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/button",
+        "@plain-ui/field",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-box",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users"
       ],
       "files": [
         {
@@ -3319,27 +3319,27 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/plain-mark",
-        "@plain/button",
-        "@plain/command",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/textarea",
-        "@plain/icon-bar-chart",
-        "@plain/icon-check",
-        "@plain/icon-circle-dot",
-        "@plain/icon-command",
-        "@plain/icon-link",
-        "@plain/icon-moon",
-        "@plain/icon-sun",
-        "@plain/icon-tag",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-users"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/plain-mark",
+        "@plain-ui/button",
+        "@plain-ui/command",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/textarea",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-circle-dot",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-sun",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users"
       ],
       "files": [
         {
@@ -3356,42 +3356,42 @@
       "description": "A workspace setup on warm paper with people drawn in black line: a profile, three ways to use it, a workspace, invites, a trial and the desktop app.",
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/popover",
-        "@plain/spinner",
-        "@plain/icon-app-window",
-        "@plain/icon-arrow-right",
-        "@plain/icon-bell",
-        "@plain/icon-blocks",
-        "@plain/icon-book-open",
-        "@plain/icon-box",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-credit-card",
-        "@plain/icon-file-text",
-        "@plain/icon-globe",
-        "@plain/icon-headphones",
-        "@plain/icon-home",
-        "@plain/icon-image",
-        "@plain/icon-kanban",
-        "@plain/icon-link",
-        "@plain/icon-list",
-        "@plain/icon-monitor",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-receipt",
-        "@plain/icon-rocket",
-        "@plain/icon-shapes",
-        "@plain/icon-smartphone",
-        "@plain/icon-square-pen",
-        "@plain/icon-star",
-        "@plain/icon-sun"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/popover",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-app-window",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-blocks",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-box",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-headphones",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-receipt",
+        "@plain-ui/icon-rocket",
+        "@plain-ui/icon-shapes",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-sun"
       ],
       "files": [
         {
@@ -3411,24 +3411,24 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/spinner",
-        "@plain/icon-arrow-right",
-        "@plain/icon-check",
-        "@plain/icon-chevron-left",
-        "@plain/icon-hash",
-        "@plain/icon-home",
-        "@plain/icon-link",
-        "@plain/icon-more",
-        "@plain/icon-plus",
-        "@plain/icon-send",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3448,14 +3448,14 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/icon-arrow-left",
-        "@plain/icon-bell",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-triangle-alert"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-triangle-alert"
       ],
       "files": [
         {
@@ -3475,57 +3475,57 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/plain-mark",
-        "@plain/button",
-        "@plain/dialog",
-        "@plain/dropdown-menu",
-        "@plain/slider",
-        "@plain/icon-app-window",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-at-sign",
-        "@plain/icon-book-open",
-        "@plain/icon-box",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-right",
-        "@plain/icon-clipboard",
-        "@plain/icon-clock",
-        "@plain/icon-globe",
-        "@plain/icon-graduation-cap",
-        "@plain/icon-grid",
-        "@plain/icon-headphones",
-        "@plain/icon-home",
-        "@plain/icon-image",
-        "@plain/icon-link",
-        "@plain/icon-list-checks",
-        "@plain/icon-map-pin",
-        "@plain/icon-minus",
-        "@plain/icon-monitor",
-        "@plain/icon-moon",
-        "@plain/icon-more",
-        "@plain/icon-pencil",
-        "@plain/icon-plus",
-        "@plain/icon-service-bell",
-        "@plain/icon-settings",
-        "@plain/icon-shapes",
-        "@plain/icon-smartphone",
-        "@plain/icon-sparkles",
-        "@plain/icon-star",
-        "@plain/icon-sun",
-        "@plain/icon-swatch-book",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-trophy",
-        "@plain/icon-truck",
-        "@plain/icon-upload",
-        "@plain/icon-user",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/plain-mark",
+        "@plain-ui/button",
+        "@plain-ui/dialog",
+        "@plain-ui/dropdown-menu",
+        "@plain-ui/slider",
+        "@plain-ui/icon-app-window",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-box",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-clipboard",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-graduation-cap",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-headphones",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-map-pin",
+        "@plain-ui/icon-minus",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-service-bell",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-shapes",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-sun",
+        "@plain-ui/icon-swatch-book",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-trophy",
+        "@plain-ui/icon-truck",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3545,48 +3545,48 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/collapsible",
-        "@plain/dialog",
-        "@plain/input",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-right",
-        "@plain/icon-bar-chart",
-        "@plain/icon-bell",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-circle-check",
-        "@plain/icon-credit-card",
-        "@plain/icon-folder",
-        "@plain/icon-home",
-        "@plain/icon-inbox",
-        "@plain/icon-layout",
-        "@plain/icon-menu",
-        "@plain/icon-message-text",
-        "@plain/icon-monitor",
-        "@plain/icon-receipt",
-        "@plain/icon-search",
-        "@plain/icon-send",
-        "@plain/icon-settings",
-        "@plain/icon-share",
-        "@plain/icon-shirt",
-        "@plain/icon-smartphone",
-        "@plain/icon-square-pen",
-        "@plain/icon-store",
-        "@plain/icon-tag",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-truck",
-        "@plain/icon-user",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/collapsible",
+        "@plain-ui/dialog",
+        "@plain-ui/input",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/icon-layout",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-receipt",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-share",
+        "@plain-ui/icon-shirt",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-store",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-truck",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3607,32 +3607,32 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/autocomplete",
-        "@plain/button",
-        "@plain/command",
-        "@plain/input",
-        "@plain/popover",
-        "@plain/select",
-        "@plain/sheet",
-        "@plain/spinner",
-        "@plain/icon-arrow-down",
-        "@plain/icon-arrow-left",
-        "@plain/icon-arrow-up",
-        "@plain/icon-arrow-up-down",
-        "@plain/icon-arrow-up-right",
-        "@plain/icon-bar-chart",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-credit-card",
-        "@plain/icon-headphones",
-        "@plain/icon-mail",
-        "@plain/icon-message-text",
-        "@plain/icon-plus",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/autocomplete",
+        "@plain-ui/button",
+        "@plain-ui/command",
+        "@plain-ui/input",
+        "@plain-ui/popover",
+        "@plain-ui/select",
+        "@plain-ui/sheet",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-arrow-up-down",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-headphones",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3653,50 +3653,50 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/input",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/textarea",
-        "@plain/icon",
-        "@plain/icon-arrow-up",
-        "@plain/icon-at-sign",
-        "@plain/icon-blocks",
-        "@plain/icon-book-open",
-        "@plain/icon-bot",
-        "@plain/icon-chevron-left",
-        "@plain/icon-chevron-right",
-        "@plain/icon-chevrons-up-down",
-        "@plain/icon-circle-check",
-        "@plain/icon-circle-dashed",
-        "@plain/icon-clock",
-        "@plain/icon-file-text",
-        "@plain/icon-git-branch",
-        "@plain/icon-globe",
-        "@plain/icon-graduation-cap",
-        "@plain/icon-hash",
-        "@plain/icon-image",
-        "@plain/icon-list-checks",
-        "@plain/icon-message",
-        "@plain/icon-message-text",
-        "@plain/icon-paperclip",
-        "@plain/icon-pencil",
-        "@plain/icon-play",
-        "@plain/icon-search",
-        "@plain/icon-sliders",
-        "@plain/icon-smartphone",
-        "@plain/icon-sparkles",
-        "@plain/icon-star",
-        "@plain/icon-store",
-        "@plain/icon-terminal",
-        "@plain/icon-user",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/input",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/textarea",
+        "@plain-ui/icon",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-at-sign",
+        "@plain-ui/icon-blocks",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-bot",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-circle-dashed",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-git-branch",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-graduation-cap",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-message-text",
+        "@plain-ui/icon-paperclip",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-store",
+        "@plain-ui/icon-terminal",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3716,23 +3716,23 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/combobox",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-bell",
-        "@plain/icon-bookmark",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-home",
-        "@plain/icon-layout",
-        "@plain/icon-message",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-square-pen",
-        "@plain/icon-triangle-alert"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/combobox",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-bookmark",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-layout",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-square-pen",
+        "@plain-ui/icon-triangle-alert"
       ],
       "files": [
         {
@@ -3753,31 +3753,31 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/provider-buttons",
-        "@plain/button",
-        "@plain/field",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/icon-app-window",
-        "@plain/icon-bell",
-        "@plain/icon-blocks",
-        "@plain/icon-check",
-        "@plain/icon-chevron-left",
-        "@plain/icon-circle-check",
-        "@plain/icon-info",
-        "@plain/icon-kanban",
-        "@plain/icon-lock",
-        "@plain/icon-mail",
-        "@plain/icon-search",
-        "@plain/icon-settings",
-        "@plain/icon-shield",
-        "@plain/icon-sparkles",
-        "@plain/icon-star",
-        "@plain/icon-user",
-        "@plain/icon-users"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/button",
+        "@plain-ui/field",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-app-window",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-blocks",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-kanban",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-shield",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users"
       ],
       "files": [
         {
@@ -3799,23 +3799,23 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/number-field",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/switch",
-        "@plain/icon-arrow-right",
-        "@plain/icon-check",
-        "@plain/icon-circle-alert",
-        "@plain/icon-expand",
-        "@plain/icon-panel-left",
-        "@plain/icon-redo",
-        "@plain/icon-sparkles",
-        "@plain/icon-undo",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/number-field",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-panel-left",
+        "@plain-ui/icon-redo",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-undo",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3835,29 +3835,29 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/input",
-        "@plain/radio-group",
-        "@plain/select",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-bell",
-        "@plain/icon-check",
-        "@plain/icon-credit-card",
-        "@plain/icon-grip-vertical",
-        "@plain/icon-landmark",
-        "@plain/icon-link",
-        "@plain/icon-plus",
-        "@plain/icon-search",
-        "@plain/icon-thumbs-down",
-        "@plain/icon-thumbs-up",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/input",
+        "@plain-ui/radio-group",
+        "@plain-ui/select",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-landmark",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-thumbs-down",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3878,21 +3878,21 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/plain-mark",
-        "@plain/button",
-        "@plain/combobox",
-        "@plain/copy-button",
-        "@plain/input",
-        "@plain/radio-group",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-check",
-        "@plain/icon-pause",
-        "@plain/icon-play",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/plain-mark",
+        "@plain-ui/button",
+        "@plain-ui/combobox",
+        "@plain-ui/copy-button",
+        "@plain-ui/input",
+        "@plain-ui/radio-group",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-pause",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3912,38 +3912,38 @@
       ],
       "registryDependencies": [
         "utils",
-        "@plain/tokens",
-        "@plain/block-hooks",
-        "@plain/block-utils",
-        "@plain/button",
-        "@plain/checkbox",
-        "@plain/dialog",
-        "@plain/popover",
-        "@plain/progress",
-        "@plain/spinner",
-        "@plain/icon-arrow-left",
-        "@plain/icon-bar-chart",
-        "@plain/icon-calendar",
-        "@plain/icon-check",
-        "@plain/icon-chevron-down",
-        "@plain/icon-chevron-right",
-        "@plain/icon-clock",
-        "@plain/icon-file-text",
-        "@plain/icon-globe",
-        "@plain/icon-home",
-        "@plain/icon-map-pin",
-        "@plain/icon-plus",
-        "@plain/icon-receipt",
-        "@plain/icon-search",
-        "@plain/icon-shield",
-        "@plain/icon-store",
-        "@plain/icon-tag",
-        "@plain/icon-trash",
-        "@plain/icon-triangle-alert",
-        "@plain/icon-user",
-        "@plain/icon-user-plus",
-        "@plain/icon-users",
-        "@plain/icon-x"
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/popover",
+        "@plain-ui/progress",
+        "@plain-ui/spinner",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-bar-chart",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-map-pin",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-receipt",
+        "@plain-ui/icon-search",
+        "@plain-ui/icon-shield",
+        "@plain-ui/icon-store",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-x"
       ],
       "files": [
         {
@@ -3987,7 +3987,7 @@
       "title": "Icon sounds",
       "description": "Sound for the icons, made mostly from real recordings. Put it in your layout once and turn it on, and a press on an icon plays its sound in time with its motion. It is off until then, and an app without it has no code for sound. The sounds come under the licenses in components/icons/sounds/LICENSE.ts.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4103,7 +4103,7 @@
       "title": "Alarm clock icon",
       "description": "It rings and shakes on its feet.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4119,7 +4119,7 @@
       "title": "Align center icon",
       "description": "The short lines slide off the middle and spring back to it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4135,7 +4135,7 @@
       "title": "Align left icon",
       "description": "The short lines pull away from the left edge, fall back and bounce off it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4151,7 +4151,7 @@
       "title": "Align right icon",
       "description": "The short lines pull away from the right edge, fall back and bounce off it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4167,7 +4167,7 @@
       "title": "App window icon",
       "description": "The page loads. The dot blinks and the address is typed in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4183,7 +4183,7 @@
       "title": "Archive icon",
       "description": "The lid tips up, drops back on and the box takes the knock.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4199,7 +4199,7 @@
       "title": "Arrow down icon",
       "description": "It draws back, darts the way it points and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4215,7 +4215,7 @@
       "title": "Arrow down left icon",
       "description": "It darts down to the left and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4231,7 +4231,7 @@
       "title": "Arrow down right icon",
       "description": "It draws back, darts the way it points and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4247,7 +4247,7 @@
       "title": "Arrow left icon",
       "description": "It draws back, darts the way it points and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4263,7 +4263,7 @@
       "title": "Arrow right icon",
       "description": "It draws back, darts the way it points and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4279,7 +4279,7 @@
       "title": "Arrow up icon",
       "description": "It draws back, darts the way it points and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4295,7 +4295,7 @@
       "title": "Arrow up down icon",
       "description": "One arrow darts up as the other darts down, a beat apart.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4311,7 +4311,7 @@
       "title": "Arrow up left icon",
       "description": "It darts up to the left and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4327,7 +4327,7 @@
       "title": "Arrow up right icon",
       "description": "It draws back, darts out by the corner and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4343,7 +4343,7 @@
       "title": "At sign icon",
       "description": "The tail winds back and whips once round the letter, which ducks out of its way.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4359,7 +4359,7 @@
       "title": "Award icon",
       "description": "The rosette turns and its ribbons sway.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4375,7 +4375,7 @@
       "title": "Badge check icon",
       "description": "The seal turns a notch and the tick is drawn.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4391,7 +4391,7 @@
       "title": "Ban icon",
       "description": "It shakes its head.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4407,7 +4407,7 @@
       "title": "Banknote icon",
       "description": "The note is counted out and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4423,7 +4423,7 @@
       "title": "Bar chart icon",
       "description": "The bars sink and grow back from the ground, one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4439,7 +4439,7 @@
       "title": "Bell icon",
       "description": "The bell swings from its top and dies down. The clapper trails behind and swings wider.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4455,7 +4455,7 @@
       "title": "Bell off icon",
       "description": "The line is drawn across again, and it drags the bell along a little.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4471,7 +4471,7 @@
       "title": "Bell ringing icon",
       "description": "The bell swings and the sound pulses out with each stroke.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4487,7 +4487,7 @@
       "title": "Blocks icon",
       "description": "The loose block lifts, clicks into its corner and lets go. The rest feels the click.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4503,7 +4503,7 @@
       "title": "Bluetooth icon",
       "description": "The line is drawn in one go.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4519,7 +4519,7 @@
       "title": "Bold icon",
       "description": "The letter swells and gets heavier, then slims back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4535,7 +4535,7 @@
       "title": "Book icon",
       "description": "It tips off the shelf and back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4551,7 +4551,7 @@
       "title": "Book open icon",
       "description": "The right page lifts, turns to the spine and falls open again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4567,7 +4567,7 @@
       "title": "Bookmark icon",
       "description": "It lifts, drops into place and gives a little as it lands.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4583,7 +4583,7 @@
       "title": "Bot icon",
       "description": "It blinks twice and the light on top bounces.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4599,7 +4599,7 @@
       "title": "Box icon",
       "description": "The lid lifts off, drops back and the box takes the knock.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4615,7 +4615,7 @@
       "title": "Braces icon",
       "description": "The braces squeeze together and spring apart.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4631,7 +4631,7 @@
       "title": "Briefcase icon",
       "description": "It is picked up by the handle, the case a beat behind, and dropped back down.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4647,7 +4647,7 @@
       "title": "Bug icon",
       "description": "The legs scuttle, one side after the other, and the body bobs along.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4663,7 +4663,7 @@
       "title": "Building icon",
       "description": "It sinks into the ground and springs back up to its full height.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4679,7 +4679,7 @@
       "title": "Calculator icon",
       "description": "The keys are pressed one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4695,7 +4695,7 @@
       "title": "Calendar icon",
       "description": "The day hops into place as the rings lift and the page gives.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4711,7 +4711,7 @@
       "title": "Calendar check icon",
       "description": "The tick is drawn on the day as the page gives.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4727,7 +4727,7 @@
       "title": "Calendar plus icon",
       "description": "The plus makes a half turn on the page.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4743,7 +4743,7 @@
       "title": "Camera icon",
       "description": "The lens shuts and opens, and the body gives with the click.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4759,7 +4759,7 @@
       "title": "Car icon",
       "description": "It pulls off with a little bounce.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4775,7 +4775,7 @@
       "title": "Check icon",
       "description": "The short stroke goes down and the long one flicks up, the way a hand draws a tick.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4791,7 +4791,7 @@
       "title": "Check all icon",
       "description": "Both ticks are drawn again, the second a beat after the first.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4807,7 +4807,7 @@
       "title": "Chevron down icon",
       "description": "A nudge the way it points, and a spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4823,7 +4823,7 @@
       "title": "Chevron left icon",
       "description": "A nudge the way it points, and a spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4839,7 +4839,7 @@
       "title": "Chevron right icon",
       "description": "A nudge the way it points, and a spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4855,7 +4855,7 @@
       "title": "Chevron up icon",
       "description": "A nudge the way it points, and a spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4871,7 +4871,7 @@
       "title": "Chevrons down icon",
       "description": "Both chevrons drop, one behind the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4887,7 +4887,7 @@
       "title": "Chevrons left icon",
       "description": "Both arrows nudge to the left and spring back, the front one first and further.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4903,7 +4903,7 @@
       "title": "Chevrons right icon",
       "description": "Both arrows nudge to the right and spring back, the front one first and further.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4919,7 +4919,7 @@
       "title": "Chevrons up icon",
       "description": "Both chevrons rise, one behind the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4935,7 +4935,7 @@
       "title": "Chevrons up down icon",
       "description": "The two arrows squeeze together and spring apart, the way a list opens from the middle.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4951,7 +4951,7 @@
       "title": "Alert icon",
       "description": "The mark shakes its head, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4967,7 +4967,7 @@
       "title": "Circle check icon",
       "description": "The ring takes a breath as the tick is drawn again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4983,7 +4983,7 @@
       "title": "Circle dashed icon",
       "description": "The dashes spin once round and rock into place.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -4999,7 +4999,7 @@
       "title": "Circle dot icon",
       "description": "The centre beats once and the ring feels it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5015,7 +5015,7 @@
       "title": "Help icon",
       "description": "The question mark tilts its head, waits, and tilts it the other way.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5031,7 +5031,7 @@
       "title": "Circle minus icon",
       "description": "The minus draws in and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5047,7 +5047,7 @@
       "title": "Circle plus icon",
       "description": "The plus makes a half turn in its ring.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5063,7 +5063,7 @@
       "title": "Circle user icon",
       "description": "The person nods inside the ring.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5079,7 +5079,7 @@
       "title": "Circle x icon",
       "description": "The cross makes a quarter turn that runs a little past and rocks back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5095,7 +5095,7 @@
       "title": "Clipboard icon",
       "description": "The clip lifts, bites down again and the board takes the knock.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5111,7 +5111,7 @@
       "title": "Clipboard check icon",
       "description": "The clip bites and the tick is drawn.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5127,7 +5127,7 @@
       "title": "Clock icon",
       "description": "The hands sweep once round, run a little past the hour and tick back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5143,7 +5143,7 @@
       "title": "Cloud icon",
       "description": "It drifts from side to side.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5159,7 +5159,7 @@
       "title": "Cloud alert icon",
       "description": "The cloud drifts from side to side and the mark jumps.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5175,7 +5175,7 @@
       "title": "Cloud download icon",
       "description": "The arrow drops out of the cloud.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5191,7 +5191,7 @@
       "title": "Rain icon",
       "description": "The rain falls from the cloud.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5207,7 +5207,7 @@
       "title": "Cloud upload icon",
       "description": "The arrow rises into the cloud.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5223,7 +5223,7 @@
       "title": "Code icon",
       "description": "The brackets part, the slash leans further over, and they spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5239,7 +5239,7 @@
       "title": "Coffee icon",
       "description": "The steam rises from the cup.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5255,7 +5255,7 @@
       "title": "Columns icon",
       "description": "The dividers squeeze together and spring apart.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5271,7 +5271,7 @@
       "title": "Command icon",
       "description": "The four loops turn once round, go a little too far and settle.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5287,7 +5287,7 @@
       "title": "Compass icon",
       "description": "The needle swings and finds north.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5303,7 +5303,7 @@
       "title": "Component icon",
       "description": "The parts come together.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5319,7 +5319,7 @@
       "title": "Copy icon",
       "description": "The copy peels off the sheet behind it and they clap back together.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5335,7 +5335,7 @@
       "title": "Corner down left icon",
       "description": "The return key: it draws back, darts to the start of the line and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5351,7 +5351,7 @@
       "title": "CPU icon",
       "description": "The chip hums and its pins spark.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5367,7 +5367,7 @@
       "title": "Credit card icon",
       "description": "The card is pulled back and swiped through.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5383,7 +5383,7 @@
       "title": "Database icon",
       "description": "The lid lifts off the stack, the middle follows, and both drop back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5399,7 +5399,7 @@
       "title": "Dollar sign icon",
       "description": "It is tossed like a coin, turns over once and bounces as it lands.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5415,7 +5415,7 @@
       "title": "Download icon",
       "description": "The arrow winds up and drops. The tray gives under it and both spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5431,7 +5431,7 @@
       "title": "Drop icon",
       "description": "It drips and wobbles.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5447,7 +5447,7 @@
       "title": "Expand icon",
       "description": "The corners pinch in, then pull away from each other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5463,7 +5463,7 @@
       "title": "External link icon",
       "description": "It opens somewhere else.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5479,7 +5479,7 @@
       "title": "Eye icon",
       "description": "One blink. The lids meet over the pupil and spring open wide.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5495,7 +5495,7 @@
       "title": "Eye off icon",
       "description": "The line is drawn across again, and the eye narrows behind it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5511,7 +5511,7 @@
       "title": "File icon",
       "description": "The corner flicks up and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5527,7 +5527,7 @@
       "title": "File code icon",
       "description": "The brackets spring apart on the page.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5543,7 +5543,7 @@
       "title": "File download icon",
       "description": "The arrow drops down the page.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5559,7 +5559,7 @@
       "title": "File image icon",
       "description": "The sun comes up.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5575,7 +5575,7 @@
       "title": "File plus icon",
       "description": "The plus makes a half turn on the page.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5591,7 +5591,7 @@
       "title": "File text icon",
       "description": "The words are written in again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5607,7 +5607,7 @@
       "title": "File upload icon",
       "description": "The arrow dips and lifts off the page.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5623,7 +5623,7 @@
       "title": "Filter icon",
       "description": "Each line pinches in and springs out, the widest first, like a funnel.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5639,7 +5639,7 @@
       "title": "Flag icon",
       "description": "The cloth waves from the pole and dies down.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5655,7 +5655,7 @@
       "title": "Folder icon",
       "description": "It leans open and springs shut, and the stone knocks.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5671,7 +5671,7 @@
       "title": "Folder open icon",
       "description": "It leans further open and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5687,7 +5687,7 @@
       "title": "Folder plus icon",
       "description": "It leans open with the plus on its front and springs shut.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5703,7 +5703,7 @@
       "title": "Forward icon",
       "description": "It draws back, pushes on to the next person and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5719,7 +5719,7 @@
       "title": "Gift icon",
       "description": "The lid pops off the box, tips and drops back on.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5735,7 +5735,7 @@
       "title": "Branch icon",
       "description": "The branch is drawn again and its tip pops out at the end.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5751,7 +5751,7 @@
       "title": "Commit icon",
       "description": "The commit draws back, slides along the line and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5767,7 +5767,7 @@
       "title": "Git merge icon",
       "description": "The tip pops and the branch runs from it into the trunk again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5783,7 +5783,7 @@
       "title": "Pull request icon",
       "description": "The change is pulled across and the branch it comes from gives a start.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5799,7 +5799,7 @@
       "title": "Globe icon",
       "description": "The globe turns: its middle line closes to nothing and opens on the other side.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5815,7 +5815,7 @@
       "title": "Graduation cap icon",
       "description": "The cap is thrown up and lands, and the tassel swings on after it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5831,7 +5831,7 @@
       "title": "Grid icon",
       "description": "The tiles pop one after the other, round the clock.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5847,7 +5847,7 @@
       "title": "Grip icon",
       "description": "The two rows slip past each other and spring back, like something being moved.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5863,7 +5863,7 @@
       "title": "Hard drive icon",
       "description": "The light blinks as it reads.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5879,7 +5879,7 @@
       "title": "Hash icon",
       "description": "The two bars are pulled apart and spring back, one just after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5895,7 +5895,7 @@
       "title": "Heading icon",
       "description": "The letter grows.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5911,7 +5911,7 @@
       "title": "Headphones icon",
       "description": "The cups thump twice, in time with the beat.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5927,7 +5927,7 @@
       "title": "Heart icon",
       "description": "It beats twice, the second time softer.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5943,7 +5943,7 @@
       "title": "History icon",
       "description": "The hands run back a full turn as the arrow winds up, goes back with them and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5959,7 +5959,7 @@
       "title": "Home icon",
       "description": "The house ducks, stretches up and settles, and the door hops with it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5975,7 +5975,7 @@
       "title": "Image icon",
       "description": "The sun dips towards the hill and springs back up.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -5991,7 +5991,7 @@
       "title": "Inbox icon",
       "description": "Something lands in the tray: it dips under the weight and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6007,7 +6007,7 @@
       "title": "Info icon",
       "description": "The dot squats, hops off the stem and lands on it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6023,7 +6023,7 @@
       "title": "Italic icon",
       "description": "It stands up straight, leans too far and settles into its slant.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6039,7 +6039,7 @@
       "title": "Board icon",
       "description": "The cards change length in turn, as if work moves along the board.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6055,7 +6055,7 @@
       "title": "Key icon",
       "description": "It gets a grip, turns in the lock and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6071,7 +6071,7 @@
       "title": "Landmark icon",
       "description": "The roof is lifted off its columns and drops back, and the columns give a little.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6087,7 +6087,7 @@
       "title": "Languages icon",
       "description": "One script gives way to the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6103,7 +6103,7 @@
       "title": "Laptop icon",
       "description": "The lid opens a little wider.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6119,7 +6119,7 @@
       "title": "Layers icon",
       "description": "The top sheet is lifted off the pile and drops back, and the pile gives under it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6135,7 +6135,7 @@
       "title": "Layout icon",
       "description": "The parts of the page come apart and spring back into place, one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6151,7 +6151,7 @@
       "title": "Lightbulb icon",
       "description": "It flickers twice and swells as it comes on.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6167,7 +6167,7 @@
       "title": "Line chart icon",
       "description": "The line is drawn again from left to right.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6183,7 +6183,7 @@
       "title": "Link icon",
       "description": "The two halves pull apart, the bar between them stretches, and they snap together.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6199,7 +6199,7 @@
       "title": "List icon",
       "description": "The rows slide along and spring back, one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6215,7 +6215,7 @@
       "title": "Checklist icon",
       "description": "The ticks are drawn again, top to bottom.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6231,7 +6231,7 @@
       "title": "Numbered list icon",
       "description": "The rows slide along and spring back, one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6247,7 +6247,7 @@
       "title": "Loader icon",
       "description": "One turn. Add animate-spin to keep it going.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6263,7 +6263,7 @@
       "title": "Locate icon",
       "description": "The sight opens, closes in on the spot and the spot lights up.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6279,7 +6279,7 @@
       "title": "Lock icon",
       "description": "It rattles and stays shut.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6295,7 +6295,7 @@
       "title": "Lock open icon",
       "description": "The shackle swings open and falls back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6311,7 +6311,7 @@
       "title": "Log in icon",
       "description": "The arrow draws back, darts through the door and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6327,7 +6327,7 @@
       "title": "Log out icon",
       "description": "The arrow draws back, darts out of the door and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6343,7 +6343,7 @@
       "title": "Mail icon",
       "description": "The envelope hops and its flap lifts and snaps shut.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6359,7 +6359,7 @@
       "title": "Mail open icon",
       "description": "The flap folds, and the envelope sinks a little.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6375,7 +6375,7 @@
       "title": "Map pin icon",
       "description": "The pin is picked up, drops onto its spot and bounces once.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6391,7 +6391,7 @@
       "title": "Maximize icon",
       "description": "The four corners push out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6407,7 +6407,7 @@
       "title": "Megaphone icon",
       "description": "The horn draws back and kicks up as the sound flies off.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6423,7 +6423,7 @@
       "title": "Menu icon",
       "description": "The lines come together and spring apart.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6439,7 +6439,7 @@
       "title": "Message icon",
       "description": "The bubble rocks on its tail and the three dots rise in turn, like someone typing.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6455,7 +6455,7 @@
       "title": "Message text icon",
       "description": "The bubble rocks on its tail as the words are written in again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6471,7 +6471,7 @@
       "title": "Mic icon",
       "description": "The head jumps with the voice, less each time, and lands back in the stand.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6487,7 +6487,7 @@
       "title": "Minimize icon",
       "description": "The four corners pull in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6503,7 +6503,7 @@
       "title": "Minus icon",
       "description": "The line draws in to its middle and springs back out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6519,7 +6519,7 @@
       "title": "Monitor icon",
       "description": "The screen dips on its stand, which spreads under the weight.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6535,7 +6535,7 @@
       "title": "Moon icon",
       "description": "The moon rocks back and the star goes out and comes on again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6551,7 +6551,7 @@
       "title": "More icon",
       "description": "The dots rise and sink one after another.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6567,7 +6567,7 @@
       "title": "Move horizontally icon",
       "description": "It pulls both ways.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6583,7 +6583,7 @@
       "title": "Package icon",
       "description": "The parcel is set down with a bump.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6599,7 +6599,7 @@
       "title": "Package check icon",
       "description": "The parcel hops, and the tick is drawn on it again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6615,7 +6615,7 @@
       "title": "Palette icon",
       "description": "The palette tips one way and the other, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6631,7 +6631,7 @@
       "title": "Sidebar icon",
       "description": "The panel slides shut and springs open.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6647,7 +6647,7 @@
       "title": "Panel right icon",
       "description": "The panel slides out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6663,7 +6663,7 @@
       "title": "Paperclip icon",
       "description": "It lifts off the page and slides back on.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6679,7 +6679,7 @@
       "title": "Pause icon",
       "description": "The bars press down in turn and spring back up.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6695,7 +6695,7 @@
       "title": "Pencil icon",
       "description": "The pencil scribbles and the line is written under it again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6711,7 +6711,7 @@
       "title": "Percent icon",
       "description": "The two rings chase each other once round the bar.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6727,7 +6727,7 @@
       "title": "Phone icon",
       "description": "It jumps as it rings and shakes, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6743,7 +6743,7 @@
       "title": "Pie chart icon",
       "description": "The slice is pulled out and springs back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6759,7 +6759,7 @@
       "title": "Pin icon",
       "description": "It is pulled out and pressed back in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6775,7 +6775,7 @@
       "title": "Plane icon",
       "description": "It draws back, takes off, leaves a trail and glides home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6791,7 +6791,7 @@
       "title": "Play icon",
       "description": "It draws back, leans into the start and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6807,7 +6807,7 @@
       "title": "Plug icon",
       "description": "It is pushed into the socket.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6823,7 +6823,7 @@
       "title": "Plug sparkle icon",
       "description": "The plug is pushed in, and the spark at the end of its cable turns.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6839,7 +6839,7 @@
       "title": "Plus icon",
       "description": "Half a turn that runs a little past and rocks back, which leaves a plus where it was.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6855,7 +6855,7 @@
       "title": "Power icon",
       "description": "The bar is pressed in, and the ring answers.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6871,7 +6871,7 @@
       "title": "Printer icon",
       "description": "The sheet is pulled in and feeds back out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6887,7 +6887,7 @@
       "title": "Puzzle icon",
       "description": "The piece is lifted out at an angle, drops back into place and is pressed in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6903,7 +6903,7 @@
       "title": "QR code icon",
       "description": "The three corners pop one after the other, and the code fills in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6919,7 +6919,7 @@
       "title": "Quote icon",
       "description": "The two marks hop and bounce, one after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6935,7 +6935,7 @@
       "title": "Receipt icon",
       "description": "It is pulled back into the printer and feeds out again with its lines printed.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6951,7 +6951,7 @@
       "title": "Redo icon",
       "description": "It winds back and takes a step on round the bend.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6967,7 +6967,7 @@
       "title": "Refresh icon",
       "description": "Both arrows chase each other once round.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6983,7 +6983,7 @@
       "title": "Reply icon",
       "description": "It draws back, darts towards the sender and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -6999,7 +6999,7 @@
       "title": "Reply all icon",
       "description": "Both arrows dart back towards the senders, the second a beat behind the first.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7015,7 +7015,7 @@
       "title": "Rocket icon",
       "description": "It crouches, lifts off with the flame flaring, and lands again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7031,7 +7031,7 @@
       "title": "Rotate icon",
       "description": "It winds forward, then goes one full turn back to where it began.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7047,7 +7047,7 @@
       "title": "Rotate right icon",
       "description": "It turns once, clockwise.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7063,7 +7063,7 @@
       "title": "Rows icon",
       "description": "The dividers squeeze together and spring apart.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7079,7 +7079,7 @@
       "title": "Save icon",
       "description": "The disk drops into place and its label follows.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7095,7 +7095,7 @@
       "title": "Search icon",
       "description": "The lens looks round in a loop and the handle trails after it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7111,7 +7111,7 @@
       "title": "Send icon",
       "description": "The plane draws back, flies off and comes in again from behind.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7127,7 +7127,7 @@
       "title": "Server icon",
       "description": "The two machines give a start and their lights blink.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7143,7 +7143,7 @@
       "title": "Service bell icon",
       "description": "The button is pressed and springs up, and the dome gives.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7159,7 +7159,7 @@
       "title": "Settings icon",
       "description": "The gear turns on by two teeth and rocks into place. The stone in the middle gives a little.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7175,7 +7175,7 @@
       "title": "Shapes icon",
       "description": "Each shape does the move that suits it: the triangle hops, the square tumbles, the stone rolls off and back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7191,7 +7191,7 @@
       "title": "Share icon",
       "description": "What was shared moves out to the others, and the sender kicks back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7207,7 +7207,7 @@
       "title": "Shield icon",
       "description": "It takes a knock, gives a little and stands firm.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7223,7 +7223,7 @@
       "title": "Shirt icon",
       "description": "The print is lifted off and stamped on the front again, and the shirt gives.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7239,7 +7239,7 @@
       "title": "Shopping bag icon",
       "description": "It swings from its handle and dies down.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7255,7 +7255,7 @@
       "title": "Shopping cart icon",
       "description": "It is pulled back, rolls off and comes home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7271,7 +7271,7 @@
       "title": "Skip back icon",
       "description": "The arrow runs into the bar.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7287,7 +7287,7 @@
       "title": "Skip forward icon",
       "description": "The arrow runs into the bar.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7303,7 +7303,7 @@
       "title": "Sliders icon",
       "description": "The two knobs slide past each other and spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7319,7 +7319,7 @@
       "title": "Smartphone icon",
       "description": "It buzzes, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7335,7 +7335,7 @@
       "title": "Smile icon",
       "description": "It laughs: the face bobs and rocks, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7351,7 +7351,7 @@
       "title": "Sparkles icon",
       "description": "The big star dips as the stone goes out, then the stone springs back on.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7367,7 +7367,7 @@
       "title": "Spinner icon",
       "description": "It goes round.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7383,7 +7383,7 @@
       "title": "Stop icon",
       "description": "It presses in and springs back out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7399,7 +7399,7 @@
       "title": "Compose icon",
       "description": "The pen makes a short stroke on the page and lifts off.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7415,7 +7415,7 @@
       "title": "Star icon",
       "description": "It twinkles: two quick beats, the second one softer.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7431,7 +7431,7 @@
       "title": "Store icon",
       "description": "The awning is rolled up, drops open and bounces once.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7447,7 +7447,7 @@
       "title": "Strikethrough icon",
       "description": "The line is drawn through the letter again and pulls it along a little.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7463,7 +7463,7 @@
       "title": "Sun icon",
       "description": "The rays turn on by two, run a little past and rock into place while the middle glows.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7479,7 +7479,7 @@
       "title": "Swatches icon",
       "description": "The swatches fan out, one after the other, and fold back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7495,7 +7495,7 @@
       "title": "Table icon",
       "description": "The column is dragged wider and springs back, then the row does the same.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7511,7 +7511,7 @@
       "title": "Tablet icon",
       "description": "It tips over on to its side and springs upright.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7527,7 +7527,7 @@
       "title": "Tag icon",
       "description": "It swings on its string and dies down.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7543,7 +7543,7 @@
       "title": "Target icon",
       "description": "The rings close in on the middle, the inner one first, and spring back out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7559,7 +7559,7 @@
       "title": "Terminal icon",
       "description": "The prompt nudges forward and the line is typed again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7575,7 +7575,7 @@
       "title": "Thumbs down icon",
       "description": "The hand draws back, tips down from the wrist and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7591,7 +7591,7 @@
       "title": "Thumbs up icon",
       "description": "The hand draws back, tips up from the wrist and springs home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7607,7 +7607,7 @@
       "title": "Ticket icon",
       "description": "The stub tears a little and closes again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7623,7 +7623,7 @@
       "title": "Timer icon",
       "description": "The button is pressed and the hand jumps.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7639,7 +7639,7 @@
       "title": "Toggle off icon",
       "description": "It is switched off.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7655,7 +7655,7 @@
       "title": "Toggle on icon",
       "description": "It is switched on.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7671,7 +7671,7 @@
       "title": "Trash icon",
       "description": "The lid tips open on its right corner, hangs, and drops shut. The bin takes the knock.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7687,7 +7687,7 @@
       "title": "Trending down icon",
       "description": "The line is drawn again and the tip shoots down.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7703,7 +7703,7 @@
       "title": "Trending up icon",
       "description": "The line is drawn again and the tip shoots up.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7719,7 +7719,7 @@
       "title": "Warning icon",
       "description": "The mark shakes its head, less each time.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7735,7 +7735,7 @@
       "title": "Trophy icon",
       "description": "The cup is raised and comes back down onto its foot.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7751,7 +7751,7 @@
       "title": "Truck icon",
       "description": "It rolls back, pulls away with the wheels a beat behind, and comes home.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7767,7 +7767,7 @@
       "title": "Type icon",
       "description": "The letter hops, and its bar bends as it lands.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7783,7 +7783,7 @@
       "title": "Underline icon",
       "description": "The letter hops and the line is drawn under it again.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7799,7 +7799,7 @@
       "title": "Undo icon",
       "description": "It winds forward and takes a step back round the bend.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7815,7 +7815,7 @@
       "title": "Upload icon",
       "description": "The arrow and the tray dip together, then the arrow lifts off and both spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7831,7 +7831,7 @@
       "title": "User icon",
       "description": "A nod: the head dips and the shoulders follow.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7847,7 +7847,7 @@
       "title": "User check icon",
       "description": "The person nods and the tick is drawn.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7863,7 +7863,7 @@
       "title": "Remove user icon",
       "description": "The person nods as the minus draws in and springs back out.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7879,7 +7879,7 @@
       "title": "Add user icon",
       "description": "The person nods as the plus takes a quarter turn.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7895,7 +7895,7 @@
       "title": "User x icon",
       "description": "The person nods and the cross turns.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7911,7 +7911,7 @@
       "title": "Users icon",
       "description": "The second person steps out from behind and the first makes room.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7927,7 +7927,7 @@
       "title": "Video icon",
       "description": "The lens slides out to focus as the body gives, and both spring back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7943,7 +7943,7 @@
       "title": "Video off icon",
       "description": "The line is drawn across the camera.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7959,7 +7959,7 @@
       "title": "Volume icon",
       "description": "The sound goes out from the speaker, one wave after the other.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7975,7 +7975,7 @@
       "title": "Volume off icon",
       "description": "The cross makes a quarter turn and rocks back.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -7991,7 +7991,7 @@
       "title": "Wallet icon",
       "description": "It hops and the clasp snaps shut.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8007,7 +8007,7 @@
       "title": "Wi-Fi icon",
       "description": "The signal climbs from the dot to the outer line.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8023,7 +8023,7 @@
       "title": "Wi-Fi off icon",
       "description": "The line is drawn across the waves.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8039,7 +8039,7 @@
       "title": "Close icon",
       "description": "Half a turn that runs a little past and rocks back, which leaves a cross where it was.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8055,7 +8055,7 @@
       "title": "Zap icon",
       "description": "It draws up and strikes.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8071,7 +8071,7 @@
       "title": "Zoom in icon",
       "description": "The glass comes closer and the plus grows with it.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8087,7 +8087,7 @@
       "title": "Zoom out icon",
       "description": "The glass steps back and the minus draws in.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {
@@ -8103,7 +8103,7 @@
       "title": "All icons",
       "description": "Every Plain UI icon, in six styles, with motion.",
       "registryDependencies": [
-        "@plain/icon"
+        "@plain-ui/icon"
       ],
       "files": [
         {

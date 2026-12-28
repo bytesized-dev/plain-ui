@@ -4,7 +4,7 @@
   "title": "Log out icon",
   "description": "The arrow draws back, darts out of the door and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

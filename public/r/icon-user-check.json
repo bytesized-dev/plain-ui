@@ -4,7 +4,7 @@
   "title": "User check icon",
   "description": "The person nods and the tick is drawn.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

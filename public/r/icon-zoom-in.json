@@ -4,7 +4,7 @@
   "title": "Zoom in icon",
   "description": "The glass comes closer and the plus grows with it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

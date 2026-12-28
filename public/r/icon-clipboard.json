@@ -4,7 +4,7 @@
   "title": "Clipboard icon",
   "description": "The clip lifts, bites down again and the board takes the knock.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

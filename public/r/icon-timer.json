@@ -4,7 +4,7 @@
   "title": "Timer icon",
   "description": "The button is pressed and the hand jumps.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

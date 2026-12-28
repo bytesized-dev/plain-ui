@@ -4,7 +4,7 @@
   "title": "Ban icon",
   "description": "It shakes its head.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

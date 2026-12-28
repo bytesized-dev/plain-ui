@@ -5,12 +5,12 @@
   "description": "A field that opens a calendar and closes once a day is picked.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/button",
-    "@plain/calendar",
-    "@plain/input",
-    "@plain/popover",
-    "@plain/icon-calendar"
+    "@plain-ui/tokens",
+    "@plain-ui/button",
+    "@plain-ui/calendar",
+    "@plain-ui/input",
+    "@plain-ui/popover",
+    "@plain-ui/icon-calendar"
   ],
   "files": [
     {

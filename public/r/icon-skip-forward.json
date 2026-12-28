@@ -4,7 +4,7 @@
   "title": "Skip forward icon",
   "description": "The arrow runs into the bar.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Folder plus icon",
   "description": "It leans open with the plus on its front and springs shut.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

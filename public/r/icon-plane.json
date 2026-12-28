@@ -4,7 +4,7 @@
   "title": "Plane icon",
   "description": "It draws back, takes off, leaves a trail and glides home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

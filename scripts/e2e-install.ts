@@ -11,7 +11,7 @@
  *    checks that what the files import came with them. Adding everything at once
  *    hides a missing dependency, because another item brings it.
  * 5. Adds every item in registry.json in one shadcn add.
- * 6. Checks the files and npm dependencies landed, no @plain/ import is left,
+ * 6. Checks the files and npm dependencies landed, no @plain-ui/ import is left,
  *    the app type-checks, and a production build has Plain's token classes in
  *    its CSS.
  *
@@ -295,14 +295,14 @@ async function main() {
 
     step("Point components.json at the registry");
     const config = readJson(join(app, "components.json"));
-    config.registries = { ...config.registries, "@plain": registry };
+    config.registries = { ...config.registries, "@plain-ui": registry };
     writeJson(join(app, "components.json"), config);
 
     const base = template === "vite" ? join(app, "src") : app;
     await addAlone(items, relative(app, base));
 
     step("shadcn add every item (" + items.length + ")");
-    for (const [at, names] of batches(items.map((item) => "@plain/" + item.name)).entries()) await retry("shadcn add", () => shadcn(["add", "-y", "-o", ...names], "add-all-" + at));
+    for (const [at, names] of batches(items.map((item) => "@plain-ui/" + item.name)).entries()) await retry("shadcn add", () => shadcn(["add", "-y", "-o", ...names], "add-all-" + at));
 
     await checkFiles(items, base, registry);
     checkDependencies(items);
@@ -354,11 +354,11 @@ const alone = (items: RegistryItem[]) => ["button", "calendar", "provider-button
 
 async function addAlone(items: RegistryItem[], source: string) {
   for (const name of alone(items)) {
-    step("shadcn add @plain/" + name + " alone");
+    step("shadcn add @plain-ui/" + name + " alone");
     const copy = join(work, "alone-" + name);
     /* The packages are installed again, from pnpm's store, so nothing is left over from another item. */
     cpSync(app, copy, { recursive: true, filter: (path) => !/[\\/](node_modules|\.next)$/.test(path) });
-    await retry("shadcn add " + name, () => shadcn(["add", "-y", "-o", "@plain/" + name], "add-" + name, copy));
+    await retry("shadcn add " + name, () => shadcn(["add", "-y", "-o", "@plain-ui/" + name], "add-" + name, copy));
 
     const base = join(copy, source);
     const pkg = readJson(join(copy, "package.json"));
@@ -432,7 +432,7 @@ function checkImports(base: string, home = app, label?: string) {
     ["", ".ts", ".tsx", ".css", "/index.ts", "/index.tsx"].some((ext) => existsSync(join(base, path + ext)));
   for (const file of files) {
     const source = readFileSync(file, "utf8");
-    if (source.includes("@plain/")) fail("imports", (label ? label + ": " : "") + relative(home, file) + " still has an @plain/ reference");
+    if (source.includes("@plain-ui/")) fail("imports", (label ? label + ": " : "") + relative(home, file) + " still has an @plain-ui/ reference");
     for (const match of source.matchAll(/from\s+["']@\/([^"']+)["']/g)) {
       if (!resolvable(match[1])) fail("imports", (label ? label + ": " : "") + relative(home, file) + " imports @/" + match[1] + ", which is not there");
     }

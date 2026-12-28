@@ -4,7 +4,7 @@
   "title": "Layers icon",
   "description": "The top sheet is lifted off the pile and drops back, and the pile gives under it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

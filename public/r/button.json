@@ -9,7 +9,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

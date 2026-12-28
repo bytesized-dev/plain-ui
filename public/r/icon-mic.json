@@ -4,7 +4,7 @@
   "title": "Mic icon",
   "description": "The head jumps with the voice, less each time, and lands back in the stand.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

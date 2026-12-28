@@ -4,7 +4,7 @@
   "title": "Plug icon",
   "description": "It is pushed into the socket.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

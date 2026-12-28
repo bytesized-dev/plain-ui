@@ -4,7 +4,7 @@
   "title": "Lightbulb icon",
   "description": "It flickers twice and swells as it comes on.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Globe icon",
   "description": "The globe turns: its middle line closes to nothing and opens on the other side.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

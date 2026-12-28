@@ -4,7 +4,7 @@
   "title": "Paperclip icon",
   "description": "It lifts off the page and slides back on.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

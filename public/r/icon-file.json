@@ -4,7 +4,7 @@
   "title": "File icon",
   "description": "The corner flicks up and springs back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

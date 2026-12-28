@@ -4,7 +4,7 @@
   "title": "Briefcase icon",
   "description": "It is picked up by the handle, the case a beat behind, and dropped back down.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

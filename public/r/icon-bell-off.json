@@ -4,7 +4,7 @@
   "title": "Bell off icon",
   "description": "The line is drawn across again, and it drags the bell along a little.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

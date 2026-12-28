@@ -4,7 +4,7 @@
   "title": "Circle x icon",
   "description": "The cross makes a quarter turn that runs a little past and rocks back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

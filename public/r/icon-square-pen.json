@@ -4,7 +4,7 @@
   "title": "Compose icon",
   "description": "The pen makes a short stroke on the page and lifts off.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

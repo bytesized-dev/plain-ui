@@ -4,7 +4,7 @@
   "title": "Smartphone icon",
   "description": "It buzzes, less each time.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

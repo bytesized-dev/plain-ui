@@ -5,10 +5,10 @@
   "description": "A drop area that is also a button. Chosen files list below it with their size and a remove button.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-file",
-    "@plain/icon-upload",
-    "@plain/icon-x"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-file",
+    "@plain-ui/icon-upload",
+    "@plain-ui/icon-x"
   ],
   "files": [
     {

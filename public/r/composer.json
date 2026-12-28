@@ -5,10 +5,10 @@
   "description": "The box people write a message in. It grows with the text, sends on Enter and can stop a reply.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/button",
-    "@plain/icon-arrow-up",
-    "@plain/icon-square"
+    "@plain-ui/tokens",
+    "@plain-ui/button",
+    "@plain-ui/icon-arrow-up",
+    "@plain-ui/icon-square"
   ],
   "files": [
     {

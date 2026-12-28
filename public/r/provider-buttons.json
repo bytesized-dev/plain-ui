@@ -5,15 +5,15 @@
   "description": "Google, Apple, Microsoft, GitHub, GitLab, Bitbucket, ChatGPT, a passkey, SSO or email, stacked or side by side, each with its own wait and error.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/block-hooks",
-    "@plain/button",
-    "@plain/field",
-    "@plain/spinner",
-    "@plain/icon-check",
-    "@plain/icon-key",
-    "@plain/icon-mail",
-    "@plain/icon-shield"
+    "@plain-ui/tokens",
+    "@plain-ui/block-hooks",
+    "@plain-ui/button",
+    "@plain-ui/field",
+    "@plain-ui/spinner",
+    "@plain-ui/icon-check",
+    "@plain-ui/icon-key",
+    "@plain-ui/icon-mail",
+    "@plain-ui/icon-shield"
   ],
   "files": [
     {

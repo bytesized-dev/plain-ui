@@ -4,7 +4,7 @@
   "title": "Bell ringing icon",
   "description": "The bell swings and the sound pulses out with each stroke.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Pie chart icon",
   "description": "The slice is pulled out and springs back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Terminal icon",
   "description": "The prompt nudges forward and the line is typed again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

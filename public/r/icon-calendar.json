@@ -4,7 +4,7 @@
   "title": "Calendar icon",
   "description": "The day hops into place as the rings lift and the page gives.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

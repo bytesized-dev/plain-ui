@@ -4,7 +4,7 @@
   "title": "Circle dot icon",
   "description": "The centre beats once and the ring feels it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

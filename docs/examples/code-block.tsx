@@ -13,9 +13,9 @@ export function Bare() {
 
 export function PackageManagers() {
   const commands = {
-    npm: "npx shadcn@latest add @plain/dialog",
-    pnpm: "pnpm dlx shadcn@latest add @plain/dialog",
-    bun: "bunx --bun shadcn@latest add @plain/dialog",
+    npm: "npx shadcn@latest add @plain-ui/dialog",
+    pnpm: "pnpm dlx shadcn@latest add @plain-ui/dialog",
+    bun: "bunx --bun shadcn@latest add @plain-ui/dialog",
   }
   const [manager, setManager] = useState<keyof typeof commands>("pnpm")
 

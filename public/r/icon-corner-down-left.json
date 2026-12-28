@@ -4,7 +4,7 @@
   "title": "Corner down left icon",
   "description": "The return key: it draws back, darts to the start of the line and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "QR code icon",
   "description": "The three corners pop one after the other, and the code fills in.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

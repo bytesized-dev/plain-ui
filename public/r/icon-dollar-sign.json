@@ -4,7 +4,7 @@
   "title": "Dollar sign icon",
   "description": "It is tossed like a coin, turns over once and bounces as it lands.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

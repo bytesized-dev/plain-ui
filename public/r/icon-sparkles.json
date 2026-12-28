@@ -4,7 +4,7 @@
   "title": "Sparkles icon",
   "description": "The big star dips as the stone goes out, then the stone springs back on.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Message text icon",
   "description": "The bubble rocks on its tail as the words are written in again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "App window icon",
   "description": "The page loads. The dot blinks and the address is typed in.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

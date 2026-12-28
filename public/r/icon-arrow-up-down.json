@@ -4,7 +4,7 @@
   "title": "Arrow up down icon",
   "description": "One arrow darts up as the other darts down, a beat apart.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

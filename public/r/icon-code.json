@@ -4,7 +4,7 @@
   "title": "Code icon",
   "description": "The brackets part, the slash leans further over, and they spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

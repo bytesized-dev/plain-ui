@@ -4,7 +4,7 @@
   "title": "Grip icon",
   "description": "The two rows slip past each other and spring back, like something being moved.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

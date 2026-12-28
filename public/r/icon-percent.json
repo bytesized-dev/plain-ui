@@ -4,7 +4,7 @@
   "title": "Percent icon",
   "description": "The two rings chase each other once round the bar.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

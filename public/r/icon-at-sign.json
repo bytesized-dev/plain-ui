@@ -4,7 +4,7 @@
   "title": "At sign icon",
   "description": "The tail winds back and whips once round the letter, which ducks out of its way.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Book icon",
   "description": "It tips off the shelf and back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

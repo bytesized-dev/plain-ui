@@ -4,7 +4,7 @@
   "title": "Home icon",
   "description": "The house ducks, stretches up and settles, and the door hops with it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

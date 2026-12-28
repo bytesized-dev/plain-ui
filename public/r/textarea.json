@@ -5,8 +5,8 @@
   "description": "Multi-line field that grows with its content. Same look as Input.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/input"
+    "@plain-ui/tokens",
+    "@plain-ui/input"
   ],
   "files": [
     {

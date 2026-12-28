@@ -4,7 +4,7 @@
   "title": "Map pin icon",
   "description": "The pin is picked up, drops onto its spot and bounces once.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

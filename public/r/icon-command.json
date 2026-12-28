@@ -4,7 +4,7 @@
   "title": "Command icon",
   "description": "The four loops turn once round, go a little too far and settle.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

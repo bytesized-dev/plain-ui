@@ -4,7 +4,7 @@
   "title": "All icons",
   "description": "Every Plain UI icon, in six styles, with motion.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

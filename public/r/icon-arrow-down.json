@@ -4,7 +4,7 @@
   "title": "Arrow down icon",
   "description": "It draws back, darts the way it points and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Laptop icon",
   "description": "The lid opens a little wider.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

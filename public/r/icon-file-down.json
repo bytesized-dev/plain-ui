@@ -4,7 +4,7 @@
   "title": "File download icon",
   "description": "The arrow drops down the page.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

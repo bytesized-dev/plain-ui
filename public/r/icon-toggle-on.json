@@ -4,7 +4,7 @@
   "title": "Toggle on icon",
   "description": "It is switched on.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

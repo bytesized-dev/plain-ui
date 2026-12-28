@@ -62,7 +62,7 @@ fails if you miss a place.
 
 - **A component** goes in `components/ui/` and imports `cn` from
   `@/lib/utils`. Add it to `registry.json` with the Plain parts it needs
-  under `registryDependencies` as `@plain/<name>`, then run
+  under `registryDependencies` as `@plain-ui/<name>`, then run
   `pnpm registry:build`. Add an entry in `lib/catalog.ts`, a demo in
   `docs/demos/`, a guide in `lib/details/` and two to
   four examples in `docs/examples/`.
@@ -74,7 +74,7 @@ fails if you miss a place.
   has the measures and the rules for the motion. Add it in four places: a file
   in `components/icons/`, `lib/icons.ts`,
   `docs/icon-drawings.ts` and an `icon-<name>` item in
-  `registry.json`. Anything that uses an icon lists `@plain/icon-<name>`
+  `registry.json`. Anything that uses an icon lists `@plain-ui/icon-<name>`
   under `registryDependencies`.
 
 A few rules that catch people out:

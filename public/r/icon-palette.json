@@ -4,7 +4,7 @@
   "title": "Palette icon",
   "description": "The palette tips one way and the other, less each time.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

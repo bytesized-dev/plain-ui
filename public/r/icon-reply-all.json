@@ -4,7 +4,7 @@
   "title": "Reply all icon",
   "description": "Both arrows dart back towards the senders, the second a beat behind the first.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

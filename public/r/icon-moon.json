@@ -4,7 +4,7 @@
   "title": "Moon icon",
   "description": "The moon rocks back and the star goes out and comes on again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

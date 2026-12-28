@@ -4,7 +4,7 @@
   "title": "Wi-Fi off icon",
   "description": "The line is drawn across the waves.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

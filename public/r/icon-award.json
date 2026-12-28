@@ -4,7 +4,7 @@
   "title": "Award icon",
   "description": "The rosette turns and its ribbons sway.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

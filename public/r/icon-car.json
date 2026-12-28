@@ -4,7 +4,7 @@
   "title": "Car icon",
   "description": "It pulls off with a little bounce.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

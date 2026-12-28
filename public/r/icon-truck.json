@@ -4,7 +4,7 @@
   "title": "Truck icon",
   "description": "It rolls back, pulls away with the wheels a beat behind, and comes home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

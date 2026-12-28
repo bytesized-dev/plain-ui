@@ -8,15 +8,15 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/block-hooks",
-    "@plain/provider-buttons",
-    "@plain/button",
-    "@plain/spinner",
-    "@plain/icon-arrow-left",
-    "@plain/icon-circle-alert",
-    "@plain/icon-eye",
-    "@plain/icon-eye-off"
+    "@plain-ui/tokens",
+    "@plain-ui/block-hooks",
+    "@plain-ui/provider-buttons",
+    "@plain-ui/button",
+    "@plain-ui/spinner",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/icon-circle-alert",
+    "@plain-ui/icon-eye",
+    "@plain-ui/icon-eye-off"
   ],
   "files": [
     {

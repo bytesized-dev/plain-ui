@@ -4,7 +4,7 @@
   "title": "Pause icon",
   "description": "The bars press down in turn and spring back up.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

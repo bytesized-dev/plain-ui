@@ -4,7 +4,7 @@
   "title": "Toggle off icon",
   "description": "It is switched off.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

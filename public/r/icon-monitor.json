@@ -4,7 +4,7 @@
   "title": "Monitor icon",
   "description": "The screen dips on its stand, which spreads under the weight.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

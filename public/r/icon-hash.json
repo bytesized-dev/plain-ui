@@ -4,7 +4,7 @@
   "title": "Hash icon",
   "description": "The two bars are pulled apart and spring back, one just after the other.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

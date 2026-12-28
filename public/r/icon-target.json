@@ -4,7 +4,7 @@
   "title": "Target icon",
   "description": "The rings close in on the middle, the inner one first, and spring back out.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

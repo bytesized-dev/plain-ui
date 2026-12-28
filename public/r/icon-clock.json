@@ -4,7 +4,7 @@
   "title": "Clock icon",
   "description": "The hands sweep once round, run a little past the hour and tick back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

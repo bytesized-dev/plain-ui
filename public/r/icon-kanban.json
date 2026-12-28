@@ -4,7 +4,7 @@
   "title": "Board icon",
   "description": "The cards change length in turn, as if work moves along the board.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

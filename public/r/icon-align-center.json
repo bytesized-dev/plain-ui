@@ -4,7 +4,7 @@
   "title": "Align center icon",
   "description": "The short lines slide off the middle and spring back to it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {
