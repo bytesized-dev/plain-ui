@@ -22,10 +22,14 @@ test("a gradient draws every surface, and moves only when asked", async ({ page 
   const seen = new Set<number>();
   for (const name of ["Ribbed", "Grain", "Dither", "Clean"]) {
     await page.getByRole("radio", { name }).click();
-    await expect.poll(async () => seen.has((await look(canvas)).sum)).toBe(false);
-    const { sum, colors } = await look(canvas);
-    expect(colors, `${name} has colours`).toBeGreaterThan(3);
-    seen.add(sum);
+    /* A new surface is there once the browser has worked it out, and the last one fades away under it. */
+    await expect
+      .poll(async () => {
+        const { sum, colors } = await look(canvas);
+        return colors > 3 && !seen.has(sum) && sum === (await look(canvas)).sum;
+      }, `${name} has colours`)
+      .toBe(true);
+    seen.add((await look(canvas)).sum);
   }
 
   const still = (await look(canvas)).sum;
@@ -59,4 +63,52 @@ test("a gradient without WebGL shows its colours in CSS", async ({ page }) => {
   const box = page.locator('[data-slot="gradient"]').first();
   expect((await look(box.locator("canvas"))).colors).toBe(0);
   expect(await box.evaluate((node) => getComputedStyle(node).backgroundImage)).toContain("gradient(");
+});
+
+/* Setting the size of a canvas empties it. When nothing is drawn before the next task, the browser has painted it empty. */
+test("a gradient is never empty while its look changes, and fades into the next one", async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen = window as unknown as { empty: number };
+    seen.empty = 0;
+    const blank = new WeakSet<HTMLCanvasElement>();
+    const size = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "height")!;
+    Object.defineProperty(HTMLCanvasElement.prototype, "height", {
+      ...size,
+      set(this: HTMLCanvasElement, value: number) {
+        size.set!.call(this, value);
+        if (!this.closest("[data-slot=gradient]")) return;
+        blank.add(this);
+        const { port1, port2 } = new MessageChannel();
+        port1.onmessage = () => blank.has(this) && seen.empty++;
+        port2.postMessage(0);
+      },
+    });
+    const put = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (this: CanvasRenderingContext2D, ...all: unknown[]) {
+      blank.delete(this.canvas);
+      return (put as (...all: unknown[]) => void).apply(this, all);
+    } as typeof put;
+  });
+  await open(page, "/components/gradient");
+  const canvas = page.locator('[data-slot="gradient"] canvas').first();
+  await expect.poll(async () => (await look(canvas)).colors).toBeGreaterThan(3);
+  await page.evaluate(() => ((window as unknown as { empty: number }).empty = 0));
+  for (const name of ["Grain", "Clean"]) {
+    /* Seen in the page on every frame, because a slow machine asks too seldom to see a fade. */
+    const between = canvas.evaluate(async (node: HTMLCanvasElement) => {
+      const pictures = new Set<string>();
+      const until = performance.now() + 5000;
+      while (pictures.size < 5 && performance.now() < until) {
+        await new Promise(requestAnimationFrame);
+        pictures.add(node.getContext("2d")!.getImageData(node.width >> 1, node.height >> 1, 8, 8).data.join());
+      }
+      return pictures.size;
+    });
+    await page.getByRole("radio", { name }).click();
+    expect(await between, `${name} comes through pictures in between`).toBe(5);
+  }
+  await page.getByRole("button", { name: "Shuffle" }).click();
+  /* It comes to rest again. */
+  await expect.poll(async () => (await look(canvas)).sum === (await look(canvas)).sum).toBe(true);
+  expect(await page.evaluate(() => (window as unknown as { empty: number }).empty)).toBe(0);
 });

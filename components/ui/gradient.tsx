@@ -162,7 +162,10 @@ void main() {
 }`
 
 const NAMES = ["size", "scale", "high", "shape", "angle", "amount", "time", "seed", "count", "colors"] as const
-type Program = { program: WebGLProgram; at: Record<(typeof NAMES)[number], WebGLUniformLocation | null> }
+type Program = { program: WebGLProgram; /** Where its values go. Not there while the browser still works on it. */ at?: Record<(typeof NAMES)[number], WebGLUniformLocation | null> }
+
+/* COMPLETION_STATUS_KHR, which TypeScript does not know. */
+const COMPLETION = 0x91b1
 
 type Picture = {
   width: number
@@ -177,7 +180,7 @@ type Picture = {
  * A browser keeps about sixteen WebGL canvases alive and drops the oldest after that. So there is one for
  * the whole page. It draws each picture in turn, and every Gradient copies its own to a plain canvas.
  */
-let shared: { gl: WebGLRenderingContext; programs: Map<string, Program | null> } | null | undefined
+let shared: { gl: WebGLRenderingContext; /** It can say if a surface is ready without waiting for it. */ asks: boolean; programs: Map<string, Program | null> } | null | undefined
 const onPage = new Set<() => void>()
 
 function press() {
@@ -188,6 +191,8 @@ function press() {
   const programs = new Map<string, Program | null>()
   const start = () => {
     programs.clear()
+    /* Asking for it turns it on, and a new context forgets it. */
+    gl.getExtension("KHR_parallel_shader_compile")
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0)
@@ -199,9 +204,10 @@ function press() {
     start()
     for (const again of onPage) again()
   })
-  return (shared = { gl, programs })
+  return (shared = { gl, asks: Boolean(gl.getExtension("KHR_parallel_shader_compile")), programs })
 }
 
+/** Hands the surface to the browser. Nothing here asks how it went, because the page would stand still until that is known. */
 function compile(gl: WebGLRenderingContext, code: string): Program | null {
   const program = gl.createProgram()
   if (!program) return null
@@ -213,26 +219,42 @@ function compile(gl: WebGLRenderingContext, code: string): Program | null {
     if (!shader) return null
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) console.warn(`Gradient: this surface does not compile.\n${gl.getShaderInfoLog(shader)}`)
     gl.attachShader(program, shader)
-    gl.deleteShader(shader)
   }
   gl.bindAttribLocation(program, 0, "place")
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  return { program }
+}
+
+/** Once it is ready: where its values go, or nothing and the reason when it can't be drawn. */
+function finish(gl: WebGLRenderingContext, { program }: Program): Program | null {
+  const works = gl.getProgramParameter(program, gl.LINK_STATUS)
+  for (const shader of gl.getAttachedShaders(program) ?? []) {
+    if (!works && !gl.isContextLost() && !gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.warn(`Gradient: this surface does not compile.\n${gl.getShaderInfoLog(shader)}`)
+    gl.deleteShader(shader)
+  }
+  if (!works) return null
   return { program, at: Object.fromEntries(NAMES.map((name) => [name, gl.getUniformLocation(program, name)])) as Program["at"] }
 }
 
-/** Draws one picture on the canvas. Without WebGL it leaves the canvas empty, and the CSS under it shows. */
+/** Draws one picture on the canvas, or says that its surface comes later. Without WebGL it leaves the canvas empty, and the CSS under it shows. */
 function draw(canvas: HTMLCanvasElement, { width, height, scale, code, colors, numbers }: Picture) {
   const one = press()
   const pen = canvas.getContext("2d")
-  if (!one || !pen || one.gl.isContextLost()) return
-  const { gl, programs } = one
+  if (!one || !pen || one.gl.isContextLost()) return false
+  const { gl, asks, programs } = one
   if (!programs.has(code)) programs.set(code, compile(gl, code))
-  const made = programs.get(code)
+  let made = programs.get(code)
+  if (made && !made.at) {
+    if (asks && !gl.getProgramParameter(made.program, COMPLETION)) return "later"
+    made = finish(gl, made)
+    programs.set(code, made)
+  }
   const { width: wide, height: high } = canvas
-  if (!made) return pen.clearRect(0, 0, wide, high)
+  if (!made?.at) {
+    pen.clearRect(0, 0, wide, high)
+    return false
+  }
 
   /* It only grows, so two sizes on a page don't make a new one on every frame. */
   const sheet = gl.canvas
@@ -248,6 +270,7 @@ function draw(canvas: HTMLCanvasElement, { width, height, scale, code, colors, n
   for (const name of ["shape", "angle", "amount", "time", "seed"] as const) gl.uniform1f(made.at[name], numbers[name])
   gl.drawArrays(gl.TRIANGLES, 0, 3)
   pen.drawImage(sheet, 0, sheet.height - high, wide, high, 0, 0, wide, high)
+  return true
 }
 
 /** Any CSS colour, a variable too, as OKLab. The browser works out what it is on this element. */
@@ -297,6 +320,9 @@ const CALM = {
 /* A very large box is drawn a little coarser, which no one sees in a gradient. */
 const MOST_PIXELS = 3_500_000
 
+/** How long one look takes to fade into the next, in milliseconds. */
+const FADE = 420
+
 /*
  * A background of colour with a shape and a surface, still or slowly moving. What is inside it lies on top.
  * The same props always give the same picture.
@@ -334,6 +360,8 @@ function Gradient({
   const ref = React.useRef<HTMLCanvasElement>(null)
   /* Kept between changes, so a new colour does not make the picture jump. */
   const clock = React.useRef(0)
+  /** What is on the canvas now, so the next look knows if it has to fade in over it. */
+  const shown = React.useRef("")
   const few = colors.length ? colors.slice(0, MOST) : COLORS
   const list = (few.length === 1 ? [few[0], few[0]] : few).join("\n")
   const code = typeof surface === "string" ? SURFACES[surface] : surface.code
@@ -351,31 +379,71 @@ function Gradient({
     let frame = 0
     let last = 0
 
-    const show = () => {
-      if (width && height) draw(canvas, { width, height, scale, code, colors: palette, numbers: { ...numbers, time: clock.current } })
+    /* Texture and angle follow a slider, so those change at once. Anything else is another picture and fades in over this one. */
+    const look = [shape, code, list, seed].join("\n")
+    let old: HTMLCanvasElement | null = null
+    let since = 0
+    let waits = false
+    const keep = () => {
+      if (!shown.current || shown.current === look || still.matches || !canvas.width || !canvas.height) return
+      old = document.createElement("canvas")
+      old.width = canvas.width
+      old.height = canvas.height
+      old.getContext("2d")?.drawImage(canvas, 0, 0)
+    }
+
+    const show = (now = performance.now()) => {
+      if (!width || !height) return
+      const first = !shown.current
+      const drawn = draw(canvas, { width, height, scale, code, colors: palette, numbers: { ...numbers, time: clock.current } })
+      /* What is there stays until the new surface is ready. */
+      waits = drawn === "later"
+      if (drawn !== true) return
+      shown.current = look
+      /* The CSS under it has the same colours, so the surface comes up out of it. */
+      if (first && !still.matches) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: "ease-out" })
+      if (!old) return
+      since ||= now
+      const left = 1 - Math.min((now - since) / FADE, 1)
+      const pen = canvas.getContext("2d")
+      if (!left || !pen) return void (old = null)
+      pen.globalAlpha = left * left * (3 - 2 * left)
+      pen.drawImage(old, 0, 0, canvas.width, canvas.height)
+      pen.globalAlpha = 1
+    }
+    const moves = () => speed !== 0 && !still.matches
+    const next = () => {
+      if (moves() || old || waits) frame = requestAnimationFrame(loop)
     }
     const loop = (now: number) => {
-      frame = requestAnimationFrame(loop)
-      /* It moves slowly, so half the frames of a screen are enough. */
-      if (now - last < 30) return
-      clock.current += (Math.min(now - last, 100) / 1000) * speed
-      last = now
-      show()
+      /* It moves slowly, so half the frames of a screen are enough. A fade gets them all. */
+      if (old || waits || now - last >= 30) {
+        if (moves()) clock.current += (Math.min(now - last, 100) / 1000) * speed
+        last = now
+        show(now)
+      }
+      next()
     }
     /* Runs only while someone can see it. */
     const run = () => {
       cancelAnimationFrame(frame)
       if (!seen || document.hidden) return
-      if (speed && !still.matches) frame = requestAnimationFrame(loop)
-      else show()
+      /* The first frame comes now, so nobody sees the box without it. */
+      last = performance.now()
+      show(last)
+      next()
     }
 
+    keep()
     const resize = new ResizeObserver(([{ contentRect }]) => {
       ;({ width, height } = contentRect)
       scale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(MOST_PIXELS / Math.max(width * height, 1)))
-      canvas.width = Math.round(width * scale)
-      canvas.height = Math.round(height * scale)
-      if (seen) show()
+      const [wide, high] = [Math.round(width * scale), Math.round(height * scale)]
+      /* Setting the size empties a canvas, also when it is the same one, and the CSS under it would show for a frame. */
+      if (canvas.width === wide && canvas.height === high) return
+      canvas.width = wide
+      canvas.height = high
+      run()
     })
     const watch = new IntersectionObserver(
       ([{ isIntersecting }]) => {
@@ -385,13 +453,13 @@ function Gradient({
       { rootMargin: "100px" }
     )
     /* Light and dark can give the same variable another colour. */
-    const look = new MutationObserver(() => {
+    const mode = new MutationObserver(() => {
       palette = read(canvas, list.split("\n"))
-      if (seen) show()
+      run()
     })
     resize.observe(canvas)
     watch.observe(canvas)
-    look.observe(document.documentElement, { attributeFilter: ["class", "style", "data-theme"] })
+    mode.observe(document.documentElement, { attributeFilter: ["class", "style", "data-theme"] })
     document.addEventListener("visibilitychange", run)
     still.addEventListener("change", run)
     onPage.add(run)
@@ -399,7 +467,7 @@ function Gradient({
       cancelAnimationFrame(frame)
       resize.disconnect()
       watch.disconnect()
-      look.disconnect()
+      mode.disconnect()
       document.removeEventListener("visibilitychange", run)
       still.removeEventListener("change", run)
       onPage.delete(run)
