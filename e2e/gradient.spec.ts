@@ -112,3 +112,31 @@ test("a gradient is never empty while its look changes, and fades into the next 
   await expect.poll(async () => (await look(canvas)).sum === (await look(canvas)).sum).toBe(true);
   expect(await page.evaluate(() => (window as unknown as { empty: number }).empty)).toBe(0);
 });
+
+test("a gradient is larger, softer or brighter when asked, and the same as before when not", async ({ context }) => {
+  /* The demo has no sliders for these, so the numbers the picture is drawn with are changed on their way. */
+  const sum = async (change: Record<string, number>) => {
+    const page = await context.newPage();
+    await page.addInitScript((to) => {
+      const names = new WeakMap<WebGLUniformLocation, string>();
+      const find = WebGLRenderingContext.prototype.getUniformLocation;
+      WebGLRenderingContext.prototype.getUniformLocation = function (program, name) {
+        const at = find.call(this, program, name);
+        if (at) names.set(at, name);
+        return at;
+      };
+      const set = WebGLRenderingContext.prototype.uniform1f;
+      WebGLRenderingContext.prototype.uniform1f = function (at, value) {
+        set.call(this, at, (at && to[names.get(at)!]) ?? value);
+      };
+    }, change);
+    await open(page, "/components/gradient");
+    const canvas = page.locator('[data-slot="gradient"] canvas').first();
+    await expect.poll(async () => (await look(canvas)).colors).toBeGreaterThan(3);
+    return (await look(canvas)).sum;
+  };
+  const plain = await sum({});
+  expect(await sum({ zoom: 1, soft: 0.5, light: 1 })).toBe(plain);
+  const others = [await sum({ zoom: 2 }), await sum({ zoom: 1, soft: 0.9 }), await sum({ soft: 0.5, light: 1.6 })];
+  expect(new Set([plain, ...others]).size).toBe(4);
+});

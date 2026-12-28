@@ -82,6 +82,9 @@ uniform float angle;
 uniform float amount;
 uniform float time;
 uniform float seed;
+uniform float zoom;
+uniform float soft;
+uniform float light;
 uniform float count;
 uniform vec3 colors[${MOST}];
 
@@ -116,10 +119,13 @@ float hill(float d, float wide) {
   d /= wide;
   return 1.0 / (1.0 + d * d);
 }
-float field(vec2 p) {
+float shaped(vec2 p) {
   float c = cos(angle), s = sin(angle);
   vec2 uv = p / size - 0.5;
   uv = vec2(c * uv.x + s * uv.y, c * uv.y - s * uv.x);
+  /* Larger from where the light is, which is a corner or the middle. */
+  vec2 from = shape < 0.5 ? vec2(0.5) : vec2(0.0);
+  uv = from + (uv - from) / zoom;
   /* q is the same place with round circles: the shorter side is 1 long. */
   vec2 box = vec2(abs(c) * size.x + abs(s) * size.y, abs(s) * size.x + abs(c) * size.y);
   box /= min(box.x, box.y);
@@ -152,6 +158,14 @@ float field(vec2 p) {
   vec2 w = vec2(noise(q * 1.3 + off - go), noise(q * 1.3 + off + 19.0 + go));
   float t = noise(q * 1.2 + w * 1.7 + off.yx + go * 0.6) * 0.72 + noise(q * 2.1 - w + off) * 0.28;
   return smoothstep(0.34, 0.92, t);
+}
+float field(vec2 p) {
+  float t = clamp(shaped(p), 0.0, 1.0);
+  /* A soft light fades over a long way, and comes down gently at its end. A hard one is gone soon. */
+  float more = max(soft - 0.5, 0.0);
+  t = pow(t, exp2(soft < 0.5 ? 1.0 - 2.0 * soft : -more)) * mix(1.0, smoothstep(0.0, 0.35, t), more);
+  /* Brighter fills the light up and never flattens its middle. */
+  return light > 1.0 ? 1.0 - pow(1.0 - t, light) : t * light;
 }`
 
 /* The last line adds less than one step of colour, so a slow fade has no bands. */
@@ -161,7 +175,7 @@ void main() {
   gl_FragColor = vec4(surface(p) + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0);
 }`
 
-const NAMES = ["size", "scale", "high", "shape", "angle", "amount", "time", "seed", "count", "colors"] as const
+const NAMES = ["size", "scale", "high", "shape", "angle", "amount", "time", "seed", "zoom", "soft", "light", "count", "colors"] as const
 type Program = { program: WebGLProgram; /** Where its values go. Not there while the browser still works on it. */ at?: Record<(typeof NAMES)[number], WebGLUniformLocation | null> }
 
 /* COMPLETION_STATUS_KHR, which TypeScript does not know. */
@@ -173,7 +187,7 @@ type Picture = {
   scale: number
   code: string
   colors: Float32Array
-  numbers: { shape: number; angle: number; amount: number; time: number; seed: number }
+  numbers: { shape: number; angle: number; amount: number; time: number; seed: number; zoom: number; soft: number; light: number }
 }
 
 /*
@@ -267,7 +281,7 @@ function draw(canvas: HTMLCanvasElement, { width, height, scale, code, colors, n
   gl.uniform1f(made.at.high, high)
   gl.uniform1f(made.at.count, colors.length / 3)
   gl.uniform3fv(made.at.colors, colors)
-  for (const name of ["shape", "angle", "amount", "time", "seed"] as const) gl.uniform1f(made.at[name], numbers[name])
+  for (const name of ["shape", "angle", "amount", "time", "seed", "zoom", "soft", "light"] as const) gl.uniform1f(made.at[name], numbers[name])
   gl.drawArrays(gl.TRIANGLES, 0, 3)
   pen.drawImage(sheet, 0, sheet.height - high, wide, high, 0, 0, wide, high)
   return true
@@ -338,6 +352,9 @@ function Gradient({
   speed = 0,
   seed = 1,
   angle = 0,
+  size = 1,
+  softness = 0.5,
+  brightness = 1,
   calm,
   ...props
 }: React.ComponentProps<"div"> & {
@@ -354,6 +371,12 @@ function Gradient({
   seed?: number
   /** Turns the shape, in degrees. */
   angle?: number
+  /** How large the shape is. 2 is twice as large. */
+  size?: number
+  /** How far the light fades out, 0 to 1. */
+  softness?: number
+  /** How bright the light is. The background stays as it is. */
+  brightness?: number
   /** The side where words lie. The first colour covers it, so they stay easy to read. */
   calm?: keyof typeof CALM
 }) {
@@ -370,7 +393,7 @@ function Gradient({
     const canvas = ref.current
     if (!canvas || typeof ResizeObserver === "undefined") return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const numbers = { shape: SHAPES.indexOf(shape), angle: (angle * Math.PI) / 180, amount: Math.min(Math.max(texture, 0), 1), seed: seed % 1000 }
+    const numbers = { shape: SHAPES.indexOf(shape), angle: (angle * Math.PI) / 180, amount: Math.min(Math.max(texture, 0), 1), seed: seed % 1000, zoom: Math.max(size, 0.1), soft: Math.min(Math.max(softness, 0), 1), light: Math.max(brightness, 0) }
     let palette = read(canvas, list.split("\n"))
     let width = 0
     let height = 0
@@ -379,7 +402,7 @@ function Gradient({
     let frame = 0
     let last = 0
 
-    /* Texture and angle follow a slider, so those change at once. Anything else is another picture and fades in over this one. */
+    /* What a slider sets changes at once. Anything else is another picture and fades in over this one. */
     const look = [shape, code, list, seed].join("\n")
     let old: HTMLCanvasElement | null = null
     let since = 0
@@ -457,13 +480,17 @@ function Gradient({
       palette = read(canvas, list.split("\n"))
       run()
     })
-    resize.observe(canvas)
-    watch.observe(canvas)
+    /* Not in the middle of a round of measuring, when React can draw this too: Safari then says that the round never ends. */
+    const begin = requestAnimationFrame(() => {
+      resize.observe(canvas)
+      watch.observe(canvas)
+    })
     mode.observe(document.documentElement, { attributeFilter: ["class", "style", "data-theme"] })
     document.addEventListener("visibilitychange", run)
     still.addEventListener("change", run)
     onPage.add(run)
     return () => {
+      cancelAnimationFrame(begin)
       cancelAnimationFrame(frame)
       resize.disconnect()
       watch.disconnect()
@@ -472,7 +499,7 @@ function Gradient({
       still.removeEventListener("change", run)
       onPage.delete(run)
     }
-  }, [shape, code, list, texture, speed, seed, angle])
+  }, [shape, code, list, texture, speed, seed, angle, size, softness, brightness])
 
   const back = list.split("\n")
   return (
