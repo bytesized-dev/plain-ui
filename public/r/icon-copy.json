@@ -4,7 +4,7 @@
   "title": "Copy icon",
   "description": "The copy peels off the sheet behind it and they clap back together.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

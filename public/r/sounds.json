@@ -4,7 +4,7 @@
   "title": "Icon sounds",
   "description": "Sound for the icons, made mostly from real recordings. Put it in your layout once and turn it on, and a press on an icon plays its sound in time with its motion. It is off until then, and an app without it has no code for sound. The sounds come under the licenses in components/icons/sounds/LICENSE.ts.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

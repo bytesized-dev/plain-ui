@@ -5,9 +5,9 @@
   "description": "A button that copies a value and shows a green check for a moment.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/button",
-    "@plain/icon-copy"
+    "@plain-ui/tokens",
+    "@plain-ui/button",
+    "@plain-ui/icon-copy"
   ],
   "files": [
     {

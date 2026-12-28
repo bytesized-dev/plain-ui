@@ -4,7 +4,7 @@
   "title": "Chevrons up down icon",
   "description": "The two arrows squeeze together and spring apart, the way a list opens from the middle.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

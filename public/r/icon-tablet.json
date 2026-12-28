@@ -4,7 +4,7 @@
   "title": "Tablet icon",
   "description": "It tips over on to its side and springs upright.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -1856,7 +1856,7 @@ export function Advanced() {
     usage: `import { CodeBlock } from "@/components/ui/code-block"
 
 export function Install() {
-  return <CodeBlock name="terminal" code="npx shadcn@latest add @plain/button" />
+  return <CodeBlock name="terminal" code="npx shadcn@latest add @plain-ui/button" />
 }
 
 // With highlighting, in a server component. light-dark() follows the kit's light and dark.

@@ -5,7 +5,7 @@
   "description": "The Plain UI logo, alone or on a tile. Some screens show it until you pass a logo of your own.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens"
+    "@plain-ui/tokens"
   ],
   "files": [
     {

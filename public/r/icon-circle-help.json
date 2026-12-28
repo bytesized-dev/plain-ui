@@ -4,7 +4,7 @@
   "title": "Help icon",
   "description": "The question mark tilts its head, waits, and tilts it the other way.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Key icon",
   "description": "It gets a grip, turns in the lock and springs back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

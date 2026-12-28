@@ -4,7 +4,7 @@
   "title": "Lock open icon",
   "description": "The shackle swings open and falls back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

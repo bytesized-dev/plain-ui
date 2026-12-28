@@ -4,7 +4,7 @@
   "title": "Video icon",
   "description": "The lens slides out to focus as the body gives, and both spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

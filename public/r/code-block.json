@@ -5,8 +5,8 @@
   "description": "A file or terminal snippet in a card with its name and a copy button. Takes highlighted HTML.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/copy-button"
+    "@plain-ui/tokens",
+    "@plain-ui/copy-button"
   ],
   "files": [
     {

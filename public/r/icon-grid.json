@@ -4,7 +4,7 @@
   "title": "Grid icon",
   "description": "The tiles pop one after the other, round the clock.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

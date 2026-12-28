@@ -4,7 +4,7 @@
   "title": "CPU icon",
   "description": "The chip hums and its pins spark.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Package icon",
   "description": "The parcel is set down with a bump.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

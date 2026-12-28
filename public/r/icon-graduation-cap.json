@@ -4,7 +4,7 @@
   "title": "Graduation cap icon",
   "description": "The cap is thrown up and lands, and the tassel swings on after it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

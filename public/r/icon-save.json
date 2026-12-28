@@ -4,7 +4,7 @@
   "title": "Save icon",
   "description": "The disk drops into place and its label follows.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

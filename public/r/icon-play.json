@@ -4,7 +4,7 @@
   "title": "Play icon",
   "description": "It draws back, leans into the start and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Trash icon",
   "description": "The lid tips open on its right corner, hangs, and drops shut. The bin takes the knock.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

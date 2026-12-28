@@ -4,7 +4,7 @@
   "title": "Folder icon",
   "description": "It leans open and springs shut, and the stone knocks.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

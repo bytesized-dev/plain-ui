@@ -4,7 +4,7 @@
   "title": "Align right icon",
   "description": "The short lines pull away from the right edge, fall back and bounce off it.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

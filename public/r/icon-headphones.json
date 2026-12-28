@@ -4,7 +4,7 @@
   "title": "Headphones icon",
   "description": "The cups thump twice, in time with the beat.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

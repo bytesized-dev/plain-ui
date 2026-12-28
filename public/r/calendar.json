@@ -8,10 +8,10 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-chevron-down",
-    "@plain/icon-chevron-left",
-    "@plain/icon-chevron-right"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-chevron-down",
+    "@plain-ui/icon-chevron-left",
+    "@plain-ui/icon-chevron-right"
   ],
   "files": [
     {

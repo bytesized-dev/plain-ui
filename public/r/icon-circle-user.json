@@ -4,7 +4,7 @@
   "title": "Circle user icon",
   "description": "The person nods inside the ring.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

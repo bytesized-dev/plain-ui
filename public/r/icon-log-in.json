@@ -4,7 +4,7 @@
   "title": "Log in icon",
   "description": "The arrow draws back, darts through the door and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

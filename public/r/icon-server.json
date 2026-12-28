@@ -4,7 +4,7 @@
   "title": "Server icon",
   "description": "The two machines give a start and their lights blink.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

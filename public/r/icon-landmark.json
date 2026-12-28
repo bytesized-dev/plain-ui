@@ -4,7 +4,7 @@
   "title": "Landmark icon",
   "description": "The roof is lifted off its columns and drops back, and the columns give a little.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

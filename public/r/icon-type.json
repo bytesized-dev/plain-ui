@@ -4,7 +4,7 @@
   "title": "Type icon",
   "description": "The letter hops, and its bar bends as it lands.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

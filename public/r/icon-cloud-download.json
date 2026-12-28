@@ -4,7 +4,7 @@
   "title": "Cloud download icon",
   "description": "The arrow drops out of the cloud.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

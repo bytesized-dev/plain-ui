@@ -4,7 +4,7 @@
   "title": "Download icon",
   "description": "The arrow winds up and drops. The tray gives under it and both spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

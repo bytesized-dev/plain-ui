@@ -5,14 +5,14 @@
   "description": "A table that sorts, filters, pages and selects on its own. Give it rows and columns.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/button",
-    "@plain/checkbox",
-    "@plain/table",
-    "@plain/icon-arrow-up",
-    "@plain/icon-chevron-left",
-    "@plain/icon-chevron-right",
-    "@plain/icon-chevrons-up-down"
+    "@plain-ui/tokens",
+    "@plain-ui/button",
+    "@plain-ui/checkbox",
+    "@plain-ui/table",
+    "@plain-ui/icon-arrow-up",
+    "@plain-ui/icon-chevron-left",
+    "@plain-ui/icon-chevron-right",
+    "@plain-ui/icon-chevrons-up-down"
   ],
   "files": [
     {

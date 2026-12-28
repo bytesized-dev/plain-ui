@@ -4,7 +4,7 @@
   "title": "Circle check icon",
   "description": "The ring takes a breath as the tick is drawn again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

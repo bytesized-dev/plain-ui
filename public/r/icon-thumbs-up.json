@@ -4,7 +4,7 @@
   "title": "Thumbs up icon",
   "description": "The hand draws back, tips up from the wrist and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

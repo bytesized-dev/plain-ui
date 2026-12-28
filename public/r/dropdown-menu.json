@@ -8,9 +8,9 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-check",
-    "@plain/icon-chevron-right"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-check",
+    "@plain-ui/icon-chevron-right"
   ],
   "files": [
     {

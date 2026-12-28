@@ -4,7 +4,7 @@
   "title": "Shapes icon",
   "description": "Each shape does the move that suits it: the triangle hops, the square tumbles, the stone rolls off and back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

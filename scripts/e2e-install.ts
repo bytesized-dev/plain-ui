@@ -11,7 +11,7 @@
  *    checks that what the files import came with them. Adding everything at once
  *    hides a missing dependency, because another item brings it.
  * 5. Adds every item in registry.json in one shadcn add.
- * 6. Checks the files and npm dependencies landed, no @plain/ import is left,
+ * 6. Checks the files and npm dependencies landed, no @plain-ui/ import is left,
  *    the app type-checks, and a production build has Plain's token classes in
  *    its CSS.
  *
@@ -59,6 +59,8 @@ const repoPackage = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const work = resolve(flags.dir ?? process.env.PLAIN_E2E_DIR ?? join(tmpdir(), "plain-e2e"));
 const app = join(work, "app");
 const logs = join(work, "logs");
+/* What the items ask for each other by, such as @plain-ui. It comes from the registry under test, which may be an older one. */
+let scope = "";
 
 /* npm and the registries flake. pnpm reads these, and so do the installs shadcn runs. */
 const env: NodeJS.ProcessEnv = {
@@ -263,12 +265,14 @@ async function main() {
   let registry = flags.registry ?? process.env.PLAIN_REGISTRY;
 
   /* A remote registry may be behind this checkout (the live site follows production), so take its own item list. */
-  let items: RegistryItem[] = readJson(join(root, "registry.json")).items;
+  let list: { name: string; items: RegistryItem[] } = readJson(join(root, "registry.json"));
   if (registry) {
     const response = await fetch(registry.replace("{name}", "registry"));
     if (!response.ok) throw new Error(registry.replace("{name}", "registry") + " answered " + response.status);
-    items = (await response.json()).items;
+    list = await response.json();
   }
+  const { items } = list;
+  scope = "@" + list.name;
   console.log("Plain install test: " + items.length + " items, template " + template + ", shadcn " + flags.shadcn);
   console.log("Fixture: " + app);
 
@@ -295,14 +299,14 @@ async function main() {
 
     step("Point components.json at the registry");
     const config = readJson(join(app, "components.json"));
-    config.registries = { ...config.registries, "@plain": registry };
+    config.registries = { ...config.registries, [scope]: registry };
     writeJson(join(app, "components.json"), config);
 
     const base = template === "vite" ? join(app, "src") : app;
     await addAlone(items, relative(app, base));
 
     step("shadcn add every item (" + items.length + ")");
-    for (const [at, names] of batches(items.map((item) => "@plain/" + item.name)).entries()) await retry("shadcn add", () => shadcn(["add", "-y", "-o", ...names], "add-all-" + at));
+    for (const [at, names] of batches(items.map((item) => scope + "/" + item.name)).entries()) await retry("shadcn add", () => shadcn(["add", "-y", "-o", ...names], "add-all-" + at));
 
     await checkFiles(items, base, registry);
     checkDependencies(items);
@@ -354,11 +358,11 @@ const alone = (items: RegistryItem[]) => ["button", "calendar", "provider-button
 
 async function addAlone(items: RegistryItem[], source: string) {
   for (const name of alone(items)) {
-    step("shadcn add @plain/" + name + " alone");
+    step("shadcn add " + scope + "/" + name + " alone");
     const copy = join(work, "alone-" + name);
     /* The packages are installed again, from pnpm's store, so nothing is left over from another item. */
     cpSync(app, copy, { recursive: true, filter: (path) => !/[\\/](node_modules|\.next)$/.test(path) });
-    await retry("shadcn add " + name, () => shadcn(["add", "-y", "-o", "@plain/" + name], "add-" + name, copy));
+    await retry("shadcn add " + name, () => shadcn(["add", "-y", "-o", scope + "/" + name], "add-" + name, copy));
 
     const base = join(copy, source);
     const pkg = readJson(join(copy, "package.json"));
@@ -432,7 +436,7 @@ function checkImports(base: string, home = app, label?: string) {
     ["", ".ts", ".tsx", ".css", "/index.ts", "/index.tsx"].some((ext) => existsSync(join(base, path + ext)));
   for (const file of files) {
     const source = readFileSync(file, "utf8");
-    if (source.includes("@plain/")) fail("imports", (label ? label + ": " : "") + relative(home, file) + " still has an @plain/ reference");
+    if (source.includes(scope + "/")) fail("imports", (label ? label + ": " : "") + relative(home, file) + " still has an " + scope + "/ reference");
     for (const match of source.matchAll(/from\s+["']@\/([^"']+)["']/g)) {
       if (!resolvable(match[1])) fail("imports", (label ? label + ": " : "") + relative(home, file) + " imports @/" + match[1] + ", which is not there");
     }

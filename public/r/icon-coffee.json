@@ -4,7 +4,7 @@
   "title": "Coffee icon",
   "description": "The steam rises from the cup.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

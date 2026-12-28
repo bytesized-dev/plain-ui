@@ -4,7 +4,7 @@
   "title": "Pull request icon",
   "description": "The change is pulled across and the branch it comes from gives a start.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

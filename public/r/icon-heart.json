@@ -4,7 +4,7 @@
   "title": "Heart icon",
   "description": "It beats twice, the second time softer.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

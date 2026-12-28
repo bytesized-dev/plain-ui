@@ -5,12 +5,12 @@
   "description": "Uploads files into a folder, three at a time. Each page fills as its file uploads, and one that fails stands out until it is tried again.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-check",
-    "@plain/icon-rotate-cw",
-    "@plain/icon-x",
-    "@plain/button",
-    "@plain/block-utils"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-check",
+    "@plain-ui/icon-rotate-cw",
+    "@plain-ui/icon-x",
+    "@plain-ui/button",
+    "@plain-ui/block-utils"
   ],
   "files": [
     {

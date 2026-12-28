@@ -4,7 +4,7 @@
   "title": "Phone icon",
   "description": "It jumps as it rings and shakes, less each time.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

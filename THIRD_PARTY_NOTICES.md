@@ -7,7 +7,7 @@ from other projects and keep their own terms.
 
 `components/blocks/provider-buttons.tsx` draws the logos of Google, Apple,
 Microsoft, GitHub, GitLab, Bitbucket and ChatGPT, and ships in the registry as
-`@plain/provider-buttons`. They are trademarks of Google LLC, Apple Inc.,
+`@plain-ui/provider-buttons`. They are trademarks of Google LLC, Apple Inc.,
 Microsoft Corporation, GitHub, Inc., GitLab Inc., Atlassian and OpenAI. The MIT license of the file covers its code and gives no rights
 to the marks. If you use the buttons, follow each company's own rules for its
 sign in button.
@@ -42,7 +42,7 @@ it, under this license:
 
 ## The sounds of the icons
 
-`components/icons/sounds/` ships in the registry as `@plain/sounds`. The sounds are cut and mixed
+`components/icons/sounds/` ships in the registry as `@plain-ui/sounds`. The sounds are cut and mixed
 from sounds of earshot (MIT License, Copyright (c) 2026 Leon Lin) and from sounds in the public domain.
 [LICENSE.ts](components/icons/sounds/LICENSE.ts) in that folder has the whole license and installs with them.
 

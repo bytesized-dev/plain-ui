@@ -4,7 +4,7 @@
   "title": "Star icon",
   "description": "It twinkles: two quick beats, the second one softer.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

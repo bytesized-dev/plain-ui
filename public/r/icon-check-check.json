@@ -4,7 +4,7 @@
   "title": "Check all icon",
   "description": "Both ticks are drawn again, the second a beat after the first.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Circle dashed icon",
   "description": "The dashes spin once round and rock into place.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

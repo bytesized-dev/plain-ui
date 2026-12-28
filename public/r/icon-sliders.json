@@ -4,7 +4,7 @@
   "title": "Sliders icon",
   "description": "The two knobs slide past each other and spring back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

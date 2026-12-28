@@ -4,7 +4,7 @@
   "title": "Store icon",
   "description": "The awning is rolled up, drops open and bounces once.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

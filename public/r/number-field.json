@@ -8,10 +8,10 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/input",
-    "@plain/icon-minus",
-    "@plain/icon-plus"
+    "@plain-ui/tokens",
+    "@plain-ui/input",
+    "@plain-ui/icon-minus",
+    "@plain-ui/icon-plus"
   ],
   "files": [
     {

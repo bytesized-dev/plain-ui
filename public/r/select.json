@@ -8,12 +8,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/input",
-    "@plain/dropdown-menu",
-    "@plain/icon-check",
-    "@plain/icon-chevron-down",
-    "@plain/icon-chevron-up"
+    "@plain-ui/tokens",
+    "@plain-ui/input",
+    "@plain-ui/dropdown-menu",
+    "@plain-ui/icon-check",
+    "@plain-ui/icon-chevron-down",
+    "@plain-ui/icon-chevron-up"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Cloud icon",
   "description": "It drifts from side to side.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

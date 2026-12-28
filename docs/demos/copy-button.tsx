@@ -3,7 +3,7 @@
 import { CopyButton } from "@/components/ui/copy-button";
 
 export default function CopyButtonDemo() {
-  const command = "npx shadcn@latest add @plain/button";
+  const command = "npx shadcn@latest add @plain-ui/button";
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="flex h-10 max-w-full items-center gap-2 rounded-pill border border-line bg-surface pr-1.5 pl-4 font-mono text-[13px] shadow-card">

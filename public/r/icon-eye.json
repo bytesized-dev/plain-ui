@@ -4,7 +4,7 @@
   "title": "Eye icon",
   "description": "One blink. The lids meet over the pupil and spring open wide.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

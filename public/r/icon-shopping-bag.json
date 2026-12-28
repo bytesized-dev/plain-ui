@@ -4,7 +4,7 @@
   "title": "Shopping bag icon",
   "description": "It swings from its handle and dies down.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

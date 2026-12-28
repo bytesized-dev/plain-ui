@@ -4,7 +4,7 @@
   "title": "Receipt icon",
   "description": "It is pulled back into the printer and feeds out again with its lines printed.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

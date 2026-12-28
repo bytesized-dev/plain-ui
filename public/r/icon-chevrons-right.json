@@ -4,7 +4,7 @@
   "title": "Chevrons right icon",
   "description": "Both arrows nudge to the right and spring back, the front one first and further.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

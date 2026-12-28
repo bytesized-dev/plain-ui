@@ -4,14 +4,14 @@
   "title": "Diff view",
   "description": "The changes in one file, unified or in two columns, with folded context, coloured code and room for comments between the lines.",
   "registryDependencies": [
-    "@plain/tokens",
-    "@plain/code-tokens",
-    "@plain/copy-button",
-    "@plain/icon-arrow-down",
-    "@plain/icon-arrow-up",
-    "@plain/icon-chevron-down",
-    "@plain/icon-chevrons-up-down",
-    "@plain/icon-plus",
+    "@plain-ui/tokens",
+    "@plain-ui/code-tokens",
+    "@plain-ui/copy-button",
+    "@plain-ui/icon-arrow-down",
+    "@plain-ui/icon-arrow-up",
+    "@plain-ui/icon-chevron-down",
+    "@plain-ui/icon-chevrons-up-down",
+    "@plain-ui/icon-plus",
     "utils"
   ],
   "files": [

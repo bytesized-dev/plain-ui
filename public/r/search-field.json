@@ -5,10 +5,10 @@
   "description": "A search input with the icon in front, a clear button once there is text, and an optional key hint.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/input",
-    "@plain/icon-search",
-    "@plain/icon-x"
+    "@plain-ui/tokens",
+    "@plain-ui/input",
+    "@plain-ui/icon-search",
+    "@plain-ui/icon-x"
   ],
   "files": [
     {

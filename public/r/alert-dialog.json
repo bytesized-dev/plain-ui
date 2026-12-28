@@ -8,8 +8,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/button"
+    "@plain-ui/tokens",
+    "@plain-ui/button"
   ],
   "files": [
     {

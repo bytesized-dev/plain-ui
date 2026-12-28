@@ -5,14 +5,14 @@
   "description": "A secret key as tiles that lie face down. They turn under the pointer, or all at once for a few seconds, and copying needs neither.",
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-eye",
-    "@plain/icon-eye-off",
-    "@plain/icon-refresh-cw",
-    "@plain/button",
-    "@plain/copy-button",
-    "@plain/block-utils",
-    "@plain/less-motion"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-eye",
+    "@plain-ui/icon-eye-off",
+    "@plain-ui/icon-refresh-cw",
+    "@plain-ui/button",
+    "@plain-ui/copy-button",
+    "@plain-ui/block-utils",
+    "@plain-ui/less-motion"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Calendar check icon",
   "description": "The tick is drawn on the day as the page gives.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

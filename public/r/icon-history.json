@@ -4,7 +4,7 @@
   "title": "History icon",
   "description": "The hands run back a full turn as the arrow winds up, goes back with them and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

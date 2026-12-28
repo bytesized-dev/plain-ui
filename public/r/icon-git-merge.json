@@ -4,7 +4,7 @@
   "title": "Git merge icon",
   "description": "The tip pops and the branch runs from it into the trunk again.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Reply icon",
   "description": "It draws back, darts towards the sender and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

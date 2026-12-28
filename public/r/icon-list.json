@@ -4,7 +4,7 @@
   "title": "List icon",
   "description": "The rows slide along and spring back, one after the other.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Arrow up right icon",
   "description": "It draws back, darts out by the corner and springs home.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

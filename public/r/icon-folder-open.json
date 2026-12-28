@@ -4,7 +4,7 @@
   "title": "Folder open icon",
   "description": "It leans further open and springs back.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

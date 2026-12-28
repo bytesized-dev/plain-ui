@@ -10,17 +10,17 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/block-hooks",
-    "@plain/plain-mark",
-    "@plain/button",
-    "@plain/checkbox",
-    "@plain/select",
-    "@plain/spinner",
-    "@plain/provider-buttons",
-    "@plain/icon-arrow-right",
-    "@plain/icon-eye",
-    "@plain/icon-eye-off"
+    "@plain-ui/tokens",
+    "@plain-ui/block-hooks",
+    "@plain-ui/plain-mark",
+    "@plain-ui/button",
+    "@plain-ui/checkbox",
+    "@plain-ui/select",
+    "@plain-ui/spinner",
+    "@plain-ui/provider-buttons",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/icon-eye",
+    "@plain-ui/icon-eye-off"
   ],
   "files": [
     {

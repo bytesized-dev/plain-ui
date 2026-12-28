@@ -4,7 +4,7 @@
   "title": "Drop icon",
   "description": "It drips and wobbles.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

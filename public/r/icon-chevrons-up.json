@@ -4,7 +4,7 @@
   "title": "Chevrons up icon",
   "description": "Both chevrons rise, one behind the other.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

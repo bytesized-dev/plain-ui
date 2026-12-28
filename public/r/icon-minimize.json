@@ -4,7 +4,7 @@
   "title": "Minimize icon",
   "description": "The four corners pull in.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

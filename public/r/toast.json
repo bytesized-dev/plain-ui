@@ -8,12 +8,12 @@
   ],
   "registryDependencies": [
     "utils",
-    "@plain/tokens",
-    "@plain/icon-circle-alert",
-    "@plain/icon-circle-check",
-    "@plain/icon-info",
-    "@plain/icon-loader",
-    "@plain/icon-triangle-alert"
+    "@plain-ui/tokens",
+    "@plain-ui/icon-circle-alert",
+    "@plain-ui/icon-circle-check",
+    "@plain-ui/icon-info",
+    "@plain-ui/icon-loader",
+    "@plain-ui/icon-triangle-alert"
   ],
   "files": [
     {

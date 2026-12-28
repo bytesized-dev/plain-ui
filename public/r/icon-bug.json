@@ -4,7 +4,7 @@
   "title": "Bug icon",
   "description": "The legs scuttle, one side after the other, and the body bobs along.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

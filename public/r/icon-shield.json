@@ -4,7 +4,7 @@
   "title": "Shield icon",
   "description": "It takes a knock, gives a little and stands firm.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {

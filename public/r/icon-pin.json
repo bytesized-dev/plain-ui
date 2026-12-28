@@ -4,7 +4,7 @@
   "title": "Pin icon",
   "description": "It is pulled out and pressed back in.",
   "registryDependencies": [
-    "@plain/icon"
+    "@plain-ui/icon"
   ],
   "files": [
     {
