@@ -146,6 +146,24 @@ replaces a sound by its name with a file of yours, or silences it with `false`.
 one without an icon. The code in your page is about 1 KB. Once the sound is on, the player
 and the sounds of the icons on the page load, about 10 KB each.
 
+## A skill for your agent
+
+[Test like a real user](skills/test-like-a-user/SKILL.md) teaches a coding agent to try a page in a real
+browser before it says the page is done: with the keyboard, on a phone, in light and dark, and with a
+network that fails. It works in any web project, with or without Plain.
+
+```bash
+npx skills add cjjutba/plain-ui --skill test-like-a-user
+```
+
+Or copy the folder into the place your agent reads, which is `.claude/skills` for Claude Code. Its script
+needs Playwright once in the project, and also works without an agent:
+
+```bash
+npm i -D playwright && npx playwright install chromium
+node .claude/skills/test-like-a-user/scripts/walk.mjs http://localhost:3000
+```
+
 ## Work on the kit
 
 You need Node 24 and pnpm (the version is pinned in `packageManager`).
@@ -176,6 +194,7 @@ registry.json          what each install brings. pnpm registry:build writes publ
 public/r/              the install files
 docs/                  a live demo and examples of each component, and the demos of the screens
 preview/               the preview app
+skills/                a skill for coding agents that tests a page like a person
 tests/, e2e/           the tests, and the browser tests
 scripts/               the check of the lists, and the install test
 DESIGN.md              the visual rules
