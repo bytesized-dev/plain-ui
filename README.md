@@ -11,7 +11,7 @@ part to try, is at https://plainui.dev.
 - **Tokens.** One file, `registry/plain/tokens.css`, holds every colour (light
   and dark), radius and density size, plus `--brand`, the accent, blue
   until you set your own.
-- **77 components.** Actions: button, button group, copy button, toggle, toggle
+- **78 components.** Actions: button, button group, copy button, toggle, toggle
   group, kbd. Forms: field, input, textarea, label, select, checkbox, radio
   group, switch, slider, number field, money input, input OTP, input group, search field,
   combobox, autocomplete, tag input, composer, calendar, date picker, file

@@ -48,6 +48,7 @@ const EXAMPLES: Record<string, ComponentType<{ id: string }>> = {
   "empty-state": dynamic(() => import("./examples/empty-state").then(pick)),
   field: dynamic(() => import("./examples/field").then(pick)),
   "file-upload": dynamic(() => import("./examples/file-upload").then(pick)),
+  gradient: dynamic(() => import("./examples/gradient").then(pick)),
   form: dynamic(() => import("./examples/form").then(pick)),
   "hover-card": dynamic(() => import("./examples/hover-card").then(pick)),
   input: dynamic(() => import("./examples/input").then(pick)),
