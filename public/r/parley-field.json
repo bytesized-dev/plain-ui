@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-field",
+  "title": "Parley field",
+  "description": "One line, many or a search, with a hint and an error.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/field",
+    "@plain-ui/icon-search",
+    "@plain-ui/input"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/field.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { SearchIcon } from \"@/components/icons/search\"\nimport { FieldError } from \"@/components/ui/field\"\nimport { fieldClasses } from \"@/components/ui/input\"\n\ntype Shared = {\n  label: string\n  /** Hides the label from sight, for a field whose place already says it. It is still read out. */\n  hideLabel?: boolean\n  hint?: React.ReactNode\n  error?: React.ReactNode\n  /** Across from the label, such as how many letters are left. */\n  aside?: React.ReactNode\n  className?: string\n}\n\nfunction Frame({ id, label, hideLabel, hint, error, aside, className, children }: Shared & { id: string; children: React.ReactNode }) {\n  return (\n    <div className={cn(\"grid min-w-0 content-start gap-1.5\", className)}>\n      <div className={cn(\"flex items-baseline justify-between gap-3\", hideLabel && \"sr-only\")}>\n        <label htmlFor={id} className=\"text-[13.5px] font-medium text-ink\">\n          {label}\n        </label>\n        {aside && <span className=\"text-[13px] text-ink-2\">{aside}</span>}\n      </div>\n      {children}\n      {hint && !error && (\n        <p id={`${id}-help`} className=\"text-[13px] leading-snug text-ink-2\">\n          {hint}\n        </p>\n      )}\n      <FieldError id={`${id}-error`}>{error}</FieldError>\n    </div>\n  )\n}\n\nconst describedBy = (id: string, hint: unknown, error: unknown) => (error ? `${id}-error` : hint ? `${id}-help` : undefined)\n\n/** One line of text with its label, a hint and an error. `before` stands inside the box, such as the start of an address. */\nfunction ParleyField({ label, hideLabel, hint, error, aside, before, className, inputClassName, id: given, ...props }: Omit<React.ComponentProps<\"input\">, \"size\"> & Shared & { before?: string; inputClassName?: string }) {\n  const made = React.useId()\n  const id = given ?? made\n  const input = <input id={id} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, hint, error)} className={cn(fieldClasses, \"h-(--control) px-3\", before && \"rounded-s-none\", inputClassName)} {...props} />\n  return (\n    <Frame {...{ id, label, hideLabel, hint, error, aside, className }}>\n      {before ? (\n        <div className=\"flex min-w-0\">\n          <span aria-hidden className=\"flex max-w-[55%] items-center truncate rounded-s-lg border border-e-0 border-line-field bg-fill px-3 text-ink-2\">\n            <span className=\"truncate\">{before}</span>\n          </span>\n          {input}\n        </div>\n      ) : (\n        input\n      )}\n    </Frame>\n  )\n}\n\n/** The same for more than one line. It grows with the text up to a height, then scrolls. */\nfunction ParleyTextArea({ label, hideLabel, hint, error, aside, className, inputClassName, id: given, ...props }: React.ComponentProps<\"textarea\"> & Shared & { inputClassName?: string }) {\n  const made = React.useId()\n  const id = given ?? made\n  return (\n    <Frame {...{ id, label, hideLabel, hint, error, aside, className }}>\n      <textarea id={id} rows={3} aria-invalid={!!error || undefined} aria-describedby={describedBy(id, hint, error)} className={cn(fieldClasses, \"field-sizing-content max-h-72 min-h-20 resize-none px-3 py-2 leading-relaxed\", inputClassName)} {...props} />\n    </Frame>\n  )\n}\n\n/** Narrows a list while someone types. */\nfunction ParleySearch({ label, className, ...props }: Omit<React.ComponentProps<\"input\">, \"type\"> & { label: string }) {\n  return (\n    <div className={cn(\"relative min-w-0\", className)}>\n      <SearchIcon aria-hidden play=\"none\" className=\"pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-3\" />\n      <input type=\"search\" aria-label={label} placeholder={label} className={cn(fieldClasses, \"h-(--control) ps-9 pe-3 [&::-webkit-search-cancel-button]:hidden\")} {...props} />\n    </div>\n  )\n}\n\nexport { ParleyField, ParleySearch, ParleyTextArea }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/field.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

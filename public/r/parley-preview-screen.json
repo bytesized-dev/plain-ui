@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-preview-screen",
+  "title": "Parley preview screen",
+  "description": "The form on a phone or a computer, and nothing is saved.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/block-utils",
+    "@plain-ui/form-model",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/icon-rotate-ccw",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-player",
+    "@plain-ui/parley-segment",
+    "@plain-ui/form-translate"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/preview-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport type { FormContent } from \"@/lib/form-model\"\nimport { inLanguage, languagesOf } from \"@/lib/form-translate\"\nimport { cn } from \"@/lib/utils\"\nimport { ArrowLeftIcon } from \"@/components/icons/arrow-left\"\nimport { RotateCcwIcon } from \"@/components/icons/rotate-ccw\"\nimport { ParleyPlayer } from \"@/components/parley/blocks/player\"\nimport { ParleyIconButton } from \"@/components/parley/ui/button\"\nimport { ParleySegment } from \"@/components/parley/ui/segment\"\n\n/** The draft as people will see it, on a laptop or on a phone. Nothing that is answered here is kept. */\nfunction ParleyPreviewScreen({ content, backHref, onNavigate }: { content: FormContent; backHref: string; onNavigate?: (href: string) => void }) {\n  const [size, setSize] = React.useState<\"wide\" | \"phone\">(\"wide\")\n  const [language, setLanguage] = React.useState(content.language)\n  const [round, setRound] = React.useState(0)\n  return (\n    <main className=\"flex h-dvh flex-col bg-canvas\">\n      <div className=\"flex shrink-0 items-center justify-between gap-2 border-b border-line bg-page px-3 py-2\">\n        <a href={backHref} onClick={(event) => followLink(event, backHref, onNavigate)} className=\"flex h-(--control) items-center gap-2 rounded-[10px] px-3 font-medium text-ink-2 hover:bg-hover hover:text-ink focus-ring [&_svg]:size-4\">\n          <ArrowLeftIcon />\n          Back<span className=\"max-sm:sr-only\"> to the form</span>\n        </a>\n        <h1 className=\"sr-only\">Preview</h1>\n        <p className=\"truncate text-[13px] text-ink-2\">Nothing is kept here</p>\n        <div className=\"flex items-center gap-1.5\">\n          <ParleyIconButton label=\"Start over\" onClick={() => setRound(round + 1)}>\n            <RotateCcwIcon />\n          </ParleyIconButton>\n          <ParleySegment label=\"Size of the page\" className=\"max-md:hidden\" options={[{ value: \"wide\", label: \"Laptop\" }, { value: \"phone\", label: \"Phone\" }]} value={size} onValueChange={setSize} />\n        </div>\n      </div>\n      <div className={cn(\"min-h-0 flex-1\", size === \"phone\" && \"md:p-6\")}>\n        <div className={cn(\"h-full overflow-hidden\", size === \"phone\" && \"md:mx-auto md:max-h-[760px] md:max-w-[390px] md:rounded-[28px] md:border md:border-line-strong\")}>\n          {content.questions.length ? <ParleyPlayer trial key={round} content={inLanguage(content, language)} languages={languagesOf(content)} onLanguage={setLanguage} focus={round > 0} /> : <p className=\"grid h-full place-items-center p-6 text-center text-ink-2\">There is nothing to see yet. Add a question first.</p>}\n        </div>\n      </div>\n    </main>\n  )\n}\n\nexport { ParleyPreviewScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/preview-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

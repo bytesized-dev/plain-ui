@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-download",
+  "title": "Parley download",
+  "description": "The answers as a file, for a spreadsheet or a program.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-answers",
+    "@plain-ui/form-model",
+    "@plain-ui/icon-download",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-chips",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-switch-row",
+    "@plain-ui/tokens",
+    "@plain-ui/product-tools"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/download.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { toCsv, toJson, type FormColumn } from \"@/lib/form-answers\"\nimport type { FormAnswer, FormContent } from \"@/lib/form-model\"\nimport { saveFile } from \"@/lib/product-tools\"\nimport { DownloadIcon } from \"@/components/icons/download\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyChoice } from \"@/components/parley/ui/chips\"\nimport { ParleyDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleySwitchRow } from \"@/components/parley/ui/switch-row\"\n\ntype Kind = \"comma\" | \"semicolon\" | \"json\"\nconst KINDS: { id: Kind; label: string; hint: string }[] = [\n  { id: \"comma\", label: \"Spreadsheet\", hint: \"CSV with commas\" },\n  { id: \"semicolon\", label: \"Spreadsheet, Europe\", hint: \"CSV with semicolons\" },\n  { id: \"json\", label: \"For a program\", hint: \"JSON\" },\n]\nconst count = (n: number) => n.toLocaleString(\"en-US\")\n\n/** Takes the answers home as a file: which ones, which columns, and for what. */\nfunction ParleyDownload({ open, onOpenChange, name, content, columns, answers, shown }: { open: boolean; onOpenChange: (open: boolean) => void; /** The name of the form. The file is called this too. */ name: string; content: FormContent; columns: FormColumn[]; /** All of them. */ answers: FormAnswer[]; /** The ones that fit the filter. */ shown: FormAnswer[] }) {\n  const [kind, setKind] = React.useState<Kind>(\"comma\")\n  const [which, setWhich] = React.useState<\"shown\" | \"all\">(\"shown\")\n  const [every, setEvery] = React.useState(false)\n  const narrowed = shown.length < answers.length\n  const given = narrowed && which === \"all\" ? answers : shown\n\n  function save() {\n    const parts = columns.map((one) => ({ ...one, on: every || one.on }))\n    /* The mark in front tells a spreadsheet that the letters are UTF-8. */\n    const file = kind === \"json\" ? new Blob([toJson(content, given, parts)], { type: \"application/json\" }) : new Blob([\"\\ufeff\", toCsv(content, given, { columns: parts, between: kind === \"comma\" ? \",\" : \";\" })], { type: \"text/csv;charset=utf-8\" })\n    saveFile(`${name.replace(/[\\\\/:*?\"<>|]+/g, \" \").trim() || \"Answers\"}.${kind === \"json\" ? \"json\" : \"csv\"}`, file)\n    onOpenChange(false)\n  }\n\n  return (\n    <ParleyDialog\n      open={open}\n      onOpenChange={onOpenChange}\n      title=\"Download the answers\"\n      footer={\n        <>\n          <ParleyButton kind=\"outline\" onClick={() => onOpenChange(false)}>Cancel</ParleyButton>\n          <ParleyButton onClick={save}>\n            <DownloadIcon />\n            Download {count(given.length)}\n          </ParleyButton>\n        </>\n      }\n    >\n      <div className=\"grid gap-5\">\n        <ParleyChoice label=\"What for\" value={kind} onValueChange={(next) => setKind(next as Kind)} chips={KINDS} className=\"grid\" />\n        {narrowed && <ParleyChoice label=\"Which answers\" value={which} onValueChange={(next) => setWhich(next as \"all\")} chips={[{ id: \"shown\", label: \"The ones you see\", hint: count(shown.length) }, { id: \"all\", label: \"All of them\", hint: count(answers.length) }]} className=\"grid grid-cols-2\" />}\n        {columns.some((one) => !one.on) && <ParleySwitchRow label=\"With the columns that are hidden\" checked={every} onCheckedChange={setEvery} />}\n      </div>\n    </ParleyDialog>\n  )\n}\n\nexport { ParleyDownload }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/download.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

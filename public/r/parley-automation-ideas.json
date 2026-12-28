@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-automation-ideas",
+  "title": "Parley automation ideas",
+  "description": "Ready automations to start from, with small step pictures.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-automation",
+    "@plain-ui/icon-chevron-right",
+    "@plain-ui/icon-plus",
+    "@plain-ui/spinner",
+    "@plain-ui/toast",
+    "@plain-ui/tokens",
+    "@plain-ui/icon-bell",
+    "@plain-ui/icon-clock",
+    "@plain-ui/icon-filter",
+    "@plain-ui/icon-mail",
+    "@plain-ui/icon-users"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/automation-ideas.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormAutomationKind } from \"@/lib/form-automation\"\nimport { BellIcon } from \"@/components/icons/bell\"\nimport { ChevronRightIcon } from \"@/components/icons/chevron-right\"\nimport { ClockIcon } from \"@/components/icons/clock\"\nimport { FilterIcon } from \"@/components/icons/filter\"\nimport { MailIcon } from \"@/components/icons/mail\"\nimport { PlusIcon } from \"@/components/icons/plus\"\nimport { UsersIcon } from \"@/components/icons/users\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { toast } from \"@/components/ui/toast\"\n\n/** The kinds of steps, with the words and the icon of each. */\nconst AUTOMATION_KINDS: { kind: FormAutomationKind; label: string; icon: React.ReactNode }[] = [\n  { kind: \"mail\", label: \"Send an email\", icon: <MailIcon /> },\n  { kind: \"wait\", label: \"Wait\", icon: <ClockIcon /> },\n  { kind: \"only\", label: \"Only go on if\", icon: <FilterIcon /> },\n  { kind: \"group\", label: \"Change their groups\", icon: <UsersIcon /> },\n  { kind: \"tell\", label: \"Tell me\", icon: <BellIcon /> },\n]\n\ntype ParleyAutomationIdea = { id: string; name: string; about: string; steps: { kind: FormAutomationKind }[] }\n\n/** Automations to start from, each with its steps as small icons, and an empty one in front. */\nfunction ParleyAutomationIdeas({ ideas, onPick }: { ideas: ParleyAutomationIdea[]; /** Gets nothing for the empty one. */ onPick: (id?: string) => SaveAnswer }) {\n  const [pending, setPending] = React.useState<string>()\n  async function pick(id?: string) {\n    if (pending !== undefined) return\n    setPending(id ?? \"\")\n    const done = await attempt(() => onPick(id), \"It was not made. Try again.\")\n    setPending(undefined)\n    if (!done.ok) toast.error(done.message)\n  }\n  const card = \"flex h-full w-full cursor-pointer flex-col items-start gap-4 rounded-(--card-radius) border bg-surface p-5 text-start transition-colors hover:border-line-strong focus-ring\"\n  const chip = \"grid size-9 shrink-0 place-items-center rounded-[11px] [&_svg]:size-4\"\n  return (\n    <ul aria-label=\"Automations to start from\" className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n      <li>\n        <button type=\"button\" aria-busy={pending === \"\" || undefined} onClick={() => void pick()} className={`${card} border-dashed border-line-strong`}>\n          <span aria-hidden className={`${chip} bg-ink text-page`}>{pending === \"\" ? <Spinner className=\"size-4\" /> : <PlusIcon play=\"none\" />}</span>\n          <span className=\"grid gap-1\">\n            <span className=\"text-[15px] font-medium\">Start with nothing</span>\n            <span className=\"text-ink-2\">Pick what starts it, then add your own steps.</span>\n          </span>\n        </button>\n      </li>\n      {ideas.map((one) => (\n        <li key={one.id}>\n          <button type=\"button\" aria-busy={pending === one.id || undefined} onClick={() => void pick(one.id)} className={`${card} border-line`}>\n            <span aria-hidden className=\"flex items-center gap-1 text-ink-3\">\n              {pending === one.id ? (\n                <span className={chip}><Spinner className=\"size-4\" /></span>\n              ) : (\n                one.steps.map((step, n) => (\n                  <React.Fragment key={n}>\n                    {n > 0 && <ChevronRightIcon play=\"none\" className=\"size-3\" />}\n                    <span className={`${chip} bg-(--tint) text-(--tint-ink)`}>{AUTOMATION_KINDS.find((kind) => kind.kind === step.kind)?.icon}</span>\n                  </React.Fragment>\n                ))\n              )}\n            </span>\n            <span className=\"grid gap-1\">\n              <span className=\"text-[15px] font-medium\">{one.name}</span>\n              <span className=\"text-ink-2\">{one.about}</span>\n            </span>\n          </button>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport { AUTOMATION_KINDS, ParleyAutomationIdeas, type ParleyAutomationIdea }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/automation-ideas.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

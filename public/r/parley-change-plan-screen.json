@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-change-plan-screen",
+  "title": "Parley change plan screen",
+  "description": "Another plan for someone who pays already.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/parley-page",
+    "@plain-ui/parley-plan-change",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/change-plan-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ParleyAlonePage, ParleyDonePage } from \"@/components/parley/blocks/page\"\nimport { ParleyPlanChange } from \"@/components/parley/blocks/plan-change\"\n\n/** Another plan for someone who pays already. With `done` it is the last page. */\nfunction ParleyChangePlanScreen({ done, backHref, doneHref, onNavigate, ...change }: Omit<React.ComponentProps<typeof ParleyPlanChange>, \"onHold\"> & { /** Said once it worked. */ done?: { title: string; text: string }; backHref: string; doneHref: string; onNavigate?: (href: string) => void }) {\n  /* Leaving would forget a payment that nobody knows the end of. */\n  const [held, setHeld] = React.useState(false)\n  if (done) return <ParleyDonePage {...done} href={doneHref} action=\"Go to your plan\" onNavigate={onNavigate} />\n  return (\n    <ParleyAlonePage title=\"Change your plan\" back=\"All plans\" backHref={backHref} held={held} onNavigate={onNavigate}>\n      <ParleyPlanChange {...change} onHold={setHeld} />\n    </ParleyAlonePage>\n  )\n}\n\nexport { ParleyChangePlanScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/change-plan-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

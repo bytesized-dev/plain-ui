@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-answer-filters",
+  "title": "Parley answer filters",
+  "description": "By words, time, tag, star, and finished or not.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/form-model",
+    "@plain-ui/icon-star",
+    "@plain-ui/icon-x",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-select",
+    "@plain-ui/toggle"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/answer-filters.tsx",
+      "content": "\"use client\"\n\nimport type { FormFilter } from \"@/lib/form-model\"\nimport { cn } from \"@/lib/utils\"\nimport { StarIcon } from \"@/components/icons/star\"\nimport { XIcon } from \"@/components/icons/x\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleySearch } from \"@/components/parley/ui/field\"\nimport { ParleySelect } from \"@/components/parley/ui/select\"\nimport { Toggle } from \"@/components/ui/toggle\"\n\n/** Narrows the answers. The charts, the list and the file all follow it. */\nfunction ParleyAnswerFilters({ filter, tags = [], said, onFilter }: { filter: FormFilter; /** Every tag that is in use. */ tags?: string[]; /** The answer that was pressed in a chart, or the topic, in words. */ said?: string; onFilter: (filter: FormFilter) => void }) {\n  const change = (part: Partial<FormFilter>) => onFilter({ ...filter, ...part })\n  const any = Object.values(filter).some(Boolean)\n  return (\n    <div role=\"group\" aria-label=\"Narrow the answers\" className=\"flex flex-wrap items-center gap-2\">\n      <ParleySearch label=\"Search the answers\" className=\"w-full sm:w-60\" value={filter.words ?? \"\"} onChange={(event) => change({ words: event.target.value || undefined })} />\n      <ParleySelect label=\"When\" value={String(filter.days ?? \"all\")} onValueChange={(days) => change({ days: days === \"all\" ? undefined : Number(days) })} options={[{ value: \"all\", label: \"Any time\" }, { value: \"7\", label: \"Last 7 days\" }, { value: \"30\", label: \"Last 30 days\" }, { value: \"90\", label: \"Last 90 days\" }]} />\n      <ParleySelect label=\"Finished or not\" value={filter.state ?? \"all\"} onValueChange={(state) => change({ state: state === \"all\" ? undefined : (state as FormFilter[\"state\"]) })} options={[{ value: \"all\", label: \"Finished or not\" }, { value: \"finished\", label: \"Finished\" }, { value: \"stopped\", label: \"Not finished\" }]} />\n      {tags.length > 0 && <ParleySelect label=\"Tag\" value={filter.tag ?? \"all\"} onValueChange={(tag) => change({ tag: tag === \"all\" ? undefined : tag })} options={[{ value: \"all\", label: \"Any tag\" }, ...tags.map((tag) => ({ value: tag, label: tag }))]} />}\n      <Toggle pressed={!!filter.starred} onPressedChange={(starred) => change({ starred: starred || undefined })} variant=\"outline\" className=\"h-(--control) gap-1.5 rounded-lg border-line-field px-3\">\n        <StarIcon play=\"none\" className={cn(\"size-4\", filter.starred && \"fill-current\")} />\n        Starred\n      </Toggle>\n      {said && (\n        <button type=\"button\" onClick={() => change({ said: undefined, ids: undefined })} className=\"inline-flex min-h-(--control) max-w-full cursor-pointer items-center gap-2 rounded-lg bg-(--tint) px-3 text-start text-(--tint-ink) focus-ring\">\n          <span className=\"min-w-0 truncate\">{said}</span>\n          <XIcon aria-hidden className=\"size-3.5 shrink-0\" />\n          <span className=\"sr-only\">Remove</span>\n        </button>\n      )}\n      {any && (\n        <ParleyButton kind=\"quiet\" onClick={() => onFilter({})}>\n          Clear\n        </ParleyButton>\n      )}\n    </div>\n  )\n}\n\nexport { ParleyAnswerFilters }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/answer-filters.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

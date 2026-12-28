@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-invoice-screen",
+  "title": "Parley invoice screen",
+  "description": "One invoice, to read, print or save as a PDF.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-empty",
+    "@plain-ui/parley-invoice",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/invoice-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport { ArrowLeftIcon } from \"@/components/icons/arrow-left\"\nimport { ParleyInvoicePaper } from \"@/components/parley/blocks/invoice\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\n\n/** One invoice, to read, to print or to save as a PDF from the print window. */\nfunction ParleyInvoiceScreen({ invoice, backHref, onNavigate, ...paper }: Omit<React.ComponentProps<typeof ParleyInvoicePaper>, \"invoice\"> & { /** Leave it out when there is no such invoice. */ invoice?: React.ComponentProps<typeof ParleyInvoicePaper>[\"invoice\"]; backHref: string; onNavigate?: (href: string) => void }) {\n  return (\n    <main className=\"min-h-dvh bg-page px-4 py-5 sm:px-8 print:p-0\">\n      <div className=\"mx-auto grid max-w-[760px] grid-cols-[minmax(0,1fr)] gap-6 pb-16 print:pb-0\">\n        <div className=\"flex items-center justify-between gap-3 print:hidden\">\n          <a href={backHref} onClick={(event) => followLink(event, backHref, onNavigate)} className=\"-ms-3 flex h-10 w-fit items-center gap-2 rounded-[10px] px-3 text-ink-2 hover:bg-hover hover:text-ink focus-ring\">\n            <ArrowLeftIcon aria-hidden className=\"size-4\" />\n            Plan and billing\n          </a>\n          {invoice && <ParleyButton kind=\"outline\" onClick={() => window.print()}>Print or save as PDF</ParleyButton>}\n        </div>\n        {invoice ? (\n          <ParleyInvoicePaper {...paper} invoice={invoice} />\n        ) : (\n          <>\n            <h1 className=\"sr-only\">Invoice</h1>\n            <ParleyEmpty title=\"There is no such invoice\">Look at the list under Plan and billing.</ParleyEmpty>\n          </>\n        )}\n      </div>\n    </main>\n  )\n}\n\nexport { ParleyInvoiceScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/invoice-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "later",
+  "title": "Load it later",
+  "description": "A part that comes in its own file when it is first drawn, and shows as soon as the file is here.",
+  "files": [
+    {
+      "path": "lib/later.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\ntype Part<Props> = React.ComponentType<Props>\n\nconst never = () => () => {}\n\n/**\n * A part that comes in its own file, when it is first drawn. It takes the place of React.lazy, which\n * holds a part back for 0.3 s after the empty place was drawn, also when the file is already here.\n * This one shows as soon as the file is. `Loading` keeps its place until then, and gets the same props.\n * A file that does not load goes to the nearest error page, and drawing the part again asks once more.\n *\n * A page that the server draws has the part in it, and only React can take that over as it is. So there\n * it still is React.lazy, or `FromServer`, such as the same part with next/dynamic.\n */\nexport function later<Props extends object>(load: () => Promise<Part<Props> | { default: Part<Props> }>, Loading: Part<Props> = () => null, FromServer?: Part<Props>) {\n  let here: Part<Props> | undefined\n  let coming: Promise<Part<Props>> | undefined\n  const get = () =>\n    (coming ??= load().then(\n      (file) => (here = \"default\" in file ? file.default : file),\n      (error) => {\n        coming = undefined\n        throw error\n      }\n    ))\n  const Drawn = FromServer ?? React.lazy(() => get().then((part) => ({ default: part })))\n\n  return function Later(props: Props) {\n    const [start] = React.useState(() => ({ onServer: false }))\n    const onServer = React.useSyncExternalStore(never, () => start.onServer, () => (start.onServer = true))\n    const [part, setPart] = React.useState(() => ({ is: here }))\n    const [failed, setFailed] = React.useState<{ error: unknown }>()\n    const missing = !onServer && !part.is\n    /* Before the paint, so a file that is already here leaves no empty picture in between. */\n    React.useLayoutEffect(() => {\n      if (missing) get().then((is) => setPart({ is }), (error) => setFailed({ error }))\n    }, [missing])\n    if (failed) throw failed.error\n    if (onServer) return <React.Suspense fallback={<Loading {...props} />}><Drawn {...props} /></React.Suspense>\n    return part.is ? <part.is {...props} /> : <Loading {...props} />\n  }\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/later.tsx"
+    }
+  ],
+  "type": "registry:lib"
+}

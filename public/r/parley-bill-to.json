@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-bill-to",
+  "title": "Parley billing details",
+  "description": "The company, the address and the tax number on the invoices.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-settings",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/bill-to.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { SaveAnswer } from \"@/lib/block-utils\"\nimport { ParleySettingGroup, ParleySettingRow } from \"@/components/parley/blocks/settings\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyFormDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleyField, ParleyTextArea } from \"@/components/parley/ui/field\"\n\n/** Who the invoices are for. Everything but the email may be empty. */\ntype ParleyBillTo = { name: string; address: string; taxId: string; /** Where the invoices go. */ email: string }\n\n/** The company, the address and the tax number on the invoices. */\nfunction ParleyBillToForm({ to, onSave }: { to: ParleyBillTo; onSave: (to: ParleyBillTo) => SaveAnswer }) {\n  const [open, setOpen] = React.useState(false)\n  const lines = [to.name, ...to.address.split(\"\\n\"), to.taxId].filter(Boolean)\n  return (\n    <>\n      <ParleySettingGroup title=\"On your invoices\" action={<ParleyButton kind=\"outline\" size=\"sm\" aria-label=\"Change what is on your invoices\" onClick={() => setOpen(true)}>Change</ParleyButton>}>\n        <ParleySettingRow title=\"For\" hint={lines.length ? undefined : \"Your name. Add a company, an address or a tax number.\"}>\n          {lines.length > 0 && <address className=\"min-w-0 text-end whitespace-pre-line text-ink-2 not-italic wrap-anywhere\">{lines.join(\"\\n\")}</address>}\n        </ParleySettingRow>\n        <ParleySettingRow title=\"Sent to\">\n          <span className=\"min-w-0 truncate text-ink-2\">{to.email}</span>\n        </ParleySettingRow>\n      </ParleySettingGroup>\n      <ParleyFormDialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"On your invoices\"\n        description=\"It is on every invoice from now on. The ones you have stay as they are.\"\n        submit=\"Save\"\n        onSubmit={(form) => {\n          const text = (name: string) => String(form.get(name) ?? \"\").trim()\n          const next = { name: text(\"company\"), address: text(\"address\"), taxId: text(\"tax\"), email: text(\"email\") }\n          return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(next.email) ? onSave(next) : { error: \"Write an email address, such as name@example.com.\" }\n        }}\n      >\n        <div className=\"grid gap-4\">\n          <ParleyField label=\"Company or name\" name=\"company\" defaultValue={to.name} maxLength={120} autoComplete=\"organization\" />\n          <ParleyTextArea label=\"Address\" name=\"address\" defaultValue={to.address} rows={3} maxLength={400} autoComplete=\"street-address\" />\n          <ParleyField label=\"Tax number\" name=\"tax\" defaultValue={to.taxId} maxLength={40} hint=\"Such as a VAT number.\" />\n          <ParleyField label=\"Send invoices to\" name=\"email\" type=\"email\" defaultValue={to.email} maxLength={200} autoComplete=\"email\" />\n        </div>\n      </ParleyFormDialog>\n    </>\n  )\n}\n\nexport { ParleyBillToForm, type ParleyBillTo }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/bill-to.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

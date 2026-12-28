@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-shortcuts",
+  "title": "Parley shortcuts",
+  "description": "Every key that does something, by where it works.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/kbd",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/shortcuts.tsx",
+      "content": "\"use client\"\n\nimport { ParleyDialog } from \"@/components/parley/ui/dialog\"\nimport { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\ntype ParleyShortcut = { /** Pressed together, such as [\"Ctrl\", \"K\"]. */ keys: string[]; does: string }\n\n/** Every key that does something, by where it works. */\nfunction ParleyShortcuts({ open, onOpenChange, groups }: { open: boolean; onOpenChange: (open: boolean) => void; groups: { title: string; keys: ParleyShortcut[] }[] }) {\n  return (\n    <ParleyDialog open={open} onOpenChange={onOpenChange} title=\"Keyboard shortcuts\" className=\"sm:max-w-[520px]\">\n      <div className=\"grid gap-6\">\n        {groups.map((group) => (\n          <section key={group.title} aria-label={group.title}>\n            <h3 className=\"mb-1 text-[13px] font-medium text-ink-2\">{group.title}</h3>\n            <dl className=\"divide-y divide-line\">\n              {group.keys.map(({ keys, does }) => (\n                <div key={does} className=\"flex min-h-10 items-center justify-between gap-4 py-1.5\">\n                  <dt>{does}</dt>\n                  <dd className=\"shrink-0\">\n                    <KbdGroup>{keys.map((key) => <Kbd key={key} className=\"h-6 min-w-6 [font-family:inherit] text-[12px]\">{key}</Kbd>)}</KbdGroup>\n                  </dd>\n                </div>\n              ))}\n            </dl>\n          </section>\n        ))}\n      </div>\n    </ParleyDialog>\n  )\n}\n\nexport { ParleyShortcuts, type ParleyShortcut }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/shortcuts.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

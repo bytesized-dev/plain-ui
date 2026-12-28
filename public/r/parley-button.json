@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-button",
+  "title": "Parley button",
+  "description": "Five kinds, three sizes, a waiting state and an icon button.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/button",
+    "@plain-ui/parley-look",
+    "@plain-ui/late",
+    "@plain-ui/spinner",
+    "@plain-ui/tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { Late } from \"@/lib/late\"\nimport { cn } from \"@/lib/utils\"\nimport { parleyLook } from \"@/components/parley/look\"\nimport { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\nconst kinds = {\n  solid: \"bg-ink text-page hover:bg-[color-mix(in_srgb,var(--ink),var(--page)_18%)]\",\n  tint: \"bg-(--tint) text-(--tint-ink) hover:bg-[color-mix(in_srgb,var(--tint),var(--brand)_12%)]\",\n  outline: \"border-line-strong bg-surface text-ink shadow-none hover:bg-hover aria-expanded:bg-hover\",\n  quiet: \"bg-transparent text-ink-2 hover:bg-hover hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink\",\n  danger: \"bg-danger-fill text-white hover:bg-[color-mix(in_srgb,var(--danger-fill),black_12%)]\",\n}\nconst sizes = { sm: \"h-8 rounded-[9px] px-3 text-[13px]\", md: \"h-(--control) rounded-[11px] px-4 text-[14px]\", lg: \"h-11 rounded-[12px] px-5 text-[15px]\" }\n\ntype ParleyButtonProps = Omit<React.ComponentProps<typeof Button>, \"variant\" | \"size\" | \"ripple\"> & {\n  kind?: keyof typeof kinds\n  size?: keyof typeof sizes\n  /** It is on its way: presses do nothing, and a spinner shows when it takes a moment. The button keeps the focus. */\n  pending?: boolean\n}\n\n/** The button of Parley. \"solid\" is the one thing a page is for, so a page has one. */\nfunction ParleyButton({ kind = \"solid\", size = \"md\", pending = false, className, children, onClick, asChild, ...props }: ParleyButtonProps) {\n  return (\n    <Button\n      type={asChild ? undefined : \"button\"}\n      data-kind={kind}\n      asChild={asChild}\n      aria-disabled={pending || undefined}\n      className={cn(\"font-medium aria-disabled:opacity-70\", kinds[kind], sizes[size], className)}\n      onClick={(event) => {\n        if (pending) return event.preventDefault()\n        onClick?.(event)\n      }}\n      {...props}\n    >\n      {asChild ? (\n        children\n      ) : (\n        <>\n          {pending && <Late><Spinner className=\"size-4\" /></Late>}\n          {children}\n        </>\n      )}\n    </Button>\n  )\n}\n\nconst squares = { sm: \"size-8\", md: \"size-(--control)\", lg: \"size-11\" }\n\n/** A button that is only an icon. Its `label` is read out, and shows when it is pointed at. */\nfunction ParleyIconButton({ label, shortcut, side, kind = \"quiet\", size = \"md\", className, ...props }: Omit<ParleyButtonProps, \"aria-label\" | \"pending\"> & { label: string; /** Keys shown after the label. */ shortcut?: string; side?: \"top\" | \"right\" | \"bottom\" | \"left\" }) {\n  return (\n    <Tooltip>\n      <TooltipTrigger asChild>\n        <Button type=\"button\" aria-label={label} className={cn(\"rounded-[10px] p-0 has-[>svg:first-child]:ps-0\", kinds[kind], squares[size], className)} {...props} />\n      </TooltipTrigger>\n      <TooltipContent side={side} shortcut={shortcut} className={cn(parleyLook, \"text-page\")}>\n        {label}\n      </TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport { ParleyButton, ParleyIconButton, type ParleyButtonProps }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/button.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

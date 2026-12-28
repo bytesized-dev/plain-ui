@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-found",
+  "title": "Parley search results",
+  "description": "What was found, by kind, with the words marked.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-home",
+    "@plain-ui/parley-button",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/found.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport type { FormFound } from \"@/lib/form-home\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\n\nconst PAGE = 8\n\n/** Shows the words that were looked for inside a text. */\nfunction Marked({ text, find }: { text: string; find: string }) {\n  const words = find.split(/\\s+/).filter(Boolean).map((word) => word.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\"))\n  if (!words.length) return text\n  const parts = text.split(new RegExp(`(${words.join(\"|\")})`, \"gi\"))\n  return parts.map((part, n) => (n % 2 ? <mark key={n} className=\"rounded-[3px] bg-(--tint) text-inherit\">{part}</mark> : part))\n}\n\n/** Everything that was found, a list for each kind. */\nfunction ParleyFound({ found, find, icons = {}, onNavigate }: { found: FormFound[]; /** What was looked for. It is marked in the results. */ find: string; icons?: Record<string, React.ReactNode>; onNavigate?: (href: string) => void }) {\n  const [open, setOpen] = React.useState<string[]>([])\n  const groups = [...new Set(found.map((one) => one.group))]\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-7\">\n      {groups.map((group) => {\n        const all = found.filter((one) => one.group === group)\n        const list = open.includes(group) ? all : all.slice(0, PAGE)\n        return (\n          <section key={group} aria-label={group} className=\"grid grid-cols-[minmax(0,1fr)] gap-2.5\">\n            <h2 className=\"text-[15px] font-medium\">\n              {group} <span className=\"font-normal text-ink-2 tabular-nums\">{all.length}</span>\n            </h2>\n            <ul className=\"divide-y divide-line overflow-hidden rounded-(--card-radius) border border-line bg-surface\">\n              {list.map((one) => (\n                <li key={one.id}>\n                  <a href={one.href} onClick={(event) => followLink(event, one.href, onNavigate)} className=\"flex min-h-13 items-center gap-3 px-4 py-2.5 hover:bg-hover/50 focus-ring-inset [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-ink-2\">\n                    {icons[group]}\n                    <span className=\"min-w-0 flex-1 leading-snug\">\n                      <span className=\"block wrap-anywhere\"><Marked text={one.title} find={find} /></span>\n                      {one.detail && <span className=\"block text-[13px] wrap-anywhere text-ink-2\"><Marked text={one.detail} find={find} /></span>}\n                    </span>\n                  </a>\n                </li>\n              ))}\n            </ul>\n            {all.length > list.length && <ParleyButton kind=\"quiet\" size=\"sm\" className=\"justify-self-start\" onClick={() => setOpen([...open, group])}>Show {all.length - list.length} more</ParleyButton>}\n          </section>\n        )\n      })}\n    </div>\n  )\n}\n\nexport { ParleyFound }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/found.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

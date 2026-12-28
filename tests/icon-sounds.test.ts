@@ -7,10 +7,11 @@ import { SOUNDS, hush, play, prepare, setVolume } from "@/components/icons/icon-
 import { ICONS } from "@/lib/icons";
 import registry from "@/registry.json";
 
-test("every icon has its own sound", async () => {
+test("every icon has its own sound", () => {
   const used = ICONS.flatMap(({ name }) => readFileSync(`components/icons/${name}.tsx`, "utf8").match(/data-sound="([^"]+)"/)?.[1] ?? []);
   expect(used).toHaveLength(ICONS.length);
-  const clips = await Promise.all(used.map(async (name) => (await SOUNDS[name]()).mp3));
+  const clips = used.map((name) => readFileSync(`components/icons/sounds/${name}.ts`, "utf8").match(/mp3: "([^"]+)"/)?.[1]);
+  expect(clips).not.toContain(undefined);
   expect(new Set(clips).size).toBe(ICONS.length);
   expect(used.sort()).toEqual(Object.keys(SOUNDS).sort());
 });

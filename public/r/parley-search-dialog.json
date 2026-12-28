@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-search-dialog",
+  "title": "Parley search",
+  "description": "Finds a form, a person, an answer or a page.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-hooks",
+    "@plain-ui/command",
+    "@plain-ui/form-home",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/parley-look",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/search-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { useAnswer } from \"@/lib/block-hooks\"\nimport { findIn, type FormFound } from \"@/lib/form-home\"\nimport { cn } from \"@/lib/utils\"\nimport { ArrowRightIcon } from \"@/components/icons/arrow-right\"\nimport { parleyLook } from \"@/components/parley/look\"\nimport { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from \"@/components/ui/command\"\n\nconst EACH = 5\n\n/** Things that were found, by group, in the order the groups come. */\nconst byGroup = (found: FormFound[]) => [...new Set(found.map((one) => one.group))].map((group) => ({ group, items: found.filter((one) => one.group === group) }))\n\n/** Finds anything from anywhere: a form, a question, a person, what someone said, or a page. */\nfunction ParleySearchDialog({ open, onOpenChange, items, start = [], onFind, icons = {}, allHref, onNavigate }: {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  /** What this page knows already. */\n  items: FormFound[]\n  /** What shows before anyone types, such as the last forms. */\n  start?: FormFound[]\n  /** Asks the server for the rest, such as people and answers. */\n  onFind?: (text: string) => Promise<FormFound[]>\n  /** An icon for each group. */\n  icons?: Record<string, React.ReactNode>\n  /** The page with everything that was found. */\n  allHref?: (text: string) => string\n  onNavigate: (href: string) => void\n}) {\n  const [text, setText] = React.useState(\"\")\n  const words = text.trim()\n  const more = useAnswer<FormFound[]>(onFind && open && words.length > 1 ? words : \"\", () => onFind!(words), \"The search did not work.\", 200)\n  const found = words ? [...findIn(items, words), ...(more.data ?? [])] : start\n  const go = (href: string) => {\n    change(false)\n    onNavigate(href)\n  }\n  function change(next: boolean) {\n    if (!next) setText(\"\")\n    onOpenChange(next)\n  }\n  return (\n    <CommandDialog open={open} onOpenChange={change} title=\"Search\" description=\"Find a form, a question, a person, an answer or a page.\" shouldFilter={false} className={cn(parleyLook, \"rounded-[16px]\")}>\n      <CommandInput value={text} onValueChange={setText} placeholder=\"Search everything\" className=\"text-[16px] md:text-[15px]\" />\n      <CommandList className=\"max-h-[min(440px,60dvh)] p-1.5\">\n        {!more.loading && !more.error && <CommandEmpty>{words ? `Nothing has “${words}”.` : \"Start typing.\"}</CommandEmpty>}\n        {byGroup(found).map(({ group, items: list }) => (\n          <CommandGroup key={group} heading={group}>\n            {list.slice(0, words ? EACH : undefined).map((one) => (\n              <CommandItem key={one.id} value={one.id} onSelect={() => go(one.href)}>\n                {icons[group]}\n                <span className=\"min-w-0 flex-1 leading-snug\">\n                  <span className=\"block truncate\">{one.title}</span>\n                  {one.detail && <span className=\"block truncate text-[12.5px] text-ink-2\">{one.detail}</span>}\n                </span>\n              </CommandItem>\n            ))}\n          </CommandGroup>\n        ))}\n        {more.error && (\n          <p role=\"alert\" className=\"flex items-center justify-between gap-3 px-2 py-2 text-[13px] text-ink-2\">\n            We could not look in people and answers.\n            <button type=\"button\" onClick={more.retry} className=\"cursor-pointer rounded-[6px] font-medium text-ink underline underline-offset-4 focus-ring\">Try again</button>\n          </p>\n        )}\n        {more.loading && <p role=\"status\" className=\"px-2 py-3 text-[13px] text-ink-2\">Looking in people and answers</p>}\n        {allHref && words && found.length > 0 && (\n          <CommandItem value=\"all-of-it\" onSelect={() => go(allHref(words))} className=\"mt-1 border-t border-line\">\n            <ArrowRightIcon />\n            See everything with “{words}”\n          </CommandItem>\n        )}\n      </CommandList>\n    </CommandDialog>\n  )\n}\n\nexport { byGroup, ParleySearchDialog }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/search-dialog.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

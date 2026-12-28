@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-kit-colours",
+  "title": "Parley brand colours",
+  "description": "Add one, or paste a list from a style guide.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/field",
+    "@plain-ui/form-kit",
+    "@plain-ui/icon-x",
+    "@plain-ui/input",
+    "@plain-ui/parley-button",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/kit-colours.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { readColours } from \"@/lib/form-kit\"\nimport { cn } from \"@/lib/utils\"\nimport { XIcon } from \"@/components/icons/x\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { FieldError } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\nconst MOST = 10\n\n/** The colours of a brand. Add one, or paste a whole list from a style guide. */\nfunction ParleyKitColours({ colours, onChange, className }: { colours: string[]; onChange: (colours: string[]) => void; className?: string }) {\n  const [text, setText] = React.useState(\"\")\n  const [error, setError] = React.useState(\"\")\n  const field = React.useRef<HTMLInputElement>(null)\n  const id = React.useId()\n  function add(event: React.FormEvent) {\n    event.preventDefault()\n    const found = readColours(text)\n    const next = [...new Set([...colours, ...found])]\n    if (!found.length) setError(\"Write a colour such as #1f6a70.\")\n    else if (next.length > MOST) setError(`A kit has room for ${MOST} colours.`)\n    else {\n      setError(\"\")\n      setText(\"\")\n      onChange(next)\n    }\n    field.current?.focus()\n  }\n  return (\n    <div className={cn(\"grid grid-cols-[minmax(0,1fr)] gap-3\", className)}>\n      {colours.length > 0 && (\n        <ul aria-label=\"Colours of your brand\" className=\"flex flex-wrap gap-2\">\n          {colours.map((color) => (\n            <li key={color} className=\"flex h-8 items-center gap-1.5 rounded-full border border-line ps-1.5 pe-1 font-mono text-[12.5px]\">\n              <span aria-hidden style={{ background: color }} className=\"size-5 rounded-full border border-line-strong\" />\n              {color}\n              <button\n                type=\"button\"\n                aria-label={`Take out ${color}`}\n                onClick={() => {\n                  onChange(colours.filter((one) => one !== color))\n                  field.current?.focus()\n                }}\n                className=\"grid size-6 cursor-pointer place-items-center rounded-full text-ink-2 hover:bg-hover hover:text-ink focus-ring [&_svg]:size-3\"\n              >\n                <XIcon />\n              </button>\n            </li>\n          ))}\n        </ul>\n      )}\n      <form noValidate onSubmit={add} className=\"flex gap-2\">\n        <Input ref={field} aria-label=\"Add colours\" aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error` : undefined} value={text} spellCheck={false} placeholder=\"#1f6a70, #f2b33d\" onChange={(event) => (setText(event.target.value), setError(\"\"))} className=\"min-w-0 flex-1\" />\n        <ParleyButton type=\"submit\" kind=\"outline\">Add</ParleyButton>\n      </form>\n      <FieldError id={`${id}-error`}>{error}</FieldError>\n    </div>\n  )\n}\n\nexport { ParleyKitColours }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/kit-colours.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

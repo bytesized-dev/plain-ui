@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-news",
+  "title": "Parley what is new",
+  "description": "Changes by month, with a mark on what nobody read yet.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-help",
+    "@plain-ui/parley-art",
+    "@plain-ui/parley-tag",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/news.tsx",
+      "content": "import { followLink } from \"@/lib/block-utils\"\nimport { newsByMonth, type FormNews } from \"@/lib/form-help\"\nimport { ParleyArt } from \"@/components/parley/ui/art\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\n\nconst monthName = new Intl.DateTimeFormat(\"en-US\", { month: \"long\", year: \"numeric\", timeZone: \"UTC\" })\nconst dayName = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", timeZone: \"UTC\" })\n\n/** What changed in the app, by month. What someone has not seen carries a mark. */\nfunction ParleyNews({ news, fresh = [], today, onNavigate }: { news: FormNews[]; /** The ids of what they have not seen. */ fresh?: string[]; /** As yyyy-mm-dd. */ today?: string; onNavigate?: (href: string) => void }) {\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-10\">\n      {newsByMonth(news, today).map(({ month, items }) => (\n        <section key={month} aria-label={monthName.format(new Date(`${month}-01`))} className=\"grid grid-cols-[minmax(0,1fr)] gap-4\">\n          <h2 className=\"text-[15px] font-semibold\">{monthName.format(new Date(`${month}-01`))}</h2>\n          <ul className=\"grid grid-cols-[minmax(0,1fr)] gap-4\">\n            {items.map(({ id, date, title, text, kind, picture, go }) => (\n              <li key={id} className=\"grid overflow-hidden rounded-(--card-radius) border border-line bg-surface sm:grid-cols-[minmax(0,1fr)_auto]\">\n                <div className=\"grid content-start justify-items-start gap-1.5 p-4 sm:p-5\">\n                  <p className=\"flex flex-wrap items-center gap-2 text-[13px] text-ink-2\">\n                    <time dateTime={date}>{dayName.format(new Date(date))}</time>\n                    <ParleyTag tone={kind === \"new\" ? \"brand\" : \"neutral\"}>{kind === \"new\" ? \"New\" : \"Better\"}</ParleyTag>\n                    {fresh.includes(id) && <ParleyTag tone=\"ok\">Not seen yet</ParleyTag>}\n                  </p>\n                  <h3 className=\"text-[17px] font-medium text-balance\">{title}</h3>\n                  <p className=\"max-w-[60ch] text-pretty text-ink-2\">{text}</p>\n                  {go && <a href={go.href} onClick={(event) => followLink(event, go.href, onNavigate)} className=\"mt-1 inline-flex min-h-8 items-center rounded-[4px] font-medium underline underline-offset-4 focus-ring\">{go.label}</a>}\n                </div>\n                {picture && <div aria-hidden className=\"h-28 overflow-hidden max-sm:order-first sm:h-full sm:min-h-36 sm:w-48\"><ParleyArt src={picture} /></div>}\n              </li>\n            ))}\n          </ul>\n        </section>\n      ))}\n    </div>\n  )\n}\n\nexport { ParleyNews }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/news.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

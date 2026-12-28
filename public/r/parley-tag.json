@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-tag",
+  "title": "Parley tag",
+  "description": "One or two words about the thing beside it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/tag.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst tones = {\n  neutral: \"bg-fill text-ink-2\",\n  brand: \"bg-(--tint) text-(--tint-ink)\",\n  ok: \"bg-ok/12 text-ok-ink\",\n  warn: \"bg-warn/14 text-warn-ink\",\n  danger: \"bg-danger/12 text-danger-ink\",\n}\n\n/** One or two words about the thing beside it. */\nfunction ParleyTag({ tone = \"neutral\", className, ...props }: React.ComponentProps<\"span\"> & { tone?: keyof typeof tones }) {\n  return <span className={cn(\"inline-flex h-[22px] shrink-0 items-center gap-1 rounded-[7px] px-2 text-[12px] font-medium whitespace-nowrap\", tones[tone], className)} {...props} />\n}\n\nexport { ParleyTag }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/tag.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

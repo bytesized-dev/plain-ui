@@ -13,7 +13,9 @@ import { componentDetails } from "@/lib/details";
 import { COMPONENTS } from "@/lib/catalog";
 import { COLOUR_GROUPS, DENSITY, DURATIONS, EASINGS, SHADOWS } from "@/lib/design-tokens";
 import { exampleSource } from "@/lib/examples";
+import { FREE_PRODUCTS } from "@/lib/free-products";
 import { ICONS } from "@/lib/icons";
+import { productParts } from "@/lib/product";
 import { SCREENS } from "@/lib/screens";
 import { UNRELEASED, readNotes, readReleases } from "@/lib/releases";
 import { KIT_VERSION } from "@/lib/site";
@@ -71,6 +73,8 @@ const registered = new Set(registry.items.flatMap((i) => (i.files ?? []).map((f)
 
 /* Every install has these, or an item that needs them says so through the tokens. */
 const ALWAYS_THERE = new Set(["react", "react-dom"]);
+/* The pages of a product are for Next.js, so the app has it. */
+const forNext = new Set([...FREE_PRODUCTS.map((p) => p.app), "fresh-start"]);
 const packageOf = (path: string) => path.split("/").slice(0, path.startsWith("@") ? 2 : 1).join("/");
 const nameOf = (dependency: string) => dependency.replace(/^(@?[^@]+)@.*$/, "$1");
 const pkgJson: { dependencies: Record<string, string> } = JSON.parse(read("package.json"));
@@ -103,7 +107,7 @@ for (const item of registry.items) {
     /* The shadcn CLI drops a comment above the first statement, and "use client" with it in an app without RSC. */
     if (/^\s*\/[*/]/.test(read(path).replace(/^["']use client["'];?/, ""))) fail("registry", `${path} starts with a comment, which the shadcn CLI drops. Put it below the imports or the first type`);
     for (const [, from] of read(path).matchAll(/(?:from|import) ["']([^"'\s$]+)["']/g))
-      if (!from.startsWith("@/") && !from.startsWith(".") && !ALWAYS_THERE.has(packageOf(from))) imported.add(packageOf(from));
+      if (!from.startsWith("@/") && !from.startsWith(".") && !ALWAYS_THERE.has(packageOf(from)) && !(forNext.has(item.name) && packageOf(from) === "next")) imported.add(packageOf(from));
     for (const [, file] of read(path).matchAll(/from ["']@\/lib\/([a-z0-9-]+)["']/g))
       if (file !== "utils" && file !== item.name && !deps.has(file)) fail("registry", `${item.name} imports lib/${file} but does not list @plain-ui/${file}`);
     for (const [, kind, file] of read(path).matchAll(/from ["']@\/components\/(ui|blocks|screens|icons)\/([a-z0-9-]+)["']/g)) {
@@ -111,6 +115,13 @@ for (const item of registry.items) {
       const bundled = (item.files ?? []).some((f) => f.path.replace(/\.tsx?$/, "") === `components/${kind}/${file}`);
       if (name && name !== item.name && !bundled && !deps.has(name))
         fail("registry", `${item.name} imports components/${kind}/${file} but does not list @plain-ui/${name}`);
+    }
+    /* A part of a product: components/parley/ui/button is parley-button. What the app has of its own goes with it. */
+    for (const [, product, file] of read(path).matchAll(/from ["']@\/components\/([a-z]+)\/(?:(?:ui|blocks|screens)\/)?([a-z0-9-]+)["']/g)) {
+      if (!FREE_PRODUCTS.some((p) => p.name === product)) continue;
+      const name = `${product}-${file}`;
+      const bundled = (item.files ?? []).some((f) => f.path.startsWith(`components/${product}/`) && f.path.endsWith(`/${file}.tsx`));
+      if (name !== item.name && !bundled && !deps.has(name)) fail("registry", `${item.name} imports ${product}/${file} but does not list @plain-ui/${name}`);
     }
   }
   for (const name of imported) if (!listed.has(name)) fail("registry", `${item.name} imports ${name} but does not list it under dependencies`);
@@ -164,7 +175,8 @@ for (const name of componentNames) {
 }
 
 /* Screens: files, registry, lists and demos. What several of them share is in components/blocks and has no page of its own. */
-const blockItems = registry.items.filter((i) => i.type === "registry:block").map((i) => i.name);
+const apps = new Set(FREE_PRODUCTS.map((p) => p.app));
+const blockItems = registry.items.filter((i) => i.type === "registry:block" && !apps.has(i.name)).map((i) => i.name);
 const shared = blockItems.filter((n) => !n.endsWith("-screen"));
 same("blocks", "registry.json", shared, "components/blocks/", filesIn("components/blocks"));
 for (const name of shared) if (!registry.items.some((item) => item.registryDependencies?.includes(`@plain-ui/${name}`))) fail("blocks", `no screen uses components/blocks/${name}.tsx`);
@@ -186,6 +198,27 @@ for (const name of screenNames) {
   for (const one of given) if (!/^<Plain(Mark|Tile)$/.test(one)) fail("logo", `the demo of ${name} has a logo of its own, use PlainMark from components/blocks/plain-mark.tsx`);
   if (/^ {2}logo\?: /m.test(screen) && !given.length) fail("logo", `the demo of ${name} gives no logo, use PlainMark from components/blocks/plain-mark.tsx`);
   if ([MARK.body, MARK.small.body].some((path) => screen.includes(path) || demo.includes(path))) fail("logo", `${name} has a copy of the logo, use PlainMark from components/blocks/plain-mark.tsx`);
+}
+
+/* Products: every file of one ships, every part is listed and has a demo, and the app brings all of them. */
+for (const { name } of FREE_PRODUCTS) if (!read(`components/${name}/ui/mark.tsx`).includes("<PlainMark ")) fail("logo", `components/${name}/ui/mark.tsx draws a logo of its own, use PlainMark from components/blocks/plain-mark.tsx`);
+for (const product of FREE_PRODUCTS) {
+  const parts = productParts(product).map((part) => part.name);
+  duplicates("products", `lib/product-${product.name}.ts`, parts);
+  const own = registry.items.filter((i) => i.name.startsWith(`${product.name}-`) && i.name !== product.app).map((i) => i.name);
+  same("products", `lib/product-${product.name}.ts`, [...parts, `${product.name}-look`], "registry.json", own);
+  /* A large product keeps the demos of its bigger areas in files of their own, such as parley-team.tsx. */
+  const areas = readdirSync(join(root, "docs/product-demos")).filter((file) => file.startsWith(`${product.name}-`) && read(`docs/product-demos/${file}`).includes("_DEMOS: Demos"));
+  const demos = areas.flatMap((file) => objectKeys(`docs/product-demos/${file}`, `export const ${file.slice(product.name.length + 1, -4).toUpperCase().replaceAll("-", "_")}_DEMOS`));
+  same("products", `lib/product-${product.name}.ts`, parts, `docs/product-demos/${product.name}.tsx`, [...objectKeys(`docs/product-demos/${product.name}.tsx`, "const DEMOS"), ...demos]);
+  same("products", "registry.json", own.map((name) => `@plain-ui/${name}`), product.app, (items.get(product.app)?.registryDependencies ?? []).filter((dep) => dep.startsWith(`@plain-ui/${product.name}-`)));
+  for (const dir of [`components/${product.name}`, `preview/app/${product.name}`])
+    for (const file of readdirSync(join(root, dir), { recursive: true, encoding: "utf8" })) {
+      const path = `${dir}/${file.replaceAll("\\", "/")}`;
+      if (!/\.tsx?$/.test(path)) continue;
+      if (!registered.has(path)) fail("products", `${path} is not in registry.json`);
+      for (const [name] of read(path).matchAll(UNMERGEABLE)) fail("classes", `${path} uses ${name}, which className cannot override`);
+    }
 }
 
 /* Icons: the four places AGENTS.md names. */
@@ -262,6 +295,7 @@ type Line = { name: string; summary?: string; description: string };
 const lines: [string, Line[]][] = [
   ["lib/catalog.ts", COMPONENTS],
   ["lib/screens.ts", SCREENS],
+  ...FREE_PRODUCTS.map((product): [string, Line[]] => [`lib/product-${product.name}.ts`, [product, ...productParts(product), ...product.flows.map((flow) => ({ name: flow.id, description: flow.text }))]]),
 ];
 for (const [file, items] of lines)
   for (const { name, summary, description } of items) {
@@ -285,5 +319,5 @@ if (problems.length) {
 }
 
 console.log(
-  `Consistency check passed: version ${KIT_VERSION}, ${registry.items.length} registry items, ${componentNames.length} components, ${screenNames.length} screens, ${iconNames.length} icons.`,
+  `Consistency check passed: version ${KIT_VERSION}, ${registry.items.length} registry items, ${componentNames.length} components, ${screenNames.length} screens, ${FREE_PRODUCTS.length} product, ${iconNames.length} icons.`,
 );

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-checkout-screen",
+  "title": "Parley checkout screen",
+  "description": "Paying for a plan, and the page that says it worked.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/parley-checkout",
+    "@plain-ui/parley-page"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/checkout-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ParleyCheckout } from \"@/components/parley/blocks/checkout\"\nimport { ParleyAlonePage, ParleyDonePage } from \"@/components/parley/blocks/page\"\n\n/** Pays for a plan. With `paid` it is the last page, which says what changed. */\nfunction ParleyCheckoutScreen({ paid, backHref, doneHref, onNavigate, ...checkout }: Omit<React.ComponentProps<typeof ParleyCheckout>, \"className\" | \"onHold\"> & { /** Said once the payment went through, such as \"You are on Team\". */ paid?: { title: string; text: string }; backHref: string; doneHref: string; onNavigate?: (href: string) => void }) {\n  /* Leaving would forget a payment that nobody knows the end of. */\n  const [held, setHeld] = React.useState(false)\n  if (paid) return <ParleyDonePage {...paid} href={doneHref} action=\"Go to your forms\" onNavigate={onNavigate} />\n  return (\n    <ParleyAlonePage title={`Get ${checkout.plan.name}`} back=\"All plans\" backHref={backHref} held={held} onNavigate={onNavigate}>\n      <ParleyCheckout {...checkout} onHold={setHeld} />\n    </ParleyAlonePage>\n  )\n}\n\nexport { ParleyCheckoutScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/checkout-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-lost-screen",
+  "title": "Parley not here screen",
+  "description": "For a wrong link, or something that is not shared.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/field",
+    "@plain-ui/parley-art",
+    "@plain-ui/parley-button",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/lost-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, followLink, type SaveAnswer } from \"@/lib/block-utils\"\nimport { ParleyArt } from \"@/components/parley/ui/art\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { FieldError } from \"@/components/ui/field\"\n\nconst SAYS = {\n  missing: { title: \"There is no page here\", text: \"The link is not complete, or the page moved.\", art: \"art:tiles\" },\n  closed: { title: \"You can't open this\", text: \"It was deleted, or it is in a space that is not shared with you.\", art: \"art:cup\" },\n}\n\n/** For a link that leads nowhere, and for something that is not shared with this person. It never says which of the two it is, because that alone tells something. */\nfunction ParleyLostScreen({ kind, homeHref, home = \"Go to your forms\", helpHref, onAsk, onNavigate }: { kind: keyof typeof SAYS; homeHref: string; home?: string; helpHref?: string; /** Asks an admin to let them in. */ onAsk?: () => SaveAnswer; onNavigate?: (href: string) => void }) {\n  const [state, setState] = React.useState<\"\" | \"pending\" | \"asked\">(\"\")\n  const [error, setError] = React.useState(\"\")\n  const { title, text, art } = SAYS[kind]\n  const link = (href: string, label: string, first: boolean) => (\n    <ParleyButton asChild kind={first ? \"solid\" : \"outline\"}>\n      <a href={href} onClick={(event) => followLink(event, href, onNavigate)}>{label}</a>\n    </ParleyButton>\n  )\n  async function ask() {\n    if (state || !onAsk) return\n    setError(\"\")\n    setState(\"pending\")\n    const done = await attempt(onAsk, \"It was not sent. Try again.\")\n    setState(done.ok ? \"asked\" : \"\")\n    if (!done.ok) setError(done.message)\n  }\n  return (\n    <main className=\"grid min-h-0 flex-1 place-content-center justify-items-center gap-3 overflow-y-auto p-6 text-center\">\n      <div aria-hidden className=\"mb-3 h-28 w-40 overflow-hidden rounded-[16px]\"><ParleyArt src={art} /></div>\n      <h1 className=\"text-[26px] leading-tight font-medium tracking-[-0.02em] text-balance\">{title}</h1>\n      <p className=\"max-w-[44ch] text-[15px] text-pretty text-ink-2\">{text}</p>\n      <div className=\"mt-3 flex flex-wrap justify-center gap-2\">\n        {onAsk && <ParleyButton pending={state === \"pending\"} aria-disabled={state === \"asked\" || undefined} onClick={() => void ask()}>{state === \"asked\" ? \"You asked\" : \"Ask to open it\"}</ParleyButton>}\n        {link(homeHref, home, !onAsk)}\n        {helpHref && link(helpHref, \"Help\", false)}\n      </div>\n      <p role=\"status\" className=\"text-[14px] text-ink-2 empty:hidden\">{state === \"asked\" && \"An admin sees it, and lets you in or not.\"}</p>\n      <FieldError>{error}</FieldError>\n    </main>\n  )\n}\n\nexport { ParleyLostScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/lost-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

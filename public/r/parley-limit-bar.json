@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-limit-bar",
+  "title": "Parley nearly full",
+  "description": "A bar over every page once the plan is almost used up.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-team",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/limit-bar.tsx",
+      "content": "\"use client\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport { limitState } from \"@/lib/form-team\"\nimport { cn } from \"@/lib/utils\"\n\n/** Over every page, once the plan is nearly full or full. */\nfunction ParleyLimitBar({ used, limit, usageHref, plansHref, onNavigate }: { used: number; limit: number; usageHref: string; plansHref: string; onNavigate?: (href: string) => void }) {\n  const state = limitState(used, limit)\n  if (state === \"fine\") return null\n  const link = (href: string, text: string) => <a href={href} onClick={(event) => followLink(event, href, onNavigate)} className=\"rounded-[4px] font-medium underline underline-offset-4 focus-ring\">{text}</a>\n  return (\n    <div role=\"status\" className={cn(\"flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-center text-[13.5px]\", state === \"over\" ? \"bg-danger/12 text-danger-ink\" : \"bg-warn/14 text-warn-ink\")}>\n      <span>{state === \"over\" ? \"You reached the limit of this month. New ones are kept for you.\" : `${(limit - used).toLocaleString(\"en-US\")} answers left this month.`}</span>\n      <span className=\"flex gap-4\">{link(plansHref, \"Get a bigger plan\")}{link(usageHref, \"See where they go\")}</span>\n    </div>\n  )\n}\n\nexport { ParleyLimitBar }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/limit-bar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
