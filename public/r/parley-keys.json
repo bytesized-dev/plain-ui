@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-keys",
+  "title": "Parley access keys",
+  "description": "Keys for programs. A new one is shown once.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/block-utils",
+    "@plain-ui/copy-button",
+    "@plain-ui/icon-plus",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-settings"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/keys.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport { PlusIcon } from \"@/components/icons/plus\"\nimport { ParleySettingGroup } from \"@/components/parley/blocks/settings\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyConfirm, ParleyDialog, ParleyFormDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleyField } from \"@/components/parley/ui/field\"\nimport { CopyButton } from \"@/components/ui/copy-button\"\n\ntype ParleyKey = { id: string; name: string; /** The end of it, to tell keys apart. */ last4: string; createdAt: string; usedAt?: string }\n\nconst day = new Intl.DateTimeFormat(\"en-US\", { dateStyle: \"medium\" })\n\n/** The keys a program uses to read answers. A new one is shown once. */\nfunction ParleyKeys({ keys = [], onMake, onDelete }: { keys?: ParleyKey[]; /** Answers the whole key, or why there is none. */ onMake: (name: string) => Promise<{ secret: string } | { error: string }>; onDelete: (id: string) => SaveAnswer }) {\n  const [making, setMaking] = React.useState(false)\n  const [secret, setSecret] = React.useState(\"\")\n  const [asking, setAsking] = React.useState<ParleyKey>()\n  return (\n    <>\n      <ParleySettingGroup title=\"Access keys\" description=\"A key reads your forms and answers. Give each program its own, so you can take one back.\" action={<ParleyButton onClick={() => setMaking(true)}><PlusIcon />New key</ParleyButton>}>\n        {keys.map((key) => (\n          <div key={key.id} className=\"flex min-w-0 items-center gap-3 py-3\">\n            <div className=\"min-w-0 flex-1 leading-snug\">\n              <p className=\"truncate font-medium\">{key.name}</p>\n              <p className=\"text-[13px] text-ink-2\">\n                Ends in <span className=\"font-mono\">{key.last4}</span>. Made {day.format(new Date(key.createdAt))}. {key.usedAt ? `Last used ${day.format(new Date(key.usedAt))}.` : \"Not used yet.\"}\n              </p>\n            </div>\n            <ParleyButton kind=\"outline\" size=\"sm\" aria-label={`Delete the key ${key.name}`} onClick={() => setAsking(key)}>\n              Delete\n            </ParleyButton>\n          </div>\n        ))}\n        {keys.length === 0 && <p className=\"py-3.5 text-ink-2\">There are no keys yet.</p>}\n      </ParleySettingGroup>\n      <ParleyFormDialog\n        open={making}\n        onOpenChange={setMaking}\n        title=\"New key\"\n        submit=\"Make the key\"\n        onSubmit={async (form) => {\n          const name = String(form.get(\"name\")).trim()\n          if (!name) return { error: \"Give it a name, such as the program that uses it.\" }\n          const made = await attempt(() => onMake(name), \"The key was not made. Try again.\")\n          if (!made.ok) return { error: made.message }\n          setSecret((made.value as { secret: string }).secret)\n        }}\n      >\n        <ParleyField name=\"name\" label=\"Name\" maxLength={60} placeholder=\"Website\" />\n      </ParleyFormDialog>\n      <ParleyDialog open={!!secret} onOpenChange={(open) => !open && setSecret(\"\")} title=\"Copy your key now\" description=\"You can't see it again after you close this.\" footer={<ParleyButton onClick={() => setSecret(\"\")}>I have it</ParleyButton>}>\n        <div className=\"flex items-center justify-between gap-3 rounded-[12px] bg-fill py-2 ps-4 pe-2\">\n          <code className=\"min-w-0 font-mono text-[13px] wrap-anywhere\">{secret}</code>\n          <CopyButton value={secret} label=\"Copy the key\" className=\"size-9 shrink-0\" />\n        </div>\n      </ParleyDialog>\n      <ParleyConfirm open={!!asking} onOpenChange={(open) => !open && setAsking(undefined)} title={`Delete the key ${asking?.name ?? \"\"}?`} description=\"A program that uses it can't read anything any more.\" action=\"Delete the key\" onConfirm={() => onDelete(asking!.id)} />\n    </>\n  )\n}\n\nexport { ParleyKeys, type ParleyKey }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/keys.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

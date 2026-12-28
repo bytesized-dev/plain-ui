@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-cancel-plan-screen",
+  "title": "Parley cancel plan screen",
+  "description": "Why, what stops, and until when they keep it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/parley-page",
+    "@plain-ui/parley-plan-cancel",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/cancel-plan-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ParleyAlonePage, ParleyDonePage } from \"@/components/parley/blocks/page\"\nimport { ParleyPlanCancel } from \"@/components/parley/blocks/plan-cancel\"\n\n/** Stops the plan. With `done` it is the last page. */\nfunction ParleyCancelPlanScreen({ done, ...cancel }: React.ComponentProps<typeof ParleyPlanCancel> & { done?: { title: string; text: string } }) {\n  if (done) return <ParleyDonePage {...done} href={cancel.keepHref} action=\"Back to the settings\" onNavigate={cancel.onNavigate} />\n  return (\n    <ParleyAlonePage narrow title={`Cancel ${cancel.planName}`} back=\"Plan and billing\" backHref={cancel.keepHref} onNavigate={cancel.onNavigate}>\n      <ParleyPlanCancel {...cancel} />\n    </ParleyAlonePage>\n  )\n}\n\nexport { ParleyCancelPlanScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/cancel-plan-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

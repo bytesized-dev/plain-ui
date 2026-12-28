@@ -60,3 +60,6 @@ Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to use, change and sell, with no
 credit needed. The others were made for Plain with an AI image model. They show no real person,
 product or place.
+
+The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. They were made with an AI
+image model too.

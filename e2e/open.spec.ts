@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 
 import { everything } from "./changed";
 import { COMPONENT_PAGES, LISTS, SCREEN_VIEWS, type Opened } from "./pages";
-import { SIZES, expect, open, pick, settled, test } from "./test";
+import { SIZES, expect, faults, open, pick, settled, test } from "./test";
 
 /*
  * Opens everything on a desktop in light and on a phone in dark. The nightly run
@@ -11,50 +11,6 @@ import { SIZES, expect, open, pick, settled, test } from "./test";
  * and pictures, and never scroll sideways. On a desktop in Chromium a scan reads
  * the page too.
  */
-
-/** What is wrong with the page as it stands. */
-function faults(page: Page, path: string) {
-  /* A page that is still loading shows its shell and grey bars, so one word is enough there. */
-  return page.evaluate((least) => {
-    const found: string[] = [];
-    const wide = document.documentElement.clientWidth;
-
-    const over = document.documentElement.scrollWidth - wide;
-    if (over > 0) {
-      const names = [...document.body.querySelectorAll("*")]
-        .filter((part) => part.getBoundingClientRect().right > wide + 1)
-        .slice(-3)
-        .map((part) => `<${part.tagName.toLowerCase()} class="${part.getAttribute("class") ?? ""}">`);
-      found.push(`It scrolls sideways by ${over}px. Past the edge: ${names.join(", ")}`);
-    }
-
-    let words = "";
-    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (texts.nextNode()) {
-      const text = texts.currentNode;
-      const parent = text.parentElement!;
-      /* The menu on a demo is not part of the screen. */
-      if (!text.textContent!.trim() || parent.closest("script, style, [aria-label='Step to show'], [aria-label='View to show']")) continue;
-      if (!parent.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-      const range = document.createRange();
-      range.selectNodeContents(text);
-      const box = range.getBoundingClientRect();
-      /* A page may cut off what is too wide, so nothing scrolls. Words lost that way are found here. */
-      if (box.width > 0 && (box.right > wide + 1 || box.left < -1)) {
-        let edge: Element | null = parent;
-        while (edge && getComputedStyle(edge).overflowX === "visible") edge = edge.parentElement;
-        if (edge && getComputedStyle(edge).overflowX === "clip" && edge.clientWidth === wide) found.push(`Cut off at the side: "${text.textContent!.trim().slice(0, 60)}"`);
-      }
-      if (box.width > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < wide) words += text.textContent!.trim();
-    }
-    if (words.length < least) found.push(`It is blank. The only words in view are "${words}"`);
-
-    for (const image of document.images) if (image.complete && image.naturalWidth === 0 && image.checkVisibility()) found.push(`A picture did not load: ${image.currentSrc.slice(0, 120)}`);
-    /* A fallback is a font of the reader's own computer, which may not have it. */
-    for (const font of document.fonts) if (font.status === "error" && !font.family.includes("Fallback")) found.push(`The font ${font.family} did not load`);
-    return found;
-  }, path.includes("loading") ? 1 : 12);
-}
 
 /*
  * The scan looks for what a machine can see: roles, names, labels and contrast,

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-news-screen",
+  "title": "Parley what is new screen",
+  "description": "New things, and old ones that got better.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/parley-empty",
+    "@plain-ui/parley-news",
+    "@plain-ui/parley-page",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/news-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ParleyNews } from \"@/components/parley/blocks/news\"\nimport { ParleyPage } from \"@/components/parley/blocks/page\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\n\n/** What is new in the app. */\nfunction ParleyNewsScreen(props: React.ComponentProps<typeof ParleyNews>) {\n  return (\n    <ParleyPage title=\"What is new\" description=\"New things, and old ones that got better.\">\n      {props.news.length ? <ParleyNews {...props} /> : <ParleyEmpty title=\"Nothing new yet\">Come back in a while.</ParleyEmpty>}\n    </ParleyPage>\n  )\n}\n\nexport { ParleyNewsScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/news-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

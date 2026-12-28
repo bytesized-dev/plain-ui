@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-help",
+  "title": "Form help",
+  "description": "Help articles and news, with their search.",
+  "registryDependencies": [
+    "@plain-ui/block-utils"
+  ],
+  "files": [
+    {
+      "path": "lib/form-help.ts",
+      "content": "import { localDay } from \"@/lib/block-utils\"\n\n/* Help for the people who use your app, and what changed in it. The texts are yours. */\n\nexport type FormArticle = {\n  id: string\n  /** Articles with the same topic stand together. */\n  topic: string\n  /** What someone would ask, such as \"Invite your team\". */\n  title: string\n  /** One sentence that answers it. */\n  short: string\n  /** What to do, one after the other. */\n  steps: string[]\n  /** Something that is good to know. */\n  tip?: string\n  /** The page where it happens. */\n  go?: { label: string; href: string }\n  /** More words that people search with. */\n  words?: string\n  /** The ids of articles that come next. */\n  next?: string[]\n}\n\n/** One thing that changed, on a day as yyyy-mm-dd. */\nexport type FormNews = { id: string; date: string; title: string; text: string; kind: \"new\" | \"better\"; /** A drawing, or the address of a picture. */ picture?: string; go?: { label: string; href: string } }\n\n/** The articles with all of these words, the ones that have them in the title first. */\nexport function findArticles(articles: FormArticle[], text: string) {\n  const words = text.toLowerCase().split(/\\s+/).filter(Boolean)\n  const hits = (one: FormArticle) => words.filter((word) => one.title.toLowerCase().includes(word)).length\n  return articles.filter((one) => words.every((word) => `${one.title} ${one.short} ${one.topic} ${one.words ?? \"\"} ${one.steps.join(\" \")} ${one.tip ?? \"\"}`.toLowerCase().includes(word))).sort((a, b) => hits(b) - hits(a))\n}\n\n/** What someone has not seen yet. `seen` is the day they looked last. */\nexport const newsSince = (news: FormNews[], seen: string | undefined) => news.filter((one) => !seen || one.date > seen)\n\n/** The months of the news, each with its own, the last one first. News of a day that has not come is left out. */\nexport function newsByMonth(news: FormNews[], today = localDay()) {\n  const months = new Map<string, FormNews[]>()\n  for (const one of news.filter((one) => one.date <= today).sort((a, b) => b.date.localeCompare(a.date))) months.set(one.date.slice(0, 7), [...(months.get(one.date.slice(0, 7)) ?? []), one])\n  return [...months].map(([month, items]) => ({ month, items }))\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/form-help.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

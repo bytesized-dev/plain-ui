@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-templates-screen",
+  "title": "Parley templates screen",
+  "description": "The templates, and a dialog to try one before using it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/block-utils",
+    "@plain-ui/field",
+    "@plain-ui/form-model",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-page",
+    "@plain-ui/parley-player",
+    "@plain-ui/parley-templates",
+    "@plain-ui/spinner",
+    "@plain-ui/later"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/templates-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormContent } from \"@/lib/form-model\"\nimport { later } from \"@/lib/later\"\nimport { ParleyPage } from \"@/components/parley/blocks/page\"\nimport { ParleyTemplates, type ParleyTemplateItem } from \"@/components/parley/blocks/templates\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyDialog } from \"@/components/parley/ui/dialog\"\nimport { FieldError } from \"@/components/ui/field\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\n/* Only for the one they open, so the list is there at once. */\nconst ParleyPlayer = later(() => import(\"@/components/parley/blocks/player\").then((loaded) => loaded.ParleyPlayer), () => <Spinner className=\"m-auto mt-20 size-5\" label=\"Loading the form\" />)\n\n/** The templates. One opens as a form that works, and becomes your own with a press. */\nfunction ParleyTemplatesScreen({ templates, groups, start = \"\", onClose, onUse }: { /** The template that is open at first. */ start?: string; /** It was closed. */ onClose?: () => void; templates: (ParleyTemplateItem & { content: FormContent })[]; groups: string[]; onUse: (id: string) => SaveAnswer }) {\n  const [open, setOpen] = React.useState(start)\n  /* Kept while the dialog closes. */\n  const [last, setLast] = React.useState(\"\")\n  if (open && open !== last) setLast(open)\n  const [seen, setSeen] = React.useState(start)\n  if (start !== seen) {\n    setSeen(start)\n    if (start) setOpen(start)\n  }\n  const close = () => {\n    setOpen(\"\")\n    onClose?.()\n  }\n  const [pending, setPending] = React.useState(false)\n  const [error, setError] = React.useState(\"\")\n  const shown = templates.find((one) => one.id === last)\n\n  async function use() {\n    setPending(true)\n    setError(\"\")\n    const done = await attempt(() => onUse(last), \"The form was not made. Try again.\")\n    setPending(false)\n    if (!done.ok) setError(done.message)\n    /* The page can stay behind the next one, and its dialog with it. */\n    else setOpen(\"\")\n  }\n\n  return (\n    <ParleyPage wide title=\"Templates\" description=\"Try one, then make it your own. Every word can be changed.\">\n      <ParleyTemplates\n        templates={templates}\n        groups={groups}\n        onPick={(id) => {\n          setError(\"\")\n          setOpen(id)\n        }}\n      />\n      <ParleyDialog\n        open={!!open}\n        onOpenChange={(next) => !next && !pending && close()}\n        title={shown?.name ?? \"\"}\n        description={shown?.about}\n        className=\"max-w-[860px]\"\n        footer={\n          <>\n            <ParleyButton kind=\"outline\" onClick={close}>Look further</ParleyButton>\n            <ParleyButton pending={pending} onClick={use}>Use this template</ParleyButton>\n          </>\n        }\n      >\n        {shown && (\n          <section aria-label=\"Try it\" className=\"h-[min(460px,56dvh)] overflow-hidden rounded-[14px] border border-line\">\n            <ParleyPlayer trial key={shown.id} content={shown.content} />\n          </section>\n        )}\n        <FieldError className=\"mt-3\">{error}</FieldError>\n      </ParleyDialog>\n    </ParleyPage>\n  )\n}\n\nexport { ParleyTemplatesScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/templates-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

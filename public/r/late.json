@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "late",
+  "title": "Late",
+  "description": "Shows something, such as a spinner, only when a wait lasts, so a quick answer does not make it flash.",
+  "files": [
+    {
+      "path": "lib/late.ts",
+      "content": "import * as React from \"react\"\n\n/**\n * Shows something only when a wait lasts. A spinner that is there for two pictures looks like a\n * mistake, and makes its button wide and small again, so a quick answer shows none.\n */\nexport function Late({ children }: { children: React.ReactNode }) {\n  const [late, setLate] = React.useState(false)\n  React.useEffect(() => {\n    const timer = setTimeout(() => setLate(true), 150)\n    return () => clearTimeout(timer)\n  }, [])\n  return late ? children : null\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/late.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

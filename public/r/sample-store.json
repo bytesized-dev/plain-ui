@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sample-store",
+  "title": "Sample store",
+  "description": "What the sample servers of the products share. Nothing needs it once your own server is there.",
+  "files": [
+    {
+      "path": "lib/sample-store.ts",
+      "content": "export const write = (key: string, value: unknown) => localStorage.setItem(key, JSON.stringify(value))\n\n/** What is kept in localStorage under this key, or null. */\nexport function read<T>(key: string): T | null {\n  try {\n    return JSON.parse(localStorage.getItem(key) ?? \"null\")\n  } catch {\n    return null\n  }\n}\n\n/** Takes this long, because the wait is what someone sees: a customer who looks for their card. */\nexport const take = (ms: number, signal?: AbortSignal) =>\n  new Promise<void>((done, stop) => {\n    if (signal?.aborted) return stop(signal.reason)\n    const timer = setTimeout(done, ms)\n    signal?.addEventListener(\"abort\", () => (clearTimeout(timer), stop(signal.reason)), { once: true })\n  })\n\n/**\n * Waits for the server that is not there. Nobody who tries an app should wait for a load or a save, so those\n * take a tenth of the time. What someone watches keeps all of it: 800 and more, such as a payment or a file\n * that is read, and all that can be stopped, such as a deploy or an answer that comes word by word.\n */\nexport const wait = (ms: number, signal?: AbortSignal) => take(signal || ms >= 800 ? ms : ms / 10, signal)\n\n/** A first name from an email. */\nexport function nameOf(email: string) {\n  const first = email.split(\"@\")[0].split(/[.\\-_+0-9]/).filter(Boolean)[0] ?? \"You\"\n  return first[0].toUpperCase() + first.slice(1)\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/sample-store.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

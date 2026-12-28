@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-send-form",
+  "title": "Parley send a form",
+  "description": "Pick a form and a few words, and send it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-contacts",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-select",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/send-form.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormContact } from \"@/lib/form-contacts\"\nimport { ParleyFormDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleyTextArea } from \"@/components/parley/ui/field\"\nimport { ParleySelect } from \"@/components/parley/ui/select\"\n\n/** How many people get it in one go. */\nconst MOST = 200\n\n/** Sends a form that is open to people you picked. Who asked for no more emails is left out, and it says so. */\nfunction ParleySendForm({ open, onOpenChange, people, forms, onSend }: { open: boolean; onOpenChange: (open: boolean) => void; people: FormContact[]; /** The forms that are open. */ forms: { id: string; name: string }[]; onSend: (formId: string, emails: string[], note: string) => SaveAnswer }) {\n  const [form, setForm] = React.useState(forms[0]?.id)\n  const picked = forms.find((one) => one.id === form) ?? forms[0]\n  const to = people.filter((one) => !one.quiet)\n  const quiet = people.length - to.length\n  return (\n    <ParleyFormDialog\n      open={open}\n      onOpenChange={onOpenChange}\n      title=\"Send a form\"\n      description={to.length === 1 ? `To ${to[0].name || to[0].email}.` : `To ${to.length} people. Each gets a link of their own.`}\n      submit=\"Send\"\n      onSubmit={(sent) => {\n        if (!picked) return { error: \"No form is open. Publish one first.\" }\n        if (!to.length) return { error: people.length === 1 ? \"This person asked for no more emails.\" : \"These people asked for no more emails.\" }\n        if (to.length > MOST) return { error: `Send to at most ${MOST} people at a time. You picked ${to.length}.` }\n        return onSend(picked.id, to.map((one) => one.email), String(sent.get(\"note\")).trim())\n      }}\n    >\n      {picked ? <ParleySelect show label=\"Form\" options={forms.map((one) => ({ value: one.id, label: one.name }))} value={picked.id} onValueChange={setForm} /> : <p className=\"text-ink-2\">No form is open. Publish one first.</p>}\n      <ParleyTextArea name=\"note\" label=\"A few words from you\" hint=\"You can leave it empty.\" maxLength={600} />\n      {quiet > 0 && to.length > 0 && <p className=\"text-[13.5px] text-ink-2\">{quiet === 1 ? \"1 person\" : `${quiet} people`} asked for no more emails and {quiet === 1 ? \"is\" : \"are\"} left out.</p>}\n    </ParleyFormDialog>\n  )\n}\n\nexport { ParleySendForm }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/send-form.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

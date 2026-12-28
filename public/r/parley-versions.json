@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-versions",
+  "title": "Parley versions",
+  "description": "Each time a form went out, to pick one.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-review",
+    "@plain-ui/parley-tag",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/versions.tsx",
+      "content": "\"use client\"\n\nimport type { FormVersion } from \"@/lib/form-review\"\nimport { cn } from \"@/lib/utils\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\n\nconst day = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", year: \"numeric\", hour: \"numeric\", minute: \"2-digit\" })\n/** The id of what is not published yet. */\nconst DRAFT = \"draft\"\n\n/** Each time a form went out, the newest first, to pick one. On top is what nobody sees yet, when there is something. */\nfunction ParleyVersions({ versions, changed, live = true, selected, onSelect, className }: { versions: FormVersion[]; /** The draft is not what people see. */ changed: boolean; /** The newest version is what people see now. */ live?: boolean; selected?: string; onSelect: (id: string) => void; className?: string }) {\n  const rows = [...(changed ? [{ id: DRAFT, title: \"Not published yet\", hint: \"What you are working on\", tag: undefined }] : []), ...versions.map((one, n) => ({ id: one.id, title: one.note || day.format(new Date(one.at)), hint: `${one.note ? `${day.format(new Date(one.at))}, by` : \"By\"} ${one.by}`, tag: n === 0 && live ? \"Live\" : undefined }))]\n  return (\n    <ol aria-label=\"Versions\" className={cn(\"grid grid-cols-[minmax(0,1fr)] gap-0.5\", className)}>\n      {rows.map((one) => (\n        <li key={one.id}>\n          <button type=\"button\" aria-current={one.id === selected || undefined} onClick={() => onSelect(one.id)} className=\"flex w-full cursor-pointer items-center gap-2 rounded-[11px] px-3 py-2.5 text-start hover:bg-hover focus-ring-inset aria-[current=true]:bg-(--tint)\">\n            <span className=\"min-w-0 flex-1 leading-snug\">\n              <span className=\"block truncate font-medium\">{one.title}</span>\n              <span className=\"block truncate text-[13px] text-ink-2\">{one.hint}</span>\n            </span>\n            {one.tag && <ParleyTag tone=\"ok\">{one.tag}</ParleyTag>}\n          </button>\n        </li>\n      ))}\n    </ol>\n  )\n}\n\nexport { DRAFT, ParleyVersions }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/versions.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

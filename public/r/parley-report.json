@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-report",
+  "title": "Parley report",
+  "description": "The sums as a page for others, without any names.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-answers",
+    "@plain-ui/parley-empty",
+    "@plain-ui/parley-numbers",
+    "@plain-ui/parley-results",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/report.tsx",
+      "content": "\"use client\"\n\nimport type { FormReportPage } from \"@/lib/form-answers\"\nimport { cn } from \"@/lib/utils\"\nimport { ParleyFigures } from \"@/components/parley/blocks/numbers\"\nimport { ParleyResult } from \"@/components/parley/blocks/results\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\n\nconst day = new Intl.DateTimeFormat(\"en-US\", { month: \"long\", day: \"numeric\", year: \"numeric\" })\n\n/** The answers of a form as a page for other people: what it is about, the numbers, and each question summed up. */\nfunction ParleyReport({ report, by, heading: Title = \"h1\", className }: { report: FormReportPage; /** Who made it. */ by?: string; /** \"h2\" inside another page. */ heading?: \"h1\" | \"h2\"; className?: string }) {\n  const { title, text, at, people, numbers, results } = report\n  return (\n    <article className={cn(\"mx-auto grid w-full max-w-[820px] grid-cols-[minmax(0,1fr)] gap-6\", className)}>\n      <header className=\"grid gap-2 pb-2\">\n        <Title className=\"text-[30px] leading-tight font-medium tracking-[-0.02em] text-balance wrap-anywhere\">{title || \"A report with no title\"}</Title>\n        {text && <p className=\"max-w-[62ch] text-[16px] leading-relaxed whitespace-pre-line text-ink-2\">{text}</p>}\n        <p className=\"text-[13.5px] text-ink-2\">\n          {people.toLocaleString(\"en-US\")} {people === 1 ? \"person\" : \"people\"} up to {day.format(new Date(at))}\n          {by && `, by ${by}`}\n        </p>\n      </header>\n      {numbers && people > 0 && <ParleyFigures numbers={numbers} />}\n      {people === 0 ? (\n        <ParleyEmpty title=\"Nobody has answered yet\">The sums show here as soon as someone does.</ParleyEmpty>\n      ) : results.length === 0 ? (\n        !numbers && <ParleyEmpty title=\"Nothing is shown\">Every question is left out of this report.</ParleyEmpty>\n      ) : (\n        <>\n          {Title === \"h1\" && <h2 className=\"sr-only\">What people said</h2>}\n          <ol className=\"grid grid-cols-[minmax(0,1fr)] gap-4\">\n            {results.map((one, n) => (\n              <li key={one.id} className=\"break-inside-avoid\">\n                <ParleyResult {...one} n={n + 1} />\n              </li>\n            ))}\n          </ol>\n        </>\n      )}\n    </article>\n  )\n}\n\nexport { ParleyReport }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/report.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

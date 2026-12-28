@@ -271,7 +271,8 @@ async function main() {
     if (!response.ok) throw new Error(registry.replace("{name}", "registry") + " answered " + response.status);
     list = await response.json();
   }
-  const { items } = list;
+  /* The pages of a whole app are for Next. Its parts are for every template. */
+  const items = list.items.filter((item) => template === "next" || !item.files?.some((file) => file.type === "registry:page"));
   scope = "@" + list.name;
   console.log("Plain install test: " + items.length + " items, template " + template + ", shadcn " + flags.shadcn);
   console.log("Fixture: " + app);

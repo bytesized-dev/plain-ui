@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-chips",
+  "title": "Parley chips",
+  "description": "Pick any number of answers, or exactly one.",
+  "dependencies": [
+    "radix-ui@^1"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/icon-check"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/chips.tsx",
+      "content": "\"use client\"\n\nimport { ToggleGroup as ToggleGroupPrimitive } from \"radix-ui\"\n\nimport { cn } from \"@/lib/utils\"\nimport { CheckIcon } from \"@/components/icons/check\"\n\ntype ParleyChip = { id: string; label: string; hint?: string }\n\nconst chipClasses =\n  \"group/chip inline-flex min-h-10 items-center gap-2 rounded-[11px] border border-line-strong bg-surface px-4 py-2 text-start text-[14px] font-medium text-ink transition-colors duration-(--motion-fast) ease-plain hover:bg-hover focus-ring data-[state=on]:border-brand data-[state=on]:bg-(--tint) data-[state=on]:text-(--tint-ink)\"\n\nfunction Chips({ chips }: { chips: ParleyChip[] }) {\n  return chips.map((chip) => (\n    <ToggleGroupPrimitive.Item key={chip.id} value={chip.id} className={chipClasses}>\n      <span className=\"min-w-0\">\n        <span className=\"block\">{chip.label}</span>\n        {chip.hint && <span className=\"mt-0.5 block text-[13px] font-normal text-ink-2 group-data-[state=on]/chip:text-(--tint-ink)\">{chip.hint}</span>}\n      </span>\n      <CheckIcon aria-hidden play=\"none\" className=\"ms-auto size-4 shrink-0 opacity-0 group-data-[state=on]/chip:opacity-100\" />\n    </ToggleGroupPrimitive.Item>\n  ))\n}\n\n/** Pick any number of answers. */\nfunction ParleyChips({ chips, value, onValueChange, label, className }: { chips: ParleyChip[]; value: string[]; onValueChange: (ids: string[]) => void; label: string; className?: string }) {\n  return (\n    <ToggleGroupPrimitive.Root type=\"multiple\" aria-label={label} value={value} onValueChange={onValueChange} className={cn(\"flex flex-wrap gap-2\", className)}>\n      <Chips chips={chips} />\n    </ToggleGroupPrimitive.Root>\n  )\n}\n\n/** Pick exactly one answer. */\nfunction ParleyChoice({ chips, value, onValueChange, label, className }: { chips: ParleyChip[]; value: string; onValueChange: (id: string) => void; label: string; className?: string }) {\n  return (\n    <ToggleGroupPrimitive.Root type=\"single\" aria-label={label} value={value} onValueChange={(next) => next && onValueChange(next)} className={cn(\"flex flex-wrap gap-2\", className)}>\n      <Chips chips={chips} />\n    </ToggleGroupPrimitive.Root>\n  )\n}\n\nexport { ParleyChips, ParleyChoice, type ParleyChip }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/chips.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

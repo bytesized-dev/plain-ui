@@ -910,3 +910,78 @@ export function useNotice(seconds = 6) {
   }, [notice, seconds])
   return [notice, setNotice] as const
 }
+
+/**
+ * Keeps the place of someone on a keyboard or a screen reader. When the button
+ * they pressed is gone, because its row was deleted or the page changed, the
+ * browser drops the focus on the document and the place is lost. This puts it
+ * on the closest thing around it that is still there, or on the heading of the
+ * page when most of the page changed. A button that is only off for a moment
+ * gets the focus back when it is on again. It never takes the focus from
+ * something else that has it.
+ */
+export function useKeepFocus(root: React.RefObject<HTMLElement | null>) {
+  React.useEffect(() => {
+    let path: HTMLElement[] = []
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    function remember(event: FocusEvent) {
+      const element = event.target as HTMLElement
+      if (!root.current?.contains(element)) return
+      path = []
+      for (let at: HTMLElement | null = element; at && root.current.contains(at); at = at.parentElement) path.push(at)
+    }
+
+    /* Someone who clicks beside everything has let go of the place themselves. */
+    function leave(event: FocusEvent) {
+      const element = event.target as HTMLElement
+      if (event.relatedTarget || !document.hasFocus()) return
+      queueMicrotask(() => {
+        if (element === path[0] && element.isConnected && !element.matches(":disabled")) path = []
+      })
+    }
+
+    function repair() {
+      const active = document.activeElement
+      if (!path.length || (active && active !== document.body) || !root.current) return
+      if (path[0].isConnected) {
+        if (!path[0].matches(":disabled")) path[0].focus({ preventScroll: true })
+        return
+      }
+      const around = path.find((element) => element.isConnected) ?? root.current
+      const main = root.current.querySelector<HTMLElement>("main")
+      const page = around === root.current || (main && around.contains(main))
+      const target = (page && (main?.querySelector<HTMLElement>("h1") ?? main ?? root.current.querySelector<HTMLElement>("h1"))) || around
+      if (!target.hasAttribute("tabindex")) {
+        target.tabIndex = -1
+        target.style.outline = "none"
+        target.addEventListener(
+          "blur",
+          () => {
+            target.removeAttribute("tabindex")
+            target.style.outline = ""
+          },
+          { once: true }
+        )
+      }
+      target.focus({ preventScroll: true })
+    }
+
+    /* A dialog or a menu that closes gives the focus back first. */
+    const watcher = new MutationObserver(() => {
+      if (!path.length || (document.activeElement && document.activeElement !== document.body)) return
+      clearTimeout(timer)
+      timer = setTimeout(repair, 60)
+    })
+
+    document.addEventListener("focusin", remember)
+    document.addEventListener("focusout", leave)
+    watcher.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] })
+    return () => {
+      clearTimeout(timer)
+      watcher.disconnect()
+      document.removeEventListener("focusin", remember)
+      document.removeEventListener("focusout", leave)
+    }
+  }, [root])
+}

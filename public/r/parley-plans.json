@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-plans",
+  "title": "Parley plans",
+  "description": "The plans side by side, by the month or by the year.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/block-utils",
+    "@plain-ui/icon-check",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-tag",
+    "@plain-ui/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/plans.tsx",
+      "content": "\"use client\"\n\nimport { money } from \"@/lib/block-utils\"\nimport { cn } from \"@/lib/utils\"\nimport { CheckIcon } from \"@/components/icons/check\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\ntype ParleyCycle = \"monthly\" | \"yearly\"\ntype ParleyPlan = {\n  id: string\n  name: string\n  about: string\n  /** For a month and for a whole year, in cents. */\n  price: { monthly: number; yearly: number }\n  /** The price is for each person. */\n  perSeat?: boolean\n  features: string[]\n  /** The one you suggest. */\n  suggested?: boolean\n}\n\n/** What a plan costs for a month, also when it is paid for a year. */\nconst monthlyPrice = (plan: ParleyPlan, cycle: ParleyCycle) => (cycle === \"yearly\" ? Math.round(plan.price.yearly / 12) : plan.price.monthly)\nconst price = (cents: number) => money(cents, \"USD\", { minimumFractionDigits: cents % 100 ? 2 : 0 })\n\n/** The plans side by side, by month or by year. */\nfunction ParleyPlans({ plans, current, currentCycle, cycle, onCycleChange, onPick, className }: { plans: ParleyPlan[]; /** The id of the plan they have. */ current?: string; /** How they pay for it now, so they can change to the other. */ currentCycle?: ParleyCycle; cycle: ParleyCycle; onCycleChange: (cycle: ParleyCycle) => void; onPick: (plan: ParleyPlan) => void; className?: string }) {\n  const now = plans.findIndex((plan) => plan.id === current)\n  return (\n    <div className={cn(\"grid justify-items-center gap-7\", className)}>\n      <ToggleGroup type=\"single\" value={cycle} aria-label=\"Pay by\" onValueChange={(next) => next && onCycleChange(next as ParleyCycle)}>\n        <ToggleGroupItem value=\"monthly\" className=\"px-5\">By month</ToggleGroupItem>\n        <ToggleGroupItem value=\"yearly\" className=\"px-5\">By year</ToggleGroupItem>\n      </ToggleGroup>\n      <ul className=\"grid w-full gap-4 md:grid-cols-3\">\n        {plans.map((plan, n) => {\n          const month = monthlyPrice(plan, cycle)\n          const has = plan.id === current\n          const mine = has && (!currentCycle || currentCycle === cycle || plan.price.monthly === 0)\n          return (\n            <li key={plan.id} className={cn(\"flex min-w-0 flex-col gap-5 rounded-(--card-radius) border border-line p-6\", plan.suggested && \"border-brand bg-(--tint)\")}>\n              <div className=\"grid gap-3\">\n                <div className=\"flex items-center justify-between gap-2\">\n                  <h2 className=\"text-[22px] font-medium\">{plan.name}</h2>\n                  {plan.suggested && !has && <ParleyTag className=\"bg-brand text-(--brand-ink)\">Suggested</ParleyTag>}\n                </div>\n                <p>\n                  <span className=\"text-[34px] leading-none font-medium tracking-[-0.03em] tabular-nums\">{price(month)}</span>\n                  <span className=\"ms-2 text-[13.5px] text-ink-2\">{plan.perSeat ? \"for each person a month\" : \"a month\"}</span>\n                </p>\n                <p className=\"min-h-10 text-ink-2\">{cycle === \"yearly\" && month > 0 ? `${price(plan.price.yearly)} for the year${plan.perSeat ? \", for each person\" : \"\"}. ` : \"\"}{plan.about}</p>\n              </div>\n              <ParleyButton type=\"button\" size=\"lg\" kind={(plan.suggested && !has) || n > now ? \"solid\" : \"outline\"} aria-disabled={mine || undefined} onClick={() => !mine && onPick(plan)} className=\"w-full text-[15px]\">\n                {mine ? \"Your plan\" : has ? `Pay by the ${cycle === \"yearly\" ? \"year\" : \"month\"}` : n > now ? `Get ${plan.name}` : `Change to ${plan.name}`}\n              </ParleyButton>\n              <ul className=\"grid gap-2.5\">\n                {plan.features.map((feature) => (\n                  <li key={feature} className=\"flex gap-2.5 leading-snug\">\n                    <CheckIcon aria-hidden play=\"none\" className=\"mt-0.5 size-4 shrink-0\" />\n                    {feature}\n                  </li>\n                ))}\n              </ul>\n            </li>\n          )\n        })}\n      </ul>\n    </div>\n  )\n}\n\nexport { ParleyPlans, monthlyPrice, price, type ParleyCycle, type ParleyPlan }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/plans.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

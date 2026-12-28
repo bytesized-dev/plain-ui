@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-kind-picker",
+  "title": "Parley kind picker",
+  "description": "Every kind of question in groups, with a search.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/form-model",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-kind"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/kind-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { FormKind } from \"@/lib/form-model\"\nimport { ParleyDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleySearch } from \"@/components/parley/ui/field\"\nimport { PARLEY_KINDS, ParleyKind } from \"@/components/parley/ui/kind\"\n\n/** Every kind of question, to add one or to change one. Type to narrow the list, and Enter takes the first. */\nfunction ParleyKindPicker({ open, onOpenChange, title = \"Add a question\", without = [], onPick }: { open: boolean; onOpenChange: (open: boolean) => void; title?: string; /** Kinds to leave out. */ without?: FormKind[]; onPick: (kind: FormKind) => void }) {\n  const [query, setQuery] = React.useState(\"\")\n  const words = query.toLowerCase().split(/\\s+/).filter(Boolean)\n  const groups = PARLEY_KINDS.map((group) => ({ ...group, kinds: group.kinds.filter((one) => !without.includes(one.kind) && words.every((word) => `${one.label} ${one.hint} ${one.words}`.toLowerCase().includes(word))) })).filter((group) => group.kinds.length > 0)\n\n  function pick(kind: FormKind) {\n    onOpenChange(false)\n    setQuery(\"\")\n    onPick(kind)\n  }\n\n  return (\n    <ParleyDialog open={open} onOpenChange={onOpenChange} title={title} className=\"sm:max-w-[760px]\">\n      <div className=\"grid gap-5 pb-1\">\n        <ParleySearch\n          label=\"What do you want to ask?\"\n          value={query}\n          onChange={(event) => setQuery(event.target.value)}\n          onKeyDown={(event) => {\n            if (event.key !== \"Enter\" || event.nativeEvent.isComposing || !groups.length) return\n            event.preventDefault()\n            pick(groups[0].kinds[0].kind)\n          }}\n        />\n        <p role=\"status\" className=\"sr-only\">{words.length ? `${groups.reduce((sum, group) => sum + group.kinds.length, 0)} kinds` : \"\"}</p>\n        {groups.map((group) => (\n          <section key={group.title} aria-label={group.title} className=\"grid gap-1.5\">\n            <h3 className=\"px-2 text-[13px] font-medium text-ink-2\">{group.title}</h3>\n            <ul className=\"grid gap-0.5 sm:grid-cols-2 md:grid-cols-3\">\n              {group.kinds.map((one) => (\n                <li key={one.kind}>\n                  <button type=\"button\" onClick={() => pick(one.kind)} className=\"flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-[11px] px-2 py-1.5 text-start hover:bg-hover focus-ring-inset\">\n                    <ParleyKind kind={one.kind} className=\"size-9 rounded-[10px]\" />\n                    <span className=\"min-w-0 leading-snug\">\n                      <span className=\"block font-medium\">{one.label}</span>\n                      <span className=\"block text-[13px] text-ink-2\">{one.hint}</span>\n                    </span>\n                  </button>\n                </li>\n              ))}\n            </ul>\n          </section>\n        ))}\n        {!groups.length && <p className=\"px-2 py-6 text-center text-ink-2\">Nothing is called that. Try “pick” or “write”.</p>}\n      </div>\n    </ParleyDialog>\n  )\n}\n\nexport { ParleyKindPicker }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/kind-picker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

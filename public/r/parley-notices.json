@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-notices",
+  "title": "Parley what needs a look",
+  "description": "Forms that are nearly full, ending or not sent on.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-home",
+    "@plain-ui/icon-arrow-right",
+    "@plain-ui/icon-clock",
+    "@plain-ui/icon-pencil",
+    "@plain-ui/icon-plug",
+    "@plain-ui/icon-users",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/notices.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport type { FormNotice } from \"@/lib/form-home\"\nimport { cn } from \"@/lib/utils\"\nimport { ArrowRightIcon } from \"@/components/icons/arrow-right\"\nimport { ClockIcon } from \"@/components/icons/clock\"\nimport { PencilIcon } from \"@/components/icons/pencil\"\nimport { PlugIcon } from \"@/components/icons/plug\"\nimport { UsersIcon } from \"@/components/icons/users\"\n\nconst KINDS: Record<FormNotice[\"kind\"], { icon: React.ReactNode; tone: string }> = {\n  failed: { icon: <PlugIcon />, tone: \"bg-danger/12 text-danger-ink\" },\n  ending: { icon: <ClockIcon />, tone: \"bg-warn/14 text-warn-ink\" },\n  full: { icon: <UsersIcon />, tone: \"bg-warn/14 text-warn-ink\" },\n  changed: { icon: <PencilIcon />, tone: \"bg-(--tint) text-(--tint-ink)\" },\n}\n\n/** What needs a look today. Each goes to the page where it is put right. */\nfunction ParleyNotices({ notices, hrefOf, onNavigate }: { notices: FormNotice[]; hrefOf: (notice: FormNotice) => string; onNavigate?: (href: string) => void }) {\n  return (\n    <ul aria-label=\"Needs a look\" className=\"grid gap-2\">\n      {notices.map((one) => {\n        const href = hrefOf(one)\n        return (\n          <li key={one.id}>\n            <a href={href} onClick={(event) => followLink(event, href, onNavigate)} className=\"flex items-center gap-3 rounded-[14px] border border-line bg-surface p-3.5 hover:border-line-strong focus-ring\">\n              <span aria-hidden className={cn(\"grid size-9 shrink-0 place-items-center rounded-[10px] [&_svg]:size-4\", KINDS[one.kind].tone)}>{KINDS[one.kind].icon}</span>\n              <span className=\"min-w-0 flex-1 leading-snug\">\n                <span className=\"block font-medium\">{one.title}</span>\n                <span className=\"block text-[13px] wrap-anywhere text-ink-2\">{one.text}</span>\n              </span>\n              <ArrowRightIcon aria-hidden play=\"none\" className=\"size-4 shrink-0 text-ink-3 rtl:-scale-x-100\" />\n            </a>\n          </li>\n        )\n      })}\n    </ul>\n  )\n}\n\nexport { ParleyNotices }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/notices.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

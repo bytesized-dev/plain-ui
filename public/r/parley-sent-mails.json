@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-sent-mails",
+  "title": "Parley sent emails",
+  "description": "What went out, what was opened, and what did not arrive.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-model",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-empty",
+    "@plain-ui/parley-field",
+    "@plain-ui/parley-segment",
+    "@plain-ui/parley-tag",
+    "@plain-ui/toast",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/sent-mails.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormSentMail } from \"@/lib/form-model\"\nimport { cn } from \"@/lib/utils\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\nimport { ParleySearch } from \"@/components/parley/ui/field\"\nimport { ParleySegment } from \"@/components/parley/ui/segment\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\nimport { toast } from \"@/components/ui/toast\"\n\nconst KINDS: Record<FormSentMail[\"kind\"], string> = { thanks: \"To the person who answered\", news: \"To you\", invite: \"Invite\", test: \"Test\", auto: \"Automation\" }\nconst STATES = { sent: { label: \"Sent\", tone: \"neutral\" }, opened: { label: \"Opened\", tone: \"ok\" }, failed: { label: \"Did not arrive\", tone: \"danger\" } } as const\nconst when = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", hour: \"numeric\", minute: \"2-digit\" })\nconst PAGE = 25\n\n/** The emails that went out, the newest first. One that did not arrive says why and can be sent once more. */\nfunction ParleySentMails({ mails, onAgain, className }: { mails: FormSentMail[]; onAgain?: (id: string) => SaveAnswer; className?: string }) {\n  const [only, setOnly] = React.useState<\"all\" | \"failed\">(\"all\")\n  const [query, setQuery] = React.useState(\"\")\n  const [shown, setShown] = React.useState(PAGE)\n  const [pending, setPending] = React.useState(\"\")\n  const root = React.useRef<HTMLDivElement>(null)\n  const asked = query.trim().toLowerCase()\n  const found = mails.filter((one) => (only === \"all\" || one.state === \"failed\") && (!asked || `${one.to} ${one.subject}`.toLowerCase().includes(asked)))\n  const failed = mails.filter((one) => one.state === \"failed\").length\n\n  async function again(mail: FormSentMail) {\n    if (pending) return\n    setPending(mail.id)\n    const done = await attempt(() => onAgain!(mail.id), \"It was not sent. Try again.\")\n    setPending(\"\")\n    /* The button goes away once it worked. */\n    if (done.ok) root.current?.focus()\n    if (done.ok) toast.success(`Sent to ${mail.to} again`)\n    else toast.error(done.message)\n  }\n\n  if (!mails.length)\n    return (\n      <ParleyEmpty title=\"No email has gone out yet\" className={className}>\n        The first one shows up here when someone answers your form.\n      </ParleyEmpty>\n    )\n  return (\n    <div ref={root} tabIndex={-1} className={cn(\"grid grid-cols-[minmax(0,1fr)] gap-4 outline-none\", className)}>\n      <div className=\"flex flex-wrap items-center gap-2\">\n        <ParleySearch label=\"Find an address or a subject\" className=\"min-w-52 flex-1\" value={query} onChange={(event) => (setQuery(event.target.value), setShown(PAGE))} />\n        <ParleySegment label=\"Which emails\" options={[{ value: \"all\", label: \"All\" }, { value: \"failed\", label: `Did not arrive (${failed})` }]} value={only} onValueChange={(next) => (setOnly(next), setShown(PAGE))} />\n      </div>\n      <p role=\"status\" className=\"sr-only\">{found.length} emails</p>\n      {found.length ? (\n        <ul className=\"divide-y divide-line border-y border-line\">\n          {found.slice(0, shown).map((mail) => (\n            <li key={mail.id} className=\"flex flex-wrap items-center gap-x-4 gap-y-1.5 py-3\">\n              <div className=\"min-w-0 flex-1 basis-56\">\n                <p className=\"truncate font-medium\">{mail.to}</p>\n                <p className=\"truncate text-[13px] text-ink-2\">{mail.subject}</p>\n                {mail.state === \"failed\" && mail.why && <p className=\"mt-0.5 text-[13px] text-danger-ink\">{mail.why}</p>}\n              </div>\n              <div className=\"flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-2\">\n                <span>{KINDS[mail.kind]}</span>\n                <span className=\"tabular-nums\">{when.format(new Date(mail.at))}</span>\n                <ParleyTag tone={STATES[mail.state].tone}>{STATES[mail.state].label}</ParleyTag>\n                {mail.state === \"failed\" && onAgain && (\n                  <ParleyButton kind=\"outline\" size=\"sm\" pending={pending === mail.id} aria-label={`Send to ${mail.to} again`} onClick={() => void again(mail)}>\n                    Send again\n                  </ParleyButton>\n                )}\n              </div>\n            </li>\n          ))}\n        </ul>\n      ) : (\n        <p className=\"py-8 text-center text-ink-2\">{asked ? \"No email has these words.\" : \"Every email arrived.\"}</p>\n      )}\n      {found.length > shown && (\n        <ParleyButton kind=\"quiet\" className=\"w-fit\" onClick={() => setShown(shown + PAGE)}>\n          Show more\n        </ParleyButton>\n      )}\n    </div>\n  )\n}\n\nexport { ParleySentMails }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/sent-mails.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

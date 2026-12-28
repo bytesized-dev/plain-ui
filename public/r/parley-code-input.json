@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-code-input",
+  "title": "Parley code input",
+  "description": "The code from an app, typed or pasted.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/field",
+    "@plain-ui/input-otp"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/code-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { FieldError } from \"@/components/ui/field\"\nimport { InputOTP, InputOTPGroup, InputOTPSlot } from \"@/components/ui/input-otp\"\n\n/** The code from an email. Pasting fills it, and `onComplete` runs when the last number is in. */\nfunction ParleyCodeInput({\n  label,\n  error,\n  length = 6,\n  className,\n  ...props\n}: Omit<React.ComponentProps<typeof InputOTP>, \"maxLength\" | \"render\" | \"children\" | \"containerClassName\"> & {\n  label: string\n  error?: React.ReactNode\n  length?: number\n}) {\n  const id = React.useId()\n  return (\n    <div className={cn(\"grid gap-2\", className)}>\n      <InputOTP\n        maxLength={length}\n        inputMode=\"numeric\"\n        autoComplete=\"one-time-code\"\n        aria-label={label}\n        aria-invalid={!!error || undefined}\n        aria-describedby={error ? id : undefined}\n        {...props}\n      >\n        <InputOTPGroup className=\"w-full gap-2\">\n          {Array.from({ length }, (_, n) => (\n            <InputOTPSlot key={n} index={n} className=\"h-13 w-auto max-w-14 min-w-0 flex-1 [font-family:inherit] rounded-[10px] text-[20px] font-medium\" />\n          ))}\n        </InputOTPGroup>\n      </InputOTP>\n      <FieldError id={id}>{error}</FieldError>\n    </div>\n  )\n}\n\nexport { ParleyCodeInput }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/code-input.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

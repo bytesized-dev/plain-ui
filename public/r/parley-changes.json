@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-changes",
+  "title": "Parley changes",
+  "description": "What is different, with the words before and after.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-review",
+    "@plain-ui/parley-tag",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/changes.tsx",
+      "content": "import type { FormChange } from \"@/lib/form-review\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\n\nconst KINDS = { new: { label: \"New\", tone: \"ok\" }, gone: { label: \"Taken out\", tone: \"danger\" }, changed: { label: \"Changed\", tone: \"brand\" }, moved: { label: \"Moved\", tone: \"neutral\" } } as const\n\n/** What is different between two versions of a form, one thing per line, with the words before and after. */\nfunction ParleyChanges({ changes }: { changes: FormChange[] }) {\n  if (!changes.length) return <p className=\"text-ink-2\">Nothing is different.</p>\n  return (\n    <ul aria-label=\"Changes\" className=\"divide-y divide-line rounded-(--card-radius) border border-line bg-surface\">\n      {changes.map((one, n) => (\n        <li key={n} className=\"flex flex-wrap items-baseline gap-x-3 gap-y-1.5 px-4 py-3.5 sm:px-5\">\n          <span className=\"w-20 shrink-0\"><ParleyTag tone={KINDS[one.kind].tone}>{KINDS[one.kind].label}</ParleyTag></span>\n          <div className=\"min-w-0 flex-1 basis-60 leading-snug wrap-anywhere\">\n            <p className={one.from !== undefined ? \"text-[13px] text-ink-2\" : undefined}>{one.text}</p>\n            {one.from !== undefined && (\n              <p className=\"mt-0.5\">\n                <del className=\"text-ink-2 decoration-danger-ink\">{one.from || \"No words\"}</del> <ins className=\"font-medium no-underline\">{one.to || \"No words\"}</ins>\n              </p>\n            )}\n          </div>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport { ParleyChanges }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/changes.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

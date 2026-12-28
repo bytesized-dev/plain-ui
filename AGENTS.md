@@ -18,6 +18,10 @@ the commands.
 - `components/screens/`: the screens, one file each, built from `components/ui/`. Their names
   end in `-screen`, so they never clash with a component.
 - `components/blocks/`: what several screens share, which is the sign in buttons and the logo.
+- `components/parley/`: the free forms app, with its `ui/`, `blocks/`, `screens/` and `app/`. Its pages are in
+  `preview/app/parley/`, and an install puts them in `app/parley/`. `lib/form-*.ts` is what it knows about forms.
+- `lib/product-parley.ts`: the flows and parts of that app, and `lib/free-products.ts` lists the free apps. The demos of
+  its parts are in `docs/product-demos/`, and the preview app shows each at `/parts/<name>`.
 - `components/icons/`: the animated icons, one file each. An icon is one list of shapes and a
   motion. `icon-frame.tsx` plays it, `icon-styles.tsx` paints it in every style, `icon-motion.ts`
   has the moves, and `icon.tsx` brings them together.
@@ -104,6 +108,8 @@ don't use it, make one by this rule.
   `lib/screens.ts` and a demo in `docs/screen-demos/`. It covers the whole flow, with its errors, waits
   and last step. Its look is a list of Plain's tokens set again on its outer element. A font comes
   from an `@fontsource-variable` package.
+- **A part of the forms app:** a file in `components/parley/`, an item in `registry.json` that `parley-app` lists too,
+  a line in `lib/product-parley.ts` and a demo in `docs/product-demos/`.
 - **An icon:** a file in `components/icons/`, and its line in `lib/icons.ts`,
   `docs/icon-drawings.ts` and `registry.json`. What uses it lists `@plain-ui/icon-<name>`.
 

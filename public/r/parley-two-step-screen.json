@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-two-step-screen",
+  "title": "Parley second step screen",
+  "description": "The page between the password and the app.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/parley-mark",
+    "@plain-ui/parley-two-step",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/two-step-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { ParleyTwoStep } from \"@/components/parley/blocks/two-step\"\nimport { ParleyMarkBar } from \"@/components/parley/ui/mark\"\n\n/** The page between the password and the app. */\nfunction ParleyTwoStepScreen(props: React.ComponentProps<typeof ParleyTwoStep>) {\n  return (\n    <main className=\"flex min-h-dvh flex-col bg-page pb-6\">\n      <ParleyMarkBar />\n      <div className=\"grid flex-1 place-items-center px-4 py-10\">\n        <ParleyTwoStep {...props} />\n      </div>\n    </main>\n  )\n}\n\nexport { ParleyTwoStepScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/two-step-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

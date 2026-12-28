@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-ask-help",
+  "title": "Parley write to us",
+  "description": "A question to the people behind the app.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-hooks",
+    "@plain-ui/block-utils",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-field",
+    "@plain-ui/toast",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/ask-help.tsx",
+      "content": "\"use client\"\n\nimport type { SaveAnswer } from \"@/lib/block-utils\"\nimport { problemIn } from \"@/lib/block-hooks\"\nimport { ParleyFormDialog } from \"@/components/parley/ui/dialog\"\nimport { ParleyField, ParleyTextArea } from \"@/components/parley/ui/field\"\nimport { toast } from \"@/components/ui/toast\"\n\ntype ParleyQuestionToUs = { about: string; text: string }\n\n/** Writes to the people behind the app. It stays open, with the text, when it was not sent. */\nfunction ParleyAskHelp({ open, onOpenChange, about = \"\", replyTo, onSend }: { open: boolean; onOpenChange: (open: boolean) => void; /** What it is about, such as what they searched for. */ about?: string; /** Where the answer goes. */ replyTo: string; onSend: (question: ParleyQuestionToUs) => SaveAnswer }) {\n  return (\n    <ParleyFormDialog\n      open={open}\n      onOpenChange={onOpenChange}\n      title=\"Write to us\"\n      description={<>We answer by email to <span className=\"wrap-anywhere\">{replyTo}</span>, most often within a day.</>}\n      submit=\"Send\"\n      onSubmit={async (form) => {\n        const text = String(form.get(\"text\")).trim()\n        if (!text) return { error: \"Write what you want to know.\" }\n        const answer = await onSend({ about: String(form.get(\"about\")).trim(), text })\n        if (problemIn(answer)) return answer\n        toast.success(\"Sent. We write back soon.\")\n      }}\n    >\n      <ParleyField name=\"about\" label=\"What is it about?\" defaultValue={about} maxLength={120} />\n      <ParleyTextArea name=\"text\" label=\"Your question\" rows={5} maxLength={4000} hint=\"What did you do, and what happened?\" />\n    </ParleyFormDialog>\n  )\n}\n\nexport { ParleyAskHelp, type ParleyQuestionToUs }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/ask-help.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

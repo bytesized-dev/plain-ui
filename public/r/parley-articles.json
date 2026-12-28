@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-articles",
+  "title": "Parley help articles",
+  "description": "Questions as links, each with its answer in one sentence.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-help",
+    "@plain-ui/icon-chevron-right",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/articles.tsx",
+      "content": "import { followLink } from \"@/lib/block-utils\"\nimport type { FormArticle } from \"@/lib/form-help\"\nimport { cn } from \"@/lib/utils\"\nimport { ChevronRightIcon } from \"@/components/icons/chevron-right\"\n\n/** Help articles as links, each with its answer in one sentence. */\nfunction ParleyArticles({ articles, hrefOf, onNavigate, className }: { articles: FormArticle[]; hrefOf: (id: string) => string; onNavigate?: (href: string) => void; className?: string }) {\n  return (\n    <ul className={cn(\"grid divide-y divide-line overflow-hidden rounded-(--card-radius) border border-line bg-surface\", className)}>\n      {articles.map((one) => (\n        <li key={one.id}>\n          <a href={hrefOf(one.id)} onClick={(event) => followLink(event, hrefOf(one.id), onNavigate)} className=\"flex items-center gap-3 px-4 py-3 hover:bg-hover focus-ring-inset\">\n            <span className=\"grid min-w-0 flex-1 gap-0.5\">\n              <span className=\"font-medium\">{one.title}</span>\n              <span className=\"text-[13.5px] text-pretty text-ink-2\">{one.short}</span>\n            </span>\n            <ChevronRightIcon aria-hidden play=\"none\" className=\"size-4 shrink-0 text-ink-3\" />\n          </a>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport { ParleyArticles }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/articles.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

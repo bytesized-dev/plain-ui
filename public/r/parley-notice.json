@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-notice",
+  "title": "Parley notice",
+  "description": "Something the page has to say, with a button.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/icon-circle-alert",
+    "@plain-ui/icon-info",
+    "@plain-ui/icon-triangle-alert"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/notice.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { CircleAlertIcon } from \"@/components/icons/circle-alert\"\nimport { InfoIcon } from \"@/components/icons/info\"\nimport { TriangleAlertIcon } from \"@/components/icons/triangle-alert\"\n\nconst tones = {\n  info: { box: \"bg-(--tint)\", icon: <InfoIcon className=\"text-(--tint-ink)\" /> },\n  warn: { box: \"bg-warn/12\", icon: <TriangleAlertIcon className=\"text-warn-ink\" /> },\n  danger: { box: \"bg-danger/10\", icon: <CircleAlertIcon className=\"text-danger-ink\" /> },\n}\n\n/** Something the page has to say, with a button when there is something to do about it. */\nfunction ParleyNotice({ tone = \"info\", title, action, className, children, ...props }: Omit<React.ComponentProps<\"div\">, \"title\"> & { tone?: keyof typeof tones; title?: React.ReactNode; action?: React.ReactNode }) {\n  return (\n    <div role={tone === \"danger\" ? \"alert\" : \"status\"} className={cn(\"flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] px-4 py-3 text-ink\", tones[tone].box, className)} {...props}>\n      <span aria-hidden className=\"mt-0.5 self-start [&_svg]:size-4\">\n        {tones[tone].icon}\n      </span>\n      <div className=\"min-w-0 flex-1 basis-48 leading-snug\">\n        {title && <p className=\"font-medium\">{title}</p>}\n        {children && <div className=\"text-[13.5px] text-ink-2\">{children}</div>}\n      </div>\n      {action}\n    </div>\n  )\n}\n\nexport { ParleyNotice }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/notice.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
