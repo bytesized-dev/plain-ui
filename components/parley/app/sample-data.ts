@@ -250,7 +250,7 @@ const SOURCES: FormSource[] = [
 ]
 const ADDRESS: FormAddress = {
   id: "address-1", host: "forms.fernhill.example", ready: true, checkedAt: ago(30),
-  records: [{ type: "CNAME", name: "forms.fernhill.example", value: "forms.plain.example", found: true }, { type: "TXT", name: "_check.forms.fernhill.example", value: "form-check=8f2kq71mzx04", found: true }],
+  records: [{ type: "CNAME", name: "forms.fernhill.example", value: "forms.plainui.example", found: true }, { type: "TXT", name: "_check.forms.fernhill.example", value: "form-check=8f2kq71mzx04", found: true }],
 }
 
 export function sampleData(account: ParleyAccount, answers: FormAnswer[]): ParleyData {

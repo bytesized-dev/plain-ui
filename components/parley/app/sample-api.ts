@@ -963,7 +963,7 @@ const answers: ParleyApi = {
       host,
       ready: false,
       records: [
-        { type: "CNAME", name: host, value: "forms.plain.example" },
+        { type: "CNAME", name: host, value: "forms.plainui.example" },
         { type: "TXT", name: `_check.${host}`, value: `form-check=${newId("code").replace(/\W/g, "").slice(0, 20)}` },
       ],
     }
