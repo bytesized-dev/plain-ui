@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function ToggleOnIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="toggle-on" {...props} />
 }
 
 export { ToggleOnIcon }

@@ -165,10 +165,17 @@ function Icon({
 
   React.useEffect(() => {
     if (play === "none" || play === "mount" || !svg.current) return
+    const own = svg.current
 
     /* An icon with a tabindex of its own is a control too. */
     const control = svg.current.closest(TRIGGER) ?? (svg.current.hasAttribute("tabindex") ? svg.current : null)
     const trigger = control ?? svg.current
+    /* IconSounds asks for the motion again, so it goes together with the sound. */
+    const again = () => {
+      running.current.forEach((a) => a.cancel())
+      start()
+    }
+    own.addEventListener("icon-play", again)
     const onFocus = () => trigger.matches(":focus-visible") && start()
     const go = () => start()
     if (play === "click") {
@@ -179,6 +186,7 @@ function Icon({
       control?.addEventListener("focus", onFocus)
     }
     return () => {
+      own.removeEventListener("icon-play", again)
       trigger.removeEventListener("click", go)
       trigger.removeEventListener("pointerenter", go)
       trigger.removeEventListener("focus", onFocus)

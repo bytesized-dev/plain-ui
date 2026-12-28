@@ -30,6 +30,8 @@ part to try, is at https://plainui.dev.
   brings every part it uses.
 - **250 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
+  18 of them also have a sound, which is off until you turn it on: see
+  [Sound for the icons](#sound-for-the-icons).
 - **Two densities.** `data-density="compact"` on `<html>` or any container.
 - **An MCP server.** `https://plainui.dev/mcp` gives a coding agent
   every component, screen and icon: search, props, usage, source and
@@ -115,6 +117,31 @@ claude mcp add --transport http plain https://plainui.dev/mcp
 https://plainui.dev/docs/mcp has the setup for Grok Build (formerly
 Cursor), VS Code, Codex, Devin Desktop, Gemini CLI, Claude and ChatGPT.
 
+## Sound for the icons
+
+`npx shadcn@latest add @plain/sounds`, then put it in your layout once:
+
+```tsx
+import { IconSounds } from "@/components/icons/icon-sounds"
+
+<IconSounds />
+```
+
+It is silent until someone turns it on. A switch of your own does that, and the
+choice stays in the browser:
+
+```tsx
+const { on } = useIconSounds()
+
+<Switch checked={on} onCheckedChange={(on) => setIconSounds({ on })} />
+```
+
+`setIconSounds` also takes a `volume` from 0 to 1. `sounds` on `<IconSounds />`
+replaces a sound by its name with a file of yours, or silences it with `false`.
+`data-silent` keeps a part of the page quiet, and `playIconSound("check")` plays
+one without an icon. The code in your page is about 1 KB. Once the sound is on, the player
+and the sounds of the icons on the page load, about 10 KB each.
+
 ## Work on the kit
 
 You need Node 24 and pnpm (the version is pinned in `packageManager`).
@@ -130,7 +157,7 @@ pnpm test:install    # installs Plain into a fresh Next app and builds it
 ```
 
 The preview app shows each component at `/components/<name>`, each screen at
-`/view/<name>` and every icon at `/icons`. It is only for working on the kit.
+`/view/<name>` and every icon at `/icons`, with their sounds at `/icons?sound=on`. It is only for working on the kit.
 
 ## What is where
 
