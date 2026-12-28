@@ -1,5 +1,5 @@
 /*
- * Plain tokens.
+ * Plain UI tokens.
  *
  * Source of truth for every colour, radius and density value in the kit.
  * Light values live on :root, dark values on .dark. data-density can sit on

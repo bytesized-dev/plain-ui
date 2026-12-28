@@ -7,7 +7,7 @@ import { LOOK_SCRIPT } from "@/lib/look";
 import { FONTS } from "./fonts";
 import "./globals.css";
 
-export const metadata: Metadata = { title: { default: "Plain preview", template: "%s · Plain preview" } };
+export const metadata: Metadata = { title: { default: "Plain UI preview", template: "%s · Plain UI preview" } };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Plain grows from patterns real products share. Tell us what you need it for, not only what it looks like.
+        Plain UI grows from patterns real products share. Tell us what you need it for, not only what it looks like.
         Screens are free and built from Plain's own components.
   - type: dropdown
     id: kind

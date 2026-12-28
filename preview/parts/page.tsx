@@ -8,7 +8,7 @@ export function Page({ title, text, children }: { title: string; text: string; c
     <div className="mx-auto max-w-5xl px-5 py-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="rounded-lg text-ink-2 focus-ring hover:text-ink">
-          Plain preview
+          Plain UI preview
         </Link>
         <Look />
       </header>

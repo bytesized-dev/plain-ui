@@ -1,6 +1,6 @@
-# Plain
+# Plain UI
 
-Plain is a white and black UI kit (tokens, components, screens and icons), shipped as a
+Plain UI is a white and black UI kit (tokens, components, screens and icons), shipped as a
 shadcn registry and built on Radix. This repository is the free kit and nothing else. The
 website at https://plainui.dev and its MCP server are made from it, and their code is
 not here.
@@ -69,6 +69,9 @@ the commands.
 - Only the free kit goes here. Plain Pro is a separate, private product, and none of its code
   belongs in this repository, on any branch.
 - Plain words and sentence case in everything people read. No em or en dashes.
+- The brand is Plain UI, two words. Write it in titles, headings, the logo and the first mention on a
+  page. "Plain" is fine after that, and as the app name in screens. The paid product is Plain Pro. The
+  registry is still `@plain`.
 
 ## Branches
 

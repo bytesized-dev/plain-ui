@@ -6,7 +6,7 @@ import { Links, Page } from "../parts/page";
 
 export default function Home() {
   return (
-    <Page title="Plain" text="Every component, screen and icon of the kit, to try while you work on it.">
+    <Page title="Plain UI" text="Every component, screen and icon of the kit, to try while you work on it.">
       {CATEGORIES.map(({ id, label }) => (
         <Links key={id} title={label} items={byCategory(id).map(({ name, title }) => ({ href: `/components/${name}`, label: title }))} />
       ))}

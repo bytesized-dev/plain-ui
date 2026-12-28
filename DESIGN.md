@@ -1,6 +1,6 @@
-# Plain design rules
+# Plain UI design rules
 
-Plain is a white and black UI kit for web apps, with one accent. Every value lives in `registry/plain/tokens.css`. Use the token, never a raw hex.
+Plain UI is a white and black UI kit for web apps, with one accent. Every value lives in `registry/plain/tokens.css`. Use the token, never a raw hex.
 
 These rules cover the components. Some screens have a look of their own, set at
 the top of the file, and there that look wins over the rules on colour, shape
