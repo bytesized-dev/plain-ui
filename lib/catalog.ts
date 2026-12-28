@@ -2802,6 +2802,45 @@ export function Workspace() {
     ],
     primitive: { label: "react-resizable-panels", href: "https://github.com/bvaughn/react-resizable-panels" },
   },
+  {
+    name: "gradient",
+    title: "Gradient",
+    category: "display",
+    description: "A background of colour in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colours and keeps words on it easy to read.",
+    summary: "A background of colour with a surface, still or moving.",
+    usage: `import { Gradient } from "@/components/ui/gradient"
+
+export function Hero() {
+  return (
+    <Gradient
+      shape="corner"
+      surface="ribbed"
+      colors={["#050a1f", "#13249c", "#2f55ff", "#a9c2ff"]}
+      calm="start"
+      className="flex min-h-96 items-end rounded-(--card-radius) p-8"
+    >
+      <h1 className="max-w-sm text-4xl font-semibold text-white">Ship the whole thing this week.</h1>
+    </Gradient>
+  )
+}`,
+    notes: [
+      "Give it a height, or put something in it. It fills the width of its parent.",
+      "List the colours from the background to the brightest light. Two are enough, and six is the most.",
+      "Set calm to the side where your words are. The first colour then covers that side.",
+      "It stands still unless you set speed. If it moves beside something people read, give them a way to stop it.",
+      "Without colors it uses the accent of your app, --brand.",
+    ],
+    props: [
+      ["shape", '"corner" | "linear" | "orb" | "horizon" | "ribbon" | "mesh"', '"corner"', "Where the light is."],
+      ["surface", '"clean" | "grain" | "ribbed" | "dither" | GradientSurface', '"grain"', "What the light falls on. Pass { name, code } for one of your own, in GLSL."],
+      ["colors", "string[]", "from --brand", "Two to six CSS colours, dark to light or the other way round. The first is the background."],
+      ["texture", "number", "0.4", "How strong the grain is, or how large the ribs and the dots are, 0 to 1."],
+      ["speed", "number", "0", "0 stands still, 1 drifts slowly."],
+      ["seed", "number", "1", "Another number is another picture. The same number is always the same one."],
+      ["angle", "number", "0", "Turns the shape, in degrees."],
+      ["calm", '"start" | "end" | "top" | "bottom" | "center"', "", "The side where words lie. It is covered by the first colour."],
+    ],
+  },
 
   /* animated */
   {
