@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-insert",
+  "title": "Parley insert an answer",
+  "description": "Puts an earlier answer or a variable in a text.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-model",
+    "@plain-ui/icon-variable",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-kind",
+    "@plain-ui/parley-menu",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/insert.tsx",
+      "content": "\"use client\"\n\nimport { nameIn, type FormContent } from \"@/lib/form-model\"\nimport { VariableIcon } from \"@/components/icons/variable\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { kindInfo } from \"@/components/parley/ui/kind\"\nimport { ParleyMenu, ParleyMenuContent, ParleyMenuItem, ParleyMenuLabel, ParleyMenuTrigger } from \"@/components/parley/ui/menu\"\n\n/** Picks an earlier answer, a variable or a value from the link, to stand in a text. Put \"{{id}}\" where it goes. */\nfunction ParleyInsert({ content, before = content.questions.length, label = \"Goes at the end of the title\", onPick }: { content: FormContent; /** Only the questions before this one. */ before?: number; /** Over the list: where it goes. */ label?: string; onPick: (id: string) => void }) {\n  const earlier = content.questions.slice(0, before).filter((one) => ![\"statement\", \"file\", \"voice\", \"video\", \"grid\", \"signature\", \"payment\", \"tick\"].includes(one.kind))\n  const counted = [...(content.quiz || content.questions.some((one) => one.options?.some((option) => option.points) || one.acts?.some((act) => act.about === \"score\")) ? [{ id: \"score\", name: \"The points\" }] : []), ...(content.variables ?? [])]\n  if (!earlier.length && !content.hidden.length && !counted.length) return null\n  return (\n    <ParleyMenu>\n      <ParleyMenuTrigger asChild>\n        <ParleyButton kind=\"quiet\" className=\"w-fit px-2\">\n          <VariableIcon />\n          Use an earlier answer\n        </ParleyButton>\n      </ParleyMenuTrigger>\n      <ParleyMenuContent align=\"start\" className=\"max-h-80 w-72 overflow-y-auto\">\n        <ParleyMenuLabel>{label}</ParleyMenuLabel>\n        {earlier.map((one) => (\n          <ParleyMenuItem key={one.id} onSelect={() => onPick(one.id)}>\n            <span className=\"w-5 text-ink-2 tabular-nums\">{content.questions.indexOf(one) + 1}</span>\n            <span className=\"truncate\">{nameIn(one.title, content) || kindInfo(one.kind).label}</span>\n          </ParleyMenuItem>\n        ))}\n        {counted.map((one) => (\n          <ParleyMenuItem key={one.id} onSelect={() => onPick(one.id)}>\n            <span className=\"truncate\">{one.name}</span>\n          </ParleyMenuItem>\n        ))}\n        {content.hidden.map((name) => (\n          <ParleyMenuItem key={name} onSelect={() => onPick(name)}>\n            <span className=\"truncate\">{name}, from the link</span>\n          </ParleyMenuItem>\n        ))}\n      </ParleyMenuContent>\n    </ParleyMenu>\n  )\n}\n\nexport { ParleyInsert }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/insert.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -118,6 +118,9 @@ importers:
       '@fontsource-variable/baloo-2':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/commissioner':
         specifier: ^5.3.1
         version: 5.3.1
@@ -127,6 +130,9 @@ importers:
       '@fontsource-variable/figtree':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/fraunces':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
@@ -161,6 +167,9 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource-variable/wix-madefor-display':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/space-mono':
         specifier: ^5.3.1
         version: 5.3.1
       class-variance-authority:
@@ -676,6 +685,9 @@ packages:
   '@fontsource-variable/baloo-2@5.3.1':
     resolution: {integrity: sha512-Hb/tOhwssg0B8uYDTqnqHDcLrOukyTsCDQJMwroGfKg55OnelriNvXiokHxwuru9HELliwkSUPwLshjLY+EosQ==}
 
+  '@fontsource-variable/bricolage-grotesque@5.3.2':
+    resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
+
   '@fontsource-variable/commissioner@5.3.1':
     resolution: {integrity: sha512-zIgQCJQ76OrCrnjOPEnZbC6wf5uAsN1S7IOybqCBaRtCE1S5OwGEfS548QEgKEt8NNlHA9etyStzIoVCd7tfzw==}
 
@@ -684,6 +696,9 @@ packages:
 
   '@fontsource-variable/figtree@5.3.1':
     resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+
+  '@fontsource-variable/fraunces@5.3.2':
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
 
   '@fontsource-variable/geist-mono@5.3.1':
     resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
@@ -720,6 +735,9 @@ packages:
 
   '@fontsource-variable/wix-madefor-display@5.3.1':
     resolution: {integrity: sha512-DE+KdmshdTSSVH6r4L1zmh7n0S3mSXgUS5q9v8UitG/paU9rIRLu2FX/Promlj1iEh/GkmGpmbdC0jv9OAq9lA==}
+
+  '@fontsource/space-mono@5.3.1':
+    resolution: {integrity: sha512-9GvOsaKXmry6gyltiNRn9fziPrYSHnAL6icqdl5KSujwjFFLaaaBjjSpZHg93LLYeoO9CQTTGpq+BH/bTmifDw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4940,11 +4958,15 @@ snapshots:
 
   '@fontsource-variable/baloo-2@5.3.1': {}
 
+  '@fontsource-variable/bricolage-grotesque@5.3.2': {}
+
   '@fontsource-variable/commissioner@5.3.1': {}
 
   '@fontsource-variable/dm-sans@5.3.1': {}
 
   '@fontsource-variable/figtree@5.3.1': {}
+
+  '@fontsource-variable/fraunces@5.3.2': {}
 
   '@fontsource-variable/geist-mono@5.3.1': {}
 
@@ -4969,6 +4991,8 @@ snapshots:
   '@fontsource-variable/source-serif-4@5.3.2': {}
 
   '@fontsource-variable/wix-madefor-display@5.3.1': {}
+
+  '@fontsource/space-mono@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

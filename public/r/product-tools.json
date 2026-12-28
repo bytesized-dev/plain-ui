@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-tools",
+  "title": "Product tools",
+  "description": "What the apps of the products share: where to go after signing in, reading an answer, saving a file and writing a time.",
+  "registryDependencies": [
+    "@plain-ui/block-hooks"
+  ],
+  "files": [
+    {
+      "path": "lib/product-tools.ts",
+      "content": "import { problemIn } from \"@/lib/block-hooks\"\n\n/* What the apps of the products share. */\n\n/** The page to go to after signing in, from `?next=` in the address. Only a page of the app that lives at `base` counts, never another site. */\nexport function nextPathIn(search: string, base: string, paths: { home: string; signIn: string }) {\n  const next = new URLSearchParams(search).get(\"next\")\n  if (!next || !URL.canParse(next, window.location.origin)) return paths.home\n  /* Read the way the browser reads it, which leaves out a tab or a line break that would hide another address. */\n  const { origin, pathname, search: more, hash } = new URL(next, window.location.origin)\n  const mine = origin === window.location.origin && (pathname === base || pathname.startsWith(`${base}/`)) && !pathname.startsWith(\"//\") && !pathname.startsWith(paths.signIn)\n  return mine ? pathname + more + hash : paths.home\n}\n\n/** An answer that says it failed becomes `{ error }`, so the block that asked shows why. */\nexport async function check<T>(answer: Promise<T>) {\n  const value = await answer\n  const problem = problemIn(value)\n  return problem ? { error: problem } : value\n}\n\n/** Gives someone a file to keep. */\nexport function saveFile(name: string, content: string | Blob, type = \"text/plain\") {\n  const url = URL.createObjectURL(typeof content === \"string\" ? new Blob([content], { type }) : content)\n  Object.assign(document.createElement(\"a\"), { href: url, download: name }).click()\n  setTimeout(() => URL.revokeObjectURL(url), 10_000)\n}\n\nconst clock = new Intl.DateTimeFormat(\"en-US\", { hour: \"numeric\", minute: \"2-digit\" })\nconst day = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\" })\n\n/** \"10:24 AM\" for today, \"Yesterday\", or \"Dec 3\". */\nexport function when(iso: string) {\n  const date = new Date(iso)\n  const now = new Date()\n  if (Number.isNaN(date.getTime())) return \"\"\n  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()\n  return date.getTime() >= midnight ? clock.format(date) : date.getTime() >= midnight - 86_400_000 ? \"Yesterday\" : day.format(date)\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/product-tools.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

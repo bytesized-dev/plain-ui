@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-segment",
+  "title": "Parley segment",
+  "description": "Two to four choices side by side, where one is on.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/segment.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\"\n\n/** Exactly one of a few, all in sight. An option with an `icon` shows only that, and its label is read out. */\nfunction ParleySegment<T extends string>({ options, value, onValueChange, label, className }: { options: { value: T; label: string; icon?: React.ReactNode }[]; value: T; onValueChange: (value: T) => void; label: string; className?: string }) {\n  return (\n    <ToggleGroup type=\"single\" aria-label={label} value={value} onValueChange={(next) => next && onValueChange(next as T)} className={cn(\"rounded-[11px]\", className)}>\n      {options.map((option) => (\n        <ToggleGroupItem key={option.value} value={option.value} aria-label={option.icon ? option.label : undefined} title={option.icon ? option.label : undefined} className=\"flex-auto rounded-[8px]\">\n          {option.icon ?? option.label}\n        </ToggleGroupItem>\n      ))}\n    </ToggleGroup>\n  )\n}\n\nexport { ParleySegment }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/segment.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-open-landing-screen",
+  "title": "Parley public page screen",
+  "description": "What people see behind the link, with the form on it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-landing",
+    "@plain-ui/form-model",
+    "@plain-ui/parley-landing-view",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/open-landing-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { FormLandingContent } from \"@/lib/form-landing\"\nimport type { FormTheme } from \"@/lib/form-model\"\nimport { ParleyLandingView } from \"@/components/parley/blocks/landing-view\"\n\n/** The public page: your words, and the form in a frame of its own, so the two never get in each other's way. */\nfunction ParleyOpenLandingScreen({ content, theme, form, badge }: { content: FormLandingContent; theme: FormTheme; /** The link of the form and its name. */ form: { href: string; name: string }; /** Who made it, on the free plan. */ badge?: React.ReactNode }) {\n  return (\n    <main style={{ background: theme.page }} className=\"min-h-dvh\">\n      <ParleyLandingView content={content} theme={theme} foot={badge} form={<iframe src={form.href} title={form.name} allow=\"camera; microphone\" className=\"block h-[min(680px,88dvh)] w-full\" />} />\n    </main>\n  )\n}\n\nexport { ParleyOpenLandingScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/open-landing-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

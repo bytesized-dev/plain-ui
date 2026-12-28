@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-form-check",
+  "title": "Parley form check",
+  "description": "What makes a form hard to answer, and fixes for it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-check",
+    "@plain-ui/icon-circle-alert",
+    "@plain-ui/icon-circle-check",
+    "@plain-ui/icon-info",
+    "@plain-ui/parley-button",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/form-check.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport type { FormCheck, FormFinding } from \"@/lib/form-check\"\nimport { CircleAlertIcon } from \"@/components/icons/circle-alert\"\nimport { CircleCheckIcon } from \"@/components/icons/circle-check\"\nimport { InfoIcon } from \"@/components/icons/info\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\n\n/** What makes a form hard to answer for some people, each with why it matters and a way to put it right. What is fine is listed under it. */\nfunction ParleyFormCheck({ checks, onShow, onFix }: { checks: FormCheck[]; /** Opens the part it is about. It is empty for the look of the form. */ onShow: (about: string) => void; onFix: (finding: FormFinding) => void }) {\n  const found = checks.flatMap((one) => one.findings).sort((a, b) => Number(b.level === \"must\") - Number(a.level === \"must\"))\n  const fine = checks.filter((one) => !one.findings.length)\n  const must = found.filter((one) => one.level === \"must\").length\n  const head = React.useRef<HTMLHeadingElement>(null)\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-8\">\n      <section aria-label=\"To put right\" className=\"grid grid-cols-[minmax(0,1fr)] gap-3\">\n        <div role=\"status\">\n          <h2 ref={head} tabIndex={-1} className=\"text-[17px] font-medium outline-none\">{found.length ? `${found.length} ${found.length === 1 ? \"thing\" : \"things\"} to look at` : \"Everyone can answer this form\"}</h2>\n          <p className=\"text-ink-2\">{must ? `${must === 1 ? \"One of them keeps\" : `${must} of them keep`} someone from answering.` : found.length ? \"People can answer it, but these make it harder.\" : \"A machine finds about half of what can go wrong. Try it once with only the keyboard, too.\"}</p>\n        </div>\n        {found.length > 0 && (\n          <ul className=\"grid grid-cols-[minmax(0,1fr)] gap-3\">\n            {found.map((one) => (\n              <li key={one.id} className=\"flex flex-wrap items-start gap-x-3 gap-y-3 rounded-(--card-radius) border border-line bg-surface p-4 sm:p-5\">\n                <span className={one.level === \"must\" ? \"mt-0.5 text-danger-ink\" : \"mt-0.5 text-warn-ink\"}>\n                  {one.level === \"must\" ? <CircleAlertIcon aria-hidden play=\"none\" className=\"size-5\" /> : <InfoIcon aria-hidden play=\"none\" className=\"size-5\" />}\n                </span>\n                <div className=\"min-w-0 flex-1 basis-60 leading-snug wrap-anywhere\">\n                  <h3 className=\"font-medium\">{one.title}</h3>\n                  <p className=\"mt-0.5 text-ink-2\">{one.why}</p>\n                </div>\n                <div className=\"flex gap-2\">\n                  <ParleyButton kind=\"outline\" size=\"sm\" aria-label={`Show: ${one.title}`} onClick={() => onShow(one.about)}>Show</ParleyButton>\n                  {one.fixed && (\n                    <ParleyButton\n                      size=\"sm\"\n                      aria-label={`Fix: ${one.title}`}\n                      onClick={() => {\n                        onFix(one)\n                        head.current?.focus()\n                      }}\n                    >\n                      Fix it\n                    </ParleyButton>\n                  )}\n                </div>\n              </li>\n            ))}\n          </ul>\n        )}\n      </section>\n      {fine.length > 0 && (\n        <section aria-label=\"Fine\" className=\"grid gap-3\">\n          <h2 className=\"text-[15px] font-semibold\">Fine already</h2>\n          <ul className=\"grid gap-2 sm:grid-cols-2\">\n            {fine.map((one) => (\n              <li key={one.id} className=\"flex items-center gap-2.5\">\n                <CircleCheckIcon aria-hidden play=\"none\" className=\"size-4 shrink-0 text-ok-ink\" />\n                {one.name}\n              </li>\n            ))}\n          </ul>\n        </section>\n      )}\n    </div>\n  )\n}\n\nexport { ParleyFormCheck }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/form-check.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

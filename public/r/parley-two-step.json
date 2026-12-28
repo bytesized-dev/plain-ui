@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-two-step",
+  "title": "Parley second step",
+  "description": "The code after the password, or a spare one without a phone.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/checkbox",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-code-input",
+    "@plain-ui/parley-field",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/two-step.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyCodeInput } from \"@/components/parley/ui/code-input\"\nimport { ParleyField } from \"@/components/parley/ui/field\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\n\n/** `spare`: one of the codes they kept, for when the phone is gone. */\ntype ParleySecondStep = { code: string; spare: boolean; /** Do not ask for it on this device for a while. */ trust: boolean }\n\n/** The code that is asked for after the password, or one of the spare codes. */\nfunction ParleyTwoStep({ email, days = 30, onCode, onBack }: { /** Left out when they come from a link. */ email?: string; /** For how long a device is trusted. */ days?: number; onCode: (step: ParleySecondStep) => SaveAnswer; onBack: () => void }) {\n  const [spare, setSpare] = React.useState(false)\n  const [code, setCode] = React.useState(\"\")\n  const [trust, setTrust] = React.useState(false)\n  const [error, setError] = React.useState(\"\")\n  const [pending, setPending] = React.useState(false)\n  const root = React.useRef<HTMLFormElement>(null)\n  const id = React.useId()\n  const field = () => root.current?.querySelector<HTMLInputElement>(\"input:not([type=checkbox])\")\n\n  async function check(given: string) {\n    if (pending) return\n    if (spare ? !given.trim() : given.length < 6) {\n      setError(spare ? \"Write one of your spare codes.\" : \"Write the 6 digits from the app.\")\n      return field()?.focus()\n    }\n    setError(\"\")\n    setPending(true)\n    const done = await attempt(() => onCode({ code: given.trim(), spare, trust }), \"It did not work. Try again.\")\n    /* Once it is right, the app is on its way. */\n    if (done.ok) return\n    setPending(false)\n    setError(done.message)\n    if (!spare) setCode(\"\")\n    requestAnimationFrame(() => field()?.focus())\n  }\n  return (\n    <form\n      ref={root}\n      noValidate\n      onSubmit={(event) => {\n        event.preventDefault()\n        void check(code)\n      }}\n      className=\"grid w-full max-w-[400px] grid-cols-[minmax(0,1fr)] gap-6\"\n    >\n      <div className=\"grid gap-2 text-center\">\n        <h1 className=\"text-[26px] leading-tight font-medium tracking-[-0.02em]\">{spare ? \"Use a spare code\" : \"Write the code\"}</h1>\n        <p className=\"text-[15px] text-pretty text-ink-2\">\n          {spare ? \"You got them when you turned on the second step. Each one works once.\" : email ? <>Open the authenticator app on your phone, and look for <span className=\"wrap-anywhere\">{email}</span>.</> : \"Open the authenticator app on your phone.\"}\n        </p>\n      </div>\n      <div className=\"grid gap-4\">\n        {spare ? (\n          <ParleyField key=\"spare\" label=\"Spare code\" autoFocus autoComplete=\"off\" spellCheck={false} maxLength={20} value={code} onChange={(event) => setCode(event.target.value)} error={error} />\n        ) : (\n          <ParleyCodeInput key=\"app\" label=\"Code from the app\" autoFocus value={code} onChange={setCode} error={error} />\n        )}\n        <label htmlFor={`${id}-trust`} className=\"flex min-h-10 cursor-pointer items-center gap-2.5\">\n          <Checkbox id={`${id}-trust`} checked={trust} onCheckedChange={(next) => setTrust(next === true)} />\n          Don&apos;t ask on this device for {days} days\n        </label>\n      </div>\n      <div className=\"grid gap-2\">\n        <ParleyButton type=\"submit\" size=\"lg\" pending={pending}>Log in</ParleyButton>\n        <ParleyButton\n          kind=\"quiet\"\n          disabled={pending}\n          onClick={() => {\n            setSpare(!spare)\n            setCode(\"\")\n            setError(\"\")\n          }}\n        >\n          {spare ? \"Use the app after all\" : \"I don't have my phone\"}\n        </ParleyButton>\n        <ParleyButton kind=\"quiet\" disabled={pending} onClick={onBack}>Log in with another account</ParleyButton>\n      </div>\n    </form>\n  )\n}\n\nexport { ParleyTwoStep, type ParleySecondStep }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/two-step.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

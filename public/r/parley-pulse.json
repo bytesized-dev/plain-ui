@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-pulse",
+  "title": "Parley numbers of all forms",
+  "description": "How they did, against the days before.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-home",
+    "@plain-ui/icon-trending-down",
+    "@plain-ui/icon-trending-up",
+    "@plain-ui/tokens",
+    "@plain-ui/trend-chart"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/pulse.tsx",
+      "content": "\"use client\"\n\nimport { sayChange, type FormPulse } from \"@/lib/form-home\"\nimport { TrendingDownIcon } from \"@/components/icons/trending-down\"\nimport { TrendingUpIcon } from \"@/components/icons/trending-up\"\nimport { TrendChart } from \"@/components/ui/trend-chart\"\n\nconst count = (n: number) => n.toLocaleString(\"en-US\")\nconst day = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", timeZone: \"UTC\" })\n\n/** How all forms did in the last days, against the days before. */\nfunction ParleyPulse({ pulse }: { pulse: FormPulse }) {\n  const { now, before, days } = pulse\n  const share = (part: FormPulse[\"now\"]) => (part.started ? Math.min(100, Math.round((part.finished / part.started) * 100)) : 0)\n  const most = Math.max(...days.map((one) => one.count))\n  const tiles = [\n    { label: \"Finished answers\", value: count(now.finished), change: sayChange(now.finished, before.finished), up: now.finished - before.finished },\n    { label: \"Started\", value: count(now.started), change: sayChange(now.started, before.started), up: now.started - before.started },\n    { label: \"Finish rate\", value: now.started ? `${share(now)}%` : \"None yet\", change: before.started ? `${share(before)}% before` : \"None before\", up: before.started ? share(now) - share(before) : 0 },\n  ]\n  return (\n    <section aria-label=\"How it went\" className=\"rounded-(--card-radius) border border-line bg-surface\">\n      <dl className=\"grid gap-5 p-4 sm:grid-cols-3 sm:p-5\">\n        {tiles.map((tile) => (\n          <div key={tile.label} className=\"flex min-w-0 flex-col gap-1\">\n            <dt className=\"text-[13px] text-ink-2\">{tile.label}</dt>\n            <dd className=\"text-[28px] leading-tight font-medium tracking-[-0.02em] tabular-nums\">{tile.value}</dd>\n            <dd className=\"flex items-center gap-1.5 text-[13px] text-ink-2 [&_svg]:size-3.5\">\n              {tile.up > 0 ? <TrendingUpIcon aria-hidden className=\"text-ok-ink\" /> : tile.up < 0 ? <TrendingDownIcon aria-hidden /> : null}\n              {tile.change}\n            </dd>\n          </div>\n        ))}\n      </dl>\n      <div className=\"border-t border-line p-4 sm:p-5\">\n        <TrendChart\n          label={`Finished answers each day, last ${days.length} days`}\n          lines={[{ name: \"Finished\", values: days.map((one) => one.count), color: \"var(--brand)\", area: true }]}\n          labels={days.map((one) => day.format(new Date(one.date)))}\n          format={count}\n          min={0}\n          max={Math.max(4, Math.ceil(most / 4) * 4)}\n          guides={3}\n          ticks={days.length > 7 ? 5 : 7}\n          className=\"h-44\"\n        />\n      </div>\n    </section>\n  )\n}\n\nexport { ParleyPulse }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/pulse.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

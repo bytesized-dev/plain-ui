@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-form-screen",
+  "title": "Parley form screen",
+  "description": "The page people answer on, and the ones before it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/form-model",
+    "@plain-ui/parley-player",
+    "@plain-ui/parley-theme",
+    "@plain-ui/block-utils",
+    "@plain-ui/field",
+    "@plain-ui/form-words",
+    "@plain-ui/parley-art",
+    "@plain-ui/spinner",
+    "@plain-ui/parley-logo"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/form-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormWords } from \"@/lib/form-words\"\nimport type { FormContent, FormTheme } from \"@/lib/form-model\"\nimport { ParleyPlayer } from \"@/components/parley/blocks/player\"\nimport { ParleyArt } from \"@/components/parley/ui/art\"\nimport { ParleyLogo } from \"@/components/parley/ui/logo\"\nimport { answerLine, themeStyle } from \"@/components/parley/ui/theme\"\nimport { FieldError } from \"@/components/ui/field\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\n/** The page behind the link of a form. It is only the form, and fills the window of a phone also when its bars move. */\nfunction ParleyFormScreen(props: Omit<React.ComponentProps<typeof ParleyPlayer>, \"className\"> & { content: FormContent }) {\n  return (\n    <main style={{ background: props.content.theme.page }} className=\"h-dvh\">\n      <ParleyPlayer focus {...props} />\n    </main>\n  )\n}\n\n/* The pages before a form: the same middle for each, in the look of the form when there is one. */\nfunction Before({ theme, lang, children }: { theme?: FormTheme; lang?: string; children: React.ReactNode }) {\n  return (\n    <main lang={lang} style={theme && themeStyle(theme)} className=\"grid min-h-dvh place-content-center justify-items-center gap-3 bg-page p-6 text-center\">\n      {theme?.logo && <ParleyLogo logo={theme.logo} className=\"mb-3\" />}\n      {theme?.picture && (\n        <div aria-hidden className=\"mb-3 h-28 w-40 overflow-hidden rounded-(--corner)\">\n          <ParleyArt src={theme.picture} />\n        </div>\n      )}\n      {children}\n    </main>\n  )\n}\nconst title = \"max-w-[22ch] text-[30px] leading-tight font-medium tracking-[-0.02em] text-balance\"\nconst text = \"max-w-[44ch] text-[17px] leading-relaxed text-pretty text-ink-2\"\n\n/** What someone sees instead of the form: it is closed, not open yet, answered already, or the link is not right. */\nfunction ParleyClosedScreen({ title: says, text: more, focus = false, theme, lang, children }: { title: string; text: string; /** It took the place of another page, so its heading gets the focus. */ focus?: boolean; /** The look of the form, when there is one. */ theme?: FormTheme; /** The language of the words. */ lang?: string; children?: React.ReactNode }) {\n  const heading = React.useRef<HTMLHeadingElement>(null)\n  React.useEffect(() => {\n    if (focus) heading.current?.focus()\n  }, [focus])\n  return (\n    <Before theme={theme} lang={lang}>\n      <h1 ref={heading} tabIndex={-1} className={cn(title, \"outline-none\")}>{says}</h1>\n      <p className={text}>{more}</p>\n      {children}\n    </Before>\n  )\n}\n\n/** Asks for the password of a form. `onOpen` answers `{ error }` when it is not right. */\nfunction ParleyLockedScreen({ words, onOpen, theme, lang, children }: { words: Pick<FormWords, \"locked\" | \"lockedText\" | \"password\" | \"openIt\" | \"needed\" | \"tryAgain\">; onOpen: (password: string) => SaveAnswer; theme?: FormTheme; lang?: string; focus?: boolean; children?: React.ReactNode }) {\n  const [error, setError] = React.useState(\"\")\n  const [pending, setPending] = React.useState(false)\n  const field = React.useRef<HTMLInputElement>(null)\n  const id = React.useId()\n\n  async function open(event: React.FormEvent) {\n    event.preventDefault()\n    if (pending) return\n    const password = field.current!.value\n    setError(password ? \"\" : words.needed)\n    if (password) {\n      setPending(true)\n      const done = await attempt(() => onOpen(password), words.tryAgain)\n      setPending(false)\n      if (done.ok) return\n      setError(done.message)\n    }\n    field.current?.select()\n  }\n\n  return (\n    <Before theme={theme} lang={lang}>\n      <h1 className={title}>{words.locked}</h1>\n      <p className={text}>{words.lockedText}</p>\n      <form noValidate onSubmit={open} className=\"mt-4 grid w-[min(20rem,calc(100vw-3rem))] gap-5 text-start\">\n        <div className=\"grid gap-1.5\">\n          <label htmlFor={id} className=\"text-[14px] text-ink-2\">{words.password}</label>\n          <input ref={field} id={id} type=\"password\" autoComplete=\"off\" maxLength={100} aria-invalid={!!error || undefined} aria-describedby={error ? `${id}-error` : undefined} className={answerLine} />\n          <FieldError id={`${id}-error`}>{error}</FieldError>\n        </div>\n        <button type=\"submit\" aria-disabled={pending || undefined} className=\"inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-(--corner) bg-(--button) px-6 text-[17px] font-semibold text-(--button-ink) transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus)\">\n          {pending && <Spinner className=\"size-4\" />}\n          {words.openIt}\n        </button>\n      </form>\n      {children}\n    </Before>\n  )\n}\n\nexport { ParleyClosedScreen, ParleyFormScreen, ParleyLockedScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/form-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

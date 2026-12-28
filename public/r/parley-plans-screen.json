@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-plans-screen",
+  "title": "Parley plans screen",
+  "description": "The plans with the questions people ask before they pay.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/block-utils",
+    "@plain-ui/icon-x",
+    "@plain-ui/parley-plans"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/plans-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport { XIcon } from \"@/components/icons/x\"\nimport { ParleyPlans } from \"@/components/parley/blocks/plans\"\n\n/** The plans on a page of their own, with a cross that goes back. */\nfunction ParleyPlansScreen({ title, closeHref, onNavigate, questions = [], ...plans }: Omit<React.ComponentProps<typeof ParleyPlans>, \"className\"> & { title: string; closeHref: string; onNavigate?: (href: string) => void; /** Answers to what people ask before they pay. */ questions?: { question: string; answer: string }[] }) {\n  return (\n    <main className=\"min-h-dvh bg-page px-4 py-5 sm:px-8\">\n      <a href={closeHref} aria-label=\"Close the plans\" onClick={(event) => followLink(event, closeHref, onNavigate)} className=\"ms-auto grid size-10 place-items-center rounded-[10px] text-ink-2 hover:bg-hover hover:text-ink focus-ring\">\n        <XIcon className=\"size-5\" />\n      </a>\n      <div className=\"mx-auto grid max-w-[1040px] gap-8 pt-4 pb-16\">\n        <h1 className=\"text-center text-[32px] leading-tight font-medium tracking-[-0.02em] text-balance\">{title}</h1>\n        <ParleyPlans {...plans} />\n        {questions.length > 0 && (\n          <dl className=\"mx-auto mt-6 grid max-w-[640px] gap-6\">\n            {questions.map(({ question, answer }) => (\n              <div key={question} className=\"grid gap-1\">\n                <dt className=\"text-[15px] font-medium\">{question}</dt>\n                <dd className=\"text-ink-2\">{answer}</dd>\n              </div>\n            ))}\n          </dl>\n        )}\n      </div>\n    </main>\n  )\n}\n\nexport { ParleyPlansScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/plans-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

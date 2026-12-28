@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-space-screen",
+  "title": "Parley space screen",
+  "description": "Its name, who sees it, and the way to delete it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/icon-arrow-left",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-dialog",
+    "@plain-ui/parley-page",
+    "@plain-ui/parley-settings",
+    "@plain-ui/parley-space-people",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/screens/space-screen.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink, type SaveAnswer } from \"@/lib/block-utils\"\nimport { ArrowLeftIcon } from \"@/components/icons/arrow-left\"\nimport { ParleyPage } from \"@/components/parley/blocks/page\"\nimport { ParleySettingGroup, ParleySettingRow, ParleySettingText } from \"@/components/parley/blocks/settings\"\nimport { ParleySpacePeople } from \"@/components/parley/blocks/space-people\"\nimport { ParleyButton, ParleyIconButton } from \"@/components/parley/ui/button\"\nimport { ParleyConfirm } from \"@/components/parley/ui/dialog\"\n\n/** One space: its name, who sees it, and the way to delete it. */\nfunction ParleySpaceScreen({ name, forms, backHref, onRename, onDelete, onNavigate, ...people }: React.ComponentProps<typeof ParleySpacePeople> & { name: string; /** How many forms are in it. */ forms: number; backHref: string; onRename?: (name: string) => SaveAnswer; /** Leave it out for the last space. */ onDelete?: () => SaveAnswer; onNavigate?: (href: string) => void }) {\n  const [asking, setAsking] = React.useState(false)\n  return (\n    <ParleyPage\n      title={name}\n      description={`A space with ${forms === 1 ? \"1 form\" : `${forms} forms`}.`}\n      action={\n        <ParleyIconButton label=\"Its forms\" asChild>\n          <a href={backHref} onClick={(event) => followLink(event, backHref, onNavigate)}><ArrowLeftIcon /></a>\n        </ParleyIconButton>\n      }\n    >\n      <div className=\"grid grid-cols-[minmax(0,1fr)] gap-10\">\n        <section aria-label=\"Who sees it\" className=\"grid grid-cols-[minmax(0,1fr)] gap-3\">\n          <h2 className=\"text-[15px] font-semibold\">Who sees it</h2>\n          <ParleySpacePeople {...people} />\n        </section>\n        {onRename && (\n          <ParleySettingGroup title=\"The space\">\n            <ParleySettingText title=\"Name\" value={name} required maxLength={40} onSave={onRename} />\n            {onDelete && (\n              <ParleySettingRow title=\"Delete the space\" hint=\"Its forms move to your first space.\">\n                <ParleyButton kind=\"outline\" className=\"text-danger-ink\" onClick={() => setAsking(true)}>Delete</ParleyButton>\n              </ParleySettingRow>\n            )}\n          </ParleySettingGroup>\n        )}\n      </div>\n      {onDelete && <ParleyConfirm open={asking} onOpenChange={setAsking} title={`Delete ${name}?`} description=\"Its forms and their answers stay. They move to your first space, with everyone who sees that one.\" action=\"Delete the space\" onConfirm={onDelete} />}\n    </ParleyPage>\n  )\n}\n\nexport { ParleySpaceScreen }\n",
+      "type": "registry:component",
+      "target": "@components/parley/screens/space-screen.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

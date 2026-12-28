@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-menu",
+  "title": "Parley menu",
+  "description": "Actions, a second menu, or one choice of a set.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/parley-look",
+    "@plain-ui/dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { parleyLook } from \"@/components/parley/look\"\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\"\n\nfunction ParleyMenuContent({ className, ...props }: React.ComponentProps<typeof DropdownMenuContent>) {\n  return <DropdownMenuContent className={cn(parleyLook, \"rounded-[14px] p-1.5\", className)} {...props} />\n}\n\nfunction ParleyMenuItem({ className, ...props }: React.ComponentProps<typeof DropdownMenuItem>) {\n  return <DropdownMenuItem className={cn(\"min-h-9 gap-2.5 px-2.5\", className)} {...props} />\n}\n\n/** A row that opens a second menu beside the first. */\nfunction ParleyMenuSub({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {\n  return (\n    <DropdownMenuSub>\n      <DropdownMenuSubTrigger className=\"min-h-9 gap-2.5 px-2.5\">\n        {icon}\n        {label}\n      </DropdownMenuSubTrigger>\n      <DropdownMenuSubContent className={cn(parleyLook, \"max-h-72 max-w-60 overflow-y-auto rounded-[14px] p-1.5\")}>{children}</DropdownMenuSubContent>\n    </DropdownMenuSub>\n  )\n}\n\n/** A row that is one of a set, with a line under its name. */\nfunction ParleyMenuChoice({ title, hint, className, ...props }: Omit<React.ComponentProps<typeof DropdownMenuRadioItem>, \"children\" | \"title\"> & { title: string; hint?: string }) {\n  return (\n    <DropdownMenuRadioItem className={cn(\"min-h-9 px-2.5 py-2\", className)} {...props}>\n      <span className=\"min-w-0 leading-snug\">\n        <span className=\"block font-medium\">{title}</span>\n        {hint && <span className=\"block text-[13px] text-ink-2\">{hint}</span>}\n      </span>\n    </DropdownMenuRadioItem>\n  )\n}\n\nexport {\n  DropdownMenu as ParleyMenu,\n  DropdownMenuLabel as ParleyMenuLabel,\n  DropdownMenuRadioGroup as ParleyMenuChoices,\n  DropdownMenuSeparator as ParleyMenuSeparator,\n  DropdownMenuTrigger as ParleyMenuTrigger,\n  ParleyMenuChoice,\n  ParleyMenuContent,\n  ParleyMenuItem,\n  ParleyMenuSub,\n}\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/menu.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

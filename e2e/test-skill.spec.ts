@@ -55,19 +55,21 @@ const GOOD = page(
   ":root { color-scheme: light dark } :focus-visible { outline: 2px solid; outline-offset: 2px } button { color: CanvasText; background: Canvas }",
 );
 
-let server: Server;
+let server: Server | undefined;
 let base = "";
 test.beforeAll(async () => {
-  server = createServer((request, response) => {
+  const pages = createServer((request, response) => {
     const path = request.url ?? "/";
     const body = new Map([["/", GOOD], ["/bad", BAD], ["/api/save", "{}"], ["/favicon.ico", ""]]).get(path);
     response.writeHead(body === undefined ? 404 : 200, { "content-type": path.startsWith("/api") ? "application/json" : "text/html" });
     response.end(body ?? "not here");
   });
-  await new Promise<void>((done) => server.listen(0, done));
-  base = `http://localhost:${(server.address() as AddressInfo).port}`;
+  server = pages;
+  await new Promise<void>((done) => pages.listen(0, done));
+  base = `http://localhost:${(pages.address() as AddressInfo).port}`;
 });
-test.afterAll(() => server.close());
+/* Firefox and Safari skip every test here, so they never start it. */
+test.afterAll(() => void server?.close());
 
 test("finds each mistake", async ({}, info) => {
   const out = info.outputPath("walk");

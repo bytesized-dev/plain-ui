@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-person-timeline",
+  "title": "Parley person timeline",
+  "description": "Every answer, invite and email of one person.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-contacts",
+    "@plain-ui/icon-circle-check",
+    "@plain-ui/icon-clock",
+    "@plain-ui/icon-mail",
+    "@plain-ui/icon-send",
+    "@plain-ui/icon-user-plus",
+    "@plain-ui/parley-button",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/person-timeline.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport type { FormContact, FormContactEvent } from \"@/lib/form-contacts\"\nimport { CircleCheckIcon } from \"@/components/icons/circle-check\"\nimport { ClockIcon } from \"@/components/icons/clock\"\nimport { MailIcon } from \"@/components/icons/mail\"\nimport { SendIcon } from \"@/components/icons/send\"\nimport { UserPlusIcon } from \"@/components/icons/user-plus\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\n\nconst time = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", year: \"numeric\", hour: \"numeric\", minute: \"2-digit\" })\nconst FROM: Record<FormContact[\"from\"], string> = { form: \"Came in with an answer\", file: \"Came in with a file\", hand: \"Added by hand\" }\nconst ICONS = { answer: CircleCheckIcon, started: ClockIcon, invite: SendIcon, mail: MailIcon }\nconst WORDS = { answer: \"Answered\", started: \"Started\", invite: \"Got an invite to\", mail: \"Got an email about\" }\nconst SHOWN = 15\n\n/** What happened between you and one person, down to the day they came in. */\nfunction ParleyPersonTimeline({ events, addedAt, from, nameOf, hrefOf, onNavigate }: { events: FormContactEvent[]; addedAt: string; from: FormContact[\"from\"]; /** The name of its form, or of the automation that sent an email. */ nameOf: (event: FormContactEvent) => string; /** Where an answer is, or what an email came from. */ hrefOf: (event: FormContactEvent) => string; onNavigate?: (href: string) => void }) {\n  const [all, setAll] = React.useState(false)\n  const list = React.useRef<HTMLOListElement>(null)\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-3\">\n      <ol ref={list} tabIndex={-1} className=\"grid grid-cols-[minmax(0,1fr)] outline-none\">\n        {(all ? events : events.slice(0, SHOWN)).map((event) => {\n          const href = hrefOf(event)\n          return (\n            <Line key={`${event.kind}-${event.id}`} icon={ICONS[event.kind]} at={event.at}>\n              {event.automationId ? \"Got an email from\" : WORDS[event.kind]}{\" \"}\n              <a href={href} onClick={(press) => followLink(press, href, onNavigate)} className=\"rounded-[4px] font-medium underline-offset-4 hover:underline focus-ring\">{nameOf(event)}</a>\n              {event.kind === \"started\" && <span className=\"text-ink-2\"> and stopped</span>}\n              {event.subject && <span className=\"block truncate text-[13.5px] text-ink-2\">{event.subject}</span>}\n              {event.failed && <span className=\"block text-[13.5px] text-danger-ink\">It did not arrive. {event.failed}</span>}\n            </Line>\n          )\n        })}\n        {(all || events.length <= SHOWN) && <Line icon={UserPlusIcon} at={addedAt} last>{FROM[from]}</Line>}\n      </ol>\n      {!all && events.length > SHOWN && (\n        <ParleyButton kind=\"outline\" className=\"w-fit\" onClick={() => (setAll(true), list.current?.focus())}>\n          Show all {events.length}\n        </ParleyButton>\n      )}\n    </div>\n  )\n}\n\nfunction Line({ icon: Icon, at, last = false, children }: { icon: React.ElementType; at: string; last?: boolean; children: React.ReactNode }) {\n  return (\n    <li className=\"relative flex min-w-0 gap-3 pb-5 last:pb-0\">\n      {!last && <span aria-hidden className=\"absolute start-[15px] top-8 bottom-0 w-px bg-line\" />}\n      <span aria-hidden className=\"grid size-8 shrink-0 place-items-center rounded-full bg-(--tint) text-(--tint-ink) [&_svg]:size-4\">\n        <Icon play=\"none\" />\n      </span>\n      <div className=\"min-w-0 flex-1 pt-1 leading-snug\">\n        <div className=\"min-w-0 wrap-anywhere\">{children}</div>\n        <time dateTime={at} className=\"mt-0.5 block text-[13px] text-ink-2 tabular-nums\">{time.format(new Date(at))}</time>\n      </div>\n    </li>\n  )\n}\n\nexport { ParleyPersonTimeline }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/person-timeline.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

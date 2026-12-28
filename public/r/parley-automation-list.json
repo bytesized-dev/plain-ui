@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-automation-list",
+  "title": "Parley automation list",
+  "description": "Each with what starts it, its people and a switch.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-automation",
+    "@plain-ui/form-contacts",
+    "@plain-ui/parley-tag",
+    "@plain-ui/switch",
+    "@plain-ui/toast",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/automation-list.tsx",
+      "content": "\"use client\"\n\nimport { attempt, followLink, type SaveAnswer } from \"@/lib/block-utils\"\nimport { automationIssues, sayStart, type FormAutomation, type FormAutomationForm } from \"@/lib/form-automation\"\nimport type { FormContactGroup } from \"@/lib/form-contacts\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\nimport { Switch } from \"@/components/ui/switch\"\nimport { toast } from \"@/components/ui/toast\"\n\nconst count = (n: number, one: string, more: string) => `${n.toLocaleString(\"en-US\")} ${n === 1 ? one : more}`\n\n/** Automations one under the other, each with what starts it, how many people went through, and a switch. */\nfunction ParleyAutomationList({ automations, forms, groups, hrefOf, onNavigate, onTurn }: { automations: FormAutomation[]; forms: FormAutomationForm[]; groups: FormContactGroup[]; hrefOf: (id: string) => string; onNavigate?: (href: string) => void; onTurn: (id: string, on: boolean) => SaveAnswer }) {\n  return (\n    <ul aria-label=\"Automations\" className=\"grid grid-cols-[minmax(0,1fr)] gap-3\">\n      {automations.map((one) => {\n        const issue = automationIssues(one, forms, groups)[0]\n        const href = hrefOf(one.id)\n        return (\n          <li key={one.id} className=\"relative flex items-center gap-4 rounded-(--card-radius) border border-line bg-surface p-4 transition-colors hover:border-line-strong sm:p-5\">\n            <div className=\"min-w-0 flex-1\">\n              <div className=\"flex flex-wrap items-center gap-x-2.5 gap-y-1\">\n                <a href={href} onClick={(event) => followLink(event, href, onNavigate)} className=\"rounded-[4px] text-[15px] font-medium wrap-anywhere after:absolute after:inset-0 after:rounded-(--card-radius) focus-ring\">\n                  {one.name}\n                </a>\n                {issue ? <ParleyTag tone={one.on ? \"danger\" : \"warn\"}>{one.on ? \"Stands still\" : \"Not finished\"}</ParleyTag> : <ParleyTag tone={one.on ? \"ok\" : \"neutral\"}>{one.on ? \"On\" : \"Off\"}</ParleyTag>}\n              </div>\n              <p className=\"mt-0.5 text-ink-2 wrap-anywhere\">{sayStart(one.start, forms, groups)}</p>\n              <p className=\"mt-1.5 text-[13px] text-ink-2 tabular-nums\">{one.started ? `${count(one.started, \"person\", \"people\")} so far, ${one.going} on the way` : \"Nobody yet\"}</p>\n            </div>\n            <Switch\n              aria-label={`Run ${one.name}`}\n              checked={one.on}\n              className=\"relative\"\n              onCheckedChange={async (on) => {\n                /* Turning it on with something missing would only look as if it ran. */\n                if (on && issue) return toast.error(`${issue.text} Then turn it on.`)\n                const done = await attempt(() => onTurn(one.id, on), \"It was not saved. Try again.\")\n                if (!done.ok) toast.error(done.message)\n              }}\n            />\n          </li>\n        )\n      })}\n    </ul>\n  )\n}\n\nexport { ParleyAutomationList }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/automation-list.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fresh-start",
+  "title": "Fresh start",
+  "description": "Lets Tab begin at the top of a page of the app after a link was followed, and loads the next pages ahead. For Next.js.",
+  "registryDependencies": [
+    "@plain-ui/use-ahead"
+  ],
+  "files": [
+    {
+      "path": "lib/fresh-start.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { usePathname, useRouter } from \"next/navigation\"\n\nimport { useAhead } from \"@/lib/use-ahead\"\n\n/*\n * The page that was left is hidden together with the button that was pressed on\n * it. Safari then goes on from that button, and Tab finds nothing any more. The\n * focus goes here for a moment, so Tab starts at the top of the new page.\n * The pages that are likely next load ahead from here too.\n */\nexport function FreshStart({ home, quietInFrame }: { /** The first page of the app. Only addresses under it load ahead. */ home: string; /** A page inside another page leaves the focus to that page. */ quietInFrame?: boolean }) {\n  const start = React.useRef<HTMLSpanElement>(null)\n  const pathname = usePathname()\n  useAhead(useRouter(), pathname, home)\n  React.useEffect(() => {\n    if (quietInFrame && window.self !== window.top) return\n    const frame = requestAnimationFrame(() => {\n      const active = document.activeElement\n      if (active && active !== document.body && active.getClientRects().length > 0) return\n      start.current?.focus({ preventScroll: true })\n      start.current?.blur()\n    })\n    return () => cancelAnimationFrame(frame)\n  }, [pathname, quietInFrame])\n  return <span ref={start} tabIndex={-1} className=\"sr-only\" />\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/fresh-start.tsx"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-quiz-marks",
+  "title": "Parley quiz marks",
+  "description": "Says if an answer was right and why.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/form-model",
+    "@plain-ui/form-words",
+    "@plain-ui/icon-circle-check",
+    "@plain-ui/icon-circle-x",
+    "@plain-ui/tokens",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/quiz-marks.tsx",
+      "content": "\"use client\"\n\nimport { isRight, sayRight, sayValue, type FormContent, type FormQuestion, type FormValue, type FormValues } from \"@/lib/form-model\"\nimport { put, type FormWords } from \"@/lib/form-words\"\nimport { cn } from \"@/lib/utils\"\nimport { CircleCheckIcon } from \"@/components/icons/circle-check\"\nimport { CircleXIcon } from \"@/components/icons/circle-x\"\n\n/** Right or not, the right answer, and why. It takes the focus, so it is read out and Enter goes on. */\nfunction ParleyQuizMark({ question, value, words, ref }: { question: FormQuestion; value: FormValue | undefined; words: FormWords; ref?: React.Ref<HTMLDivElement> }) {\n  const right = isRight(question, value)\n  const Icon = right ? CircleCheckIcon : CircleXIcon\n  return (\n    <div ref={ref} tabIndex={-1} data-mark role=\"group\" aria-label={right ? words.right : words.wrong} className=\"mt-5 flex max-w-xl items-start gap-3 rounded-(--corner) bg-(--tint) p-4 text-start outline-none animate-in fade-in-0 motion-reduce:animate-none\">\n      <Icon aria-hidden play=\"none\" className={cn(\"mt-0.5 size-6 shrink-0\", right ? \"text-brand\" : \"text-(--danger-ink)\")} />\n      <div className=\"grid gap-1 leading-snug\">\n        <p className=\"text-[17px] font-semibold\">{right ? words.right : words.wrong}</p>\n        {!right && <p>{put(words.rightOne, { n: sayRight(question, words.yes, words.no) })}</p>}\n        {question.explain && <p className=\"text-pretty text-ink-2\">{question.explain}</p>}\n      </div>\n    </div>\n  )\n}\n\n/** Every question of a quiz at the end, with what they said and what is right. */\nfunction ParleyReview({ content, ids, values, say, words }: { content: FormContent; /** The questions they met. */ ids: string[]; values: FormValues; /** Puts the answers into a title. */ say: (text: string, before?: string) => string; words: FormWords }) {\n  const asked = content.questions.filter((one) => ids.includes(one.id) && isRight(one, \"\") !== undefined)\n  const right = asked.filter((one) => isRight(one, values[one.id])).length\n  if (!asked.length) return null\n  return (\n    <section aria-label={words.yourAnswers} className=\"mt-10 grid gap-4 text-start\">\n      <h3 className=\"text-[20px] font-medium\">{put(words.score, { n: right, max: asked.length })}</h3>\n      <ol className=\"grid gap-px overflow-hidden rounded-(--corner) border border-line-field bg-(--line)\">\n        {asked.map((one) => {\n          const good = isRight(one, values[one.id])\n          const Icon = good ? CircleCheckIcon : CircleXIcon\n          return (\n            <li key={one.id} className=\"flex items-start gap-3 bg-page p-4 leading-snug\">\n              <Icon aria-hidden play=\"none\" className={cn(\"mt-0.5 size-5 shrink-0\", good ? \"text-brand\" : \"text-(--danger-ink)\")} />\n              <div className=\"grid min-w-0 gap-0.5 wrap-anywhere\">\n                <p className=\"font-medium\">{say(one.title, one.id)}</p>\n                <p className=\"text-ink-2\">\n                  <span className=\"sr-only\">{good ? words.right : words.wrong}. </span>\n                  {put(words.youSaid, { n: sayValue(one, values[one.id], words.yes, words.no) || \"-\" })}\n                </p>\n                {!good && <p>{put(words.rightOne, { n: sayRight(one, words.yes, words.no) })}</p>}\n              </div>\n            </li>\n          )\n        })}\n      </ol>\n    </section>\n  )\n}\n\nexport { ParleyQuizMark, ParleyReview }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/quiz-marks.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

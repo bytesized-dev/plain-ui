@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-space-people",
+  "title": "Parley who sees a space",
+  "description": "Everyone, or the people you pick, and what they can do.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-hooks",
+    "@plain-ui/block-utils",
+    "@plain-ui/field",
+    "@plain-ui/form-team",
+    "@plain-ui/parley-avatar",
+    "@plain-ui/parley-chips",
+    "@plain-ui/parley-members",
+    "@plain-ui/parley-select",
+    "@plain-ui/parley-tag",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/space-people.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\nimport { useFollowed, useLatest } from \"@/lib/block-hooks\"\nimport { accessTo, type FormAccess, type FormSpacePerson } from \"@/lib/form-team\"\nimport type { ParleyMember } from \"@/components/parley/blocks/members\"\nimport { ParleyAvatar } from \"@/components/parley/ui/avatar\"\nimport { ParleyChoice } from \"@/components/parley/ui/chips\"\nimport { ParleySelect } from \"@/components/parley/ui/select\"\nimport { ParleyTag } from \"@/components/parley/ui/tag\"\nimport { FieldError } from \"@/components/ui/field\"\n\nconst NONE = \"none\"\nconst ALWAYS = { owner: \"Owner, sees every space\", admin: \"Admin, sees every space\" }\n\n/** Who sees the forms of a space: everyone, or the people you pick. */\nfunction ParleySpacePeople({ members, people, you, onSave }: { members: ParleyMember[]; /** Without it everyone sees the space. */ people?: FormSpacePerson[]; you?: string; /** Leave it out for someone who may only look. */ onSave?: (people: FormSpacePerson[] | undefined) => SaveAnswer }) {\n  const [saving, setSaving] = React.useState(0)\n  /* Shows at once, and goes back when it was not saved. */\n  const [shown, setShown] = useFollowed(people, saving > 0)\n  /* What the server has, also when another change was made meanwhile. */\n  const saved = useLatest(() => people)\n  const [error, setError] = React.useState(\"\")\n  async function save(next: FormSpacePerson[] | undefined) {\n    setShown(next)\n    setError(\"\")\n    setSaving((n) => n + 1)\n    const done = await attempt(() => onSave!(next), \"It was not saved. Try again.\")\n    setSaving((n) => n - 1)\n    if (done.ok) return\n    setShown(saved())\n    setError(done.message)\n  }\n  const free = members.filter((one) => one.role !== \"owner\" && one.role !== \"admin\")\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-5\">\n      {onSave ? (\n        <ParleyChoice\n          label=\"Who sees it\"\n          value={shown ? \"some\" : \"all\"}\n          /* Everyone who sees it now stays, so nobody is locked out by the press. */\n          onValueChange={(next) => (next === \"some\") !== !!shown && void save(next === \"all\" ? undefined : free.map((one) => ({ id: one.id, access: one.role === \"viewer\" ? \"look\" : \"edit\" })))}\n          chips={[{ id: \"all\", label: \"Everyone\", hint: \"Also who joins later\" }, { id: \"some\", label: \"Only some people\", hint: \"The ones you pick here\" }]}\n          className=\"grid sm:grid-cols-2\"\n        />\n      ) : (\n        <p className=\"text-ink-2\">{shown ? \"Only some people see this space.\" : \"Everyone in the workspace sees this space.\"}</p>\n      )}\n      <FieldError>{error}</FieldError>\n      <ul aria-label=\"People\" className=\"divide-y divide-line border-y border-line\">\n        {members.map((one) => {\n          const name = one.name || one.email\n          const access = accessTo(shown, one)\n          const fixed = one.role === \"owner\" || one.role === \"admin\"\n          return (\n            <li key={one.id} className=\"flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-0.5 py-3\">\n              <ParleyAvatar name={name} />\n              <span className=\"min-w-0 flex-1 basis-24 leading-snug\">\n                <span className=\"flex items-center gap-2 font-medium\">\n                  <span className=\"truncate\">{name}</span>\n                  {one.id === you && <ParleyTag tone=\"brand\">You</ParleyTag>}\n                  {one.invited && <ParleyTag>Invited</ParleyTag>}\n                </span>\n                {one.name && <span className=\"block truncate text-[13.5px] text-ink-2\">{one.email}</span>}\n              </span>\n              {fixed ? (\n                <span className=\"text-[13.5px] text-ink-2\">{ALWAYS[one.role as \"owner\" | \"admin\"]}</span>\n              ) : !shown || !onSave ? (\n                <span className=\"text-ink-2\">{access === \"edit\" ? \"Can change\" : access ? \"Can look\" : \"Can't see\"}</span>\n              ) : (\n                <ParleySelect\n                  label={`What ${name} can do`}\n                  className=\"w-36\"\n                  value={access ?? NONE}\n                  options={[...(one.role === \"viewer\" ? [] : [{ value: \"edit\", label: \"Can change\" }]), { value: \"look\", label: \"Can look\" }, { value: NONE, label: \"Can't see\" }]}\n                  onValueChange={(next) => void save([...shown.filter((person) => person.id !== one.id), ...(next === NONE ? [] : [{ id: one.id, access: next as FormAccess }])])}\n                />\n              )}\n            </li>\n          )\n        })}\n      </ul>\n    </div>\n  )\n}\n\nexport { ParleySpacePeople }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/space-people.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

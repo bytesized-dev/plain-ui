@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-select",
+  "title": "Parley select",
+  "description": "Pick one from a list, with an icon when it helps.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/parley-look",
+    "@plain-ui/select"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/select.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { parleyLook } from \"@/components/parley/look\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/components/ui/select\"\n\ntype ParleyOption = { value: string; label: string; icon?: React.ReactNode }\n\n/** Pick one from a list. Give it a `label`. With `show` the label stands over it. */\nfunction ParleySelect({ options, label, show = false, id: given, placeholder, className, ...props }: Omit<React.ComponentProps<typeof Select>, \"children\"> & { options: ParleyOption[]; /** Leave it out when a <label> points at the `id`. */ label?: string; show?: boolean; id?: string; placeholder?: string; className?: string }) {\n  const made = React.useId()\n  const id = given ?? made\n  const field = (\n    <Select {...props}>\n      <SelectTrigger id={id} aria-label={show ? undefined : label} className={cn(\"min-w-0\", show && \"w-full\", className)}>\n        <SelectValue placeholder={placeholder} />\n      </SelectTrigger>\n      <SelectContent className={cn(parleyLook, \"max-w-[min(420px,90vw)]\")}>\n        {options.map((option) => (\n          <SelectItem key={option.value} value={option.value} className=\"min-h-9\">\n            {option.icon}\n            <span className=\"truncate\">{option.label}</span>\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  )\n  if (!show) return field\n  return (\n    <div className=\"grid min-w-0 gap-1.5\">\n      <label htmlFor={id} className=\"text-[13.5px] font-medium text-ink\">\n        {label}\n      </label>\n      {field}\n    </div>\n  )\n}\n\nexport { ParleySelect, type ParleyOption }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/select.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

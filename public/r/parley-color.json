@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-color",
+  "title": "Parley color",
+  "description": "A colour from the picker, or typed as #rrggbb.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/form-model",
+    "@plain-ui/input"
+  ],
+  "files": [
+    {
+      "path": "components/parley/ui/color.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { isHex } from \"@/lib/form-model\"\nimport { fieldClasses } from \"@/components/ui/input\"\nimport { cn } from \"@/lib/utils\"\n\n/** A colour: press the square to pick one, or type it. With `swatches` your own colours are one press away. */\nfunction ParleyColor({ label, value, onValueChange, swatches }: { label: string; value: string; onValueChange: (color: string) => void; /** As #rrggbb. */ swatches?: string[] }) {\n  const [typed, setTyped] = React.useState<string>()\n  const id = React.useId()\n  const row = (\n    <div className=\"flex items-center justify-between gap-3\">\n      <label htmlFor={id} className=\"min-w-0 truncate\">\n        {label}\n      </label>\n      <span className=\"flex shrink-0 items-center gap-1.5\">\n        <input type=\"color\" aria-label={`Pick the colour: ${label}`} value={value} onChange={(event) => (setTyped(undefined), onValueChange(event.target.value))} className=\"size-(--control) cursor-pointer appearance-none overflow-hidden rounded-lg border border-line-field bg-transparent p-0 focus-ring [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0\" />\n        <input\n          id={id}\n          value={typed ?? value}\n          spellCheck={false}\n          maxLength={7}\n          aria-invalid={(typed !== undefined && !isHex(typed)) || undefined}\n          onChange={(event) => {\n            const text = event.target.value.trim()\n            const color = (text.startsWith(\"#\") ? text : `#${text}`).toLowerCase()\n            setTyped(isHex(color) ? undefined : event.target.value)\n            if (isHex(color)) onValueChange(color)\n          }}\n          onBlur={() => setTyped(undefined)}\n          className={cn(fieldClasses, \"h-(--control) w-24 px-2.5 font-mono text-[13px] md:text-[13px]\")}\n        />\n      </span>\n    </div>\n  )\n  if (!swatches?.length) return row\n  return (\n    <div className=\"grid grid-cols-[minmax(0,1fr)] gap-1\">\n      {row}\n      <div role=\"group\" aria-label={`${label}, from your colours`} className=\"flex flex-wrap justify-end gap-1\">\n        {swatches.map((color) => (\n          <button key={color} type=\"button\" aria-label={color} aria-pressed={color === value} onClick={() => (setTyped(undefined), onValueChange(color))} className=\"grid size-6 cursor-pointer place-items-center rounded-full focus-ring\">\n            <span style={{ background: color }} className={cn(\"size-4.5 rounded-full border border-line-strong\", color === value && \"shadow-[0_0_0_2px_var(--surface),0_0_0_3.5px_var(--ink)]\")} />\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n\nexport { ParleyColor }\n",
+      "type": "registry:component",
+      "target": "@components/parley/ui/color.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

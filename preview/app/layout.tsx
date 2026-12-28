@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LOOK_SCRIPT } from "@/lib/look";
 
+import { Toasts } from "../parts/toasts";
 import { FONTS } from "./fonts";
 import "./globals.css";
 
@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full">
         <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
+        <Toasts />
       </body>
     </html>
   );

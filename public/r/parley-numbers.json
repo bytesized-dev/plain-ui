@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-numbers",
+  "title": "Parley numbers",
+  "description": "Opened, started, finished and how long it takes, by day.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@plain-ui/tokens",
+    "@plain-ui/form-model",
+    "@plain-ui/trend-chart",
+    "@plain-ui/form-answers"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/numbers.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { numbersOf, type FormNumbers } from \"@/lib/form-answers\"\nimport type { FormAnswer } from \"@/lib/form-model\"\nimport { TrendChart } from \"@/components/ui/trend-chart\"\n\nconst count = (n: number) => n.toLocaleString(\"en-US\")\nconst part = (n: number) => `${Math.round(n * 100)}%`\nconst day = new Intl.DateTimeFormat(\"en-US\", { month: \"short\", day: \"numeric\", timeZone: \"UTC\" })\n\nfunction sayTime(seconds?: number) {\n  if (seconds === undefined) return \"None yet\"\n  if (seconds < 60) return `${Math.round(seconds)} s`\n  const minutes = Math.floor(seconds / 60)\n  return minutes < 60 ? `${minutes} min ${Math.round(seconds % 60)} s` : `${Math.round(minutes / 60)} h`\n}\n\n/** How the form does at a glance, and its finished answers day by day. */\nfunction ParleyNumbers({ answers, views, days = 30 }: { answers: FormAnswer[]; /** How often the form was opened. Leave it out when the list is narrowed, because opens are only counted all together. */ views?: number; days?: number }) {\n  const numbers = React.useMemo(() => numbersOf(answers, days), [answers, days])\n  return <ParleyFigures numbers={{ ...numbers, views }} />\n}\n\n/** The same from numbers that a server worked out. */\nfunction ParleyFigures({ numbers }: { numbers: FormNumbers }) {\n  const { views, started, finished, seconds, days: trend } = numbers\n  const days = trend.length\n  const most = Math.max(...trend.map((one) => one.count))\n  const tiles = [\n    ...(views === undefined ? [] : [{ label: \"Opened\", value: count(views) }]),\n    { label: \"Started\", value: count(started) },\n    { label: \"Finished\", value: count(finished) },\n    { label: \"Of those who start, finish\", value: started ? part(finished / started) : \"None yet\" },\n    { label: \"Time it usually takes\", value: sayTime(seconds) },\n  ]\n  return (\n    <section aria-label=\"Numbers\" className=\"rounded-(--card-radius) border border-line bg-surface\">\n      <dl className=\"grid grid-cols-2 gap-x-4 gap-y-5 p-4 sm:flex sm:flex-wrap sm:gap-x-10 sm:p-5\">\n        {tiles.map((tile) => (\n          <div key={tile.label} className=\"flex min-w-0 flex-col-reverse justify-end gap-1\">\n            <dt className=\"text-[13px] text-ink-2\">{tile.label}</dt>\n            <dd className=\"text-[24px] leading-tight font-medium tracking-[-0.02em]\">{tile.value}</dd>\n          </div>\n        ))}\n      </dl>\n      <div className=\"border-t border-line p-4 sm:p-5\">\n        <h3 className=\"mb-3 text-[13px] text-ink-2\">Finished each day, last {days} days</h3>\n        <TrendChart\n          label={`Finished answers each day, last ${days} days`}\n          lines={[{ name: \"Finished\", values: trend.map((one) => one.count), color: \"var(--brand)\", area: true }]}\n          labels={trend.map((one) => day.format(new Date(one.date)))}\n          format={count}\n          min={0}\n          max={Math.max(4, Math.ceil(most / 4) * 4)}\n          guides={3}\n          ticks={5}\n          className=\"h-44\"\n        />\n      </div>\n    </section>\n  )\n}\n\nexport { ParleyFigures, ParleyNumbers, sayTime }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/numbers.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

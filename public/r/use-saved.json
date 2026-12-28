@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-saved",
+  "title": "Saved value hook",
+  "description": "Shows a new value at once, and puts the old one back when it was not saved.",
+  "registryDependencies": [
+    "@plain-ui/block-hooks",
+    "@plain-ui/block-utils"
+  ],
+  "files": [
+    {
+      "path": "lib/use-saved.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { useFollowed, useLatest } from \"@/lib/block-hooks\"\nimport { attempt, type SaveAnswer } from \"@/lib/block-utils\"\n\n/** Shows a new value at once, and puts the old one back when it was not saved. */\nexport function useSaved<T>(value: T, onSave: (value: T) => SaveAnswer) {\n  const [saving, setSaving] = React.useState(0)\n  const [shown, setShown] = useFollowed(value, saving > 0)\n  const [error, setError] = React.useState(\"\")\n  const newest = React.useRef(0)\n  const kept = useLatest(() => value)\n\n  async function save(next: T) {\n    const mine = ++newest.current\n    setShown(next)\n    setError(\"\")\n    setSaving((n) => n + 1)\n    const done = await attempt(() => onSave(next), \"It was not saved. Try again.\")\n    setSaving((n) => n - 1)\n    if (done.ok || mine !== newest.current) return done.ok\n    /* Back to what is saved, not to an earlier change that was not. */\n    setShown(kept())\n    setError(done.message)\n    return false\n  }\n  return { shown, error, save }\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/use-saved.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

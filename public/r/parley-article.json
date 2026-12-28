@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parley-article",
+  "title": "Parley help article",
+  "description": "Steps, a tip, where to do it, and whether it helped.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@plain-ui/block-utils",
+    "@plain-ui/form-help",
+    "@plain-ui/icon-thumbs-down",
+    "@plain-ui/icon-thumbs-up",
+    "@plain-ui/parley-button",
+    "@plain-ui/parley-notice",
+    "@plain-ui/toast",
+    "@plain-ui/tokens"
+  ],
+  "files": [
+    {
+      "path": "components/parley/blocks/article.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { attempt, followLink, type SaveAnswer } from \"@/lib/block-utils\"\nimport type { FormArticle } from \"@/lib/form-help\"\nimport { ThumbsDownIcon } from \"@/components/icons/thumbs-down\"\nimport { ThumbsUpIcon } from \"@/components/icons/thumbs-up\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyNotice } from \"@/components/parley/ui/notice\"\nimport { toast } from \"@/components/ui/toast\"\n\n/** One help article: the steps, where to do it, and whether it helped. */\nfunction ParleyArticle({ article, onNavigate, onRate, onAsk }: { article: FormArticle; onNavigate?: (href: string) => void; onRate?: (helped: boolean) => SaveAnswer; /** Offered to someone it did not help. */ onAsk?: () => void }) {\n  const [said, setSaid] = React.useState<boolean>()\n  const [pending, setPending] = React.useState<boolean>()\n  const thanks = React.useRef<HTMLParagraphElement>(null)\n  const { go } = article\n\n  async function rate(helped: boolean) {\n    if (pending !== undefined || !onRate) return\n    setPending(helped)\n    const done = await attempt(() => onRate(helped), \"It was not sent. Try again.\")\n    setPending(undefined)\n    if (!done.ok) return void toast.error(done.message)\n    setSaid(helped)\n  }\n  /* The buttons are gone, so the keyboard goes on from here. */\n  React.useEffect(() => {\n    if (said !== undefined) thanks.current?.focus()\n  }, [said])\n\n  return (\n    <article className=\"grid grid-cols-[minmax(0,1fr)] gap-6\">\n      <ol className=\"grid gap-4\">\n        {article.steps.map((step, n) => (\n          <li key={step} className=\"flex gap-3.5\">\n            <span aria-hidden className=\"grid size-7 shrink-0 place-items-center rounded-full bg-(--tint) text-[13px] font-semibold text-(--tint-ink) tabular-nums\">{n + 1}</span>\n            <span className=\"max-w-[60ch] pt-0.5 text-[15.5px] leading-relaxed text-pretty\">{step}</span>\n          </li>\n        ))}\n      </ol>\n      {article.tip && <ParleyNotice tone=\"info\" title=\"Good to know\">{article.tip}</ParleyNotice>}\n      {go && (\n        <ParleyButton asChild className=\"w-fit\">\n          <a href={go.href} onClick={(event) => followLink(event, go.href, onNavigate)}>{go.label}</a>\n        </ParleyButton>\n      )}\n      {onRate && (\n        <div className=\"flex min-h-16 flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5\">\n          {said === undefined ? (\n            <>\n              <p id=\"parley-helped\" className=\"font-medium\">Did this help?</p>\n              <div role=\"group\" aria-labelledby=\"parley-helped\" className=\"flex gap-2\">\n                <ParleyButton kind=\"outline\" size=\"sm\" pending={pending === true} onClick={() => void rate(true)}><ThumbsUpIcon />Yes</ParleyButton>\n                <ParleyButton kind=\"outline\" size=\"sm\" pending={pending === false} onClick={() => void rate(false)}><ThumbsDownIcon />No</ParleyButton>\n              </div>\n            </>\n          ) : (\n            <>\n              <p ref={thanks} tabIndex={-1} className=\"outline-none\">{said ? \"Thank you. Good to know.\" : \"Thank you. We will write it better.\"}</p>\n              {!said && onAsk && <ParleyButton kind=\"outline\" size=\"sm\" onClick={onAsk}>Write to us</ParleyButton>}\n            </>\n          )}\n        </div>\n      )}\n    </article>\n  )\n}\n\nexport { ParleyArticle }\n",
+      "type": "registry:component",
+      "target": "@components/parley/blocks/article.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

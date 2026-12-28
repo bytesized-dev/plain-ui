@@ -10048,6 +10048,5681 @@
           "target": "@components/icons/zoom-out.tsx"
         }
       ]
+    },
+    {
+      "name": "late",
+      "type": "registry:lib",
+      "title": "Late",
+      "description": "Shows something, such as a spinner, only when a wait lasts, so a quick answer does not make it flash.",
+      "files": [
+        {
+          "path": "lib/late.ts",
+          "type": "registry:lib",
+          "target": "@lib/late.ts"
+        }
+      ]
+    },
+    {
+      "name": "later",
+      "type": "registry:lib",
+      "title": "Load it later",
+      "description": "A part that comes in its own file when it is first drawn, and shows as soon as the file is here.",
+      "files": [
+        {
+          "path": "lib/later.tsx",
+          "type": "registry:lib",
+          "target": "@lib/later.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-model",
+      "type": "registry:lib",
+      "title": "Form model",
+      "description": "What a form is, and all that can be worked out about one: the next question, what is wrong with an answer, the points, the sums of all answers and a file of them. No React, so a server can use it too.",
+      "files": [
+        {
+          "path": "lib/form-model.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-model.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-answers",
+      "type": "registry:lib",
+      "title": "Form answers",
+      "description": "What can be worked out about many answers: columns, files, a report without names, groups side by side and changes over time.",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-answers.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-answers.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-map",
+      "type": "registry:lib",
+      "title": "Form map",
+      "description": "Where each question and ending of a form stands on a map, and the lines between them.",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-map.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-map.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-words",
+      "type": "registry:lib",
+      "title": "Form words",
+      "description": "What a form says to the person who answers it, in each language it can speak.",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-words.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-words.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-mail",
+      "type": "registry:lib",
+      "title": "Form mail",
+      "description": "The emails a form sends after an answer, as text and as safe HTML.",
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words"
+      ],
+      "files": [
+        {
+          "path": "lib/form-mail.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-mail.ts"
+        }
+      ]
+    },
+    {
+      "name": "parley-look",
+      "type": "registry:component",
+      "title": "Parley look",
+      "description": "The colours, sizes and corners of Parley, in light and dark.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/parley/look.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/look.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-button",
+      "type": "registry:component",
+      "title": "Parley button",
+      "description": "Five kinds, three sizes, a waiting state and an icon button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/button",
+        "@plain-ui/parley-look",
+        "@plain-ui/late",
+        "@plain-ui/spinner",
+        "@plain-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/button.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-chips",
+      "type": "registry:component",
+      "title": "Parley chips",
+      "description": "Pick any number of answers, or exactly one.",
+      "dependencies": [
+        "radix-ui@^1"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/chips.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/chips.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-segment",
+      "type": "registry:component",
+      "title": "Parley segment",
+      "description": "Two to four choices side by side, where one is on.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/segment.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/segment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-switch-row",
+      "type": "registry:component",
+      "title": "Parley switch row",
+      "description": "A switch with its name and a line about it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/switch-row.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/switch-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-field",
+      "type": "registry:component",
+      "title": "Parley field",
+      "description": "One line, many or a search, with a hint and an error.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/field",
+        "@plain-ui/icon-search",
+        "@plain-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/field.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-select",
+      "type": "registry:component",
+      "title": "Parley select",
+      "description": "Pick one from a list, with an icon when it helps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/parley-look",
+        "@plain-ui/select"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/select.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-code-input",
+      "type": "registry:component",
+      "title": "Parley code input",
+      "description": "The code from an app, typed or pasted.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/field",
+        "@plain-ui/input-otp"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/code-input.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/code-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-color",
+      "type": "registry:component",
+      "title": "Parley color",
+      "description": "A colour from the picker, or typed as #rrggbb.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/color.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/color.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-grow",
+      "type": "registry:component",
+      "title": "Parley growing text",
+      "description": "Text written right on the page that grows with its words.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/grow.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/grow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kind",
+      "type": "registry:component",
+      "title": "Parley question kind",
+      "description": "The icon, name and hint of twenty-seven kinds of question.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-align-left",
+        "@plain-ui/icon-calendar",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-file-up",
+        "@plain-ui/icon-gauge",
+        "@plain-ui/icon-grid",
+        "@plain-ui/icon-hash",
+        "@plain-ui/icon-id-card",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-link",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-list-ordered",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-map-pin",
+        "@plain-ui/icon-phone",
+        "@plain-ui/icon-quote",
+        "@plain-ui/icon-shield",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/icon-type",
+        "@plain-ui/icon-calendar-check",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-mic",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-sliders",
+        "@plain-ui/icon-video"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/kind.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/kind.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-theme",
+      "type": "registry:component",
+      "title": "Parley look card",
+      "description": "A small picture of a look, with a question and answers.",
+      "dependencies": [
+        "@fontsource-variable/bricolage-grotesque@^5",
+        "@fontsource-variable/dm-sans@^5",
+        "@fontsource-variable/figtree@^5",
+        "@fontsource-variable/fraunces@^5",
+        "@fontsource/space-mono@^5"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/theme.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/theme.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-art",
+      "type": "registry:component",
+      "title": "Parley drawings",
+      "description": "Drawings to stand beside the questions, made of plain shapes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/art.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/art.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-notice",
+      "type": "registry:component",
+      "title": "Parley notice",
+      "description": "Something the page has to say, with a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-info",
+        "@plain-ui/icon-triangle-alert"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/notice.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/notice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-meter",
+      "type": "registry:component",
+      "title": "Parley meter",
+      "description": "How much is used. It turns amber, then red.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/meter"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/meter.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-tag",
+      "type": "registry:component",
+      "title": "Parley tag",
+      "description": "One or two words about the thing beside it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/tag.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-avatar",
+      "type": "registry:component",
+      "title": "Parley avatar",
+      "description": "A picture of a person, or their initials.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-empty",
+      "type": "registry:component",
+      "title": "Parley empty",
+      "description": "What a page says when there is nothing on it yet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/empty.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-mark",
+      "type": "registry:component",
+      "title": "Parley mark",
+      "description": "The logo. Change it once and every page has yours.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/plain-mark"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/mark.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-logo",
+      "type": "registry:component",
+      "title": "Parley logo",
+      "description": "A picture of a logo, or its words when that is missing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/logo.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/logo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-menu",
+      "type": "registry:component",
+      "title": "Parley menu",
+      "description": "Actions, a second menu, or one choice of a set.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/parley-look",
+        "@plain-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/menu.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-dialog",
+      "type": "registry:component",
+      "title": "Parley dialog",
+      "description": "One to read, one that asks first, and one with a form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/alert-dialog",
+        "@plain-ui/block-utils",
+        "@plain-ui/dialog",
+        "@plain-ui/field",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-look"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-player",
+      "type": "registry:component",
+      "title": "Parley player",
+      "description": "A whole form, one question at a time, with rules and checks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-question",
+        "@plain-ui/parley-theme",
+        "@plain-ui/spinner",
+        "@plain-ui/parley-quiz-marks",
+        "@plain-ui/parley-language-picker",
+        "@plain-ui/parley-logo"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/player.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-card",
+      "type": "registry:component",
+      "title": "Parley card fields",
+      "description": "The fields of a payment card, checked before anything is sent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-field",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/card.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-signature",
+      "type": "registry:component",
+      "title": "Parley signature",
+      "description": "Sign with a pen, a finger or a typed name.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-theme",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/signature.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/signature.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-form-payment",
+      "type": "registry:component",
+      "title": "Parley form payment",
+      "description": "A price and a card inside a form, safe against paying twice.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-lock",
+        "@plain-ui/parley-card",
+        "@plain-ui/payment-slot",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/form-payment.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/form-payment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-booking",
+      "type": "registry:component",
+      "title": "Parley booking",
+      "description": "Pick a day, then a time that is still free.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/parley-theme",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/booking.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/booking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-recorder",
+      "type": "registry:component",
+      "title": "Parley recorder",
+      "description": "Records a voice or a video, plays it back and sends it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-mic",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-square",
+        "@plain-ui/icon-video",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/recorder.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/recorder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-question",
+      "type": "registry:component",
+      "title": "Parley question",
+      "description": "The answers of one question, for all twenty-seven kinds.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-file-up",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-art",
+        "@plain-ui/spinner",
+        "@plain-ui/parley-booking",
+        "@plain-ui/parley-form-payment",
+        "@plain-ui/parley-recorder",
+        "@plain-ui/parley-signature",
+        "@plain-ui/parley-theme"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/question.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-quiz-marks",
+      "type": "registry:component",
+      "title": "Parley quiz marks",
+      "description": "Says if an answer was right and why.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-circle-x",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/quiz-marks.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/quiz-marks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-form-bar",
+      "type": "registry:component",
+      "title": "Parley form bar",
+      "description": "The name, the pages of a form, undo and Publish.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-redo",
+        "@plain-ui/icon-undo",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-look",
+        "@plain-ui/parley-tag",
+        "@plain-ui/popover",
+        "@plain-ui/toast",
+        "@plain-ui/icon-more",
+        "@plain-ui/parley-menu"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/form-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/form-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-outline",
+      "type": "registry:component",
+      "title": "Parley outline",
+      "description": "The questions in order. Drag them, or move them with the keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-flag",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/icon-hand",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-split",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-kind",
+        "@plain-ui/icon-message-text"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/outline.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/outline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-canvas",
+      "type": "registry:component",
+      "title": "Parley canvas",
+      "description": "A question written where it will be read.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-grow",
+        "@plain-ui/parley-question",
+        "@plain-ui/parley-theme",
+        "@plain-ui/popover",
+        "@plain-ui/parley-pictures",
+        "@plain-ui/parley-logo"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/canvas.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-inspector",
+      "type": "registry:component",
+      "title": "Parley inspector",
+      "description": "The settings of the open question: needed, limits, points and rules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-acts",
+        "@plain-ui/parley-insert"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/inspector.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/inspector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kind-picker",
+      "type": "registry:component",
+      "title": "Parley kind picker",
+      "description": "Every kind of question in groups, with a search.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kind"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/kind-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/kind-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-rules",
+      "type": "registry:component",
+      "title": "Parley rules",
+      "description": "Where someone goes next, and a page with every way through.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/icon-map"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/rules.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/rules.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-acts",
+      "type": "registry:component",
+      "title": "Parley steps",
+      "description": "What else happens after a question: a number changes, or a tag.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/acts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/acts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-comments",
+      "type": "registry:component",
+      "title": "Parley comments",
+      "description": "What the team says about a part, with replies.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-review",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-segment",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/comments.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/comments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-versions",
+      "type": "registry:component",
+      "title": "Parley versions",
+      "description": "Each time a form went out, to pick one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-review",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/versions.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/versions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-changes",
+      "type": "registry:component",
+      "title": "Parley changes",
+      "description": "What is different, with the words before and after.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-review",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/changes.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/changes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-form-check",
+      "type": "registry:component",
+      "title": "Parley form check",
+      "description": "What makes a form hard to answer, and fixes for it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-check",
+        "@plain-ui/icon-circle-alert",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-info",
+        "@plain-ui/parley-button",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/form-check.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/form-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-language-picker",
+      "type": "registry:component",
+      "title": "Parley language picker",
+      "description": "People choose the language they answer in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-words",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-globe",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/language-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/language-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-map",
+      "type": "registry:component",
+      "title": "Parley map",
+      "description": "Every question and ending as cards, with a line for each way.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-map",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-expand",
+        "@plain-ui/icon-flag",
+        "@plain-ui/icon-zoom-in",
+        "@plain-ui/icon-zoom-out",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-kind",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/map.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-quiz-setup",
+      "type": "registry:component",
+      "title": "Parley quiz setup",
+      "description": "Right answers, points or a type, and who gets which ending.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/quiz-setup.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/quiz-setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-variables",
+      "type": "registry:component",
+      "title": "Parley variables",
+      "description": "Numbers that add up, and values that come with the link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/copy-button",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/variables.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/variables.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-insert",
+      "type": "registry:component",
+      "title": "Parley insert an answer",
+      "description": "Puts an earlier answer or a variable in a text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/icon-variable",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-menu",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/insert.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/insert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-own-words",
+      "type": "registry:component",
+      "title": "Parley own words",
+      "description": "Every button, hint and error of a form, to say your way.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-segment",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/own-words.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/own-words.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-look-editor",
+      "type": "registry:component",
+      "title": "Parley look editor",
+      "description": "Ready looks and your own, with a warning for faint text.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/parley-theme",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-swatch-book",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-theme-fields"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/look-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/look-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-theme-fields",
+      "type": "registry:component",
+      "title": "Parley look fields",
+      "description": "Logo, colours, type, corners and a picture.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/icon-align-center",
+        "@plain-ui/icon-align-left",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-color",
+        "@plain-ui/parley-logo-field",
+        "@plain-ui/parley-pictures",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-theme",
+        "@plain-ui/popover",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/theme-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/theme-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-logo-field",
+      "type": "registry:component",
+      "title": "Parley logo field",
+      "description": "Pick or drop a logo, and say what it says.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/field",
+        "@plain-ui/form-kit",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-x",
+        "@plain-ui/input",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-logo",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/logo-field.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/logo-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-list",
+      "type": "registry:component",
+      "title": "Parley brand kits",
+      "description": "Cards with the logo, the colours and how many use each.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-kit",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-logo",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-tag",
+        "@plain-ui/parley-theme",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/kit-list.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/kit-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-start",
+      "type": "registry:component",
+      "title": "Parley brand kit maker",
+      "description": "Finds colours in a website or logo, and offers three looks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-kit",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-color",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-logo",
+        "@plain-ui/parley-logo-field",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-theme",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/kit-start.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/kit-start.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-colours",
+      "type": "registry:component",
+      "title": "Parley brand colours",
+      "description": "Add one, or paste a list from a style guide.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/field",
+        "@plain-ui/form-kit",
+        "@plain-ui/icon-x",
+        "@plain-ui/input",
+        "@plain-ui/parley-button",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/kit-colours.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/kit-colours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-forms",
+      "type": "registry:component",
+      "title": "Parley forms of a brand kit",
+      "description": "Which forms use it, and which are behind.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/field",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/kit-forms.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/kit-forms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-templates",
+      "type": "registry:component",
+      "title": "Parley templates",
+      "description": "Ready forms by what they are for, with a search.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-clock",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-theme",
+        "@plain-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/templates.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/templates.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-share-link",
+      "type": "registry:component",
+      "title": "Parley share link",
+      "description": "The link to copy or change, and a QR code.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/field",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/qr-code",
+        "@plain-ui/form-share",
+        "@plain-ui/parley-settings",
+        "@plain-ui/product-tools"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/share-link.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/share-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-invites",
+      "type": "registry:component",
+      "title": "Parley invites",
+      "description": "Emails to many people at once, and who has answered.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-send",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/invites.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/invites.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-embed",
+      "type": "registry:component",
+      "title": "Parley embed",
+      "description": "Four ways onto a site, a page to try, and the code.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/copy-button",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-segment",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/parley-color",
+        "@plain-ui/parley-select"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/embed.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/embed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-form-settings",
+      "type": "registry:component",
+      "title": "Parley form settings",
+      "description": "Days, limits, a password, and one answer from each person.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-settings",
+        "@plain-ui/copy-button"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/form-settings.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/form-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-connections",
+      "type": "registry:component",
+      "title": "Parley connections",
+      "description": "The apps answers go to, and what was sent to each.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-tag",
+        "@plain-ui/switch",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/connections.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/connections.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-mail-editor",
+      "type": "registry:component",
+      "title": "Parley email editor",
+      "description": "The email after an answer: who gets it, its words and button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-mail",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-insert",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/mail-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/mail-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-mail-preview",
+      "type": "registry:component",
+      "title": "Parley email preview",
+      "description": "An email the way it arrives, from the HTML that is sent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-mail",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/mail-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/mail-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-sent-mails",
+      "type": "registry:component",
+      "title": "Parley sent emails",
+      "description": "What went out, what was opened, and what did not arrive.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/sent-mails.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/sent-mails.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-numbers",
+      "type": "registry:component",
+      "title": "Parley numbers",
+      "description": "Opened, started, finished and how long it takes, by day.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/trend-chart",
+        "@plain-ui/form-answers"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/numbers.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/numbers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-results",
+      "type": "registry:component",
+      "title": "Parley results",
+      "description": "Every question summed up. Press a bar to see those people.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-kind"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/results.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-drop-off",
+      "type": "registry:component",
+      "title": "Parley drop-off",
+      "description": "How many people reach each question, and where the most stop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-notice"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/drop-off.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/drop-off.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-quiz-results",
+      "type": "registry:component",
+      "title": "Parley quiz results",
+      "description": "The average, how points are spread, and the hardest questions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/quiz-results.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/quiz-results.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-answer-filters",
+      "type": "registry:component",
+      "title": "Parley answer filters",
+      "description": "By words, time, tag, star, and finished or not.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/toggle"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/answer-filters.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/answer-filters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-answer-table",
+      "type": "registry:component",
+      "title": "Parley answer table",
+      "description": "One line for each person. Pick many to star, tag or delete.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-tag",
+        "@plain-ui/table",
+        "@plain-ui/form-answers",
+        "@plain-ui/icon-shield",
+        "@plain-ui/icon-undo"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/answer-table.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/answer-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-answer-detail",
+      "type": "registry:component",
+      "title": "Parley answer detail",
+      "description": "One person's whole answer, with the next a key away.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-printer",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-look",
+        "@plain-ui/parley-numbers",
+        "@plain-ui/parley-tag",
+        "@plain-ui/sheet",
+        "@plain-ui/parley-recorder",
+        "@plain-ui/parley-signature",
+        "@plain-ui/form-words"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/answer-detail.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/answer-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-sidebar",
+      "type": "registry:component",
+      "title": "Parley sidebar",
+      "description": "Pages, spaces, what is used and the account menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-chevrons-up-down",
+        "@plain-ui/icon-log-out",
+        "@plain-ui/icon-menu",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-sun",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-look",
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-menu",
+        "@plain-ui/sheet",
+        "@plain-ui/icon-search"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-page",
+      "type": "registry:component",
+      "title": "Parley page",
+      "description": "A page beside the sidebar, with its title and one button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-check",
+        "@plain-ui/parley-button"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-forms",
+      "type": "registry:component",
+      "title": "Parley forms",
+      "description": "Forms as cards or lines, each with its own menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pause",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-share",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/forms.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/forms.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-pulse",
+      "type": "registry:component",
+      "title": "Parley numbers of all forms",
+      "description": "How they did, against the days before.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-home",
+        "@plain-ui/icon-trending-down",
+        "@plain-ui/icon-trending-up",
+        "@plain-ui/tokens",
+        "@plain-ui/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/pulse.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/pulse.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-latest",
+      "type": "registry:component",
+      "title": "Parley latest answers",
+      "description": "Who said what, to which form, with a star.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-star",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/latest.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/latest.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-notices",
+      "type": "registry:component",
+      "title": "Parley what needs a look",
+      "description": "Forms that are nearly full, ending or not sent on.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-home",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plug",
+        "@plain-ui/icon-users",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/notices.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/notices.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-search-dialog",
+      "type": "registry:component",
+      "title": "Parley search",
+      "description": "Finds a form, a person, an answer or a page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/command",
+        "@plain-ui/form-home",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/parley-look",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/search-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/search-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-found",
+      "type": "registry:component",
+      "title": "Parley search results",
+      "description": "What was found, by kind, with the words marked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-home",
+        "@plain-ui/parley-button",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/found.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-bin",
+      "type": "registry:component",
+      "title": "Parley bin",
+      "description": "Bring forms back, or delete them for good.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/field",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/bin.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/bin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-settings",
+      "type": "registry:component",
+      "title": "Parley settings",
+      "description": "Rows with a switch, a list or text that save themselves.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/switch",
+        "@plain-ui/use-saved"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/settings.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-members",
+      "type": "registry:component",
+      "title": "Parley members",
+      "description": "Who is in, their roles, invites and seats.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/members.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/members.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-join",
+      "type": "registry:component",
+      "title": "Parley join",
+      "description": "Says yes to an invite, with a name and a password.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-members",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/join.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/join.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-space-people",
+      "type": "registry:component",
+      "title": "Parley who sees a space",
+      "description": "Everyone, or the people you pick, and what they can do.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-team",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-members",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/space-people.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/space-people.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-activity",
+      "type": "registry:component",
+      "title": "Parley activity",
+      "description": "Who did what, by day, with filters and a file.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-team",
+        "@plain-ui/icon-download",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-tag",
+        "@plain-ui/skeleton",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/activity.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/activity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-keys",
+      "type": "registry:component",
+      "title": "Parley access keys",
+      "description": "Keys for programs. A new one is shown once.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-settings"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/keys.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/keys.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-security",
+      "type": "registry:component",
+      "title": "Parley security",
+      "description": "The password, a second step, and the devices that are signed in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/icon-monitor",
+        "@plain-ui/icon-smartphone",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-code-input",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/security.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/security.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-plans",
+      "type": "registry:component",
+      "title": "Parley plans",
+      "description": "The plans side by side, by the month or by the year.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-check",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/plans.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/plans.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-checkout",
+      "type": "registry:component",
+      "title": "Parley checkout",
+      "description": "The card, the seats, the total, and what went wrong.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/payment-slot",
+        "@plain-ui/field",
+        "@plain-ui/icon-lock",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-plans",
+        "@plain-ui/parley-card"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/checkout.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/checkout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-billing",
+      "type": "registry:component",
+      "title": "Parley billing",
+      "description": "The plan, the card, the invoices, and how to stop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-checkout",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-plans",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/parley-card",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/parley-bill-to"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/billing.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/billing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-usage",
+      "type": "registry:component",
+      "title": "Parley usage",
+      "description": "The month so far, how it ends, and which forms use it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-team",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-meter",
+        "@plain-ui/parley-notice",
+        "@plain-ui/tokens",
+        "@plain-ui/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/usage.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/usage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-limit-bar",
+      "type": "registry:component",
+      "title": "Parley nearly full",
+      "description": "A bar over every page once the plan is almost used up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-team",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/limit-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/limit-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-plan-change",
+      "type": "registry:component",
+      "title": "Parley change a plan",
+      "description": "What is due today, what is left, and what starts later.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-team",
+        "@plain-ui/parley-billing",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-plans",
+        "@plain-ui/payment-slot",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/plan-change.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/plan-change.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-plan-cancel",
+      "type": "registry:component",
+      "title": "Parley cancel a plan",
+      "description": "What stops, a smaller plan, and why, if they want to say.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-notice",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/plan-cancel.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/plan-cancel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-bill-to",
+      "type": "registry:component",
+      "title": "Parley billing details",
+      "description": "The company, the address and the tax number on the invoices.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-settings",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/bill-to.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/bill-to.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-invoice",
+      "type": "registry:component",
+      "title": "Parley invoice",
+      "description": "One invoice as a sheet of paper, also for the printer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-billing",
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-plans",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/invoice.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/invoice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-list",
+      "type": "registry:component",
+      "title": "Parley pages",
+      "description": "Your pages as cards, with a look inside and their numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-landing",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-copy",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-landing-view",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/landing-list.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/landing-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-ideas",
+      "type": "registry:component",
+      "title": "Parley start a page",
+      "description": "Ready-made pages in the look of the form you pick.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-landing",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-check",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-landing-view",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/landing-ideas.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/landing-ideas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-editor",
+      "type": "registry:component",
+      "title": "Parley parts of a page",
+      "description": "Title, points, picture, quote, questions: add, write and move them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-landing",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-image",
+        "@plain-ui/icon-layout",
+        "@plain-ui/icon-list-checks",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-quote",
+        "@plain-ui/icon-star",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-pictures",
+        "@plain-ui/popover",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/landing-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/landing-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-view",
+      "type": "registry:component",
+      "title": "Parley a page around a form",
+      "description": "The page itself, in the look of its form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-landing",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-logo",
+        "@plain-ui/parley-theme",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/landing-view.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/landing-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-numbers",
+      "type": "registry:component",
+      "title": "Parley numbers of a page",
+      "description": "Visits and answers by day, beside the bare link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-landing",
+        "@plain-ui/parley-segment",
+        "@plain-ui/tokens",
+        "@plain-ui/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/landing-numbers.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/landing-numbers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-two-step",
+      "type": "registry:component",
+      "title": "Parley second step",
+      "description": "The code after the password, or a spare one without a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-code-input",
+        "@plain-ui/parley-field",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/two-step.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/two-step.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-articles",
+      "type": "registry:component",
+      "title": "Parley help articles",
+      "description": "Questions as links, each with its answer in one sentence.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-help",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/articles.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/articles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-article",
+      "type": "registry:component",
+      "title": "Parley help article",
+      "description": "Steps, a tip, where to do it, and whether it helped.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-help",
+        "@plain-ui/icon-thumbs-down",
+        "@plain-ui/icon-thumbs-up",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-notice",
+        "@plain-ui/toast",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/article.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/article.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-ask-help",
+      "type": "registry:component",
+      "title": "Parley write to us",
+      "description": "A question to the people behind the app.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/toast",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/ask-help.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/ask-help.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-news",
+      "type": "registry:component",
+      "title": "Parley what is new",
+      "description": "Changes by month, with a mark on what nobody read yet.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-help",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/news.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/news.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-shortcuts",
+      "type": "registry:component",
+      "title": "Parley shortcuts",
+      "description": "Every key that does something, by where it works.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/kbd",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/shortcuts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/shortcuts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-columns",
+      "type": "registry:component",
+      "title": "Parley columns",
+      "description": "Which columns show, and in what order. Drag them or press arrows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-grip-vertical",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-kind",
+        "@plain-ui/switch",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-compare",
+      "type": "registry:component",
+      "title": "Parley compare",
+      "description": "Up to five groups of people side by side, question by question.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/compare.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-download",
+      "type": "registry:component",
+      "title": "Parley download",
+      "description": "The answers as a file, for a spreadsheet or a program.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-download",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/tokens",
+        "@plain-ui/product-tools"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/download.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/download.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-over-time",
+      "type": "registry:component",
+      "title": "Parley over time",
+      "description": "How one answer changes, by week or by month.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens",
+        "@plain-ui/trend-chart"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/over-time.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/over-time.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-report-editor",
+      "type": "registry:component",
+      "title": "Parley report editor",
+      "description": "What a report says and shows, and its link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/report-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/report-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-report",
+      "type": "registry:component",
+      "title": "Parley report",
+      "description": "The sums as a page for others, without any names.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-answers",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-numbers",
+        "@plain-ui/parley-results",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/report.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/report.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-saved-views",
+      "type": "registry:component",
+      "title": "Parley saved views",
+      "description": "Filters with a name, one press away for the whole team.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-bookmark",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/saved-views.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/saved-views.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-topics",
+      "type": "registry:component",
+      "title": "Parley topics",
+      "description": "What many people wrote about, with their words and their mood.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-tag",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/topics.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/topics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-builder-screen",
+      "type": "registry:component",
+      "title": "Parley builder screen",
+      "description": "The questions, the page and the settings side by side.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-canvas",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-inspector",
+        "@plain-ui/parley-kind-picker",
+        "@plain-ui/parley-outline",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-segment",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/builder-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/builder-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-form-screen",
+      "type": "registry:component",
+      "title": "Parley form screen",
+      "description": "The page people answer on, and the ones before it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-theme",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-words",
+        "@plain-ui/parley-art",
+        "@plain-ui/spinner",
+        "@plain-ui/parley-logo"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/form-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/form-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-answers-screen",
+      "type": "registry:component",
+      "title": "Parley answers screen",
+      "description": "The overview, groups, topics, and every answer, with one filter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-download",
+        "@plain-ui/parley-answer-detail",
+        "@plain-ui/parley-answer-filters",
+        "@plain-ui/parley-answer-table",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-drop-off",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-numbers",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-results",
+        "@plain-ui/parley-segment",
+        "@plain-ui/form-answers",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-share",
+        "@plain-ui/icon-shield",
+        "@plain-ui/parley-columns",
+        "@plain-ui/parley-compare",
+        "@plain-ui/parley-download",
+        "@plain-ui/parley-over-time",
+        "@plain-ui/parley-saved-views",
+        "@plain-ui/parley-topics",
+        "@plain-ui/toast",
+        "@plain-ui/parley-quiz-results"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/answers-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/answers-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-look-screen",
+      "type": "registry:component",
+      "title": "Parley look screen",
+      "description": "The look on one side, the form on the other.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/parley-look-editor",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-segment",
+        "@plain-ui/block-hooks"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/look-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/look-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kits-screen",
+      "type": "registry:component",
+      "title": "Parley brand kits screen",
+      "description": "Every kit, and a way to start one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-kit-list",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/kits-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/kits-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-start-screen",
+      "type": "registry:component",
+      "title": "Parley new brand kit screen",
+      "description": "Start from a website, a logo or one colour.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-kit-start",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/kit-start-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/kit-start-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-kit-screen",
+      "type": "registry:component",
+      "title": "Parley brand kit screen",
+      "description": "Its look on a form and an email, and its forms.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-kit",
+        "@plain-ui/form-mail",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kit-colours",
+        "@plain-ui/parley-kit-forms",
+        "@plain-ui/parley-kit-list",
+        "@plain-ui/parley-mail-preview",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-tag",
+        "@plain-ui/parley-theme-fields",
+        "@plain-ui/parley-views",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/kit-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/kit-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-logic-screen",
+      "type": "registry:component",
+      "title": "Parley logic screen",
+      "description": "The map, the quiz, the variables and the values from the link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-acts",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-map",
+        "@plain-ui/parley-quiz-setup",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-variables",
+        "@plain-ui/tokens",
+        "utils",
+        "@plain-ui/parley-views"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/logic-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/logic-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-messages-screen",
+      "type": "registry:component",
+      "title": "Parley messages screen",
+      "description": "The two emails, the words of the form, and what was sent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-mail",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-send",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-mail-editor",
+        "@plain-ui/parley-mail-preview",
+        "@plain-ui/parley-own-words",
+        "@plain-ui/parley-sent-mails",
+        "@plain-ui/spinner",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils",
+        "@plain-ui/parley-views"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/messages-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/messages-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-share-screen",
+      "type": "registry:component",
+      "title": "Parley share screen",
+      "description": "The link, emails, your site, who can answer, and its picture.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-embed",
+        "@plain-ui/parley-form-settings",
+        "@plain-ui/parley-invites",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-share-link",
+        "@plain-ui/form-share",
+        "@plain-ui/parley-link-card",
+        "@plain-ui/parley-sources",
+        "@plain-ui/parley-views"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/share-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/share-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-contacts-screen",
+      "type": "registry:component",
+      "title": "Parley contacts screen",
+      "description": "Everyone, or one group, with a search and an order.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-columns",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-upload",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-people-table",
+        "@plain-ui/parley-person-dialog",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-send-form",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/contacts-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/contacts-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-person-screen",
+      "type": "registry:component",
+      "title": "Parley person screen",
+      "description": "What you know about someone, and all that happened.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-person-dialog",
+        "@plain-ui/parley-person-timeline",
+        "@plain-ui/parley-send-form",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-tag",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/person-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/person-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automations-screen",
+      "type": "registry:component",
+      "title": "Parley automations screen",
+      "description": "What happens by itself after someone answers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-automation",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-automation-ideas",
+        "@plain-ui/parley-automation-list",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/automations-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/automations-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-screen",
+      "type": "registry:component",
+      "title": "Parley automation screen",
+      "description": "Its steps, the people in it, and its numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-automation",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-play",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/parley-automation-numbers",
+        "@plain-ui/parley-automation-people",
+        "@plain-ui/parley-automation-steps",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-runs",
+        "@plain-ui/parley-views",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/automation-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/automation-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-translate-screen",
+      "type": "registry:component",
+      "title": "Parley languages screen",
+      "description": "Every text beside its translation, with what is missing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/form-translate",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-meter",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-tag",
+        "@plain-ui/toast",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/translate-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/translate-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-versions-screen",
+      "type": "registry:component",
+      "title": "Parley versions screen",
+      "description": "What changed each time, and a way back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/form-review",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-changes",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-versions",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/versions-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/versions-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-forms-screen",
+      "type": "registry:component",
+      "title": "Parley forms screen",
+      "description": "Every form, with a search, a filter and two views.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-layers",
+        "@plain-ui/icon-list",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-forms",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-menu",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/forms-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/forms-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-overview-screen",
+      "type": "registry:component",
+      "title": "Parley overview screen",
+      "description": "How all forms did, and what needs a look.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-home",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-latest",
+        "@plain-ui/parley-notices",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-pulse",
+        "@plain-ui/parley-segment",
+        "@plain-ui/skeleton",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/overview-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/overview-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-latest-screen",
+      "type": "registry:component",
+      "title": "Parley latest answers screen",
+      "description": "The answers to all forms in one list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-home",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-latest",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-select",
+        "@plain-ui/skeleton",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/latest-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/latest-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-search-screen",
+      "type": "registry:component",
+      "title": "Parley search screen",
+      "description": "A page with all that was found, by kind.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-home",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-found",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-page",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/search-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/search-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-bin-screen",
+      "type": "registry:component",
+      "title": "Parley bin screen",
+      "description": "Deleted forms, for as long as they can come back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-home",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-bin",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-page",
+        "@plain-ui/skeleton",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/bin-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/bin-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-start-screen",
+      "type": "registry:component",
+      "title": "Parley start screen",
+      "description": "Three ways to begin: empty, described in words, or pasted.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-clipboard",
+        "@plain-ui/icon-layout",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-kind"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/start-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/start-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-templates-screen",
+      "type": "registry:component",
+      "title": "Parley templates screen",
+      "description": "The templates, and a dialog to try one before using it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-templates",
+        "@plain-ui/spinner",
+        "@plain-ui/later"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/templates-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/templates-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-preview-screen",
+      "type": "registry:component",
+      "title": "Parley preview screen",
+      "description": "The form on a phone or a computer, and nothing is saved.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-rotate-ccw",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-segment",
+        "@plain-ui/form-translate"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/preview-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/preview-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-welcome-screen",
+      "type": "registry:component",
+      "title": "Parley welcome screen",
+      "description": "Three short steps, and the first form at the end.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-look",
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-theme"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/welcome-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/welcome-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-join-screen",
+      "type": "registry:component",
+      "title": "Parley join screen",
+      "description": "The page behind an invite, also when it stopped working.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-join",
+        "@plain-ui/parley-mark",
+        "@plain-ui/spinner",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/join-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/join-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-settings-screen",
+      "type": "registry:component",
+      "title": "Parley settings screen",
+      "description": "The list of settings beside the one that is open.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-settings"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/settings-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/settings-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-space-screen",
+      "type": "registry:component",
+      "title": "Parley space screen",
+      "description": "Its name, who sees it, and the way to delete it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-space-people",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/space-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/space-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-plans-screen",
+      "type": "registry:component",
+      "title": "Parley plans screen",
+      "description": "The plans with the questions people ask before they pay.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-plans"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/plans-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/plans-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-checkout-screen",
+      "type": "registry:component",
+      "title": "Parley checkout screen",
+      "description": "Paying for a plan, and the page that says it worked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/parley-checkout",
+        "@plain-ui/parley-page"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/checkout-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/checkout-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-change-plan-screen",
+      "type": "registry:component",
+      "title": "Parley change plan screen",
+      "description": "Another plan for someone who pays already.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-plan-change",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/change-plan-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/change-plan-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-cancel-plan-screen",
+      "type": "registry:component",
+      "title": "Parley cancel plan screen",
+      "description": "Why, what stops, and until when they keep it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-plan-cancel",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/cancel-plan-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/cancel-plan-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-invoice-screen",
+      "type": "registry:component",
+      "title": "Parley invoice screen",
+      "description": "One invoice, to read, print or save as a PDF.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-invoice",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/invoice-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/invoice-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landings-screen",
+      "type": "registry:component",
+      "title": "Parley pages screen",
+      "description": "All your pages, or the way to make the first one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-landing-list",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/landings-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/landings-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-start-screen",
+      "type": "registry:component",
+      "title": "Parley new page screen",
+      "description": "Pick a form, and a page to start from.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-landing-ideas",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/landing-start-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/landing-start-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-landing-screen",
+      "type": "registry:component",
+      "title": "Parley page editor screen",
+      "description": "Its parts beside the page, its link and its numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-landing",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-landing-editor",
+        "@plain-ui/parley-landing-list",
+        "@plain-ui/parley-landing-numbers",
+        "@plain-ui/parley-landing-view",
+        "@plain-ui/parley-link-card",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-share-link",
+        "@plain-ui/parley-views",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/landing-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/landing-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-open-landing-screen",
+      "type": "registry:component",
+      "title": "Parley public page screen",
+      "description": "What people see behind the link, with the form on it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-landing",
+        "@plain-ui/form-model",
+        "@plain-ui/parley-landing-view",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/open-landing-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/open-landing-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-two-step-screen",
+      "type": "registry:component",
+      "title": "Parley second step screen",
+      "description": "The page between the password and the app.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-two-step",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/two-step-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/two-step-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-help-screen",
+      "type": "registry:component",
+      "title": "Parley help screen",
+      "description": "Answers by topic, with a search and someone to ask.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-help",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-megaphone",
+        "@plain-ui/icon-message",
+        "@plain-ui/parley-articles",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/help-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/help-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-article-screen",
+      "type": "registry:component",
+      "title": "Parley help article screen",
+      "description": "One answer, step by step, and what to read next.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-help",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-article",
+        "@plain-ui/parley-articles",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/article-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/article-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-news-screen",
+      "type": "registry:component",
+      "title": "Parley what is new screen",
+      "description": "New things, and old ones that got better.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-news",
+        "@plain-ui/parley-page",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/news-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/news-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-lost-screen",
+      "type": "registry:component",
+      "title": "Parley not here screen",
+      "description": "For a wrong link, or something that is not shared.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/lost-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/lost-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-report-screen",
+      "type": "registry:component",
+      "title": "Parley report screen",
+      "description": "Make a report beside its page, and the page others read.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-answers",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-printer",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-report",
+        "@plain-ui/parley-report-editor",
+        "@plain-ui/parley-segment",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/screens/report-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/screens/report-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-app",
+      "type": "registry:block",
+      "title": "Parley app",
+      "description": "The whole forms product with its pages, joined to a sample server you can replace. For Next.js.",
+      "docs": "The photos of the sample are files in preview/public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/form-words",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-building",
+        "@plain-ui/icon-credit-card",
+        "@plain-ui/icon-database",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-folder",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-layout",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-message",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plug",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-settings",
+        "@plain-ui/icon-shield",
+        "@plain-ui/icon-sparkles",
+        "@plain-ui/icon-table",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-user",
+        "@plain-ui/icon-users",
+        "@plain-ui/icon-webhook",
+        "@plain-ui/panel-auth-screen",
+        "@plain-ui/parley-answers-screen",
+        "@plain-ui/parley-billing",
+        "@plain-ui/parley-builder-screen",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-checkout",
+        "@plain-ui/parley-checkout-screen",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-connections",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-form-bar",
+        "@plain-ui/parley-form-screen",
+        "@plain-ui/parley-forms",
+        "@plain-ui/parley-forms-screen",
+        "@plain-ui/parley-keys",
+        "@plain-ui/parley-look",
+        "@plain-ui/parley-look-screen",
+        "@plain-ui/parley-mark",
+        "@plain-ui/parley-members",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-meter",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-page",
+        "@plain-ui/parley-plans",
+        "@plain-ui/parley-plans-screen",
+        "@plain-ui/parley-player",
+        "@plain-ui/parley-preview-screen",
+        "@plain-ui/parley-security",
+        "@plain-ui/parley-settings",
+        "@plain-ui/parley-settings-screen",
+        "@plain-ui/parley-share-screen",
+        "@plain-ui/parley-sidebar",
+        "@plain-ui/parley-start-screen",
+        "@plain-ui/parley-templates-screen",
+        "@plain-ui/parley-theme",
+        "@plain-ui/parley-welcome-screen",
+        "@plain-ui/provider-buttons",
+        "@plain-ui/spinner",
+        "@plain-ui/toast",
+        "@plain-ui/parley-segment",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-code-input",
+        "@plain-ui/parley-color",
+        "@plain-ui/parley-grow",
+        "@plain-ui/parley-kind",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-tag",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-question",
+        "@plain-ui/parley-outline",
+        "@plain-ui/parley-canvas",
+        "@plain-ui/parley-inspector",
+        "@plain-ui/parley-kind-picker",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-look-editor",
+        "@plain-ui/parley-templates",
+        "@plain-ui/parley-share-link",
+        "@plain-ui/parley-invites",
+        "@plain-ui/parley-embed",
+        "@plain-ui/parley-form-settings",
+        "@plain-ui/parley-numbers",
+        "@plain-ui/parley-results",
+        "@plain-ui/parley-drop-off",
+        "@plain-ui/parley-answer-filters",
+        "@plain-ui/parley-answer-table",
+        "@plain-ui/parley-answer-detail",
+        "@plain-ui/form-answers",
+        "@plain-ui/parley-columns",
+        "@plain-ui/parley-compare",
+        "@plain-ui/parley-download",
+        "@plain-ui/parley-over-time",
+        "@plain-ui/parley-report",
+        "@plain-ui/parley-report-editor",
+        "@plain-ui/parley-report-screen",
+        "@plain-ui/parley-saved-views",
+        "@plain-ui/parley-topics",
+        "@plain-ui/parley-booking",
+        "@plain-ui/parley-card",
+        "@plain-ui/parley-form-payment",
+        "@plain-ui/parley-recorder",
+        "@plain-ui/parley-signature",
+        "@plain-ui/parley-acts",
+        "@plain-ui/parley-logic-screen",
+        "@plain-ui/parley-map",
+        "@plain-ui/parley-quiz-marks",
+        "@plain-ui/parley-quiz-results",
+        "@plain-ui/parley-quiz-setup",
+        "@plain-ui/parley-variables",
+        "@plain-ui/form-mail",
+        "@plain-ui/parley-insert",
+        "@plain-ui/parley-mail-editor",
+        "@plain-ui/parley-mail-preview",
+        "@plain-ui/parley-messages-screen",
+        "@plain-ui/parley-own-words",
+        "@plain-ui/parley-sent-mails",
+        "@plain-ui/form-share",
+        "@plain-ui/icon-globe",
+        "@plain-ui/parley-addresses",
+        "@plain-ui/parley-link-card",
+        "@plain-ui/parley-pictures",
+        "@plain-ui/parley-sources",
+        "@plain-ui/parley-views",
+        "@plain-ui/form-contacts",
+        "@plain-ui/parley-contact-fields",
+        "@plain-ui/parley-contacts-screen",
+        "@plain-ui/parley-people-import",
+        "@plain-ui/parley-people-table",
+        "@plain-ui/parley-person-dialog",
+        "@plain-ui/parley-person-screen",
+        "@plain-ui/parley-person-timeline",
+        "@plain-ui/parley-send-form",
+        "@plain-ui/form-automation",
+        "@plain-ui/icon-zap",
+        "@plain-ui/parley-automation-ideas",
+        "@plain-ui/parley-automation-list",
+        "@plain-ui/parley-automation-numbers",
+        "@plain-ui/parley-automation-people",
+        "@plain-ui/parley-automation-screen",
+        "@plain-ui/parley-automation-steps",
+        "@plain-ui/parley-automations-screen",
+        "@plain-ui/parley-runs",
+        "@plain-ui/form-check",
+        "@plain-ui/form-review",
+        "@plain-ui/form-translate",
+        "@plain-ui/icon-accessibility",
+        "@plain-ui/icon-history",
+        "@plain-ui/parley-changes",
+        "@plain-ui/parley-comments",
+        "@plain-ui/parley-form-check",
+        "@plain-ui/parley-language-picker",
+        "@plain-ui/parley-translate-screen",
+        "@plain-ui/parley-versions",
+        "@plain-ui/parley-versions-screen",
+        "@plain-ui/form-kit",
+        "@plain-ui/icon-swatch-book",
+        "@plain-ui/parley-kit-colours",
+        "@plain-ui/parley-kit-forms",
+        "@plain-ui/parley-kit-list",
+        "@plain-ui/parley-kit-screen",
+        "@plain-ui/parley-kit-start",
+        "@plain-ui/parley-kit-start-screen",
+        "@plain-ui/parley-kits-screen",
+        "@plain-ui/parley-logo",
+        "@plain-ui/parley-logo-field",
+        "@plain-ui/parley-theme-fields",
+        "@plain-ui/form-home",
+        "@plain-ui/icon-circle-help",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-inbox",
+        "@plain-ui/parley-bin",
+        "@plain-ui/parley-bin-screen",
+        "@plain-ui/parley-found",
+        "@plain-ui/parley-latest",
+        "@plain-ui/parley-latest-screen",
+        "@plain-ui/parley-notices",
+        "@plain-ui/parley-overview-screen",
+        "@plain-ui/parley-pulse",
+        "@plain-ui/parley-search-dialog",
+        "@plain-ui/parley-search-screen",
+        "@plain-ui/form-team",
+        "@plain-ui/icon-activity",
+        "@plain-ui/icon-gauge",
+        "@plain-ui/parley-activity",
+        "@plain-ui/parley-bill-to",
+        "@plain-ui/parley-cancel-plan-screen",
+        "@plain-ui/parley-change-plan-screen",
+        "@plain-ui/parley-invoice",
+        "@plain-ui/parley-invoice-screen",
+        "@plain-ui/parley-join",
+        "@plain-ui/parley-join-screen",
+        "@plain-ui/parley-limit-bar",
+        "@plain-ui/parley-plan-cancel",
+        "@plain-ui/parley-plan-change",
+        "@plain-ui/parley-space-people",
+        "@plain-ui/parley-space-screen",
+        "@plain-ui/parley-usage",
+        "@plain-ui/skeleton",
+        "@plain-ui/form-landing",
+        "@plain-ui/icon-app-window",
+        "@plain-ui/parley-landing-editor",
+        "@plain-ui/parley-landing-ideas",
+        "@plain-ui/parley-landing-list",
+        "@plain-ui/parley-landing-numbers",
+        "@plain-ui/parley-landing-screen",
+        "@plain-ui/parley-landing-start-screen",
+        "@plain-ui/parley-landing-view",
+        "@plain-ui/parley-landings-screen",
+        "@plain-ui/parley-open-landing-screen",
+        "@plain-ui/form-help",
+        "@plain-ui/icon-book-open",
+        "@plain-ui/icon-command",
+        "@plain-ui/icon-megaphone",
+        "@plain-ui/parley-article",
+        "@plain-ui/parley-article-screen",
+        "@plain-ui/parley-articles",
+        "@plain-ui/parley-ask-help",
+        "@plain-ui/parley-help-screen",
+        "@plain-ui/parley-lost-screen",
+        "@plain-ui/parley-news",
+        "@plain-ui/parley-news-screen",
+        "@plain-ui/parley-shortcuts",
+        "@plain-ui/parley-two-step",
+        "@plain-ui/parley-two-step-screen",
+        "@plain-ui/fresh-start",
+        "@plain-ui/product-tools",
+        "@plain-ui/sample-store",
+        "@plain-ui/use-ahead",
+        "@plain-ui/later"
+      ],
+      "files": [
+        {
+          "path": "components/parley/app/admins-only.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/admins-only.tsx"
+        },
+        {
+          "path": "components/parley/app/api.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/api.ts"
+        },
+        {
+          "path": "components/parley/app/appearance-script.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/appearance-script.ts"
+        },
+        {
+          "path": "components/parley/app/appearance.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/appearance.ts"
+        },
+        {
+          "path": "components/parley/app/automation-ideas-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/automation-ideas-page.tsx"
+        },
+        {
+          "path": "components/parley/app/automation-ideas.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/automation-ideas.ts"
+        },
+        {
+          "path": "components/parley/app/automation-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/automation-page.tsx"
+        },
+        {
+          "path": "components/parley/app/automations-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/automations-page.tsx"
+        },
+        {
+          "path": "components/parley/app/automations.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/automations.tsx"
+        },
+        {
+          "path": "components/parley/app/bin-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/bin-page.tsx"
+        },
+        {
+          "path": "components/parley/app/cancel-plan-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/cancel-plan-page.tsx"
+        },
+        {
+          "path": "components/parley/app/change-plan-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/change-plan-page.tsx"
+        },
+        {
+          "path": "components/parley/app/check-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/check-page.tsx"
+        },
+        {
+          "path": "components/parley/app/connections-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/connections-page.tsx"
+        },
+        {
+          "path": "components/parley/app/contact-fields-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/contact-fields-page.tsx"
+        },
+        {
+          "path": "components/parley/app/contact-import-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/contact-import-page.tsx"
+        },
+        {
+          "path": "components/parley/app/contacts-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/contacts-page.tsx"
+        },
+        {
+          "path": "components/parley/app/contacts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/contacts.tsx"
+        },
+        {
+          "path": "components/parley/app/editor.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/editor.tsx"
+        },
+        {
+          "path": "components/parley/app/entry.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/entry.tsx"
+        },
+        {
+          "path": "components/parley/app/found.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/found.tsx"
+        },
+        {
+          "path": "components/parley/app/frame.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/frame.tsx"
+        },
+        {
+          "path": "components/parley/app/gate.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/gate.tsx"
+        },
+        {
+          "path": "components/parley/app/help-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/help-page.tsx"
+        },
+        {
+          "path": "components/parley/app/help-text.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/help-text.ts"
+        },
+        {
+          "path": "components/parley/app/invoice-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/invoice-page.tsx"
+        },
+        {
+          "path": "components/parley/app/join-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/join-page.tsx"
+        },
+        {
+          "path": "components/parley/app/kit-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/kit-page.tsx"
+        },
+        {
+          "path": "components/parley/app/kit-start-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/kit-start-page.tsx"
+        },
+        {
+          "path": "components/parley/app/kits-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/kits-page.tsx"
+        },
+        {
+          "path": "components/parley/app/kits.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/kits.ts"
+        },
+        {
+          "path": "components/parley/app/landing-ideas.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/landing-ideas.ts"
+        },
+        {
+          "path": "components/parley/app/landing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/landing-page.tsx"
+        },
+        {
+          "path": "components/parley/app/landing-start-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/landing-start-page.tsx"
+        },
+        {
+          "path": "components/parley/app/landings-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/landings-page.tsx"
+        },
+        {
+          "path": "components/parley/app/landings.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/landings.ts"
+        },
+        {
+          "path": "components/parley/app/later-api.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/later-api.ts"
+        },
+        {
+          "path": "components/parley/app/latest-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/latest-page.tsx"
+        },
+        {
+          "path": "components/parley/app/look-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/look-page.tsx"
+        },
+        {
+          "path": "components/parley/app/lost-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/lost-page.tsx"
+        },
+        {
+          "path": "components/parley/app/new-form.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/new-form.tsx"
+        },
+        {
+          "path": "components/parley/app/news-day.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/news-day.ts"
+        },
+        {
+          "path": "components/parley/app/news-text.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/news-text.ts"
+        },
+        {
+          "path": "components/parley/app/open-landing.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/open-landing.tsx"
+        },
+        {
+          "path": "components/parley/app/open-report.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/open-report.tsx"
+        },
+        {
+          "path": "components/parley/app/open.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/open.tsx"
+        },
+        {
+          "path": "components/parley/app/options.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/options.tsx"
+        },
+        {
+          "path": "components/parley/app/overview-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/overview-page.tsx"
+        },
+        {
+          "path": "components/parley/app/paths.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/paths.ts"
+        },
+        {
+          "path": "components/parley/app/paying.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/paying.tsx"
+        },
+        {
+          "path": "components/parley/app/person-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/person-page.tsx"
+        },
+        {
+          "path": "components/parley/app/sample-api.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-api.ts"
+        },
+        {
+          "path": "components/parley/app/sample-automations.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-automations.ts"
+        },
+        {
+          "path": "components/parley/app/sample-data.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-data.ts"
+        },
+        {
+          "path": "components/parley/app/sample-doings.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-doings.ts"
+        },
+        {
+          "path": "components/parley/app/sample-kits.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-kits.ts"
+        },
+        {
+          "path": "components/parley/app/sample-landings.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-landings.ts"
+        },
+        {
+          "path": "components/parley/app/sample-review.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-review.ts"
+        },
+        {
+          "path": "components/parley/app/sample-topics.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-topics.ts"
+        },
+        {
+          "path": "components/parley/app/sample-words.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/sample-words.ts"
+        },
+        {
+          "path": "components/parley/app/search-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/search-page.tsx"
+        },
+        {
+          "path": "components/parley/app/search-window.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/search-window.tsx"
+        },
+        {
+          "path": "components/parley/app/sections.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/sections.tsx"
+        },
+        {
+          "path": "components/parley/app/settings-activity.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/settings-activity.tsx"
+        },
+        {
+          "path": "components/parley/app/settings-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/settings-page.tsx"
+        },
+        {
+          "path": "components/parley/app/settings-usage.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/settings-usage.tsx"
+        },
+        {
+          "path": "components/parley/app/settings-workspace.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/settings-workspace.tsx"
+        },
+        {
+          "path": "components/parley/app/shortcuts-window.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/shortcuts-window.tsx"
+        },
+        {
+          "path": "components/parley/app/space-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/space-page.tsx"
+        },
+        {
+          "path": "components/parley/app/store.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/store.tsx"
+        },
+        {
+          "path": "components/parley/app/templates.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/templates.ts"
+        },
+        {
+          "path": "components/parley/app/themes.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/themes.ts"
+        },
+        {
+          "path": "components/parley/app/translate-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/translate-page.tsx"
+        },
+        {
+          "path": "components/parley/app/versions-page.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/versions-page.tsx"
+        },
+        {
+          "path": "components/parley/app/when.ts",
+          "type": "registry:component",
+          "target": "@components/parley/app/when.ts"
+        },
+        {
+          "path": "components/parley/app/workspace.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/app/workspace.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/[...lost]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/[...lost]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/answers/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/answers/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/automations/a/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/automations/a/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/automations/new/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/automations/new/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/automations/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/automations/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/bin/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/bin/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/brand/k/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/brand/k/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/brand/new/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/brand/new/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/brand/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/brand/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/connections/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/connections/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/contacts/fields/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/contacts/fields/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/contacts/import/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/contacts/import/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/contacts/p/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/contacts/p/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/contacts/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/contacts/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/help/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/help/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/help/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/help/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/layout.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/news/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/news/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/overview/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/overview/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/pages/new/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/pages/new/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/pages/p/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/pages/p/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/pages/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/pages/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/search/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/search/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/settings/[section]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/settings/[section]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/settings/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/spaces/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/spaces/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(app)/templates/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(app)/templates/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/checkout/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/checkout/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/invoices/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/invoices/[id]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/layout.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/plans/cancel/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/plans/cancel/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/plans/change/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/plans/change/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/(paying)/plans/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/(paying)/plans/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/answers/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/answers/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/build/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/build/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/check/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/check/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/connect/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/connect/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/layout.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/logic/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/logic/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/look/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/look/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/messages/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/messages/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/preview/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/preview/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/report/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/report/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/share/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/share/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/translate/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/translate/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/f/[id]/versions/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/f/[id]/versions/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/join/[code]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/join/[code]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/layout.tsx"
+        },
+        {
+          "path": "preview/app/parley/new/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/new/layout.tsx"
+        },
+        {
+          "path": "preview/app/parley/new/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/new/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/page/[slug]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/page/[slug]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/report/[slug]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/report/[slug]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/sign-in/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/to/[slug]/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/to/[slug]/page.tsx"
+        },
+        {
+          "path": "preview/app/parley/welcome/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/welcome/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fresh-start",
+      "type": "registry:lib",
+      "title": "Fresh start",
+      "description": "Lets Tab begin at the top of a page of the app after a link was followed, and loads the next pages ahead. For Next.js.",
+      "files": [
+        {
+          "path": "lib/fresh-start.tsx",
+          "type": "registry:lib",
+          "target": "@lib/fresh-start.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "@plain-ui/use-ahead"
+      ]
+    },
+    {
+      "name": "product-tools",
+      "type": "registry:lib",
+      "title": "Product tools",
+      "description": "What the apps of the products share: where to go after signing in, reading an answer, saving a file and writing a time.",
+      "registryDependencies": [
+        "@plain-ui/block-hooks"
+      ],
+      "files": [
+        {
+          "path": "lib/product-tools.ts",
+          "type": "registry:lib",
+          "target": "@lib/product-tools.ts"
+        }
+      ]
+    },
+    {
+      "name": "sample-store",
+      "type": "registry:lib",
+      "title": "Sample store",
+      "description": "What the sample servers of the products share. Nothing needs it once your own server is there.",
+      "files": [
+        {
+          "path": "lib/sample-store.ts",
+          "type": "registry:lib",
+          "target": "@lib/sample-store.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-saved",
+      "type": "registry:lib",
+      "title": "Saved value hook",
+      "description": "Shows a new value at once, and puts the old one back when it was not saved.",
+      "registryDependencies": [
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils"
+      ],
+      "files": [
+        {
+          "path": "lib/use-saved.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-saved.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-share",
+      "type": "registry:lib",
+      "title": "Form share",
+      "description": "Links, link pictures and web addresses of a form.",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-share.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-share.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-contacts",
+      "type": "registry:lib",
+      "title": "Form contacts",
+      "description": "The people behind the answers: from an answer or a CSV file, in groups, with what happened.",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-contacts.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-contacts.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-automation",
+      "type": "registry:lib",
+      "title": "Form automation",
+      "description": "What happens by itself after someone answers, step by step",
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model",
+        "@plain-ui/form-contacts",
+        "@plain-ui/form-mail"
+      ],
+      "files": [
+        {
+          "path": "lib/form-automation.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-automation.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-translate",
+      "type": "registry:lib",
+      "title": "Form translate",
+      "description": "A form in more than one language",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-translate.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-translate.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-review",
+      "type": "registry:lib",
+      "title": "Form review",
+      "description": "Comments on a form, and what changed between versions",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-review.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-review.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-check",
+      "type": "registry:lib",
+      "title": "Form check",
+      "description": "Looks for what makes a form hard to answer",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-check.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-check.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-kit",
+      "type": "registry:lib",
+      "title": "Form kit",
+      "description": "Brand kits of a form: looks from one colour, colours from a logo",
+      "registryDependencies": [
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-kit.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-kit.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-home",
+      "type": "registry:lib",
+      "title": "Form home",
+      "description": "Numbers, notices, the bin and the search over all forms",
+      "registryDependencies": [
+        "@plain-ui/form-contacts",
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-home.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-home.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-team",
+      "type": "registry:lib",
+      "title": "Form team",
+      "description": "Who sees a space, what someone did, what another plan costs, and how the month goes.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/form-team.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-team.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-landing",
+      "type": "registry:lib",
+      "title": "Form landing",
+      "description": "The parts, the checks and the numbers of a page around a form.",
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "lib/form-landing.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-landing.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-help",
+      "type": "registry:lib",
+      "title": "Form help",
+      "description": "Help articles and news, with their search.",
+      "registryDependencies": [
+        "@plain-ui/block-utils"
+      ],
+      "files": [
+        {
+          "path": "lib/form-help.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-help.ts"
+        }
+      ]
+    },
+    {
+      "name": "parley-views",
+      "type": "registry:component",
+      "title": "Parley views",
+      "description": "The views of a page, in a bar that scrolls on phones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-segment",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/ui/views.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/ui/views.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-pictures",
+      "type": "registry:component",
+      "title": "Parley picture picker",
+      "description": "Ready drawings, or the address of your own picture.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-look",
+        "@plain-ui/popover",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/pictures.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/pictures.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-sources",
+      "type": "registry:component",
+      "title": "Parley links for places",
+      "description": "A link for each place, with its visits and answers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/form-model",
+        "@plain-ui/form-share",
+        "@plain-ui/icon-more",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-menu",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-qr-code",
+        "@plain-ui/parley-share-link"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/sources.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/sources.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-link-card",
+      "type": "registry:component",
+      "title": "Parley link picture",
+      "description": "What a chat, a post or a search shows for a link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-model",
+        "@plain-ui/form-share",
+        "@plain-ui/icon-x",
+        "@plain-ui/parley-art",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-pictures",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/popover",
+        "@plain-ui/tokens",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/link-card.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/link-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-addresses",
+      "type": "registry:component",
+      "title": "Parley web addresses",
+      "description": "Add your own domain, copy its records, and check them.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/copy-button",
+        "@plain-ui/field",
+        "@plain-ui/form-share",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-globe",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-tag",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/addresses.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/addresses.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-person-dialog",
+      "type": "registry:component",
+      "title": "Parley person dialog",
+      "description": "Write down or change what you know about someone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/parley-chips",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/tokens",
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/person-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/person-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-send-form",
+      "type": "registry:component",
+      "title": "Parley send a form",
+      "description": "Pick a form and a few words, and send it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/send-form.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/send-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-people-table",
+      "type": "registry:component",
+      "title": "Parley people table",
+      "description": "People in rows, to group, delete or send a form.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-users",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-tag",
+        "@plain-ui/table",
+        "@plain-ui/tokens",
+        "@plain-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/people-table.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/people-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-person-timeline",
+      "type": "registry:component",
+      "title": "Parley person timeline",
+      "description": "Every answer, invite and email of one person.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-send",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/parley-button",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/person-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/person-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-people-import",
+      "type": "registry:component",
+      "title": "Parley people import",
+      "description": "A file or a pasted list, its columns, and who came in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/field",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-circle-check",
+        "@plain-ui/icon-file-up",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-notice",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-switch-row",
+        "@plain-ui/tokens",
+        "utils",
+        "@plain-ui/form-model"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/people-import.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/people-import.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-contact-fields",
+      "type": "registry:component",
+      "title": "Parley contact fields",
+      "description": "Your own fields, such as a birthday, for everyone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-contacts",
+        "@plain-ui/icon-pencil",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-trash",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-settings",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/contact-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/contact-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-steps",
+      "type": "registry:component",
+      "title": "Parley automation steps",
+      "description": "What starts it, then emails, waits, checks and groups.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-automation",
+        "@plain-ui/form-contacts",
+        "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-zap",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-mail-preview",
+        "@plain-ui/parley-menu",
+        "@plain-ui/parley-rules",
+        "@plain-ui/parley-select",
+        "@plain-ui/tokens",
+        "utils",
+        "@plain-ui/block-utils",
+        "@plain-ui/parley-automation-ideas"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/automation-steps.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/automation-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-list",
+      "type": "registry:component",
+      "title": "Parley automation list",
+      "description": "Each with what starts it, its people and a switch.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-automation",
+        "@plain-ui/form-contacts",
+        "@plain-ui/parley-tag",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/automation-list.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/automation-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-ideas",
+      "type": "registry:component",
+      "title": "Parley automation ideas",
+      "description": "Ready automations to start from, with small step pictures.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-automation",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-plus",
+        "@plain-ui/spinner",
+        "@plain-ui/toast",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-bell",
+        "@plain-ui/icon-clock",
+        "@plain-ui/icon-filter",
+        "@plain-ui/icon-mail",
+        "@plain-ui/icon-users"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/automation-ideas.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/automation-ideas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-runs",
+      "type": "registry:component",
+      "title": "Parley people in an automation",
+      "description": "Where everyone is, and what happened to each.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/form-automation",
+        "@plain-ui/icon-user-plus",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-empty",
+        "@plain-ui/parley-select",
+        "@plain-ui/parley-tag",
+        "@plain-ui/table",
+        "@plain-ui/tokens",
+        "@plain-ui/parley-automation-ideas"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/runs.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/runs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-numbers",
+      "type": "registry:component",
+      "title": "Parley automation numbers",
+      "description": "How many came through, opened, and pressed the button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/form-automation",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/automation-numbers.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/automation-numbers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parley-automation-people",
+      "type": "registry:component",
+      "title": "Parley try an automation",
+      "description": "Pick someone to see what they would get.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@plain-ui/block-utils",
+        "@plain-ui/checkbox",
+        "@plain-ui/field",
+        "@plain-ui/form-automation",
+        "@plain-ui/form-contacts",
+        "@plain-ui/parley-avatar",
+        "@plain-ui/parley-button",
+        "@plain-ui/parley-dialog",
+        "@plain-ui/parley-field",
+        "@plain-ui/parley-runs",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/parley/blocks/automation-people.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/blocks/automation-people.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-ahead",
+      "type": "registry:lib",
+      "title": "Load ahead hook",
+      "description": "Loads the pages of an app before someone opens them: the first links of the navigation when the page is quiet, and any other when it is reached for.",
+      "files": [
+        {
+          "path": "lib/use-ahead.ts",
+          "type": "registry:lib",
+          "target": "@lib/use-ahead.ts"
+        }
+      ]
     }
   ]
 }
