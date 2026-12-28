@@ -2,10 +2,10 @@
 
 Plain is a white and black UI kit for web apps, with one accent. Every value lives in `registry/plain/tokens.css`. Use the token, never a raw hex.
 
-They cover the components. Some screens
-have a look of their own, set at the top of the file, and there that look
-wins over the rules on colour, shape and type below. The rules on focus,
-errors, motion and contrast still hold. How to make one is in `AGENTS.md`.
+These rules cover the components. Some screens have a look of their own, set at
+the top of the file, and there that look wins over the rules on colour, shape
+and type below. The rules on focus, errors, motion and contrast still hold. How
+to make one is in `AGENTS.md`.
 
 ## Colour
 
@@ -59,7 +59,7 @@ errors, motion and contrast still hold. How to make one is in `AGENTS.md`.
   in compact density.
 - Geist Mono only for data: IDs, dates, times, file names and keyboard keys.
   Large numbers use Instrument Sans with tabular figures, not mono.
-- Weights: 400 for text, 500 for labels and active items, 600 for headings. The large titles of the home page are 500, and none is over 60px.
+- Weights: 400 for text, 500 for labels and active items, 600 for headings.
 
 ## Focus
 
@@ -76,16 +76,12 @@ shadow, and stays in Windows high contrast.
 
 ## Sidebar
 
-- The active item is a `raised` pill with `shadow-raised`. On a white sidebar
-  (Floating shell) it falls back to `hover`.
+- The active item is a `raised` pill with `shadow-raised`.
 - Inactive items use `ink` at 70%. Section labels use `ink-2`.
-- The collapse button sits top right, beside the workspace switcher. Collapsed,
-  the sidebar becomes a 64px icon rail: counts turn into dots, section labels
-  into short dividers, and the Getting started card hides.
+- Collapsed, the sidebar becomes a 64px icon rail: counts turn into dots and
+  section labels into short dividers.
 - Icons never move when it collapses. The right edge slides in and the labels
   fade. Nothing recentres and no row changes height.
-- On the rail the collapse button merges into the workspace avatar. Hover or
-  focus the avatar and it turns into the expand button.
 - Rail tooltips open with no delay, because they are the labels. Everywhere
   else a tooltip waits 250ms.
 - Search shows a `⌘K` hint. Nav items show no shortcut numbers.
@@ -119,7 +115,7 @@ shadow, and stays in Windows high contrast.
 - The form is 400px wide at most. Its inputs are 40px, the height of its
   buttons.
 - The ink button is the form's own. Providers are always `outline`.
-- A card sits on `canvas`. With no card (`bare`), the page is `page`.
+- A card sits on `canvas`. With no card, the page is `page`.
 - One password box with an eye, never a second box to confirm it, unless a
   screen with a look of its own has one.
 - An error shows under the thing that caused it, and focus goes there.
@@ -133,8 +129,8 @@ shadow, and stays in Windows high contrast.
 
 ## Icons
 
-Plain has its own set in `components/icons`. Nothing in the kit or on the site
-uses another one. Provider logos are the only exception.
+Plain has its own set in `components/icons`. Nothing in the kit uses
+another one. Provider logos are the only exception.
 
 - Slim and precise. The line is 1 on a 16 grid at every size, with round caps and
   joins. Lines lie on the half, so at 16px every edge falls on a whole pixel. A thicker
@@ -245,7 +241,6 @@ tokens in `tokens.css`.
   looks. It is placed from `offsetLeft` and `offsetTop`, never `layoutId`.
 - Menus and selects grow from 95% out of their trigger and close at 98%.
 - Dialogs rise 8px and grow from 95% while the tint fades in.
-
 - The copy button trades its icon for a check that draws the way a hand
   does, down the short arm and up the long one. A text label rolls letter by
   letter into "Copied" and back: shared letters stay, the old ending rises
@@ -285,12 +280,6 @@ tokens in `tokens.css`.
 - Drawer keeps Vaul's own slide and drag physics.
 - Under `prefers-reduced-motion` nothing scales, travels or overshoots, and
   presses stop shrinking. Things fade, and the indicators jump.
-
-## Shells
-
-Four layouts share one sidebar and page: Flat (default, hairline split),
-Inset (page on a rounded panel), Floating (sidebar as a card) and Island
-(sidebar set into a grey panel).
 
 ## Modes
 
