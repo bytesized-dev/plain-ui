@@ -80,7 +80,7 @@ type PillAuthActions = {
 }
 
 function PillAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["google", "apple", "microsoft"],
   defaultStep = "log-in",

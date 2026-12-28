@@ -10,7 +10,7 @@ export const NOW = "2026-12-22T14:55:00";
 export const ME = "jo";
 
 export const PEOPLE: ChatPerson[] = [
-  { id: "jo", name: "Jo Rivera", title: "Product lead", email: "jo@plain.dev", phone: "+1 555 0100", color: "#2f6f8f", presence: "active", timeZone: "Europe/Lisbon" },
+  { id: "jo", name: "Jo Rivera", title: "Product lead", email: "jo@plainui.dev", phone: "+1 555 0100", color: "#2f6f8f", presence: "active", timeZone: "Europe/Lisbon" },
   { id: "mara", name: "Mara Lindqvist", title: "Design lead", email: "mara@acme.test", phone: "+46 555 0112", color: "#a1443a", presence: "active", status: { emoji: "🎧", text: "Busy until four" }, timeZone: "Europe/Stockholm" },
   { id: "tunde", name: "Tunde Bakare", title: "Frame engineer", email: "tunde@acme.test", phone: "+234 555 0134", color: "#3b7a4b", presence: "active", timeZone: "Africa/Lagos" },
   { id: "ines", name: "Ines Carvalho", title: "Photos and film", email: "ines@acme.test", color: "#7a4a8c", presence: "away", timeZone: "Europe/Lisbon" },
@@ -116,7 +116,7 @@ export const MESSAGES: ChatMessage[] = [
     { at: "14:38", from: "ines", id: "plan-3", replyTo: "design-plan", text: "Two days with one bike is enough if <@tunde> can give me a finished one by January 7." },
     { at: "11:47", from: "mara", text: "Moss and Rust it is, four votes to two. Chalk goes back on the shelf for next year." },
     { at: "11:48", from: "mara", text: "I will order the paint today, the code is `RAL 6003` for the moss." },
-    { at: "14:31", from: "kenji", id: "design-page", text: "The first draft of the bike page is up at https://plain.dev/long-john. The colours change the photo and the price stays put. <@jo> can you check the words over the button?" },
+    { at: "14:31", from: "kenji", id: "design-page", text: "The first draft of the bike page is up at https://plainui.dev/long-john. The colours change the photo and the price stays put. <@jo> can you check the words over the button?" },
     { at: "14:33", from: "kenji", text: "It is _slow_ on my old phone. I know why, and I will fix it tomorrow." },
     { at: "14:49", from: "tunde", text: "Looks great. The rack is on the wrong side in the drawing, everything else is right.", reactions: [{ emoji: "😅", by: ["kenji"] }] },
   ]),

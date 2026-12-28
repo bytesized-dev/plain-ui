@@ -410,7 +410,7 @@ function Screen({
   defaultNames = false,
   defaultFilter,
   defaultShow,
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   className,
 }: WallpaperBoardScreenProps) {

@@ -60,7 +60,7 @@ export default function VioletAnalyticsScreenPreview() {
         now={NOW}
         project="Acme"
         projectNote="Sample data"
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-5" />}
         upgradeHref="/plans"
         setupHref="/setup"

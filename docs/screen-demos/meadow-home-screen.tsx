@@ -99,7 +99,7 @@ export default function MeadowHomeScreenPreview() {
         now={Sample.NOW}
         timeZone={Sample.ZONE}
         company="Acme"
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-6" />}
         inviteHref="/invite"
         toolHref={(project, tool) => `/${project}/${tool}`}

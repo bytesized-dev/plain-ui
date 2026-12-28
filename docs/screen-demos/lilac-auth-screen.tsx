@@ -70,7 +70,7 @@ export default function LilacAuthScreenPreview() {
       <LilacAuthScreen
         key={picked}
         defaultStep={from}
-        defaultEmail={from === "log-in" ? "" : "jo@plain.dev"}
+        defaultEmail={from === "log-in" ? "" : "jo@plainui.dev"}
         onStepChange={setAt}
         logo={<PlainMark small={false} className="size-7" />}
         homeHref="#"

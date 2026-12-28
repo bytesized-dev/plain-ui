@@ -23,7 +23,7 @@ export default function GridAuthScreenPreview() {
         key={picked}
         logo={<PlainMark small={false} className="size-8" />}
         defaultStep={from}
-        defaultEmail={from === "sent" || from === "new-password" ? "jo@plain.dev" : ""}
+        defaultEmail={from === "sent" || from === "new-password" ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onSignIn={async ({ password }) => {
           await later();
@@ -38,7 +38,7 @@ export default function GridAuthScreenPreview() {
         }}
         onProvider={() => later(1200)}
         onDone={finish}
-        supportEmail="help@plain.dev"
+        supportEmail="help@plainui.dev"
         homeHref="#"
         termsHref="#"
         privacyHref="#"

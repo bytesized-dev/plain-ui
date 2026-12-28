@@ -75,7 +75,7 @@ function Shop({ view }: { view: (typeof VIEWS)[number]["value"] }) {
   const [asked, setAsked] = useState<"loading" | "loaded">();
   return (
     <CounterOrdersScreen
-      appName="Plain"
+      appName="Plain UI"
       logo={<PlainMark mono className="size-6" />}
       defaultOrders={view === "empty" ? [] : ORDERS}
       defaultPlace={PLACES[view]}

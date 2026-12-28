@@ -155,14 +155,14 @@ function toBirth(birthday: string): Birth {
 }
 
 function NeonOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo = <PlainMark />,
   roles = ROLES,
   genres = GENRES,
   plans = PLANS,
   currency = "USD",
   minAge = MIN_AGE,
-  inviteUrl = (username) => `https://plain.dev/invite/@${username}`,
+  inviteUrl = (username) => `https://plainui.dev/invite/@${username}`,
   waits = WAITS,
   privacyHref = "/privacy",
   homeHref = "/",

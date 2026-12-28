@@ -225,7 +225,7 @@ const ORDER: LimeOnboardingStep[] = ["confirmed", "account-type", "country", "fe
 const COUNTED: LimeOnboardingStep[] = ["account-type", "country", "features", "phone", "code", "about", "address", "occupation"]
 
 function LimeOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   accountTypes = ACCOUNT_TYPES,
   countries = COUNTRIES,

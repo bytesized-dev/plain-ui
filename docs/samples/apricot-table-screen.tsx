@@ -7,12 +7,12 @@ import { FreePhoto } from "./free-photo";
 export const TODAY = "2026-12-08";
 
 export const PEOPLE: TablePerson[] = [
-  { id: "jo", name: "Jo Rivera", email: "jo@plain.dev", color: "#c23c00" },
-  { id: "amara", name: "Amara Okafor", email: "amara@plain.dev", color: "#0a7a70" },
-  { id: "kenji", name: "Kenji Mori", email: "kenji@plain.dev", color: "#7c37ef" },
-  { id: "lucia", name: "Lucía Ferrer", email: "lucia@plain.dev", color: "#b1249c" },
-  { id: "tomasz", name: "Tomasz Zielny", email: "tomasz@plain.dev", color: "#166ee1" },
-  { id: "priya", name: "Priya Nair", email: "priya@plain.dev", color: "#8a5600" },
+  { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev", color: "#c23c00" },
+  { id: "amara", name: "Amara Okafor", email: "amara@plainui.dev", color: "#0a7a70" },
+  { id: "kenji", name: "Kenji Mori", email: "kenji@plainui.dev", color: "#7c37ef" },
+  { id: "lucia", name: "Lucía Ferrer", email: "lucia@plainui.dev", color: "#b1249c" },
+  { id: "tomasz", name: "Tomasz Zielny", email: "tomasz@plainui.dev", color: "#166ee1" },
+  { id: "priya", name: "Priya Nair", email: "priya@plainui.dev", color: "#8a5600" },
 ];
 
 type Shape = "bowl" | "mug" | "vase" | "plate" | "jug" | "planter" | "tile" | "candle";
@@ -89,7 +89,7 @@ const pieces: TableRecord[] = PIECES.map(([name, started, launch, stage, stock, 
     safe,
     uses,
     notes,
-    page: stage === "sale" ? `plain.dev/pieces/${name.toLowerCase().replace(/[^a-z]+/g, "-")}` : null,
+    page: stage === "sale" ? `plainui.dev/pieces/${name.toLowerCase().replace(/[^a-z]+/g, "-")}` : null,
   },
   ...(n === 0 && {
     comments: [

@@ -450,7 +450,7 @@ function RainbowProjectsScreen({
   onInvite,
   onNavigate,
   onSignOut,
-  appName = "Plain",
+  appName = "Plain UI",
   appKind,
   logo,
   offer,

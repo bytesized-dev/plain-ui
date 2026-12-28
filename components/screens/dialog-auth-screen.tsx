@@ -142,7 +142,7 @@ const ROLES: Option[] = ["Owner", "Manager", "Team member", "Contractor"].map((l
 const TEAM_SIZES = ["Just me", "2-5", "6-20", "21-50", "51+"]
 
 function DialogAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   backdrop,
   providers = ["google", "microsoft", "apple"],

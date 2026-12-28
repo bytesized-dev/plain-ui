@@ -6,12 +6,12 @@ import type { TimelinePerson, TimelineProject, TimelineSection, TimelineTask } f
 export const TODAY = "2026-09-25"
 
 export const people: TimelinePerson[] = [
-  { id: "jo", name: "Jo Rivera", email: "jo@plain.dev", color: "purple" },
-  { id: "amara", name: "Amara Okafor", email: "amara@plain.dev", color: "yellow" },
-  { id: "kenji", name: "Kenji Mori", email: "kenji@plain.dev", color: "sky" },
-  { id: "linnea", name: "Linnea Dahl", email: "linnea@plain.dev", color: "pink" },
-  { id: "tomas", name: "Tomás Vega", email: "tomas@plain.dev", color: "green" },
-  { id: "priya", name: "Priya Nair", email: "priya@plain.dev", color: "red" },
+  { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev", color: "purple" },
+  { id: "amara", name: "Amara Okafor", email: "amara@plainui.dev", color: "yellow" },
+  { id: "kenji", name: "Kenji Mori", email: "kenji@plainui.dev", color: "sky" },
+  { id: "linnea", name: "Linnea Dahl", email: "linnea@plainui.dev", color: "pink" },
+  { id: "tomas", name: "Tomás Vega", email: "tomas@plainui.dev", color: "green" },
+  { id: "priya", name: "Priya Nair", email: "priya@plainui.dev", color: "red" },
 ]
 
 export const sections: TimelineSection[] = [

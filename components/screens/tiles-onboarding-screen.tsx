@@ -603,7 +603,7 @@ const tile =
 const ringed = "after:-inset-[5px] after:scale-[0.97]"
 
 function TilesOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   platforms = PLATFORMS,
   languages = LANGUAGES,

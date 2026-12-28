@@ -4,7 +4,7 @@ import type { PastelCalendar, PastelEvent, PastelList, PastelPerson, PastelTodo,
 
 export const NOW = "2026-12-15T10:00";
 
-export const ME: PastelPerson = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev" };
+export const ME: PastelPerson = { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev" };
 
 export const PEOPLE: PastelPerson[] = [
   { id: "ines", name: "Ines Duarte", email: "ines@acme.example" },
@@ -18,11 +18,11 @@ export const PEOPLE: PastelPerson[] = [
 ];
 
 export const CALENDARS: PastelCalendar[] = [
-  { id: "jo", name: "Jo Rivera", tone: "cyan", group: "jo@plain.dev" },
-  { id: "team", name: "Acme team", tone: "blue", group: "jo@plain.dev" },
-  { id: "one", name: "One to ones", tone: "purple", group: "jo@plain.dev" },
-  { id: "product", name: "Product", tone: "indigo", group: "jo@plain.dev" },
-  { id: "deadlines", name: "Deadlines", tone: "red", group: "jo@plain.dev" },
+  { id: "jo", name: "Jo Rivera", tone: "cyan", group: "jo@plainui.dev" },
+  { id: "team", name: "Acme team", tone: "blue", group: "jo@plainui.dev" },
+  { id: "one", name: "One to ones", tone: "purple", group: "jo@plainui.dev" },
+  { id: "product", name: "Product", tone: "indigo", group: "jo@plainui.dev" },
+  { id: "deadlines", name: "Deadlines", tone: "red", group: "jo@plainui.dev" },
   { id: "move", name: "Training", tone: "orange", group: "Personal" },
   { id: "home", name: "Home", tone: "fuchsia", group: "Personal" },
   { id: "launch", name: "Launch", tone: "yellow", group: "Personal" },

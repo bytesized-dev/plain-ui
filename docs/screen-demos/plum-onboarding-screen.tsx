@@ -20,7 +20,7 @@ const STEPS: { value: PlumOnboardingStep; label: string }[] = [
 const SO_FAR: [PlumOnboardingStep, Partial<PlumOnboardingAnswers>][] = [
   ["workspace", { workspace: "Acme" }],
   ["name", { name: "Jo Rivera" }],
-  ["team", { invites: ["mia@plain.dev"] }],
+  ["team", { invites: ["mia@plainui.dev"] }],
   ["project", { project: "Spring launch", channel: "spring-launch" }],
   ["plan", { plan: "free" }],
 ];
@@ -33,9 +33,9 @@ export default function PlumOnboardingScreenPreview() {
       <PlumOnboardingScreen
         key={picked}
         logo={<PlainMark />}
-        email="jo@plain.dev"
-        domain="plain.dev"
-        inviteLink="https://plain.dev/join/acme"
+        email="jo@plainui.dev"
+        domain="plainui.dev"
+        inviteLink="https://plainui.dev/join/acme"
         defaultStep={from}
         defaultAnswers={Object.assign({}, ...SO_FAR.slice(0, Math.max(0, before)).map(([, answer]) => answer))}
         onStepChange={setAt}
@@ -49,7 +49,7 @@ export default function PlumOnboardingScreenPreview() {
         onInvite={() => later()}
         onContacts={async () => {
           await later();
-          return ["mia@plain.dev", "sam@plain.dev"];
+          return ["mia@plainui.dev", "sam@plainui.dev"];
         }}
         onProject={() => later()}
         onPlan={() => later(1200)}

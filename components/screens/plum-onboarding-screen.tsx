@@ -171,7 +171,7 @@ function channelName(text: string) {
 const isEmail = (text: string) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]+$/.test(text)
 
 function PlumOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   email = "",
   domain = "",

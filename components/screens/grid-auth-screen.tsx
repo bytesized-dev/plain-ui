@@ -71,7 +71,7 @@ type GridAuthActions = {
 }
 
 function GridAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["github", "google", "sso"],
   moreProviders = ["gitlab", "bitbucket"],

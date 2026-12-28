@@ -7,13 +7,13 @@ export const NOW = "2026-12-21T10:20:00Z";
 const back = (hours: number) => new Date(Date.parse(NOW) - hours * 3600000).toISOString();
 const day = (days: number) => new Date(Date.parse(NOW) + days * 86400000).toISOString().slice(0, 10);
 
-export const ME: CrmMember = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev", color: "#2563c9" };
+export const ME: CrmMember = { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev", color: "#2563c9" };
 export const MEMBERS: CrmMember[] = [
   ME,
-  { id: "amara", name: "Amara Okafor", email: "amara@plain.dev", color: "#b03a6b" },
-  { id: "tomasz", name: "Tomasz Wolski", email: "tomasz@plain.dev", color: "#0f766e" },
-  { id: "linh", name: "Linh Tran", email: "linh@plain.dev", color: "#b45309" },
-  { id: "sofia", name: "Sofia Marques", email: "sofia@plain.dev", color: "#7c4dbd" },
+  { id: "amara", name: "Amara Okafor", email: "amara@plainui.dev", color: "#b03a6b" },
+  { id: "tomasz", name: "Tomasz Wolski", email: "tomasz@plainui.dev", color: "#0f766e" },
+  { id: "linh", name: "Linh Tran", email: "linh@plainui.dev", color: "#b45309" },
+  { id: "sofia", name: "Sofia Marques", email: "sofia@plainui.dev", color: "#7c4dbd" },
 ];
 
 const CATEGORIES: CrmOption[] = [

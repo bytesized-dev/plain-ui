@@ -143,7 +143,7 @@ const PAGE: Record<SkyAuthStep, string> = {
 }
 
 function SkyAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["google", "github", "gitlab", "sso", "passkey"],
   regions = REGIONS,

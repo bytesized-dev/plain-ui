@@ -46,7 +46,7 @@ export default function PastelCalendarScreenPreview() {
     <>
       <PastelCalendarScreen
         key={`${view}-${picked}`}
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-6" />}
         me={ME}
         people={PEOPLE}

@@ -26,7 +26,7 @@ export default function PillAuthScreenPreview() {
         key={picked}
         logo={<PlainMark small={false} className="size-7" />}
         defaultStep={from}
-        defaultEmail={picked && from !== "log-in" && from !== "sign-up" ? "jo@plain.dev" : ""}
+        defaultEmail={picked && from !== "log-in" && from !== "sign-up" ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();

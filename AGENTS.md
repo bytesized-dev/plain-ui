@@ -70,8 +70,8 @@ the commands.
   belongs in this repository, on any branch.
 - Plain words and sentence case in everything people read. No em or en dashes.
 - The brand is Plain UI, two words. Write it in titles, headings, the logo and the first mention on a
-  page. "Plain" is fine after that, and as the app name in screens. The paid product is Plain Pro. The
-  registry is `@plain-ui`.
+  page. "Plain" is fine after that. The app name a screen shows is "Plain UI" too, and its sample
+  addresses are at plainui.dev. The paid product is Plain Pro. The registry is still `@plain-ui`.
 
 ## Branches
 

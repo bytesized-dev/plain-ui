@@ -42,7 +42,7 @@ export default function MidnightOnboardingScreenPreview() {
       <MidnightOnboardingScreen
         key={picked}
         logo={<PlainMark mono />}
-        person={{ name: "Jo Rivera", email: "jo@plain.dev" }}
+        person={{ name: "Jo Rivera", email: "jo@plainui.dev" }}
         defaultStep={from}
         /* A step in the middle starts with what came before it. An app can guess the country from the address. */
         defaultApplication={{

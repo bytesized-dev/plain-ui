@@ -151,7 +151,7 @@ const DOTS: { name: string; steps: [FocusOnboardingStep, ...FocusOnboardingStep[
 const ORDER: FocusOnboardingStep[] = ["workspace", "setting-up", ...DOTS.flatMap((dot) => dot.steps)]
 
 function FocusOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo = <PlainMark small={false} />,
   intro = "The place where your team plans its work and sees it through, from the first idea to the release.",
   email,

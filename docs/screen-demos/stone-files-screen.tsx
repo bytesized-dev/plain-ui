@@ -121,7 +121,7 @@ export default function StoneFilesScreenPreview() {
         onSignOut={soon("Signing out")}
         onNavigate={(href) => soon(href)()}
         onRetry={() => void toast("Your app loads the files again")}
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark small={false} className="size-7" />}
         {...STARTS[view]}
       />

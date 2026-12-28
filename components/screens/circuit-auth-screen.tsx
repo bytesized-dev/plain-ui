@@ -116,7 +116,7 @@ type CircuitAuthActions = {
 }
 
 function CircuitAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["microsoft", "gitlab", "github", "google"],
   highlights = HIGHLIGHTS,

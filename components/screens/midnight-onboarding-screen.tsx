@@ -1201,7 +1201,7 @@ function rank(place: Place) {
 }
 
 function MidnightOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   person,
   countries = COUNTRIES,

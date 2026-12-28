@@ -30,13 +30,13 @@ export default function SkyAuthScreenPreview() {
         key={picked}
         logo={<PlainMark className="size-[1.15em]" />}
         defaultStep={from}
-        defaultEmail={WITH_EMAIL.includes(from) ? "jo@plain.dev" : ""}
+        defaultEmail={WITH_EMAIL.includes(from) ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ email, password }) => {
           await later();
           if (password.length < 8) return "That email and password don't match";
           /* This one has two step codes turned on. */
-          if (email === "jo@plain.dev") return { twoStep: true };
+          if (email === "jo@plainui.dev") return { twoStep: true };
         }}
         onSignUp={() => later()}
         onSendLink={() => later()}

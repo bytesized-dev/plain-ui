@@ -154,7 +154,7 @@ const PLANS: SlidesPlan[] = [
     monthly: 1200,
     yearly: 960,
     seats: true,
-    features: ["400 drafts per seat / month", "Decks without a limit", "Longer videos", "No Plain mark on slides", "Your own themes", "Export to PDF and images", "Shared workspace", "Up to 10 guest editors"],
+    features: ["400 drafts per seat / month", "Decks without a limit", "Longer videos", "No Plain UI mark on slides", "Your own themes", "Export to PDF and images", "Shared workspace", "Up to 10 guest editors"],
   },
   {
     value: "team",
@@ -763,7 +763,7 @@ type StepProps = {
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
 export function SlidesOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   tagline = (
     <>

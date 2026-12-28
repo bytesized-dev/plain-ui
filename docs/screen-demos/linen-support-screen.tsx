@@ -76,7 +76,7 @@ export default function LinenSupportScreenPreview() {
         now={NOW}
         timeZone={ZONE}
         apps={APPS}
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-5" />}
         settingsHref="/settings"
         onNavigate={(href) => toast(`Your app opens ${href} here`)}

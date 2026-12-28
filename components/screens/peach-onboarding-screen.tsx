@@ -350,7 +350,7 @@ function useMorph() {
 }
 
 function PeachOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   email = "",
   benefits = BENEFITS,

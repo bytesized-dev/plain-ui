@@ -52,7 +52,7 @@ export default function RecordCrmScreenPreview() {
     <>
       <RecordCrmScreen
         key={`${view}-${picked}-${tries}`}
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-6" />}
         companies={bare ? undefined : COMPANIES}
         people={bare ? undefined : PEOPLE}

@@ -334,7 +334,7 @@ type DeckOnboardingActions = {
 }
 
 function DeckOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   questions = QUESTIONS,
   guide,

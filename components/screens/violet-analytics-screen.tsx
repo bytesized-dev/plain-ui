@@ -4407,7 +4407,7 @@ export function VioletAnalyticsScreen({
   projects = NONE,
   onProjectChange,
   onSignOut,
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   now,
   defaultPage = { at: "home" },

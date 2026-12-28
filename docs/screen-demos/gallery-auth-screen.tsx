@@ -42,7 +42,7 @@ export default function GalleryAuthScreenPreview() {
         logo={<PlainMark small={false} className="size-10" />}
         images={IMAGES}
         defaultStep={from}
-        defaultEmail={from === "create-password" || from === "sent" || from === "new-password" ? "jo@plain.dev" : ""}
+        defaultEmail={from === "create-password" || from === "sent" || from === "new-password" ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();
