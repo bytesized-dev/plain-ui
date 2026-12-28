@@ -481,6 +481,39 @@ export function Seats() {
     primitive: baseui("Number Field", "number-field"),
   },
   {
+    name: "money-input",
+    title: "Money input",
+    category: "forms",
+    description: "A field for an amount. It groups the thousands as you type, takes a pasted amount, and gives whole cents.",
+    summary: "An amount that groups its thousands as you type.",
+    usage: `import { Label } from "@/components/ui/label"
+import { MoneyInput } from "@/components/ui/money-input"
+
+export function Amount({ value, onChange }: { value: number | null; onChange: (value: number | null) => void }) {
+  return (
+    <>
+      <Label htmlFor="amount">Amount in dollars</Label>
+      <MoneyInput id="amount" currency="USD" value={value} onValueChange={onChange} />
+    </>
+  )
+}`,
+    notes: [
+      "value is a whole number of the smallest unit: 125050 is $1,250.50, and in yen it is 125,050. It is null when the field is empty.",
+      "The field shows no currency sign. Say the currency in the label, or draw the sign beside it.",
+      "Check the limit in your own code and say it in words. The field takes any amount up to 15 digits.",
+      "formatMoney in lib/money-tools.ts writes the same amount as text.",
+    ],
+    props: [
+      ["value", "number | null", "", "The amount in the smallest unit."],
+      ["onValueChange", "(value: number | null) => void", "", "Called when the amount changes. A mark or a zero that changes nothing does not call it."],
+      ["currency", "string", '"USD"', "Decides how many decimals can be typed."],
+      ["locale", "string", '"en-US"', "Decides the marks between the digits. Pass the same one on the server and in the browser."],
+      ["digits", "number", "", "Decimals for something that is not a currency, such as shares. value is then a whole number of the last one."],
+      ["trim", "boolean", "false", "Drops the zeros at the end when the field is not in use."],
+      ["bare", "boolean", "false", "No box and no size of its own. The field is as wide as what is typed."],
+    ],
+  },
+  {
     name: "input-otp",
     title: "Input OTP",
     category: "forms",
@@ -2536,6 +2569,78 @@ export function Churn() {
     props: [
       ["trend", '"up" | "down" | "flat"', '"up"', "On StatDelta. The arrow."],
       ["good", '"up" | "down"', '"up"', "On StatDelta. The direction that is green."],
+    ],
+  },
+  {
+    name: "trend-chart",
+    title: "Trend chart",
+    category: "display",
+    description: "Lines over time, with a crosshair for the pointer, a finger and the arrow keys.",
+    summary: "Lines over time, with a crosshair to read them.",
+    usage: `import { TrendChart } from "@/components/ui/trend-chart"
+
+export function Balance({ days }: { days: { date: string; balance: number }[] }) {
+  return (
+    <TrendChart
+      className="h-56"
+      label="Balance over 30 days"
+      labels={days.map((day) => day.date)}
+      lines={[{ name: "Balance", values: days.map((day) => day.balance), area: true }]}
+      format={(value) => "$" + value.toLocaleString("en-US")}
+      guides={3}
+      ticks={5}
+    />
+  )
+}`,
+    notes: [
+      "It fills its box. Give it a height.",
+      "Every line has one value for each label. Use null for days that have not come yet or have a gap.",
+      "The bottom of the chart is the lowest value. Pass min={0} when the height should be read as an amount.",
+      "To show the picked value in a number above the chart, use onAtChange and turn the tooltip off.",
+      "It draws lines. For bars, a pie or stacked areas, use a chart library.",
+    ],
+    props: [
+      ["lines", "TrendLine[]", "", "name and values, with color, area, dashed and width if you want them."],
+      ["labels", "string[]", "", "What each point is called, such as its date."],
+      ["label", "string", "", "Names the chart for a screen reader."],
+      ["format", "(value: number) => string", "String", "How a value is written in the tooltip, on the axis and for a screen reader."],
+      ["curve", '"straight" | "smooth" | "step"', '"straight"', "smooth bends and never goes past a point. step holds a value until the next."],
+      ["min, max", "number", "from the values", "The bottom and the top."],
+      ["guides", "number", "0", "Level lines, with their values at the end."],
+      ["ticks", "number", "0", "Labels under the chart."],
+      ["tooltip", "boolean", "true", "A small card beside the picked point."],
+      ["at, onAtChange", "number | null, (at: number | null) => void", "", "The picked point, or null when nothing is."],
+    ],
+  },
+  {
+    name: "qr-code",
+    title: "QR code",
+    category: "display",
+    description: "A code a phone can scan, made from a link, a ticket number or any text, on a white tile.",
+    summary: "A code a phone can scan, made from any text.",
+    usage: `import { QrCode } from "@/components/ui/qr-code"
+
+export function Ticket({ id }: { id: string }) {
+  return (
+    <figure className="grid justify-items-center gap-3">
+      <QrCode value={"https://example.com/t/" + id} label={"QR code for ticket " + id} className="size-40" />
+      <figcaption className="font-mono text-[13px] text-ink-2">{id}</figcaption>
+    </figure>
+  )
+}`,
+    notes: [
+      "Use it for a ticket, a pairing step or a link that people open on another device.",
+      "Print the same link or number as text beside it, for people who are already on the phone or can't scan.",
+      "The tile stays white in dark mode, because many readers only find dark squares on a light ground.",
+      "Keep the value short. A short link makes bigger squares, and those read from further away.",
+      "A value that is too long shows the tooLong text on the tile. The page keeps working.",
+    ],
+    props: [
+      ["value", "string", "", "What a reader gets. Any text, written as UTF-8."],
+      ["label", "string", "", "What the code is for. Screen readers say it instead of the picture."],
+      ["level", '"L" | "M" | "Q" | "H"', '"M"', "How much of the code can be dirty or covered: about 7, 15, 25 or 30 percent. A higher level needs more squares."],
+      ["quietZone", "number", "4", "The empty edge around the code, counted in its squares. The standard asks for 4."],
+      ["tooLong", "ReactNode", '"Too long for a QR code"', "Shown on the tile when the value does not fit. At level M that is past 2,331 bytes."],
     ],
   },
   {

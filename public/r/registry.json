@@ -814,6 +814,25 @@
       ]
     },
     {
+      "name": "money-input",
+      "type": "registry:ui",
+      "title": "Money input",
+      "description": "A field for an amount. It groups the thousands as you type, takes a pasted amount, and gives whole cents.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/money-tools",
+        "@plain-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/ui/money-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input-otp",
       "type": "registry:ui",
       "title": "Input OTP",
@@ -1367,6 +1386,38 @@
       ]
     },
     {
+      "name": "trend-chart",
+      "type": "registry:ui",
+      "title": "Trend chart",
+      "description": "Lines over time, with a crosshair for the pointer, a finger and the arrow keys.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/trend-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "A code a phone can scan, made from a link, a ticket number or any text, on a white tile.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
@@ -1595,6 +1646,22 @@
           "path": "lib/read-number.ts",
           "type": "registry:lib",
           "target": "@lib/read-number.ts"
+        }
+      ]
+    },
+    {
+      "name": "money-tools",
+      "type": "registry:lib",
+      "title": "Money tools",
+      "description": "Amounts in whole cents: written in any currency, split so the parts add up, and a rate taken with one rounding.",
+      "registryDependencies": [
+        "@plain-ui/block-utils"
+      ],
+      "files": [
+        {
+          "path": "lib/money-tools.ts",
+          "type": "registry:lib",
+          "target": "@lib/money-tools.ts"
         }
       ]
     },
