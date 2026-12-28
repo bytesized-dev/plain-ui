@@ -40,6 +40,12 @@ it, under this license:
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
+## The sounds of the icons
+
+`components/icons/sounds/` ships in the registry as `@plain/sounds`. The sounds are cut and mixed
+from sounds of earshot (MIT License, Copyright (c) 2026 Leon Lin) and from sounds in the public domain.
+[LICENSE.ts](components/icons/sounds/LICENSE.ts) in that folder has the whole license and installs with them.
+
 ## Not from anyone else
 
 The portraits in `preview/public/people/` were drawn for this repo as SVG files. They

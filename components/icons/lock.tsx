@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function LockIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="lock" {...props} />
 }
 
 export { LockIcon }

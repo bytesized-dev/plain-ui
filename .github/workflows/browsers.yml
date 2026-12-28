@@ -114,6 +114,14 @@ jobs:
 
       - run: tar -xzf site.tar.gz
 
+      # Firefox starts no sound at all on a machine without a sound card. This is one that plays into nothing.
+      - if: matrix.browser == 'firefox'
+        env:
+          HOME: /root
+        run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends pulseaudio
+          pulseaudio --daemonize --exit-idle-time=-1
+
       - name: Test
         id: test
         env:

@@ -127,8 +127,8 @@ for (const dir of ["components/ui", "components/blocks", "components/screens"])
     for (const [name] of read(`${dir}/${file}`).matchAll(UNMERGEABLE))
       fail("classes", `${dir}/${file} uses ${name}, which className cannot override. Write h-(--control), rounded-full, rounded-(--card-radius) or shadow-(--elev-card)`);
 
-for (const dir of ["components/ui", "components/blocks", "components/screens", "components/icons"])
-  for (const file of readdirSync(join(root, dir)))
+for (const dir of ["components/ui", "components/blocks", "components/screens", "components/icons", "components/icons/sounds"])
+  for (const file of readdirSync(join(root, dir)).filter((name) => /\.tsx?$/.test(name)))
     if (!registered.has(`${dir}/${file}`)) fail("registry", `${dir}/${file} is not in registry.json`);
 for (const file of readdirSync(join(root, "public/r")))
   if (file.endsWith(".json") && file !== "registry.json" && !items.has(file.replace(/\.json$/, "")))

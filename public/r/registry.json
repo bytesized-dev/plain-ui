@@ -3982,6 +3982,122 @@
       ]
     },
     {
+      "name": "sounds",
+      "type": "registry:component",
+      "title": "Icon sounds",
+      "description": "Sound for the icons, made mostly from real recordings. Put it in your layout once and turn it on, and a press on an icon plays its sound in time with its motion. It is off until then, and an app without it has no code for sound. The sounds come under the licenses in components/icons/sounds/LICENSE.ts.",
+      "registryDependencies": [
+        "@plain/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/icon-sounds.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/icon-sounds.tsx"
+        },
+        {
+          "path": "components/icons/icon-player.ts",
+          "type": "registry:component",
+          "target": "@components/icons/icon-player.ts"
+        },
+        {
+          "path": "components/icons/sounds/LICENSE.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/LICENSE.ts"
+        },
+        {
+          "path": "components/icons/sounds/bell.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/bell.ts"
+        },
+        {
+          "path": "components/icons/sounds/camera.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/camera.ts"
+        },
+        {
+          "path": "components/icons/sounds/check.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/check.ts"
+        },
+        {
+          "path": "components/icons/sounds/coffee.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/coffee.ts"
+        },
+        {
+          "path": "components/icons/sounds/download.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/download.ts"
+        },
+        {
+          "path": "components/icons/sounds/error.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/error.ts"
+        },
+        {
+          "path": "components/icons/sounds/heart.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/heart.ts"
+        },
+        {
+          "path": "components/icons/sounds/home.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/home.ts"
+        },
+        {
+          "path": "components/icons/sounds/lock.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/lock.ts"
+        },
+        {
+          "path": "components/icons/sounds/rocket.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/rocket.ts"
+        },
+        {
+          "path": "components/icons/sounds/send.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/send.ts"
+        },
+        {
+          "path": "components/icons/sounds/star.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/star.ts"
+        },
+        {
+          "path": "components/icons/sounds/toggle-off.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/toggle-off.ts"
+        },
+        {
+          "path": "components/icons/sounds/toggle-on.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/toggle-on.ts"
+        },
+        {
+          "path": "components/icons/sounds/trash.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/trash.ts"
+        },
+        {
+          "path": "components/icons/sounds/truck.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/truck.ts"
+        },
+        {
+          "path": "components/icons/sounds/unlock.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/unlock.ts"
+        },
+        {
+          "path": "components/icons/sounds/upload.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/upload.ts"
+        }
+      ]
+    },
+    {
       "name": "icon-alarm-clock",
       "type": "registry:component",
       "title": "Alarm clock icon",

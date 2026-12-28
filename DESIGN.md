@@ -215,6 +215,23 @@ another one. Provider logos are the only exception.
 - An icon in a menu or a sidebar plays when its row is pointed at. In a table,
   only the icon of the button under the pointer does.
 
+## Sound
+
+An icon can have a sound. It is cut from real recordings, with a small studio click where one
+is needed, never from an oscillator. It is an MP3 in `components/icons/sounds/`.
+
+- Off until the app or the visitor turns it on. Sound never says something that is not also seen.
+- Only a click, a tap or a key plays it, never the pointer passing by.
+- One sound for each icon, never shared, and it is the thing itself: a shutter for the camera,
+  a cup set down for the coffee. A person can name it within a second.
+- Every movement has its part of the sound. An icon that goes out and comes back is heard twice,
+  the second time softer, and the hit is on the moment the part gets there. Measure the motion,
+  don't guess it.
+- It goes left and right with the icon. It lasts about a second, with nothing harsh, and all sounds are equally loud.
+- Hold it to a phone: a tone under 200 Hz needs something above it, or a small speaker plays nothing.
+- Less motion is not less sound. The icon stands still, and the sound starts at once.
+- Use only recordings that are free for everyone to pass on, and add them to `sounds/LICENSE.ts`.
+
 ## Motion
 
 Plain moves fast and lands soft. Motion shows what changed and where it came

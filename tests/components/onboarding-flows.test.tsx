@@ -935,7 +935,7 @@ describe("the hooks", () => {
 /* Plain works from React 19.0. These came later, and would crash an older app. */
 test("no part that ships needs a newer React than the docs say", () => {
   const files = ["components/ui", "components/blocks", "components/screens", "components/icons"].flatMap((folder) =>
-    readdirSync(folder).map((file) => `${folder}/${file}`),
+    readdirSync(folder).filter((file) => /\.tsx?$/.test(file)).map((file) => `${folder}/${file}`),
   )
   const libs = new Set(readFileSync("registry.json", "utf8").match(/(?<="path": ")lib\/[^"]+/g))
   expect(libs).toContain("lib/block-hooks.ts")
