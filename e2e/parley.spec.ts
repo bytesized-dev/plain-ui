@@ -1403,7 +1403,7 @@ test("a column follows the pointer while its line is dragged", async ({ page }) 
 });
 
 /* No machine that runs this has a microphone, so a quiet tone stands in for one. */
-test("a voice is recorded, played back and sent", async ({ page }) => {
+test("a voice is recorded, played back and sent", async ({ page, browserName }) => {
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = async () => {
       const context = new AudioContext();
@@ -1417,7 +1417,21 @@ test("a voice is recorded, played back and sent", async ({ page }) => {
   await jo(page, PEOPLE.pointer(), "/parley/templates");
   await page.getByRole("button", { name: /Tell your story/ }).first().click();
   await button(page, "Start").click();
+  const records = await page.evaluate(async () => {
+    try {
+      return !!new MediaRecorder(await navigator.mediaDevices.getUserMedia({ audio: true }));
+    } catch {
+      return false;
+    }
+  });
   await button(page, "Start recording").click();
+  if (!records) {
+    /* Safari's engine on Linux can't record. A Mac and an iPhone can. Someone it can't record for sends a file, as in the next test. */
+    expect(browserName).toBe("webkit");
+    await expect(page.getByText(/^The microphone is blocked or not there/)).toBeVisible();
+    await expect(page.getByLabel("Or choose a file")).toBeEnabled();
+    return;
+  }
   await expect(page.getByText(/^Recording, 1:5\d left/)).toBeVisible();
   await button(page, "Stop").click();
   await expect(page.locator("audio[aria-label='Your recording']")).toBeVisible();
