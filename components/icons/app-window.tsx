@@ -18,7 +18,7 @@ const motion: IconMotion = {
 }
 
 function AppWindowIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="app-window" {...props} />
 }
 
 export { AppWindowIcon }

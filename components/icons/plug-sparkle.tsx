@@ -17,7 +17,7 @@ const motion: IconMotion = {
 }
 
 function PlugSparkleIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="plug-sparkle" {...props} />
 }
 
 export { PlugSparkleIcon }

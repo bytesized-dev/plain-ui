@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function AreaChartIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="area-chart" {...props} />
 }
 
 export { AreaChartIcon }

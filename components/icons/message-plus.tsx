@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function MessagePlusIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="message-plus" {...props} />
 }
 
 export { MessagePlusIcon }

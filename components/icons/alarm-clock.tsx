@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function AlarmClockIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="alarm-clock" {...props} />
 }
 
 export { AlarmClockIcon }

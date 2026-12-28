@@ -15,7 +15,7 @@ const motion: IconMotion = {
 }
 
 function GraduationCapIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="graduation-cap" {...props} />
 }
 
 export { GraduationCapIcon }

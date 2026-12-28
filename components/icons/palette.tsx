@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function PaletteIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="palette" {...props} />
 }
 
 export { PaletteIcon }

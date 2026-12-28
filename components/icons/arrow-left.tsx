@@ -13,7 +13,7 @@ const motion: IconMotion = {
 }
 
 function ArrowLeftIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="arrow-left" {...props} />
 }
 
 export { ArrowLeftIcon }

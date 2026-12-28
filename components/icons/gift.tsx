@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function GiftIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="gift" {...props} />
 }
 
 export { GiftIcon }

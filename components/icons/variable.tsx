@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function VariableIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="variable" {...props} />
 }
 
 export { VariableIcon }

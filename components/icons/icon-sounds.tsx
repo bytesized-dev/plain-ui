@@ -115,13 +115,13 @@ function IconSounds({
           if (gone) return
           player.current = code
           code.setVolume(now.current.volume)
-          /* The icons that are on the page now. One that comes later is made ready when the pointer or the focus gets to it. */
-          document.querySelectorAll<SVGSVGElement>("svg[data-sound]").forEach((icon) => pressed(icon) && prepare(icon.dataset.sound))
+          /* Only prepare the control in use, even on a page with hundreds of icons. */
+          prepare(pressed(document.activeElement)?.dataset.sound)
         },
         /* An app without its sounds still works. */
         () => {}
       )
-    const timer = window.setTimeout(load, 300)
+    load()
 
     const ready = (event: Event) => prepare(pressed(event.target)?.dataset.sound)
     const start = (name: string) => {
@@ -148,7 +148,6 @@ function IconSounds({
     document.addEventListener("click", press, true)
     return () => {
       gone = true
-      clearTimeout(timer)
       if (playNow === start) playNow = undefined
       player.current?.hush()
       early.forEach((type) => document.removeEventListener(type, ready, true))

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { ICONS } from "../lib/icons";
 import { expect, ready, test } from "./test";
 
 type Heard = { started: number; ended: number; contexts: number; loudest: number };
@@ -61,9 +62,8 @@ test("a click or a key plays the sound of the icon with its motion, and pointing
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await heard(page)).started).toBe(started + 1);
   expect(await icon(page, "Heart").locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
-  /* An icon with no sound of its own stays quiet. */
   await icon(page, "Key").click();
-  expect((await heard(page)).started).toBe(started + 1);
+  await expect.poll(async () => (await heard(page)).started).toBe(started + 2);
 });
 
 test("many fast presses share one context, never pile up and are all cleaned up", async ({ page }) => {
@@ -86,30 +86,41 @@ test("many fast presses share one context, never pile up and are all cleaned up"
 test("every sound can be read, and starts when its icon does", async ({ page }) => {
   await listen(page);
   await open(page);
-  const files = await page.evaluate(() => [...document.querySelectorAll<SVGSVGElement>("svg[data-sound]")].map((svg) => [svg.dataset.sound!, svg.closest("button")!.ariaLabel!]));
-  expect(files.length).toBe(18);
-  /* The player reads every sound the page has, and plays the part after what the browser added in front. */
-  await page.evaluate(() => {
-    const starts: number[] = ((window as unknown as { starts: number[] }).starts = []);
+  test.setTimeout(180_000);
+  /* Click each button once. Wait for the audio node itself so this also tests a cold load. */
+  const files = await page.evaluate(async () => {
+    const starts: { sound: string; elapsed: number; heardAt: number }[] = [];
+    let pressed = 0;
+    let sound = "";
+    let next: () => void;
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (when = 0, offset = 0, ...rest) {
+      const elapsed = performance.now() - pressed;
+      const { currentTime, outputLatency, baseLatency } = this.context as AudioContext;
+      const latency = (outputLatency || baseLatency || 0) * 1000;
       const left = this.buffer!.getChannelData(0);
       const right = this.buffer!.getChannelData(1);
       const loudest = Math.max(...[left, right].map((ear) => ear.reduce((most, x) => Math.max(most, Math.abs(x)), 0)));
       const first = left.findIndex((x, i) => Math.max(Math.abs(x), Math.abs(right[i])) > loudest / 10) / this.buffer!.sampleRate;
-      const { currentTime, outputLatency = 0 } = this.context as AudioContext;
-      starts.push((first - offset + Math.max(0, when - currentTime) + outputLatency) * 1000);
-      return start.call(this, when, offset, ...rest);
+      starts.push({ sound, elapsed, heardAt: latency + (first - offset + Math.max(0, when - currentTime)) * 1000 });
+      start.call(this, when, offset, ...rest);
+      next();
     };
+    for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-sound]")) {
+      sound = svg.dataset.sound!;
+      await new Promise<void>((resolve) => {
+        next = resolve;
+        pressed = performance.now();
+        svg.closest("button")!.click();
+      });
+    }
+    return starts;
   });
-  for (const [sound, label] of files) {
+  expect(files.length).toBe(ICONS.length);
+  for (const { sound, elapsed, heardAt } of files) {
     const { at } = (await import(`../components/icons/sounds/${sound}`))[`${sound.replace(/-(.)/g, (_, letter) => letter.toUpperCase())}Sound`] as { at: number };
-    await page.evaluate(() => ((window as unknown as { starts: number[] }).starts.length = 0));
-    await icon(page, label).click();
-    await expect.poll(() => page.evaluate(() => (window as unknown as { starts: number[] }).starts.length), sound).toBe(1);
-    const [heardAt] = await page.evaluate(() => (window as unknown as { starts: number[] }).starts);
-    /* It may run a little ahead, to make up for the time since the press. */
+    /* The player can trim the time spent loading, but never more than that. */
     expect(heardAt, sound).toBeLessThan(at + 15);
-    expect(heardAt, sound).toBeGreaterThan(at - 250);
+    expect(heardAt + elapsed, sound).toBeGreaterThan(at - 15);
   }
 });

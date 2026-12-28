@@ -11,7 +11,7 @@ const motion: IconMotion = {
 }
 
 function RefreshCwIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="refresh-cw" {...props} />
 }
 
 export { RefreshCwIcon }

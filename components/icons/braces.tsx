@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function BracesIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="braces" {...props} />
 }
 
 export { BracesIcon }

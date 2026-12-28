@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function HardDriveIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="hard-drive" {...props} />
 }
 
 export { HardDriveIcon }

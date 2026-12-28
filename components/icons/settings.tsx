@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function SettingsIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="settings" {...props} />
 }
 
 export { SettingsIcon }

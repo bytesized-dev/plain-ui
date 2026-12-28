@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function LanguagesIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="languages" {...props} />
 }
 
 export { LanguagesIcon }

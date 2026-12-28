@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function VolumeOffIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="volume-off" {...props} />
 }
 
 export { VolumeOffIcon }

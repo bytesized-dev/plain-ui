@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function TypeIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="type" {...props} />
 }
 
 export { TypeIcon }

@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function AlignRightIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="align-right" {...props} />
 }
 
 export { AlignRightIcon }

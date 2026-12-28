@@ -10,7 +10,7 @@ const motion: IconMotion = {
 }
 
 function LoaderIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="loader" {...props} />
 }
 
 export { LoaderIcon }

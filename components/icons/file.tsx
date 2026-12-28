@@ -15,7 +15,7 @@ const motion: IconMotion = {
 }
 
 function FileIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="file" {...props} />
 }
 
 export { FileIcon }

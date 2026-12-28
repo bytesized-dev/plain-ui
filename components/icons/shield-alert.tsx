@@ -13,7 +13,7 @@ const motion: IconMotion = {
 }
 
 function ShieldAlertIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="shield-alert" {...props} />
 }
 
 export { ShieldAlertIcon }

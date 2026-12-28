@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function ListOrderedIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="list-ordered" {...props} />
 }
 
 export { ListOrderedIcon }

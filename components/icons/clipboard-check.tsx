@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function ClipboardCheckIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="clipboard-check" {...props} />
 }
 
 export { ClipboardCheckIcon }

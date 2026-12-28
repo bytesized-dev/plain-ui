@@ -3,7 +3,7 @@ Where the sounds of the icons come from. Keep this file with them.
 
 They are cut and mixed for Plain from these:
 
-- The sounds of earshot by Leon Lin, under the MIT License below. Most of them are made from recordings in the public
+- The sounds of earshot by Leon Lin, under the MIT License below. The new cuts use recording-based effects from earshot 1.0.0, distributed by @storytype/sounds-earshot 1.6.1. Most of them are made from recordings in the public
   domain (CC0 1.0). The two small clicks behind lock, unlock, toggle-on and toggle-off are not from a recording.
 - The latch in lock, by Kenney (kenney.nl), and the chime in star, from OpenGameArt. Both are in the public domain (CC0 1.0).
 

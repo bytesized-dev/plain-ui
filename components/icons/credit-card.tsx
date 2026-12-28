@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function CreditCardIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="credit-card" {...props} />
 }
 
 export { CreditCardIcon }

@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function MessageTextIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="message-text" {...props} />
 }
 
 export { MessageTextIcon }

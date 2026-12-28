@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function WebcamIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="webcam" {...props} />
 }
 
 export { WebcamIcon }

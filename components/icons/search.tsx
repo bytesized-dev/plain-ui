@@ -13,7 +13,7 @@ const motion: IconMotion = {
 }
 
 function SearchIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="search" {...props} />
 }
 
 export { SearchIcon }

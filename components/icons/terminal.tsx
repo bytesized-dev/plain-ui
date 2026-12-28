@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function TerminalIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="terminal" {...props} />
 }
 
 export { TerminalIcon }

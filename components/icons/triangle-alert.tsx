@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function TriangleAlertIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="triangle-alert" {...props} />
 }
 
 export { TriangleAlertIcon }

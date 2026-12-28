@@ -33,7 +33,7 @@ part to try, is at https://plainui.dev.
   take its parts one by one.
 - **300 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
-  18 of them also have a sound, which is off until you turn it on: see
+  Each has its own sound, which is off until you turn it on: see
   [Sound for the icons](#sound-for-the-icons).
 - **Two densities.** `data-density="compact"` on `<html>` or any container.
 - **An MCP server.** `https://plainui.dev/mcp` gives a coding agent
@@ -142,8 +142,8 @@ const { on } = useIconSounds()
 `setIconSounds` also takes a `volume` from 0 to 1. `sounds` on `<IconSounds />`
 replaces a sound by its name with a file of yours, or silences it with `false`.
 `data-silent` keeps a part of the page quiet, and `playIconSound("check")` plays
-one without an icon. The code in your page is about 1 KB. Once the sound is on, the player
-and the sounds of the icons on the page load, about 10 KB each.
+one without an icon. The code in your page is about 1 KB. Once sound is on, the player loads
+each effect on demand, about 10 KB each.
 
 ## A skill for your agent
 

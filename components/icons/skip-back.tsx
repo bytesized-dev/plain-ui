@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function SkipBackIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="skip-back" {...props} />
 }
 
 export { SkipBackIcon }

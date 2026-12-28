@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function PieChartIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="pie-chart" {...props} />
 }
 
 export { PieChartIcon }

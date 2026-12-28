@@ -17,7 +17,7 @@ const motion: IconMotion = {
 }
 
 function ListIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="list" {...props} />
 }
 
 export { ListIcon }
