@@ -99,7 +99,7 @@ type LatticeAuthActions = {
 const SPLIT: LatticeAuthStep[] = ["log-in", "sso", "sign-up", "verify"]
 
 function LatticeAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["github", "gitlab", "chatgpt", "google"],
   defaultStep = "log-in",

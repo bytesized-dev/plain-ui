@@ -7,7 +7,7 @@ import { FreePhoto } from "./free-photo";
 export const NOW = "2026-12-17T15:30:00Z";
 const at = (daysAgo: number, time = "10:00") => `2026-12-${String(17 - daysAgo).padStart(2, "0")}T${time}:00Z`;
 
-export const ME: Person = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev", color: "blue" };
+export const ME: Person = { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev", color: "blue" };
 export const PEOPLE: Person[] = [
   ME,
   { id: "amara", name: "Amara Okafor", email: "amara@acme.example", color: "orange" },

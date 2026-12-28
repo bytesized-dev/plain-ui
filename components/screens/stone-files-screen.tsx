@@ -392,7 +392,7 @@ export function StoneFilesScreen({
   defaultQuery = "",
   defaultOpen,
   now: givenNow,
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   className,
 }: StoneFilesScreenProps) {

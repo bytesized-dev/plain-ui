@@ -20,12 +20,12 @@ export const NOW = "2026-12-09T15:40:00";
 export const ME = "jo";
 
 export const PEOPLE: StoneFilesPerson[] = [
-  { id: "jo", name: "Jo Rivera", email: "jo@plain.dev" },
-  { id: "tomasz", name: "Tomasz Wilk", email: "tomasz@plain.dev" },
-  { id: "amina", name: "Amina Diallo", email: "amina@plain.dev" },
-  { id: "kenji", name: "Kenji Mori", email: "kenji@plain.dev" },
-  { id: "leilani", name: "Leilani Kahale", email: "leilani@plain.dev" },
-  { id: "priya", name: "Priya Nair", email: "priya@plain.dev" },
+  { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev" },
+  { id: "tomasz", name: "Tomasz Wilk", email: "tomasz@plainui.dev" },
+  { id: "amina", name: "Amina Diallo", email: "amina@plainui.dev" },
+  { id: "kenji", name: "Kenji Mori", email: "kenji@plainui.dev" },
+  { id: "leilani", name: "Leilani Kahale", email: "leilani@plainui.dev" },
+  { id: "priya", name: "Priya Nair", email: "priya@plainui.dev" },
 ];
 
 const KB = 1024;

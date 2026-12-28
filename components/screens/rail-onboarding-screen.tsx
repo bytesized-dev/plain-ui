@@ -304,7 +304,7 @@ const TIPS: Partial<Record<RailOnboardingStep, string[]>> = {
 /* ---- The screen ---- */
 
 function RailOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   personName = "",
   services = SERVICES,

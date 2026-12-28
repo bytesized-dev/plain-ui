@@ -57,7 +57,7 @@ export default function OrchidMailScreenPreview() {
         snippets={SNIPPETS}
         now={NOW}
         timeZone={ZONE}
-        appName="Plain"
+        appName="Plain UI"
         logo={<PlainMark className="size-4" />}
         workspace="Acme"
         calendarHref="/calendar"

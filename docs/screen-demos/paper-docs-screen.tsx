@@ -53,7 +53,7 @@ export default function PaperDocsScreenPreview() {
     <>
       <PaperDocsScreen
         key={`${view}-${picked}`}
-        appName="Plain"
+        appName="Plain UI"
         workspace={{ name: "Acme" }}
         me={ME}
         people={PEOPLE}

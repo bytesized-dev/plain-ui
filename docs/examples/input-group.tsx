@@ -17,7 +17,7 @@ export function WorkspaceUrl() {
     <Field invalid={invalid} className="w-full max-w-sm">
       <FieldLabel htmlFor="workspace-url">Workspace URL</FieldLabel>
       <InputGroup>
-        <InputGroupAddon>plain.app/</InputGroupAddon>
+        <InputGroupAddon>plainui.dev/</InputGroupAddon>
         <InputGroupInput
           id="workspace-url"
           value={slug}

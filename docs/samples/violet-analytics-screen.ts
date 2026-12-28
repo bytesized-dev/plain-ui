@@ -8,7 +8,7 @@ import { seeded } from "./seeded";
  * same numbers.
  */
 export const NOW = "2026-12-23T15:20:00";
-export const ME = { name: "Jo Rivera", email: "jo@plain.dev" };
+export const ME = { name: "Jo Rivera", email: "jo@plainui.dev" };
 export const PEOPLE: AnalyticsPerson[] = [
   { id: "jo", name: "Jo Rivera" },
   { id: "amara", name: "Amara Okonjo" },

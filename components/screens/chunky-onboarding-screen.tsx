@@ -263,7 +263,7 @@ type ChunkyOnboardingScreenProps = {
 }
 
 function ChunkyOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   homeHref = "/",
   guideName = "Pip",

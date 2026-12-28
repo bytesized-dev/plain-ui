@@ -446,7 +446,7 @@ function ApricotTableScreen({
   people = NO_PEOPLE,
   me = "",
   workbookName = "Untitled workbook",
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   homeHref = "#",
   sections = [],

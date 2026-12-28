@@ -28,7 +28,7 @@ export default function DialogAuthScreenPreview() {
         key={picked}
         logo={<PlainMark small={false} className="size-[1.1em]" />}
         defaultStep={from}
-        defaultEmail={from === "log-in" || from === "sign-up" ? "" : "jo@plain.dev"}
+        defaultEmail={from === "log-in" || from === "sign-up" ? "" : "jo@plainui.dev"}
         onStepChange={setAt}
         onEmail={() => later(600)}
         onPassword={async ({ password }) => {

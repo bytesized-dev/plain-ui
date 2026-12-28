@@ -120,7 +120,7 @@ type WaveAuthActions = {
 }
 
 function WaveAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   providers = ["google", "passkey", "sso"],
   countries = ["Australia", "Canada", "Germany", "Japan", "Netherlands", "Philippines", "United Kingdom", "United States"],

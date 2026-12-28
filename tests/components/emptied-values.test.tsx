@@ -125,7 +125,7 @@ test("rainbow projects: undo of a first summary takes it back", async () => {
 
 test("orchid mail: undo of a move takes the tab back", async () => {
   const onUpdate = vi.fn();
-  const user = show(<OrchidMailScreen me={{ name: "Jo", email: "jo@plain.dev" }} splits={[{ id: "important", name: "Important" }, { id: "other", name: "Other" }]} defaultSplit="other" defaultSelected={["m"]} defaultOpen="command" defaultThreads={[{ id: "m", subject: "Hello", messages: [{ id: "1", from: "al@plain.dev", to: ["jo@plain.dev"], date: NOW, body: "Hi" }] }]} onUpdate={onUpdate} now={NOW} />);
+  const user = show(<OrchidMailScreen me={{ name: "Jo", email: "jo@plainui.dev" }} splits={[{ id: "important", name: "Important" }, { id: "other", name: "Other" }]} defaultSplit="other" defaultSelected={["m"]} defaultOpen="command" defaultThreads={[{ id: "m", subject: "Hello", messages: [{ id: "1", from: "al@plainui.dev", to: ["jo@plainui.dev"], date: NOW, body: "Hi" }] }]} onUpdate={onUpdate} now={NOW} />);
   await user.type(await screen.findByRole("combobox"), "move");
   await user.click((await screen.findAllByRole("option", { name: /^Move/ }))[0]);
   await user.click(await screen.findByRole("option", { name: /Inbox, Important/ }));

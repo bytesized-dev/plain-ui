@@ -24,7 +24,7 @@ export default function LatticeAuthScreenPreview() {
         key={picked}
         logo={<PlainMark small={false} className="text-ink" />}
         defaultStep={from}
-        defaultEmail={from === "verify" || from === "sent" || from === "new-password" ? "jo@plain.dev" : ""}
+        defaultEmail={from === "verify" || from === "sent" || from === "new-password" ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();

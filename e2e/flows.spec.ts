@@ -20,7 +20,7 @@ async function signUp(page: Page, { press, type }: Person) {
   await open(page, "/view/pill-auth-screen");
   await press(button(page, "Sign up"));
   await title(page, "Create an account");
-  await type(page.getByLabel("Email address"), "jo@plain.dev");
+  await type(page.getByLabel("Email address"), "jo@plainui.dev");
   await press(button(page, "Continue"));
 
   await title(page, "Create a password");
@@ -31,7 +31,7 @@ async function signUp(page: Page, { press, type }: Person) {
   await press(button(page, "Continue"));
 
   await title(page, "Check your inbox");
-  await expect(page.getByText("jo@plain.dev")).toBeVisible();
+  await expect(page.getByText("jo@plainui.dev")).toBeVisible();
   const code = page.getByRole("textbox", { name: "Code" });
   await type(code, "111111");
   await press(button(page, "Continue"));
@@ -54,13 +54,13 @@ async function setUp(page: Page, { press, type }: Person) {
   await type(address, "plain-two");
   await press(button(page, "Create workspace"));
 
-  await title(page, "Welcome to Plain");
+  await title(page, "Welcome to Plain UI");
   await press(button(page, "Get started"));
   await title(page, "Light or dark?");
 
   /* Back is one step back, and forward returns. */
   await page.goBack();
-  await title(page, "Welcome to Plain");
+  await title(page, "Welcome to Plain UI");
   await page.goForward();
   await title(page, "Light or dark?");
   await press(button(page, "Continue"));
@@ -73,10 +73,10 @@ async function setUp(page: Page, { press, type }: Person) {
 
   await title(page, "Bring your team");
   const email = page.getByLabel("Email");
-  await type(email, "jo@plain.dev");
+  await type(email, "jo@plainui.dev");
   await press(button(page, "Send invites"));
   await expect(page.getByText("is you. Take it out")).toBeVisible();
-  await type(email, "sam@plain.dev");
+  await type(email, "sam@plainui.dev");
   await press(button(page, "Send invites"));
   await press(button(page, "Continue"));
 
@@ -87,7 +87,7 @@ async function setUp(page: Page, { press, type }: Person) {
   await press(button(page, "Continue"));
 
   await title(page, "Plain is ready");
-  await press(button(page, "Open Plain"));
+  await press(button(page, "Open Plain UI"));
   await expect(page.getByText("Setup is finished")).toBeVisible();
 }
 

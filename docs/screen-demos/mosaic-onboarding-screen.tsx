@@ -61,7 +61,7 @@ export default function MosaicOnboardingScreenPreview() {
       <MosaicOnboardingScreen
         key={picked}
         logo={<PlainMark mono className="size-7" />}
-        email="jo@plain.dev"
+        email="jo@plainui.dev"
         interests={INTERESTS}
         wall={WALL}
         defaultStep={from}

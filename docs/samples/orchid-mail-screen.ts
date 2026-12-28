@@ -7,7 +7,7 @@ import type { MailLabel, MailMessage, MailPerson, MailSnippet, MailThread } from
 
 export const NOW = "2026-12-23T15:12:00-05:00";
 export const ZONE = "America/New_York";
-export const ME: MailPerson = { name: "Jo Rivera", email: "jo@plain.dev", title: "Project lead, Acme", place: "Hudson, New York" };
+export const ME: MailPerson = { name: "Jo Rivera", email: "jo@plainui.dev", title: "Project lead, Acme", place: "Hudson, New York" };
 
 const PRIYA = "priya.raman@linden-parks.example";
 const TOMAS = "tomas@lindqvist-timber.example";

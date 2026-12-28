@@ -148,7 +148,7 @@ type LilacAuthActions = {
 }
 
 function LilacAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   defaultStep = "log-in",
   defaultEmail = "",

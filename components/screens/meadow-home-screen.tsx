@@ -350,7 +350,7 @@ const HOME: HomePlace = { page: "home" }
 /* ------------------------------------------------------------- the screen */
 
 export function MeadowHomeScreen(props: MeadowHomeScreenProps) {
-  const { loading, error, onRetry, defaultPlace = HOME, defaultMine, defaultOpen, defaultSearch = "", defaultTint = "green", defaultDay, onPlaceChange, onTintChange, appName = "Plain", logo, className } = props
+  const { loading, error, onRetry, defaultPlace = HOME, defaultMine, defaultOpen, defaultSearch = "", defaultTint = "green", defaultDay, onPlaceChange, onTintChange, appName = "Plain UI", logo, className } = props
   const [tint, setTint] = React.useState(defaultTint)
   const [place, setPlace] = React.useState(defaultPlace)
   const [mine, setMine] = React.useState<HomeMine | null>(defaultMine ?? null)

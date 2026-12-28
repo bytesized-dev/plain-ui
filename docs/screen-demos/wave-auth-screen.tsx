@@ -32,7 +32,7 @@ export default function WaveAuthScreenPreview() {
         key={picked}
         logo={<PlainMark className="size-[1em]" />}
         defaultStep={from}
-        defaultEmail={KNOWN.includes(from) ? "jo@plain.dev" : ""}
+        defaultEmail={KNOWN.includes(from) ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();

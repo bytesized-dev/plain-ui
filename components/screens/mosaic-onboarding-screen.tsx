@@ -221,7 +221,7 @@ type MosaicOnboardingScreenProps = {
 }
 
 function MosaicOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   email,
   switchHref,

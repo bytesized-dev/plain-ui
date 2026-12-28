@@ -25,7 +25,7 @@ export default function PanelAuthScreenPreview() {
         key={picked}
         logo={<PlainMark className="size-[1.15em]" />}
         defaultStep={from}
-        defaultEmail={from === "password" || from === "sent" || from === "new-password" ? "jo@plain.dev" : ""}
+        defaultEmail={from === "password" || from === "sent" || from === "new-password" ? "jo@plainui.dev" : ""}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();

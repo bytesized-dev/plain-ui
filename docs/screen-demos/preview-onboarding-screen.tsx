@@ -34,7 +34,7 @@ export default function PreviewOnboardingScreenPreview() {
       <PreviewOnboardingScreen
         key={picked}
         logo={<PlainMark />}
-        email="jo@plain.dev"
+        email="jo@plainui.dev"
         defaultStep={from}
         defaultAnswers={answered(from)}
         onStepChange={setAt}
@@ -42,7 +42,7 @@ export default function PreviewOnboardingScreenPreview() {
         /* The handle "plain" is taken, to show the error. */
         onCheckHandle={async (handle) => {
           await later(500);
-          if (handle === "plain") return { error: "app.plain.dev/plain is taken. Try another one." };
+          if (handle === "plain") return { error: "app.plainui.dev/plain is taken. Try another one." };
         }}
         onWorkspace={() => later(500)}
         onConnect={() => later(1200)}

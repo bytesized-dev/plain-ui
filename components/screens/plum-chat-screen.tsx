@@ -535,7 +535,7 @@ function PlumChatScreen(props: PlumChatScreenProps) {
     now: nowProp,
     timeZone,
     workspace = "Acme",
-    appName = "Plain",
+    appName = "Plain UI",
     logo,
     messageHref,
     onNavigate,

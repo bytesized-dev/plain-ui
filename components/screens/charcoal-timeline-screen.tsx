@@ -399,7 +399,7 @@ function Screen({
   defaultOpenId = null,
   defaultUnfolded = NONE,
   defaultShow,
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   className,
 }: CharcoalTimelineScreenProps) {

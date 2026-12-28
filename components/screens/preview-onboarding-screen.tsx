@@ -270,10 +270,10 @@ function toHandle(name: string) {
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
 function PreviewOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   email = "",
-  handlePrefix = "app.plain.dev/",
+  handlePrefix = "app.plainui.dev/",
   countries = COUNTRIES,
   providers = ["google", "microsoft"],
   sharing = SHARING,
@@ -719,7 +719,7 @@ function PreviewOnboardingScreen({
       <Form
         title={TITLES.sync}
         focusTitle
-        intro={[`Plain work starts with who you know. Connect once and ${appName} makes a profile for everyone you write to.`]}
+        intro={[`Good work starts with who you know. Connect once and ${appName} makes a profile for everyone you write to.`]}
         onSubmit={() => go("customize")}
       >
         <ul className="mt-2 text-ink-2">

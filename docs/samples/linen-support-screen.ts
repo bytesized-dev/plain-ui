@@ -22,14 +22,14 @@ const at = (minutes: number) => new Date(Date.parse(NOW) - minutes * 60_000).toI
 const HOUR = 60;
 const DAY = 24 * HOUR;
 
-export const ME: SupportPerson = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev" };
+export const ME: SupportPerson = { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev" };
 export const PEOPLE: SupportPerson[] = [
   ME,
-  { id: "priya", name: "Priya Nair", email: "priya@plain.dev" },
-  { id: "tomas", name: "Tomás Quintero", email: "tomas@plain.dev" },
-  { id: "wanjiru", name: "Wanjiru Kamau", email: "wanjiru@plain.dev" },
-  { id: "elias", name: "Elias Norrby", email: "elias@plain.dev", away: true },
-  { id: "mina", name: "Mina Park", email: "mina@plain.dev" },
+  { id: "priya", name: "Priya Nair", email: "priya@plainui.dev" },
+  { id: "tomas", name: "Tomás Quintero", email: "tomas@plainui.dev" },
+  { id: "wanjiru", name: "Wanjiru Kamau", email: "wanjiru@plainui.dev" },
+  { id: "elias", name: "Elias Norrby", email: "elias@plainui.dev", away: true },
+  { id: "mina", name: "Mina Park", email: "mina@plainui.dev" },
 ];
 export const TEAMS: SupportTeam[] = [
   { id: "care", name: "Care", sign: "🌱" },

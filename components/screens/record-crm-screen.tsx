@@ -547,7 +547,7 @@ type RecordCrmScreenProps = {
 }
 
 function RecordCrmScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   companies,
   people,

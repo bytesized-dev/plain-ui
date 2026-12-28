@@ -693,7 +693,7 @@ function pathFor(answers: PaperOnboardingAnswers, uses: PaperUse[], companies: P
 }
 
 export function PaperOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   defaultStep = "profile",
   defaultAnswers,

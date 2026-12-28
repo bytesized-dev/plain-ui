@@ -103,7 +103,7 @@ type PanelAuthActions = {
 }
 
 function PanelAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   tagline = "See the answers that came in while you were away, and ask the next question.",
   signUpTitle = "Sign up today. Ask a question, get an answer.",

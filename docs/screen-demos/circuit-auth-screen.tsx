@@ -27,7 +27,7 @@ export default function CircuitAuthScreenPreview() {
         key={picked}
         logo={<PlainMark className="size-5" />}
         defaultStep={from}
-        defaultEmail={from === "log-in" || from === "sign-up" ? "" : "jo@plain.dev"}
+        defaultEmail={from === "log-in" || from === "sign-up" ? "" : "jo@plainui.dev"}
         onStepChange={setAt}
         onLogIn={async ({ password }) => {
           await later();

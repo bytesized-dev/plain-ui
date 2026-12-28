@@ -38,7 +38,7 @@ export default function PaperOnboardingScreenPreview() {
         logo={<PlainMark />}
         defaultStep={from}
         defaultAnswers={from === "profile" ? undefined : { name: "Jo Rivera" }}
-        domain="plain.dev"
+        domain="plainui.dev"
         termsHref="#"
         privacyHref="#"
         languages={LANGUAGES}
@@ -54,7 +54,7 @@ export default function PaperOnboardingScreenPreview() {
         onInvite={() => later()}
         onInviteLink={async () => {
           await later(500);
-          return "https://plain.dev/join/acme";
+          return "https://plainui.dev/join/acme";
         }}
         onPlan={async (plan, payment) => {
           await later(1400);

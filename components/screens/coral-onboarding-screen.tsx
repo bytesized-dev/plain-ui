@@ -240,7 +240,7 @@ const FlowContext = React.createContext<{ moved: boolean; count: string; cash: (
 })
 
 function CoralOnboardingScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   reasons = REASONS,
   countries = COUNTRIES,

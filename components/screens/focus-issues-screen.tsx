@@ -372,7 +372,7 @@ function FocusIssuesScreen({
   projects = NONE,
   me,
   team = { name: "Issues", key: "ISS" },
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   links = NONE,
   teamLinks = NONE,

@@ -444,7 +444,7 @@ export function ThreadIssueScreen({
   shortcuts = NONE,
   links = NONE,
   accountLinks = NONE,
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   homeHref = "/",
   loading = false,

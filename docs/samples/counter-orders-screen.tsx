@@ -24,7 +24,7 @@ export const RATES = [
   { name: "Pickup in store", price: 0 },
 ];
 
-export const ME: OrderStaff = { id: "jo", name: "Jo Rivera", email: "jo@plain.dev" };
+export const ME: OrderStaff = { id: "jo", name: "Jo Rivera", email: "jo@plainui.dev" };
 export const STAFF: OrderStaff[] = [ME, { id: "tadej", name: "Tadej Novak" }, { id: "amara", name: "Amara Obi" }, { id: "linh", name: "Linh Tran" }];
 
 const product = (id: string, title: string, variants: [id: string, title: string, sku: string, price: number, stock: number, weight: number][]): OrderProduct => ({

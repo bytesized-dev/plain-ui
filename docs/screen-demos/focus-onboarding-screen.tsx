@@ -29,8 +29,8 @@ export default function FocusOnboardingScreenPreview() {
         key={picked}
         logo={<PlainMark small={false} />}
         className="max-sm:pb-13"
-        email="jo@plain.dev"
-        urlPrefix="plain.dev/"
+        email="jo@plainui.dev"
+        urlPrefix="plainui.dev/"
         follow={{ title: "Follow along", text: "Short posts about how it is made", link: "Our blog", href: "#" }}
         defaultStep={from}
         defaultAnswers={from === "workspace" ? undefined : { workspace: { name: "Acme", url: "acme", region: "us" } }}
@@ -46,7 +46,7 @@ export default function FocusOnboardingScreenPreview() {
         onInvite={async (emails) => {
           await later();
           /* This one fails on purpose too. */
-          if (emails.includes("jo@plain.dev")) return { error: "jo@plain.dev is you. Take it out and try again." };
+          if (emails.includes("jo@plainui.dev")) return { error: "jo@plainui.dev is you. Take it out and try again." };
         }}
         onUpdates={() => later(500)}
         onDone={async () => {

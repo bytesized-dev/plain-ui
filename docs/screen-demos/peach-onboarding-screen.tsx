@@ -24,8 +24,8 @@ function answered(from: PeachOnboardingStep): Partial<PeachOnboardingAnswers> {
     ...(at > 1 && { firstName: "Jo", lastName: "Rivera" }),
     ...(at > 2 && { company: "Acme", companyType: "Startup", companySize: "10 to 49", seats: "5 to 9" }),
     ...(at > 3 && { goal: "partner" }),
-    ...(at > 5 && { connected: [{ provider: "google", email: "jo@plain.dev" }] }),
-    ...(at > 7 && { invites: ["sam@plain.dev", "lee@plain.dev"], trial: true }),
+    ...(at > 5 && { connected: [{ provider: "google", email: "jo@plainui.dev" }] }),
+    ...(at > 7 && { invites: ["sam@plainui.dev", "lee@plainui.dev"], trial: true }),
   };
 }
 
@@ -36,7 +36,7 @@ export default function PeachOnboardingScreenPreview() {
       <PeachOnboardingScreen
         key={picked}
         logo={<PlainMark mono />}
-        email="jo@plain.dev"
+        email="jo@plainui.dev"
         defaultStep={from}
         defaultAnswers={answered(from)}
         onStepChange={setAt}
@@ -45,13 +45,13 @@ export default function PeachOnboardingScreenPreview() {
         onGoal={() => later(400)}
         onConnect={async () => {
           await later(1200);
-          return { email: "jo@plain.dev" };
+          return { email: "jo@plainui.dev" };
         }}
         onExtension={() => later(600)}
         /* taken@plain.dev has a workspace already, to show the error. */
         onInvite={async (emails) => {
           await later();
-          if (emails.includes("taken@plain.dev")) return { error: "taken@plain.dev is in another space. Remove it to go on." };
+          if (emails.includes("taken@plainui.dev")) return { error: "taken@plainui.dev is in another space. Remove it to go on." };
         }}
         onTrial={() => later()}
         onSetup={() => later(2800)}

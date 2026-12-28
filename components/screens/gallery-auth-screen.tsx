@@ -134,7 +134,7 @@ const BACK: Partial<Record<GalleryAuthStep, GalleryAuthStep>> = {
 const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 function GalleryAuthScreen({
-  appName = "Plain",
+  appName = "Plain UI",
   logo,
   images,
   captions,
