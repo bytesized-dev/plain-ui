@@ -58,8 +58,13 @@ function ParleyEmbed({ link, name, theme, first, records, className }: { link: s
   const [size, setSize] = React.useState<"computer" | "phone">("computer")
   const parts = { link, name, height: Math.min(2000, Math.max(300, Number(height) || 600)), button: button.trim() || "Open the form", color, records, after: Number(after) }
   const code = embedCode(kind, parts)
-  /* What someone types shows a moment later, so the page under it does not load with every letter. */
-  const page = React.useDeferredValue(tryPage(embedCode(kind, { ...parts, link: STAND_IN, after: 0 }), theme, first?.title || name, first?.button || "Next"))
+  /* What someone types shows once they rest, so the page under it does not load with every letter. */
+  const newest = tryPage(embedCode(kind, { ...parts, link: STAND_IN, after: 0 }), theme, first?.title || name, first?.button || "Next")
+  const [page, setPage] = React.useState(newest)
+  React.useEffect(() => {
+    const timer = setTimeout(() => setPage(newest), 250)
+    return () => clearTimeout(timer)
+  }, [newest])
 
   return (
     <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]", className)}>
@@ -82,8 +87,8 @@ function ParleyEmbed({ link, name, theme, first, records, className }: { link: s
           <p className="text-ink-2">{kind === "page" ? "On a page like yours" : "Press the button to try it"}</p>
           <ParleySegment label="Size of the page" className="max-sm:hidden" options={[{ value: "computer", label: "Computer", icon: <MonitorIcon /> }, { value: "phone", label: "Phone", icon: <SmartphoneIcon /> }]} value={size} onValueChange={setSize} />
         </div>
-        {/* It runs the code itself, in a frame that can't reach this page. */}
-        <iframe title="A page with the form on it" sandbox="allow-scripts allow-forms" srcDoc={page} className={cn("mx-auto h-[440px] w-full rounded-[12px] border border-line bg-white", size === "phone" && "sm:w-[340px]")} />
+        {/* It runs the code itself, in a frame that can't reach this page. A new page gets a new frame, because Safari can keep the old one. */}
+        <iframe key={page} title="A page with the form on it" sandbox="allow-scripts allow-forms" srcDoc={page} className={cn("mx-auto h-[440px] w-full rounded-[12px] border border-line bg-white", size === "phone" && "sm:w-[340px]")} />
       </div>
       <div className="grid min-w-0 gap-3 lg:col-span-2">
         <h2 className="text-[15px] font-semibold">The code</h2>
