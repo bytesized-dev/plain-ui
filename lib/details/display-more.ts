@@ -499,4 +499,40 @@ export const DETAILS: Record<string, Details> = {
     ],
     related: ["sheet", "collapsible", "scroll-area", "tabs", "separator"],
   },
+
+  gradient: {
+    avoid: [
+      { text: "Behind a table, a form or long text. Keep it for a title, a cover or the empty half of a page." },
+      { text: "To show that something is loading.", use: "skeleton" },
+      { text: "As the background of a button or a badge. Those stay plain.", use: "button" },
+    ],
+    examples: [
+      { id: "WordsOnTop", title: "Words on top", text: "calm covers the side of the words with the first colour, so white text stays easy to read." },
+      { id: "Covers", title: "A cover for each project", text: "The same look with another seed for each card. All of them share one WebGL canvas." },
+      { id: "OwnSurface", title: "A surface of your own", text: "A few lines of GLSL, here thin lines that follow the light like the ones on a map." },
+    ],
+    keyboard: [],
+    a11y: [
+      "The picture is left out for screen readers. What you put inside is read as usual.",
+      "calm makes the background darker or lighter behind words, but it does not pick their colour. Check that they reach 4.5 to 1.",
+      "Moving for more than five seconds beside other content needs a way to stop it, so set speed to 0 from a pause button.",
+    ],
+    motion: [
+      "It stands still until speed is set. At 1 the light drifts, about 30 frames a second.",
+      "It stops while it is out of view or the tab is in the back.",
+      "Under reduced motion it holds one frame.",
+    ],
+    responsive: [
+      "It is drawn again for every size, so the grain, the ribs and the dots stay as large on a phone as on a wide screen.",
+      "The shape follows the box. On a tall phone the corner light reaches further up.",
+    ],
+    ai: [
+      "Use one on a view, two at most, and never behind a form or a table.",
+      "Leave speed at 0 unless the person asked for a moving background.",
+      "Always set calm when there are words on it, and pick a text colour that fits the first colour.",
+      "Do not add another WebGL or gradient package beside it. A new look is a surface with a few lines of GLSL.",
+      "Without WebGL a plain CSS gradient of the same colours shows, so don't rely on the surface to say something.",
+    ],
+    related: ["card", "empty-state", "skeleton"],
+  },
 };

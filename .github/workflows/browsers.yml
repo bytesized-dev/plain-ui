@@ -115,12 +115,15 @@ jobs:
       - run: tar -xzf site.tar.gz
 
       # Firefox starts no sound at all on a machine without a sound card. This is one that plays into nothing.
+      # It has no WebGL without a screen either, so it gets one that nobody sees, and a driver that draws in software.
       - if: matrix.browser == 'firefox'
         env:
           HOME: /root
         run: |
-          apt-get update -qq && apt-get install -y -qq --no-install-recommends pulseaudio
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends pulseaudio libegl1 libgl1 libgl1-mesa-dri
           pulseaudio --daemonize --exit-idle-time=-1
+          nohup Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
 
       - name: Test
         id: test

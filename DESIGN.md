@@ -232,6 +232,17 @@ is needed, never from an oscillator. It is an MP3 in `components/icons/sounds/`.
 - Less motion is not less sound. The icon stands still, and the sound starts at once.
 - Use only recordings that are free for everyone to pass on, and add them to `sounds/LICENSE.ts`.
 
+## Gradients
+
+[Gradient](components/ui/gradient.tsx) is the one part that fills a large area with colour. An app puts it
+behind a title or on a cover. No other component uses it by itself, and it never lies behind a form or a table.
+
+- The colours go from the background to the brightest light, and are mixed in OKLab, so none turns grey on the way.
+- Most of the area is the background. The light takes less than half.
+- Words lie on the calm side.
+- It stands still unless the app asks for motion. It drifts, and never pulses or flashes.
+- A page has one WebGL canvas for all of them. A new surface is a `GradientSurface`, not another canvas.
+
 ## Motion
 
 Plain moves fast and lands soft. Motion shows what changed and where it came

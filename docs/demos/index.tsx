@@ -83,6 +83,7 @@ const DEMOS: Record<string, ComponentType> = {
   table: demo(() => import("./table"), dynamic(() => import("./table"))),
   "data-table": demo(() => import("./data-table"), dynamic(() => import("./data-table"))),
   spinner: demo(() => import("./spinner"), dynamic(() => import("./spinner"))),
+  gradient: demo(() => import("./gradient"), dynamic(() => import("./gradient"))),
   progress: demo(() => import("./progress"), dynamic(() => import("./progress"))),
   meter: demo(() => import("./meter"), dynamic(() => import("./meter"))),
   "empty-state": demo(() => import("./empty-state"), dynamic(() => import("./empty-state"))),
