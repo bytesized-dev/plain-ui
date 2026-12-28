@@ -1094,6 +1094,9 @@ walk({
     await settled(page);
     await page.keyboard.press("Control+k");
     await type(dialog.getByRole("combobox"), "glaze only");
+    /* The list grows with the answers, and its last line moves with it. A person waits for that before they press. */
+    await expect(dialog.getByRole("group", { name: "Answers" })).toBeVisible();
+    await settled(page);
     await choose(dialog.getByRole("option", { name: /See everything/ }));
     await expect(page).toHaveURL(/\/search\?q=glaze%20only/);
     await press(page.getByRole("region", { name: "Answers" }).getByRole("link").first());
