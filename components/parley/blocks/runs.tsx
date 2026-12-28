@@ -29,6 +29,7 @@ function ParleyRuns({ runs, steps, forms, groups, personHref, onNavigate, onStop
   const [opened, setOpened] = React.useState<string>()
   const [open, setOpen] = React.useState(false)
   const [asking, setAsking] = React.useState(false)
+  const steppedOut = React.useRef<HTMLDivElement>(null)
   const list = state === "all" ? runs : runs.filter((one) => one.state === state)
   const run = runs.find((one) => one.id === opened)
   const href = run && personHref(run.contactId)
@@ -90,11 +91,14 @@ function ParleyRuns({ runs, steps, forms, groups, personHref, onNavigate, onStop
             </>
           }
         >
-          <ParleyRunSteps run={run} />
+          {/* The button that asked is gone once they are out, so the keyboard goes on here. */}
+          <div ref={steppedOut} tabIndex={-1} className="outline-none">
+            <ParleyRunSteps run={run} />
+          </div>
           {run.state === "going" && <p className="mt-4 text-ink-2">{now(run)}</p>}
         </ParleyDialog>
       )}
-      <ParleyConfirm open={asking} onOpenChange={setAsking} title={`Take ${run?.name} out?`} description="Nothing more happens for them in this automation. What was sent stays sent." action="Take them out" onConfirm={() => run && onStop(run.id)} />
+      <ParleyConfirm open={asking} onOpenChange={setAsking} title={`Take ${run?.name} out?`} description="Nothing more happens for them in this automation. What was sent stays sent." action="Take them out" onConfirm={() => run && onStop(run.id)} focusAfter={steppedOut} />
     </div>
   )
 }

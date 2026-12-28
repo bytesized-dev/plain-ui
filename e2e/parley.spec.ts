@@ -570,6 +570,8 @@ walk({
     await press(page.getByRole("alertdialog").getByRole("button", { name: "Take them out" }));
     await expect(page.getByRole("alertdialog")).toBeHidden();
     await expect(one).toContainText("Taken out");
+    /* The button that asked is gone, and the keyboard is still in the dialog. */
+    expect(await one.evaluate((part) => part.contains(document.activeElement))).toBe(true);
     await press(one.getByRole("button", { name: "Close" }));
     await press(page.getByRole("radio", { name: "Numbers" }));
     await expect(page.getByRole("region", { name: "Emails" })).toContainText("Good to have you");
