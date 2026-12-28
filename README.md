@@ -29,7 +29,7 @@ part to try, is at https://plainui.dev.
   files, analytics, tables, orders and a home page). Free too. Installing one
   brings every part it uses.
 - **250 icons.** Drawn for Plain in six styles, and they move when they are
-  used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
+  used. Install one with `@plain-ui/icon-<name>`, or all of them with `@plain-ui/icons`.
   18 of them also have a sound, which is off until you turn it on: see
   [Sound for the icons](#sound-for-the-icons).
 - **Two densities.** `data-density="compact"` on `<html>` or any container.
@@ -58,13 +58,13 @@ the changes. [The names and the differences](https://plainui.dev/docs/installati
 1. Add the registry, once per project:
 
    ```bash
-   npx shadcn@latest registry add "@plain=https://plainui.dev/r/{name}.json"
+   npx shadcn@latest registry add "@plain-ui=https://plainui.dev/r/{name}.json"
    ```
 
 2. Add pieces by name. Each one brings what it depends on, the tokens included:
 
    ```bash
-   npx shadcn@latest add @plain/select @plain/dialog
+   npx shadcn@latest add @plain-ui/select @plain-ui/dialog
    ```
 
 3. Import the tokens in your global stylesheet, after the other imports. The CLI
@@ -96,8 +96,8 @@ import and leave `styles/plain.css` alone, so you can take a newer one later:
 }
 ```
 
-`npx shadcn@latest add @plain/button --diff` shows what an update would change.
-Take the new `styles/plain.css` first (`add @plain/tokens`): every component
+`npx shadcn@latest add @plain-ui/button --diff` shows what an update would change.
+Take the new `styles/plain.css` first (`add @plain-ui/tokens`): every component
 needs the tokens in it.
 
 Each release has a git tag. To stay on one, use
@@ -119,7 +119,7 @@ Cursor), VS Code, Codex, Devin Desktop, Gemini CLI, Claude and ChatGPT.
 
 ## Sound for the icons
 
-`npx shadcn@latest add @plain/sounds`, then put it in your layout once:
+`npx shadcn@latest add @plain-ui/sounds`, then put it in your layout once:
 
 ```tsx
 import { IconSounds } from "@/components/icons/icon-sounds"

@@ -12,7 +12,7 @@ body:
     attributes:
       label: Where
       description: The component, screen or icon, or the page on the site.
-      placeholder: "@plain/select, or https://plainui.dev/components/select"
+      placeholder: "@plain-ui/select, or https://plainui.dev/components/select"
     validations:
       required: true
   - type: textarea
@@ -28,7 +28,7 @@ body:
       label: How to reproduce it
       description: The steps, or a small code sample. A link to a repo or sandbox helps.
       placeholder: |
-        1. npx shadcn@latest add @plain/select
+        1. npx shadcn@latest add @plain-ui/select
         2. Open the select with the keyboard
         3. ...
     validations:

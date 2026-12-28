@@ -23,7 +23,7 @@ body:
     attributes:
       label: Name
       description: What you would call it, or the name of the existing one.
-      placeholder: "rating, invoice list, a new prop on @plain/select"
+      placeholder: "rating, invoice list, a new prop on @plain-ui/select"
     validations:
       required: true
   - type: textarea
