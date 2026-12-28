@@ -46,9 +46,20 @@ function setIconSounds(change: Partial<SoundSettings>) {
   listeners.forEach((tell) => tell())
 }
 
+/* Changed in another tab. The key is null when all of the storage was cleared. */
+function onStorage({ key }: StorageEvent) {
+  if (key !== KEY && key !== null) return
+  settings = undefined
+  listeners.forEach((tell) => tell())
+}
+
 function subscribe(tell: () => void) {
+  if (!listeners.size) window.addEventListener("storage", onStorage)
   listeners.add(tell)
-  return () => void listeners.delete(tell)
+  return () => {
+    listeners.delete(tell)
+    if (!listeners.size) window.removeEventListener("storage", onStorage)
+  }
 }
 
 /** The settings, for a switch and a slider of your own. */

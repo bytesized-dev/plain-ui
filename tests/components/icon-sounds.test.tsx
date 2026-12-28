@@ -35,3 +35,18 @@ test("a server renders nothing for it, and a browser without audio still works",
   render(<button type="button">Press</button>);
   screen.getByRole("button").click();
 });
+
+test("a change in another tab counts here too", async () => {
+  const { useIconSounds } = await open();
+  const Show = () => <p>{JSON.stringify(useIconSounds())}</p>;
+  render(<Show />);
+  localStorage.setItem("plain-icon-sounds", '{"on":true,"volume":0.2}');
+  act(() => void window.dispatchEvent(new StorageEvent("storage", { key: "plain-icon-sounds" })));
+  screen.getByText('{"on":true,"volume":0.2}');
+});
+
+test("an icon that a press does not play has no sound, such as the tick of a menu", async () => {
+  const { CheckIcon } = await import("@/components/icons/check");
+  const { container } = render([<CheckIcon key="a" />, <CheckIcon key="b" play="mount" />, <CheckIcon key="c" play="none" />]);
+  expect([...container.querySelectorAll("svg")].map((svg) => svg.getAttribute("data-sound"))).toEqual(["check", null, null]);
+});
