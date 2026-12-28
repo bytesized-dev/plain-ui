@@ -249,54 +249,57 @@ export function UploadTray({ title = "Files", defaultFiles = NONE, accept, maxSi
             }}
           />
         </div>
-        {rows.length > 0 && (
-          <ul ref={list} role="list" className="-mx-1 mt-3 max-h-[176px] overflow-y-auto px-1 [scrollbar-width:thin]">
-            {rows.toReversed().map((row) => (
-              <li
-                key={row.id}
-                data-row={row.id}
-                inert={row.state === "gone"}
-                className={cn(
-                  "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-(--motion-slow) ease-plain motion-reduce:transition-none starting:grid-rows-[0fr] starting:opacity-0",
-                  row.state === "gone" && "grid-rows-[0fr] opacity-0"
-                )}
-              >
-                <div className="flex min-h-0 items-center gap-3 overflow-hidden">
-                  <div className="min-w-0 flex-1 py-1.5">
-                    <p className="truncate">{row.name}</p>
-                    <p className={cn("truncate text-[13px] tabular-nums", row.state === "failed" ? "text-danger-ink" : "text-ink-2")}>
-                      {row.state === "going" ? words.progress(Math.round(row.part * 100), sizeOf(row.size)) : row.state === "failed" ? row.why : sizeOf(row.size)}
-                    </p>
+        {/* This room is there from the start, so nothing around the card moves when files come and go. */}
+        <div className="mt-3 flex h-[132px] flex-col">
+          {rows.length > 0 && (
+            <ul ref={list} role="list" className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:thin]">
+              {rows.toReversed().map((row) => (
+                <li
+                  key={row.id}
+                  data-row={row.id}
+                  inert={row.state === "gone"}
+                  className={cn(
+                    "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-(--motion-slow) ease-plain motion-reduce:transition-none starting:grid-rows-[0fr] starting:opacity-0",
+                    row.state === "gone" && "grid-rows-[0fr] opacity-0"
+                  )}
+                >
+                  <div className="flex min-h-0 items-center gap-3 overflow-hidden">
+                    <div className="min-w-0 flex-1 py-1.5">
+                      <p className="truncate">{row.name}</p>
+                      <p className={cn("truncate text-[13px] tabular-nums", row.state === "failed" ? "text-danger-ink" : "text-ink-2")}>
+                        {row.state === "going" ? words.progress(Math.round(row.part * 100), sizeOf(row.size)) : row.state === "failed" ? row.why : sizeOf(row.size)}
+                      </p>
+                    </div>
+                    {row.state === "done" && <CheckIcon play="mount" className="size-4 shrink-0 text-ok-ink" />}
+                    {row.state === "failed" && row.file && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={words.retry(row.name)}
+                        onClick={(event) => {
+                          /* This button goes away, so the focus moves to Stop beside it. */
+                          if (event.currentTarget === document.activeElement) (event.currentTarget.nextElementSibling as HTMLElement | null)?.focus({ preventScroll: true })
+                          send(row.id, row.file!)
+                        }}
+                      >
+                        <RotateCwIcon />
+                      </Button>
+                    )}
+                    {(row.state !== "done" || onRemove) && (
+                      <Button type="button" variant="ghost" size="icon-sm" className="me-0.5" aria-label={(row.state === "going" ? words.stop : words.remove)(row.name)} onClick={() => remove(row)}>
+                        <XIcon />
+                      </Button>
+                    )}
                   </div>
-                  {row.state === "done" && <CheckIcon play="mount" className="size-4 shrink-0 text-ok-ink" />}
-                  {row.state === "failed" && row.file && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={words.retry(row.name)}
-                      onClick={(event) => {
-                        /* This button goes away, so the focus moves to Stop beside it. */
-                        if (event.currentTarget === document.activeElement) (event.currentTarget.nextElementSibling as HTMLElement | null)?.focus({ preventScroll: true })
-                        send(row.id, row.file!)
-                      }}
-                    >
-                      <RotateCwIcon />
-                    </Button>
-                  )}
-                  {(row.state !== "done" || onRemove) && (
-                    <Button type="button" variant="ghost" size="icon-sm" className="me-0.5" aria-label={(row.state === "going" ? words.stop : words.remove)(row.name)} onClick={() => remove(row)}>
-                      <XIcon />
-                    </Button>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p role="status" className={cn("text-[13px] text-danger-ink", problem && "mt-3")}>
-          {problem}
-        </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p role="status" className={cn("shrink-0 text-[13px] break-words text-danger-ink", problem && "pt-2")}>
+            {problem}
+          </p>
+        </div>
       </div>
     </section>
   )
