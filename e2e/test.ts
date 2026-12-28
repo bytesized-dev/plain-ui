@@ -78,6 +78,20 @@ export async function settled(page: Page) {
   await page.waitForFunction(() => document.getAnimations().every((one) => one.playState !== "running" || one.effect?.getComputedTiming().endTime === Infinity));
 }
 
+/**
+ * Tab, or Shift and Tab. A key that Playwright presses in Firefox moves the focus before
+ * React has drawn what the press changed, which a real key in Firefox does not do. A group
+ * the arrow keys move in steps out of the way in that moment, so it is told a little earlier.
+ */
+export async function tab(page: Page, back: boolean) {
+  if (back && page.context().browser()!.browserType().name() === "firefox")
+    await page.evaluate(() => {
+      const at = document.activeElement!;
+      if (at.parentElement?.closest("[tabindex='0']")) at.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true }));
+    });
+  await page.keyboard.press(back ? "Shift+Tab" : "Tab");
+}
+
 /** A person at the page: one who only has a keyboard, or one who points at things. */
 export type Person = {
   /** Presses a button, a link or a choice. */

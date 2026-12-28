@@ -723,3 +723,190 @@ export function useClock(now?: string) {
   }, [now])
   return now ? Date.parse(now) : clock
 }
+
+/**
+ * False until the first data of a screen is there, and true from then on. State
+ * that starts from the data would keep what it was while the screen loaded. Put
+ * this in the `key` of the part that holds the state, so it starts once more.
+ */
+export function useArrived(isThere: boolean) {
+  const [been, setBeen] = React.useState(isThere)
+  if (isThere && !been) setBeen(true)
+  return been || isThere
+}
+
+const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])"
+
+/**
+ * Keeps the focus on a screen when the control that has it goes away or turns
+ * off: a row that was removed, a banner that was answered, Next on the last
+ * page. The control after it gets the focus, or the one before it, or the
+ * title. A screen
+ * that moves the focus itself comes first. Give the ref to
+ * the outer element of the screen. Popups look after their own focus.
+ */
+export function useNextFocus<T extends HTMLElement>(given?: React.RefObject<T | null>) {
+  const own = React.useRef<T>(null)
+  const ref = given ?? own
+
+  React.useEffect(() => {
+    const root = ref.current
+    if (!root) return
+    let held: HTMLElement | null = null
+    let near: HTMLElement[] = []
+    let frame = 0
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const there = (element: HTMLElement) => element.isConnected && !element.matches(":disabled") && !element.closest("[inert]")
+    const usable = (element: HTMLElement) => there(element) && !element.closest("[aria-hidden=true]") && element.getClientRects().length > 0
+    const find = () => {
+      /* A button that turned off still counts as focused until the next paint. */
+      if (!held || there(held)) return
+      if (document.activeElement !== document.body && document.activeElement !== held) {
+        /* A popup has the focus. What opened it is gone, so look again until it has closed. */
+        timer = setTimeout(find, 100)
+        return
+      }
+      const at = near.indexOf(held)
+      const next = near.slice(at + 1).find(usable) ?? near.slice(0, Math.max(at, 0)).reverse().find(usable) ?? root.querySelector<HTMLElement>("h1[tabindex]")
+      held = null
+      next?.focus({ preventScroll: true })
+    }
+    const took = (event: FocusEvent) => {
+      clearTimeout(timer)
+      held = event.target as HTMLElement
+      near = [...root.querySelectorAll<HTMLElement>(FOCUSABLE)]
+    }
+    /* A press on something that takes no focus lets go of it on purpose. */
+    const pressed = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest(`${FOCUSABLE}, label`)) held = null
+    }
+    const seen = new MutationObserver(() => {
+      if (!held || there(held)) return
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+      frame = requestAnimationFrame(() => (frame = requestAnimationFrame(find)))
+    })
+    root.addEventListener("focusin", took)
+    document.addEventListener("pointerdown", pressed)
+    seen.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "inert", "hidden"] })
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+      root.removeEventListener("focusin", took)
+      document.removeEventListener("pointerdown", pressed)
+      seen.disconnect()
+    }
+  }, [ref])
+
+  return ref
+}
+
+/**
+ * Asks your server something the screen shows, such as what a change costs. It
+ * asks again when `key` changes and throws away an answer that comes late. An
+ * empty key asks nothing. `data` is the answer for this key, `last` the newest
+ * one there was, to show dimmed while the next is on its way. `wait` holds the
+ * question back for a moment, for a key that follows someone's typing. `kept`
+ * gives an older answer for the same key, if there is one. It is shown while the
+ * new one is on its way.
+ */
+export function useAnswer<T>(key: string, run: () => unknown, fallback: string, wait = 0, kept?: () => T | undefined) {
+  const [round, setRound] = React.useState(0)
+  const [got, setGot] = React.useState<{ key: string; data?: T; error?: string } | null>(null)
+  const full = key && `${key}#${round}`
+  /* Looked up once for each key, so it stays when it is thrown away in the meantime. */
+  const [old, setOld] = React.useState(() => ({ key: full, data: full ? kept?.() : undefined }))
+  const [last, setLast] = React.useState(old.data)
+  if (kept && old.key !== full) {
+    const data = full ? kept() : undefined
+    setOld({ key: full, data })
+    if (data !== undefined) setLast(data)
+  }
+  const now = React.useRef(run)
+  React.useLayoutEffect(() => {
+    now.current = run
+  })
+  React.useEffect(() => {
+    if (!full) return
+    let late = false
+    const timer = setTimeout(async () => {
+      const result = await attempt(() => now.current(), fallback)
+      if (late) return
+      if (result.ok && result.value !== undefined) {
+        setGot({ key: full, data: result.value as T })
+        setLast(result.value as T)
+      } else setGot({ key: full, error: result.ok ? fallback : result.message })
+    }, wait)
+    return () => {
+      late = true
+      clearTimeout(timer)
+    }
+  }, [full, fallback, wait])
+
+  const mine = got?.key === full && full ? got : null
+  const data = mine ? mine.data : old.key === full ? old.data : undefined
+  return { data, last, error: mine?.error ?? "", loading: !!full && !mine && data === undefined, retry: () => setRound((n) => n + 1) }
+}
+
+/**
+ * The saves of a screen with many buttons, one at a time. `busy` is the name of
+ * the one that runs, for a spinner in the right place, and `failed` says what
+ * went wrong and where. `save` gives what the callback answered, or null when
+ * it did not work.
+ */
+export function useSaves() {
+  const [busy, setBusy] = React.useState("")
+  const [failed, setFailed] = React.useState<{ at: string; message: string } | null>(null)
+  const running = React.useRef(false)
+
+  async function save<T>(at: string, run: () => T | Promise<T>, fallback: string) {
+    if (running.current) return null
+    running.current = true
+    setBusy(at)
+    setFailed(null)
+    const result = await attempt(run, fallback)
+    running.current = false
+    setBusy("")
+    if (result.ok) return { value: result.value }
+    setFailed({ at, message: result.message })
+    return null
+  }
+
+  return { busy, failed, save, clear: () => setFailed(null), problem: (at: string) => (failed?.at === at ? failed.message : "") }
+}
+
+/** The pages inside a screen. After a move the title of the new page gets the focus, and the page starts at the top. Give `heading` to its h1 with tabIndex -1. */
+export function usePages<Page extends string>(first: Page, onPageChange?: (page: Page) => void) {
+  const [at, setAt] = React.useState({ page: first, moves: 0 })
+  const heading = React.useRef<HTMLHeadingElement>(null)
+
+  React.useEffect(() => {
+    if (!at.moves) return
+    let box: HTMLElement | null = heading.current
+    while (box && box !== document.body) {
+      if (box.scrollTop) box.scrollTop = 0
+      box = box.parentElement
+    }
+    window.scrollTo(0, 0)
+    heading.current?.focus({ preventScroll: true })
+  }, [at])
+
+  function go(page: Page) {
+    setAt((now) => ({ page, moves: now.moves + 1 }))
+    onPageChange?.(page)
+  }
+
+  return { page: at.page, moved: at.moves > 0, go, heading }
+}
+
+/** A short message that goes away by itself, such as "Your card is saved." Show it in an element with role status. */
+export function useNotice(seconds = 6) {
+  const [notice, setNotice] = React.useState("")
+  React.useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(""), seconds * 1000)
+    return () => clearTimeout(timer)
+  }, [notice, seconds])
+  return [notice, setNotice] as const
+}

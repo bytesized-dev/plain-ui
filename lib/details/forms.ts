@@ -407,4 +407,35 @@ export const DETAILS: Record<string, Details> = {
     ],
     related: ["input", "slider", "input-group", "label", "field", "input-otp"],
   },
+
+  "money-input": {
+    avoid: [
+      { text: "For a count people nudge up and down, like seats.", use: "number-field" },
+      { text: "For a few fixed amounts, like a tip. Show them as choices.", use: "toggle-group" },
+      { text: "For a phone number, a card number or a code. Those are digits, not amounts.", use: "input" },
+    ],
+    examples: [
+      { id: "WithLimit", title: "More than there is", text: "The error says what the limit is, in words." },
+      { id: "LargeAmount", title: "Large, with quick amounts", text: "bare takes the box away, and the field grows with what is typed. A button can fill it in." },
+      { id: "OtherUnits", title: "Yen and shares", text: "The decimals follow the currency. digits sets them for anything else." },
+    ],
+    keyboard: [
+      ["0 to 9", "Types a digit. The thousands are grouped at once and the caret stays behind the same digit."],
+      [". or ,", "Starts the decimals, whichever of the two the locale uses. Three digits after the mark for thousands turn it back into one, so 1,250 is 1250. That needs a currency with at most two decimals."],
+      ["Backspace", "Behind a group mark, deletes the digit before it."],
+    ],
+    a11y: [
+      "It is a text input with inputMode decimal, or numeric when there are no decimals. It needs a label, and the label should say the currency.",
+      "Letters are dropped without a sound. An amount over a limit needs aria-invalid and a message of your own.",
+    ],
+    motion: ["Nothing moves. The border changes colour over 120ms."],
+    responsive: ["The text is 16px below 768px, so iOS does not zoom in. With bare the size is yours, so keep it at 16px or more there."],
+    ai: [
+      "Keep the amount as a whole number of cents everywhere. Never divide it by 100 to store it.",
+      "Use null for empty and treat it apart from 0.",
+      "Check the amount again on the server.",
+      "Write amounts with formatMoney from lib/money-tools.ts, with the same currency and locale.",
+    ],
+    related: ["number-field", "input", "input-group", "field", "label"],
+  },
 };
