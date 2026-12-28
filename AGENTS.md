@@ -81,6 +81,17 @@ bug), `hotfix/` (an urgent fix), `chore/` (upkeep), `docs/`, `refactor/`, `perf/
 and `test/`. Never start a branch with `claude/`. A cloud session is often handed such a name:
 don't use it, make one by this rule.
 
+## Working with the maintainer
+
+- An agent that works for the maintainer merges its own pull request into `main` once it is
+  ready, it recommends the merge and the checks pass, and then says what was merged. Anyone
+  else only opens the pull request.
+- Never release, or name a version, unless the maintainer asks.
+- Ask the maintainer before anything that costs money, or deletes what can't be recovered.
+- Several agents work here at once. Start from the latest `main` on a branch of your own, look
+  at the open pull requests first, open yours as a draft at your first push, and never push to
+  a branch you did not make.
+
 ## Adding something
 
 `pnpm check:consistency` fails when a place is missed.
