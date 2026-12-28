@@ -236,7 +236,8 @@ test("the required example says what is missing when you save with no date", asy
 
 test("a page of fields makes one date format for each language", () => {
   const made = vi.spyOn(Intl, "DateTimeFormat");
-  const day = new Date(2026, 6, 4);
+  /* Noon in London is the same day in Vienna and wherever this runs. */
+  const day = new Date(Date.UTC(2026, 6, 4, 12));
   const page = (
     <>
       {[1, 2, 3].map((n) => (
