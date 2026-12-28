@@ -4021,6 +4021,209 @@
       ]
     },
     {
+      "name": "text-fields",
+      "type": "registry:block",
+      "title": "Text fields",
+      "description": "The text fields of a checkout, such as a name, an email and an address, with what is wrong said beside each one.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/field",
+        "@plain-ui/input"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/text-fields.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/text-fields.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payment-slot",
+      "type": "registry:block",
+      "title": "Payment slot",
+      "description": "Where your payment provider's fields go, in your colours, with one careful payment at a time.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/button",
+        "@plain-ui/skeleton",
+        "@plain-ui/icon-triangle-alert"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/payment-slot.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/payment-slot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pay-dialog",
+      "type": "registry:block",
+      "title": "Pay dialog",
+      "description": "Paying for a change inside an app: the lines, what is due today, a saved card or a new one, and one button with the price on it.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/payment-slot",
+        "@plain-ui/button",
+        "@plain-ui/dialog",
+        "@plain-ui/select",
+        "@plain-ui/skeleton",
+        "@plain-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/pay-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/pay-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stitch-checkout-screen",
+      "type": "registry:block",
+      "title": "Stitch checkout",
+      "description": "The checkout of a clothes shop in four steps on one page: contact, delivery or pick up, payment with gift cards, and review. A finished step folds to one line with Edit, the bag stays beside it with sizes and a promo code, and a placed order can become an account.",
+      "dependencies": [
+        "@fontsource-variable/hanken-grotesk@^5"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/pay-dialog",
+        "@plain-ui/payment-slot",
+        "@plain-ui/text-fields",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/field",
+        "@plain-ui/input",
+        "@plain-ui/radio-group",
+        "@plain-ui/select",
+        "@plain-ui/skeleton",
+        "@plain-ui/spinner",
+        "@plain-ui/textarea",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down",
+        "@plain-ui/icon-lock",
+        "@plain-ui/icon-store",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-truck",
+        "@plain-ui/icon-x"
+      ],
+      "files": [
+        {
+          "path": "components/screens/stitch-checkout-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/stitch-checkout-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glacier-checkout-screen",
+      "type": "registry:block",
+      "title": "Glacier checkout",
+      "description": "A hosted page that sells one product: a fixed price, by seat, pay what you want, free or by use, with a trial, a discount, your own questions and tax. Then a page that waits, a page with the key and the files, and a customer page for orders, subscriptions and invoices.",
+      "dependencies": [
+        "@fontsource-variable/geist@^5",
+        "@fontsource-variable/geist-mono@^5"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-hooks",
+        "@plain-ui/block-utils",
+        "@plain-ui/pay-dialog",
+        "@plain-ui/payment-slot",
+        "@plain-ui/text-fields",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/copy-button",
+        "@plain-ui/dialog",
+        "@plain-ui/field",
+        "@plain-ui/input",
+        "@plain-ui/number-field",
+        "@plain-ui/select",
+        "@plain-ui/skeleton",
+        "@plain-ui/spinner",
+        "@plain-ui/switch",
+        "@plain-ui/icon-arrow-up-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-download",
+        "@plain-ui/icon-file",
+        "@plain-ui/icon-key",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-users"
+      ],
+      "files": [
+        {
+          "path": "components/screens/glacier-checkout-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/glacier-checkout-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dusk-budget-screen",
+      "type": "registry:block",
+      "title": "Dusk budget",
+      "description": "One person's money: what is left this month against a steady pace, new transactions to look at, categories with budgets, what comes back every month, and accounts. Details open beside the list.",
+      "dependencies": [
+        "@fontsource-variable/outfit@^5"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/money-tools",
+        "@plain-ui/use-saved-list",
+        "@plain-ui/button",
+        "@plain-ui/checkbox",
+        "@plain-ui/dialog",
+        "@plain-ui/empty-state",
+        "@plain-ui/field",
+        "@plain-ui/input",
+        "@plain-ui/kbd",
+        "@plain-ui/money-input",
+        "@plain-ui/search-field",
+        "@plain-ui/select",
+        "@plain-ui/sheet",
+        "@plain-ui/skeleton",
+        "@plain-ui/switch",
+        "@plain-ui/toast",
+        "@plain-ui/toggle-group",
+        "@plain-ui/trend-chart",
+        "@plain-ui/icon-arrow-left-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-check-check",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-home",
+        "@plain-ui/icon-pie-chart",
+        "@plain-ui/icon-plus",
+        "@plain-ui/icon-repeat",
+        "@plain-ui/icon-split",
+        "@plain-ui/icon-trash",
+        "@plain-ui/icon-triangle-alert",
+        "@plain-ui/icon-wallet"
+      ],
+      "files": [
+        {
+          "path": "components/screens/dusk-budget-screen.tsx",
+          "type": "registry:component",
+          "target": "@components/screens/dusk-budget-screen.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon",
       "type": "registry:component",
       "title": "Icon",

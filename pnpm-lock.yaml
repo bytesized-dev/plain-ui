@@ -133,6 +133,9 @@ importers:
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/geist-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/hanken-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
@@ -149,6 +152,9 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/noto-serif-display':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/outfit':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/public-sans':
@@ -691,6 +697,9 @@ packages:
   '@fontsource-variable/fira-code@5.3.1':
     resolution: {integrity: sha512-oAo260uOuppbU9jM3fHISk7EFMiV2Rl9s1Lfd5NGVS9yJIUAjdtraTTz1iCL/glrum7T8oWOuiqj2MnoSdBIrg==}
 
+  '@fontsource-variable/geist-mono@5.3.1':
+    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
+
   '@fontsource-variable/geist@5.3.1':
     resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
 
@@ -711,6 +720,9 @@ packages:
 
   '@fontsource-variable/noto-serif-display@5.3.1':
     resolution: {integrity: sha512-lGiL07KFCAivFmh5PYyk8EGUqFqXugzPG8XQDxywSH6MleZBQ5NfvpBz3SDn8+60Zlr4wHjUaHbUTkhxX663EQ==}
+
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
 
   '@fontsource-variable/public-sans@5.3.1':
     resolution: {integrity: sha512-CqFfKAccDwwTjSB+8xcAyiCbOcd9V35/Jm/X01OjmAkzTX5+MO78vw09oNfX9qxYcdEf+/wTc0X0SjcEIkMXEQ==}
@@ -4954,6 +4966,8 @@ snapshots:
 
   '@fontsource-variable/fira-code@5.3.1': {}
 
+  '@fontsource-variable/geist-mono@5.3.1': {}
+
   '@fontsource-variable/geist@5.3.1': {}
 
   '@fontsource-variable/hanken-grotesk@5.3.1': {}
@@ -4967,6 +4981,8 @@ snapshots:
   '@fontsource-variable/mona-sans@5.3.1': {}
 
   '@fontsource-variable/noto-serif-display@5.3.1': {}
+
+  '@fontsource-variable/outfit@5.3.1': {}
 
   '@fontsource-variable/public-sans@5.3.1': {}
 

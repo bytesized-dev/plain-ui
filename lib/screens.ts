@@ -8,13 +8,15 @@
 import type { Prop } from "@/lib/catalog";
 import type { Mode } from "@/lib/look";
 
-export type ScreenCategory = "auth" | "onboarding" | "workspace";
+export type ScreenCategory = "auth" | "onboarding" | "workspace" | "billing" | "money";
 
 /* In the order someone meets them in an app. */
 export const SCREEN_CATEGORIES: { id: ScreenCategory; label: string; text: string }[] = [
   { id: "auth", label: "Auth", text: "Signing in, signing up and getting back in." },
   { id: "onboarding", label: "Onboarding", text: "From a new account to a workspace that is ready." },
   { id: "workspace", label: "Workspace", text: "Where the work happens every day." },
+  { id: "billing", label: "Billing and upgrades", text: "Paying, changing the plan and leaving." },
+  { id: "money", label: "Money", text: "Banking, transfers, investing and the books." },
 ];
 
 export type Screen = {
@@ -3514,6 +3516,245 @@ export function HomePage(props: { me: HomePerson; people: HomePerson[]; projects
       ["company", "string", "the app name", "On top of the projects."],
       ["appName, logo", "string, ReactNode", "\"Plain UI\"", "Your name and mark at the top."],
       ["className", "string", "", "For the outer element. It is as tall as the window."],
+    ],
+    height: 900,
+    mode: "light",
+  },
+  {
+    name: "stitch-checkout-screen",
+    title: "Stitch checkout",
+    category: "billing",
+    description: "The checkout of a clothes shop in four steps on one page: contact, delivery or pick up, payment with gift cards, and review. A finished step folds to one line with Edit, the bag stays beside it with sizes and a promo code, and a placed order can become an account.",
+    summary: "A clothes shop checkout in four steps.",
+    usage: `"use client"
+
+import { useRouter } from "next/navigation"
+
+import { StitchCheckoutScreen } from "@/components/screens/stitch-checkout-screen"
+
+async function post(url: string, body?: object) {
+  const response = await fetch(url, { method: "POST", body: JSON.stringify(body ?? {}) })
+  return response.json()
+}
+
+export function CheckoutPage({ items, account, shops }) {
+  const router = useRouter()
+
+  return (
+    <StitchCheckoutScreen
+      appName="Acme"
+      items={items}
+      account={account}
+      shops={shops}
+      payment={(look) => <YourCardFields look={look} />}
+      onSignIn={() => router.push("/sign-in?next=/checkout")}
+      onMethods={(to) => post("/api/delivery", to)}
+      onQuote={(choice) => post("/api/bag/quote", choice)}
+      onPlace={(order, payment) => placeOrder(order, payment)}
+      onCheck={(key) => post("/api/pay/check", { key })}
+      onItemsChange={(items) => post("/api/bag", { items })}
+      onCreateAccount={(password) => post("/api/account", { password })}
+      shopHref="/"
+      orderHref="/orders/"
+      onNavigate={(href) => router.push(href)}
+    />
+  )
+}`,
+    notes: [
+      "The screen has no card fields of its own. Pass your provider's hosted fields as payment. They stay on the page, hidden, while the last step is open, because a provider needs them there.",
+      "Every sum comes from onQuote, in the smallest unit of the currency. It is asked again when the bag, the delivery, the promo code or the gift cards change.",
+      "When onPlace answers an error with at, such as at: \"postcode\", the step with that field opens again and the field says why.",
+      "onMethods gets the country and the postcode. An empty list says that you don't deliver there.",
+      "When gift cards pay for all of it, the card fields go away and payWith is empty.",
+      "A size with less left than they want can't be picked, and a size with three or fewer says so.",
+      "Check the number that is left again when the order is placed.",
+      "A button whose callback is missing is not drawn.",
+      "It has a look of its own, set at the top of the file, in light and dark, and it uses Hanken Grotesk from Fontsource. It keeps its own density.",
+    ],
+    props: [
+      ["appName", "string", '"Acme"', "Your app's name."],
+      ["logo", "ReactNode", "", "Your mark, about 26px. The name is written beside it."],
+      ["items", "StitchItem[]", "[]", "What is in the bag."],
+      ["account", "StitchAccount", "", "Who is signed in, with their addresses and cards. Leave it out for a guest."],
+      ["countries", "{ code: string; name: string }[]", "10 countries", "Where you deliver."],
+      ["shops", "StitchShop[]", "[]", "Where people can pick it up. With none there is no pick up."],
+      ["ways", "StitchWay[]", "[]", "Other ways to pay than a card."],
+      ["start", "object", "", "What is known already, such as the email, the address or a promo code."],
+      ["returns", "string", '"Send anything back within 30 days, for free."', "What you promise about sending things back."],
+      ["currency", "string", '"USD"', "The currency of every amount."],
+      ["locale", "string", '"en-US"', "For money and dates."],
+      ["payment", "ReactNode | (look) => ReactNode", "", "Your provider's payment fields."],
+      ["paymentStatus", '"loading" | "ready" | "failed"', "", "What your provider says of its fields."],
+      ["onPaymentRetry", "() => void", "", "Load the fields again."],
+      ["onSignIn", "() => void", "", "Opens your sign in page."],
+      ["onMethods", "(to: { country: string; postcode: string }) => Promise<StitchMethod[] | { error: string }>", "", "The days a parcel can come."],
+      ["onQuote", "(choice: StitchChoice) => Promise<StitchQuote | { error: string }>", "", "The delivery, the tax, what a code and gift cards take off, and the total."],
+      ["onPlace", "(order: StitchOrder, payment: Payment) => StitchAnswer", "", "Place the order. Answer its number, or the field that is wrong."],
+      ["onCheck", "(key: string) => PayAnswer", "", "Ask what became of a payment whose answer never came."],
+      ["onItemsChange", "(items: { id: string; size: string; quantity: number }[]) => void", "", "Runs when a size changes or something is removed."],
+      ["onCreateAccount", "(password: string) => SaveAnswer", "", "Make an account from the order."],
+      ["onNavigate", "(href: string) => void", "", "Handle links with your router."],
+      ["shopHref", "string", "", "Where Back to the shop goes."],
+      ["orderHref", "string", "", "Where an order is followed. The number is put behind it."],
+      ["loading", "boolean", "false", "Shows the shape of the page while data loads."],
+      ["error", "string", "", "Shows this message in place of the page."],
+      ["onRetry", "() => void", "", "Adds Try again to the error."],
+      ["defaultView", "StitchView", '"checkout"', "checkout or placed."],
+      ["defaultStep", "StitchStep", '"contact"', "contact, delivery, payment or review."],
+      ["defaultOrderId", "string", "", "The number, when the page opens on placed."],
+      ["defaultProblem", "PayProblemKind", "", "Starts with this payment problem showing, for a page the bank sent back to."],
+      ["onStepChange", "(step: StitchStep) => void", "", "Runs when another step opens."],
+      ["className", "string", "", "Added to the outer element."],
+    ],
+    height: 900,
+    mode: "light",
+  },
+  {
+    name: "glacier-checkout-screen",
+    title: "Glacier checkout",
+    category: "billing",
+    description: "A hosted page that sells one product: a fixed price, by seat, pay what you want, free or by use, with a trial, a discount, your own questions and tax. Then a page that waits, a page with the key and the files, and a customer page for orders, subscriptions and invoices.",
+    summary: "A hosted page that sells one product.",
+    usage: `"use client"
+
+import { useRouter } from "next/navigation"
+
+import { GlacierCheckoutScreen } from "@/components/screens/glacier-checkout-screen"
+
+async function post(url: string, body?: object) {
+  const response = await fetch(url, { method: "POST", body: JSON.stringify(body ?? {}) })
+  return response.json()
+}
+
+export function CheckoutPage({ product, customer }) {
+  const router = useRouter()
+
+  return (
+    <GlacierCheckoutScreen
+      appName="Acme"
+      product={product}
+      customer={customer}
+      fields={[{ id: "found", label: "How did you find us?", kind: "text" }]}
+      payment={(look) => <YourCardFields look={look} />}
+      onQuote={(choice) => post("/api/checkout/quote", { productId: product.id, ...choice })}
+      onPay={(order, payment) => pay(order, payment)}
+      onCheck={(key) => post("/api/pay/check", { key })}
+      onReady={(orderId) => post("/api/orders/ready", { orderId })}
+      onCancel={(id) => post("/api/subscriptions/cancel", { id })}
+      onResume={(id) => post("/api/subscriptions/resume", { id })}
+      onNavigate={(href) => router.push(href)}
+      termsHref="/terms"
+      privacyHref="/privacy"
+    />
+  )
+}`,
+    notes: [
+      "The screen has no card fields of its own. Pass your provider's hosted fields as payment.",
+      "Every sum comes from onQuote, in the smallest unit of the currency. It is asked again when the seats, the price they chose, the country, the postcode, the tax ID or the code change.",
+      "Check the least amount on your server too, when people choose the price.",
+      "later in the quote is a list, so a discount that ends shows both prices with their days.",
+      "onReady answers once the key or the files exist. Until then the page waits, and it says that closing it is fine.",
+      "Files open through onNavigate or as a link. Make the links on your server, and let them run out.",
+      "A button whose callback is missing is not drawn.",
+      "It has a look of its own, set at the top of the file, in light and dark, and it uses Geist and Geist Mono from Fontsource. It keeps its own density.",
+    ],
+    props: [
+      ["appName", "string", '"Acme"', "Your app's name."],
+      ["logo", "ReactNode", "", "Your mark, about 24px. The name is written beside it."],
+      ["product", "GlacierProduct", "", "What is for sale, with one of five kinds of price."],
+      ["fields", "GlacierField[]", "[]", "Your own questions: a text, a list or a box to tick."],
+      ["countries", "{ code: string; name: string }[]", "12 countries", "The countries for the tax."],
+      ["start", "Partial<GlacierOrder>", "", "What is known already, such as the email or a code."],
+      ["customer", "GlacierCustomer", "", "Orders, subscriptions and cards, for the customer page."],
+      ["currency", "string", '"USD"', "The currency of every amount."],
+      ["locale", "string", '"en-US"', "For money and dates."],
+      ["payment", "ReactNode | (look) => ReactNode", "", "Your provider's payment fields."],
+      ["paymentStatus", '"loading" | "ready" | "failed"', "", "What your provider says of its fields."],
+      ["onPaymentRetry", "() => void", "", "Load the fields again."],
+      ["onQuote", "(choice: GlacierChoice) => Promise<GlacierQuote | { error: string }>", "", "The lines, what is due today and each price after."],
+      ["onPay", "(order: GlacierOrder, payment: Payment) => { orderId: string } | PayAnswer", "", "Take the payment."],
+      ["onCheck", "(key: string) => PayAnswer", "", "Ask what became of a payment whose answer never came."],
+      ["onReady", "(orderId: string) => Promise<GlacierThing[] | { error: string }>", "", "Answers when the key, the files or the invitation are ready."],
+      ["onChangeQuote", "(subscriptionId: string, optionId: string) => Promise<PayQuote | { error: string }>", "", "What a change costs."],
+      ["onChange", "(change: GlacierChange, payment: Payment) => { subscription: GlacierSubscription } | PayAnswer", "", "Change a subscription."],
+      ["onSettle", "(bill: GlacierBill, payment: Payment) => { subscription: GlacierSubscription } | PayAnswer", "", "Pay a bill that failed."],
+      ["onCancel", "(subscriptionId: string) => SaveAnswer", "", "Cancel at the end of the paid time."],
+      ["onResume", "(subscriptionId: string) => SaveAnswer", "", "Take a cancellation back."],
+      ["onInvoice", "(orderId: string, details: { name: string; address: string; taxId: string }) => SaveAnswer", "", "Make the invoice and open it."],
+      ["onNavigate", "(href: string) => void", "", "Handle links with your router."],
+      ["termsHref", "string", "", "Your terms."],
+      ["privacyHref", "string", "", "Your privacy page."],
+      ["loading", "boolean", "false", "Shows the shape of the page while data loads."],
+      ["error", "string", "", "Shows this message in place of the page."],
+      ["onRetry", "() => void", "", "Adds Try again to the error."],
+      ["defaultView", "GlacierView", '"checkout"', "checkout, waiting, done or customer."],
+      ["defaultOrderId", "string", "", "The order, when the page opens on waiting or done."],
+      ["defaultProblem", "PayProblemKind", "", "Starts with this payment problem showing, for a page the bank sent back to."],
+      ["onViewChange", "(view: GlacierView) => void", "", "Runs when the screen moves to another page."],
+      ["className", "string", "", "Added to the outer element."],
+    ],
+    height: 900,
+    mode: "light",
+  },
+  {
+    name: "dusk-budget-screen",
+    title: "Dusk budget",
+    category: "money",
+    description: "One person's money: what is left this month against a steady pace, new transactions to look at, categories with budgets, what comes back every month, and accounts. Details open beside the list.",
+    summary: "One person's money, month by month.",
+    usage: `"use client"
+
+import { DuskBudgetScreen, type DuskAccount, type DuskCategory, type DuskFix, type DuskRecurring, type DuskTransaction } from "@/components/screens/dusk-budget-screen"
+
+type Props = { accounts: DuskAccount[]; categories: DuskCategory[]; transactions: DuskTransaction[]; recurring: DuskRecurring[]; fixes: DuskFix[]; today: string }
+
+/* Answer { error } when it did not work. The screen then puts back what it showed. */
+async function save(path: string, body: unknown) {
+  const response = await fetch(\`/api/\${path}\`, { method: "POST", body: JSON.stringify(body) })
+  if (!response.ok) return { error: "That was not saved." }
+}
+
+export function MoneyPage(props: Props) {
+  return (
+    <DuskBudgetScreen
+      {...props}
+      appName="Acme"
+      onChange={(ids, change) => save("transactions", { ids, change })}
+      onRule={(rule) => save("rules", rule)}
+      onBudget={(category, budget) => save(\`categories/\${category}\`, { budget })}
+      onDismiss={(fix) => save(\`fixes/\${fix}/dismiss\`, {})}
+    />
+  )
+}`,
+    notes: [
+      "Money is whole cents. Money that goes out is below zero, and what is owed is a balance above zero.",
+      "A transaction that is left out counts nowhere, such as a move between two accounts of the same person.",
+      "A split has to add up to the cent before it can be saved, and the budget counts each part in its own category.",
+      "onChange gets several ids when everything that waits is marked as reviewed at once, so save them together.",
+      "Picking a category can also make a rule for the same name. onRule gets it after the change.",
+      "How far a budget is used is said in words and money beside the bar, not only with its colour.",
+      "Keys on the list: the arrows or J and K move, R marks one as reviewed and X leaves it out. Each is on a button too.",
+      "fixes are small things that look wrong, found by you. Each has one action and can be dismissed.",
+      "Below 1180px the details come up from the bottom edge, over the list.",
+      "It has a look of its own, set at the top of the file, light and dark. The font is Outfit, which comes with the install.",
+    ],
+    props: [
+      ["accounts", "DuskAccount[]", "[]", "Cash, invested and owed, with one balance a day in history."],
+      ["categories", "DuskCategory[]", "[]", "Name, emoji, colour and a budget for a month."],
+      ["transactions", "DuskTransaction[]", "[]", "The newest first."],
+      ["recurring", "DuskRecurring[]", "[]", "What comes back, with its day of the month."],
+      ["fixes", "DuskFix[]", "[]", "Things that look wrong, with the change that puts them right."],
+      ["onChange", "(ids: string[], change: DuskChange) => SaveAnswer", "", "Saves a category, a note, a split, reviewed or left out. A value that is taken away comes as null."],
+      ["onRule", "(rule: DuskRule) => SaveAnswer", "", "Saves a rule for a name."],
+      ["onBudget", "(category: string, budget: number) => SaveAnswer", "", "Saves a budget."],
+      ["onDismiss", "(fix: string) => SaveAnswer", "", "Takes a card away."],
+      ["onConnect", "() => void", "", "Connect a bank. Without it there is no button."],
+      ["today", "string", "", "yyyy-mm-dd"],
+      ["currency, locale", "string", "\"USD\", \"en-US\"", "How money and dates are written."],
+      ["defaultPage, defaultOpen", "DuskPage, string", "\"overview\"", "Where it opens, and the transaction, category or account that is open."],
+      ["loading, error, onRetry", "boolean, string, () => void", "", "While it loads, and when it did not."],
+      ["appName, logo", "string, ReactNode", "\"Plain\"", "Your name and mark."],
+      ["className", "string", "", "Classes for the outer element."],
     ],
     height: 900,
     mode: "light",
