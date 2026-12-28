@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function FileSearchIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="file-search" {...props} />
 }
 
 export { FileSearchIcon }

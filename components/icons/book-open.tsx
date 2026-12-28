@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function BookOpenIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="book-open" {...props} />
 }
 
 export { BookOpenIcon }

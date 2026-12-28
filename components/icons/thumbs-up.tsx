@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function ThumbsUpIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="thumbs-up" {...props} />
 }
 
 export { ThumbsUpIcon }

@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function QuoteIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="quote" {...props} />
 }
 
 export { QuoteIcon }

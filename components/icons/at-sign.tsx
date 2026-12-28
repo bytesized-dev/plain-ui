@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function AtSignIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="at-sign" {...props} />
 }
 
 export { AtSignIcon }

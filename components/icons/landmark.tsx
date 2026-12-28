@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function LandmarkIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="landmark" {...props} />
 }
 
 export { LandmarkIcon }

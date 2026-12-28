@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function ArrowUpDownIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="arrow-up-down" {...props} />
 }
 
 export { ArrowUpDownIcon }

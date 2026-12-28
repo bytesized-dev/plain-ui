@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function ColumnsIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="columns" {...props} />
 }
 
 export { ColumnsIcon }

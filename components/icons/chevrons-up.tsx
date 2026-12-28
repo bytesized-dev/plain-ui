@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function ChevronsUpIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="chevrons-up" {...props} />
 }
 
 export { ChevronsUpIcon }

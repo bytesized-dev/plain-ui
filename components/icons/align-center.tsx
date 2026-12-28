@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function AlignCenterIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="align-center" {...props} />
 }
 
 export { AlignCenterIcon }

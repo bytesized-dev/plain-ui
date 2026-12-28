@@ -13,7 +13,7 @@ const motion: IconMotion = {
 }
 
 function LogOutIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="log-out" {...props} />
 }
 
 export { LogOutIcon }

@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function HandIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="hand" {...props} />
 }
 
 export { HandIcon }

@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function CircleUserIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="circle-user" {...props} />
 }
 
 export { CircleUserIcon }

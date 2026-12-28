@@ -11,7 +11,7 @@ const motion: IconMotion = {
 }
 
 function HeadingIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="heading" {...props} />
 }
 
 export { HeadingIcon }

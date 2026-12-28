@@ -18,7 +18,7 @@ const motion: IconMotion = {
 }
 
 function CalendarPlusIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="calendar-plus" {...props} />
 }
 
 export { CalendarPlusIcon }

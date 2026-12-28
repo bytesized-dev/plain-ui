@@ -10,7 +10,7 @@ const motion: IconMotion = {
 }
 
 function ZapIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="zap" {...props} />
 }
 
 export { ZapIcon }

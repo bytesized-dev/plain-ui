@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function MoveHorizontalIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="move-horizontal" {...props} />
 }
 
 export { MoveHorizontalIcon }

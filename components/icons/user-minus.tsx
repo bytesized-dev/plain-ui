@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function UserMinusIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="user-minus" {...props} />
 }
 
 export { UserMinusIcon }

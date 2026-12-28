@@ -16,7 +16,7 @@ const motion: IconMotion = {
 }
 
 function IdCardIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="id-card" {...props} />
 }
 
 export { IdCardIcon }

@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function BellOffIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="bell-off" {...props} />
 }
 
 export { BellOffIcon }

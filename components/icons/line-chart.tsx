@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function LineChartIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="line-chart" {...props} />
 }
 
 export { LineChartIcon }

@@ -17,7 +17,7 @@ const motion: IconMotion = {
 }
 
 function ImagePlusIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="image-plus" {...props} />
 }
 
 export { ImagePlusIcon }

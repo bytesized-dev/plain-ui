@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function FunnelIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="funnel" {...props} />
 }
 
 export { FunnelIcon }

@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function CloudAlertIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="cloud-alert" {...props} />
 }
 
 export { CloudAlertIcon }

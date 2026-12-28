@@ -15,7 +15,7 @@ const motion: IconMotion = {
 }
 
 function SaveIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="save" {...props} />
 }
 
 export { SaveIcon }

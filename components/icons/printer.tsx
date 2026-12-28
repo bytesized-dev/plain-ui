@@ -13,7 +13,7 @@ const motion: IconMotion = {
 }
 
 function PrinterIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="printer" {...props} />
 }
 
 export { PrinterIcon }

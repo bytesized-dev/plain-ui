@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function ShoppingBagIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="shopping-bag" {...props} />
 }
 
 export { ShoppingBagIcon }

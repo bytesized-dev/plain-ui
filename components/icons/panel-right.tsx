@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function PanelRightIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="panel-right" {...props} />
 }
 
 export { PanelRightIcon }

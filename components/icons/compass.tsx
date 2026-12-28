@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function CompassIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="compass" {...props} />
 }
 
 export { CompassIcon }

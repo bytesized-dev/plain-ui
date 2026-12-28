@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function MapPinIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="map-pin" {...props} />
 }
 
 export { MapPinIcon }

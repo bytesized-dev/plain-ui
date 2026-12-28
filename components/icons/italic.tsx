@@ -12,7 +12,7 @@ const motion: IconMotion = {
 }
 
 function ItalicIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="italic" {...props} />
 }
 
 export { ItalicIcon }

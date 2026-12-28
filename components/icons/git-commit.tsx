@@ -14,7 +14,7 @@ const motion: IconMotion = {
 }
 
 function GitCommitIcon(props: IconProps) {
-  return <Icon drawing={drawing} motion={motion} {...props} />
+  return <Icon drawing={drawing} motion={motion} data-sound="git-commit" {...props} />
 }
 
 export { GitCommitIcon }
