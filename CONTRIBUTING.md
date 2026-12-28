@@ -24,8 +24,8 @@ You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
 `packageManager` in `package.json`; `corepack enable` picks it up.
 
 ```bash
-git clone https://github.com/cjjutba/plain.git
-cd plain
+git clone https://github.com/cjjutba/plain-ui.git
+cd plain-ui
 pnpm install
 pnpm dev   # http://localhost:3000
 ```

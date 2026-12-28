@@ -55,7 +55,7 @@ export const FONTS_CSS = `@theme inline {
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }`;
 
-const REPO = "cjjutba/plain";
+const REPO = "cjjutba/plain-ui";
 export const REPO_URL = `https://github.com/${REPO}`;
 
 /** The registry as it was in one release. Every release has a git tag, v and its number. */

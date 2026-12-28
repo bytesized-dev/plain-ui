@@ -101,7 +101,7 @@ Take the new `styles/plain.css` first (`add @plain/tokens`): every component
 needs the tokens in it.
 
 Each release has a git tag. To stay on one, use
-`https://raw.githubusercontent.com/cjjutba/plain/v<version>/public/r/{name}.json`
+`https://raw.githubusercontent.com/cjjutba/plain-ui/v<version>/public/r/{name}.json`
 as the registry URL.
 
 Put `class="dark"` on `<html>` for dark mode. The full guide is at
@@ -147,8 +147,8 @@ and the sounds of the icons on the page load, about 10 KB each.
 You need Node 24 and pnpm (the version is pinned in `packageManager`).
 
 ```bash
-git clone https://github.com/cjjutba/plain.git
-cd plain
+git clone https://github.com/cjjutba/plain-ui.git
+cd plain-ui
 pnpm install
 pnpm dev             # a small preview app at http://localhost:3000
 pnpm check           # lint, types, the lists, the tests and the build, the same as CI
