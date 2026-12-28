@@ -94,18 +94,18 @@ test("a gradient is never empty while its look changes, and fades into the next 
   await expect.poll(async () => (await look(canvas)).colors).toBeGreaterThan(3);
   await page.evaluate(() => ((window as unknown as { empty: number }).empty = 0));
   for (const name of ["Grain", "Clean"]) {
-    /* Seen in the page on every frame, because a slow machine asks too seldom to see a fade. */
+    /* Seen in the page on every frame, because a slow machine asks too seldom to see a fade. It draws few of them: a cut has two pictures, so a third is one in between. */
     const between = canvas.evaluate(async (node: HTMLCanvasElement) => {
       const pictures = new Set<string>();
       const until = performance.now() + 5000;
-      while (pictures.size < 5 && performance.now() < until) {
+      while (pictures.size < 3 && performance.now() < until) {
         await new Promise(requestAnimationFrame);
         pictures.add(node.getContext("2d")!.getImageData(node.width >> 1, node.height >> 1, 8, 8).data.join());
       }
       return pictures.size;
     });
     await page.getByRole("radio", { name }).click();
-    expect(await between, `${name} comes through pictures in between`).toBe(5);
+    expect(await between, `${name} comes through pictures in between`).toBe(3);
   }
   await page.getByRole("button", { name: "Shuffle" }).click();
   /* It comes to rest again. */
