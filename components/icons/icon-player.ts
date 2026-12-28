@@ -151,10 +151,15 @@ async function play(name: string, { file, still = false }: { file?: string; stil
   const round = quiet
   try {
     const now = wake()
+    /* It must not go to sleep while this one is still being read. */
+    clearTimeout(idle)
     /* Asked for before anything is awaited, or Safari does not see it as part of the press. */
     const awake = now.state === "running" ? undefined : now.resume()
     const [{ buffer, first, skip }] = await Promise.all([ready, awake])
-    if (round !== quiet || performance.now() - asked > LATE) return false
+    if (round !== quiet || performance.now() - asked > LATE) {
+      rest()
+      return false
+    }
     voices.filter((voice) => voice.name === name).forEach(stop)
     while (voices.length >= VOICES) stop(voices[0])
 
@@ -167,7 +172,6 @@ async function play(name: string, { file, still = false }: { file?: string; stil
     source.start(now.currentTime + Math.max(0, -from), Math.min(Math.max(0, from), first))
     const voice = { name, source, gain }
     voices.push(voice)
-    clearTimeout(idle)
     source.onended = () => {
       source.disconnect()
       gain.disconnect()
@@ -177,6 +181,7 @@ async function play(name: string, { file, still = false }: { file?: string; stil
     return true
   } catch {
     /* No way to play sound here. The press itself has worked. */
+    rest()
     return false
   }
 }

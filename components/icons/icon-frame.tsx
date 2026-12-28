@@ -209,6 +209,8 @@ function Icon({
       role={props["aria-label"] ? "img" : undefined}
       style={{ overflow: "visible", ...style }}
       {...props}
+      /* One that a press does not play, such as the tick of a menu, has no sound at that press either. */
+      {...((play === "none" || play === "mount") && { "data-sound": undefined })}
     >
       {drawing ? paintIcon(drawing, variant, Number.isNaN(width) ? 1 : width, id) : children}
     </svg>
