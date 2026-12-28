@@ -52,6 +52,9 @@ const DEMOS: Record<string, ComponentType> = {
   "coral-onboarding-screen": dynamic(() => import("./coral-onboarding-screen")),
   "neon-onboarding-screen": dynamic(() => import("./neon-onboarding-screen")),
   "midnight-onboarding-screen": dynamic(() => import("./midnight-onboarding-screen")),
+  "stitch-checkout-screen": dynamic(() => import("./stitch-checkout-screen")),
+  "glacier-checkout-screen": dynamic(() => import("./glacier-checkout-screen")),
+  "dusk-budget-screen": dynamic(() => import("./dusk-budget-screen")),
 };
 
 /** The live screen, for /view/<name>, by registry name. `children` are drawn with it, not before. It reads ?step= or ?view= from the address, which a page can only do inside a Suspense. */

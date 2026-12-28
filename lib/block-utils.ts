@@ -139,3 +139,49 @@ export function addSent<T extends Said>(list: T[], sent: T, before: T[], hasId: 
   const same = (all: T[]) => all.filter((c) => c.who === sent.who && c.text === sent.text && (!sent.issue || c.issue === sent.issue)).length
   return same(list) > same(before) ? list : addOnce(list, sent)
 }
+
+type Held = { "aria-disabled"?: true; onClickCapture?: (event: { preventDefault: () => void; stopPropagation: () => void }) => void }
+
+/**
+ * For a button that can't be used for now, as `{...held(saving)}`: it looks off
+ * and a press does nothing, but it keeps the focus. With `disabled` the focus
+ * falls back to the page, and someone on a keyboard starts over from the top.
+ */
+export function held(on: boolean): Held {
+  if (!on) return {}
+  return {
+    "aria-disabled": true,
+    onClickCapture: (event) => {
+      event.preventDefault()
+      event.stopPropagation()
+    },
+  }
+}
+
+/** An amount in the smallest unit as the plain number somebody types in a field: 1250 is "12.5" in USD, and "1250" in JPY. */
+export function amountText(amount: number, currency: string) {
+  return String(amount / minorUnits(currency))
+}
+
+/**
+ * What somebody typed as an amount, in the smallest unit, or NaN when it is not
+ * one. "12.50" and "12,50" are the same, and so are "1000", "1,000" and
+ * "1.000,00". One mark with three digits after it stands for thousands, unless
+ * the currency has three decimals itself.
+ */
+export function readAmount(text: string, currency: string) {
+  const typed = text.replace(/[\s'\u2019\p{Sc}]/gu, "")
+  const at = Math.max(typed.lastIndexOf("."), typed.lastIndexOf(","))
+  if (!/^[\d.,]*\d[\d.,]*$/.test(typed)) return NaN
+  const unit = minorUnits(currency)
+  if (at < 0) return Number(typed) * unit
+  const mark = typed[at]
+  const before = typed.slice(0, at)
+  const after = typed.slice(at + 1)
+  const groups = before.split(/[.,]/)
+  if (groups.length > 1 && !(/^\d{1,3}$/.test(groups[0]) && groups.slice(1).every((part) => part.length === 3))) return NaN
+  const again = before.includes(mark)
+  if (again && after.length !== 3) return NaN
+  const thousands = again || (groups.length === 1 && after.length === 3 && /^[1-9]\d{0,2}$/.test(before) && unit < 1000)
+  return Math.round(Number(`${groups.join("")}${thousands ? "" : "."}${after}`) * unit)
+}
