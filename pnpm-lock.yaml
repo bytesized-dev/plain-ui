@@ -127,9 +127,6 @@ importers:
       '@fontsource-variable/figtree':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/fira-code':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
@@ -164,12 +161,6 @@ importers:
         specifier: ^5.3.2
         version: 5.3.2
       '@fontsource-variable/wix-madefor-display':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/lato':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/poppins':
         specifier: ^5.3.1
         version: 5.3.1
       class-variance-authority:
@@ -694,9 +685,6 @@ packages:
   '@fontsource-variable/figtree@5.3.1':
     resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
 
-  '@fontsource-variable/fira-code@5.3.1':
-    resolution: {integrity: sha512-oAo260uOuppbU9jM3fHISk7EFMiV2Rl9s1Lfd5NGVS9yJIUAjdtraTTz1iCL/glrum7T8oWOuiqj2MnoSdBIrg==}
-
   '@fontsource-variable/geist-mono@5.3.1':
     resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
 
@@ -732,12 +720,6 @@ packages:
 
   '@fontsource-variable/wix-madefor-display@5.3.1':
     resolution: {integrity: sha512-DE+KdmshdTSSVH6r4L1zmh7n0S3mSXgUS5q9v8UitG/paU9rIRLu2FX/Promlj1iEh/GkmGpmbdC0jv9OAq9lA==}
-
-  '@fontsource/lato@5.3.1':
-    resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
-
-  '@fontsource/poppins@5.3.1':
-    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4964,8 +4946,6 @@ snapshots:
 
   '@fontsource-variable/figtree@5.3.1': {}
 
-  '@fontsource-variable/fira-code@5.3.1': {}
-
   '@fontsource-variable/geist-mono@5.3.1': {}
 
   '@fontsource-variable/geist@5.3.1': {}
@@ -4989,10 +4969,6 @@ snapshots:
   '@fontsource-variable/source-serif-4@5.3.2': {}
 
   '@fontsource-variable/wix-madefor-display@5.3.1': {}
-
-  '@fontsource/lato@5.3.1': {}
-
-  '@fontsource/poppins@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

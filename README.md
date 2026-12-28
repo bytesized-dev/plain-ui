@@ -24,10 +24,9 @@ part to try, is at https://plainui.dev.
   state, stat, trend chart, QR code, timeline, tree view, carousel, resizable. Animated: key reveal,
   setup steps, upload tray.
 - **Screens.** Whole pages, each with a look of its own: ten sign in and sign
-  up flows, fifteen onboarding flows and sixteen workspace screens (issues,
-  boards, projects, a calendar, documents, a CRM, team chat, mail, support,
-  files, analytics, tables, orders and a home page), two checkouts and a
-  personal budget. Installing one brings every part it uses.
+  up flows, fifteen onboarding flows and eight workspace screens (a board,
+  an issue, a calendar, a CRM, support, files, orders and a home page), two
+  checkouts and a personal budget. Installing one brings every part it uses.
 - **300 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain/icon-<name>`, or all of them with `@plain/icons`.
   18 of them also have a sound, which is off until you turn it on: see

@@ -6,7 +6,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { RainbowProjectsScreen } from "@/components/screens/rainbow-projects-screen";
 import { RecordCrmScreen } from "@/components/screens/record-crm-screen";
 import { DataGrid } from "@/components/ui/data-grid";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -101,42 +100,4 @@ test("the records set the columns on their rows while one is dragged, also on ro
   fireEvent(edge, pointer("lostpointercapture", 150));
   expect(tracks()).toEqual(new Set([""]));
   expect(el.style.getPropertyValue("--cols")).toBe(wide);
-});
-
-function boards() {
-  render(
-    <RainbowProjectsScreen
-      columns={[{ id: "note", name: "Note", kind: "text", order: 1, width: 120 }, { id: "note2", name: "More", kind: "text", order: 2, width: 120 }]}
-      groups={[{ id: "g", name: "Now", color: "blue", order: 1 }, { id: "h", name: "Later", color: "blue", order: 2 }]}
-      items={["g", "h"].map((group) => ({ id: `in-${group}`, group, name: "Item", order: 1, values: {} }))}
-      onColumnUpdate={() => {}}
-    />,
-    { wrapper: TooltipProvider },
-  );
-  const table = document.querySelector<HTMLElement>("[data-group]")!.parentElement!;
-  return { table, edge: table.querySelector("[class*=cursor-col-resize]")!, sized: () => table.querySelectorAll<HTMLElement>('[style*="max-width"]') };
-}
-
-test("the groups size only the cells of that column, and let go when it is cancelled", () => {
-  const { table, edge, sized } = boards();
-  vi.spyOn(edge.parentElement!, "offsetWidth", "get").mockReturnValue(120);
-  const before = styled(table);
-  press(edge);
-  move(edge, 140);
-  /* A head, a cell and a sum in each of the two groups. */
-  expect(sized()).toHaveLength(6);
-  const widths = [...sized()].map((cell) => [cell.style.width, cell.style.minWidth, cell.style.maxWidth]);
-  const [plain, sum] = [["var(--w-note, 120px)", "160px", "160px"], ["calc(var(--w-note, 120px) + 1px)", "calc(161px)", "calc(161px)"]];
-  expect(widths).toEqual([plain, plain, sum, plain, plain, sum]);
-  expect(table.style.getPropertyValue("--w-note")).toBe("");
-  fireEvent(edge, pointer("pointercancel", 140));
-  expect(styled(table)).toEqual(before);
-});
-
-test("the groups let go of the width when the head that is dragged goes away", async () => {
-  const { edge, sized } = boards();
-  press(edge);
-  move(edge, 140);
-  await act(async () => edge.remove());
-  expect(sized()).toHaveLength(0);
 });

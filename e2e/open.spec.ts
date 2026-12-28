@@ -78,7 +78,6 @@ const LEFT_OUT = ["label-content-name-mismatch", "target-size"];
 /** What we know about and have not fixed. The test fails when an entry is no longer needed, so the list only gets shorter. */
 const KNOWN: Record<string, string[]> = {
   /* Links by colour alone, which is part of the look. */
-  "plum-chat-screen": ["link-in-text-block"],
   "midnight-onboarding-screen": ["link-in-text-block"],
 };
 
