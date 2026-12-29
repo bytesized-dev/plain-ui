@@ -22,7 +22,9 @@ const show = ({ whole, part }: TypedAmount, marks: AmountMarks) => whole.replace
 
 /** Written either way, 1,250.50 or 1.250,50. Decimals there is no room for are cut off. */
 function readPasted(text: string, digits: number, marks: AmountMarks) {
-  const { whole, part } = readAmount(text, digits > 2 ? marks.point : undefined)
+  /* The Arabic decimal mark is unambiguous, even with three digits after it. */
+  const normalized = text.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) - (digit >= "۰" ? 0x06f0 : 0x0660))).replaceAll("٬", "").replaceAll("٫", ".")
+  const { whole, part } = readAmount(normalized, text.includes("٫") ? "." : digits > 2 ? marks.point : undefined)
   return readTyped(digits && part !== null ? whole + marks.point + part : whole, { digits, marks, most: 15 - digits })
 }
 
@@ -72,11 +74,11 @@ function MoneyInput({
   React.useImperativeHandle(ref, () => input.current!, [])
   const caret = React.useRef<number | null>(null)
   const setting = `${digits} ${marks.group}${marks.point}`
-  const [typed, setTyped] = React.useState<{ value: number | null; setting: string; text: string; /** While somebody types. */ now?: TypedAmount }>({ value, setting, text: textOf(value, digits, marks, trim) })
+  const [typed, setTyped] = React.useState<{ value: number | null; setting: string; text: string; now: TypedAmount } | null>(null)
   /* An app may keep an empty field as 0, or a 0 as empty. That is not a new amount in the middle of typing. */
-  const same = typed.value === value || (!!typed.now && !typed.value && !value)
+  const same = !typed || typed.value === value || (!typed.value && !value)
   /* Somebody else set it, such as a button that fills it in, or the currency changed. */
-  if (!same || typed.setting !== setting) setTyped({ value, setting, text: textOf(value, digits, marks, trim) })
+  if (typed && (!same || typed.setting !== setting)) setTyped(null)
 
   React.useLayoutEffect(() => {
     if (caret.current === null || document.activeElement !== input.current) return
@@ -101,21 +103,21 @@ function MoneyInput({
     type: "text",
     inputMode: digits ? "decimal" : "numeric",
     autoComplete: "off",
-    value: typed.text,
+    value: typed?.text ?? textOf(value, digits, marks, trim),
     placeholder: placeholder ?? (digits && !trim ? `0${marks.point}${"0".repeat(digits)}` : "0"),
     onChange(event: React.ChangeEvent<HTMLInputElement>) {
       const { value: text, selectionStart } = event.target
-      put(readTyped(text, { at: selectionStart ?? undefined, key: (event.nativeEvent as InputEvent).data, last: typed.now, digits, marks, most: 15 - digits }))
+      put(readTyped(text, { at: selectionStart ?? undefined, key: (event.nativeEvent as InputEvent).data, last: typed?.now, digits, marks, most: 15 - digits }))
     },
     onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
       onKeyDown?.(event)
       if (event.defaultPrevented || locked || event.key !== "Backspace") return
       /* Deleting a group mark takes the digit before it, or nothing would happen. */
       const at = event.currentTarget.selectionStart ?? 0
-      if (at !== event.currentTarget.selectionEnd || !at || typed.text[at - 1] !== marks.group) return
+      if (at !== event.currentTarget.selectionEnd || !at || event.currentTarget.value[at - 1] !== marks.group) return
       event.preventDefault()
-      const start = typed.text.slice(0, at - 2)
-      put(readTyped(start + typed.text.slice(at), { at: start.length, digits, marks, most: 15 - digits }))
+      const start = event.currentTarget.value.slice(0, at - 2)
+      put(readTyped(start + event.currentTarget.value.slice(at), { at: start.length, digits, marks, most: 15 - digits }))
     },
     onPaste(event: React.ClipboardEvent<HTMLInputElement>) {
       onPaste?.(event)
@@ -125,7 +127,7 @@ function MoneyInput({
       if (next.whole) put(next)
     },
     onBlur(event: React.FocusEvent<HTMLInputElement>) {
-      setTyped({ value, setting, text: textOf(value, digits, marks, trim) })
+      setTyped(null)
       onBlur?.(event)
     },
   } as const
