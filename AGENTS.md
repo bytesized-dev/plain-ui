@@ -97,6 +97,27 @@ don't use it, make one by this rule.
   at the open pull requests first, open yours as a draft at your first push, and never push to
   a branch you did not make.
 
+## Finishing a job reliably
+
+- **Start with a done list.** Before you change anything, write two to seven lines that say what is
+  true when the job is done and what must not change. Each one can be checked. How you plan to get there is only a
+  guess and may change. The list may not: if it has to, say so in the pull request. A small fix needs one line.
+- Put the list in the description of the pull request when you open it, so it is still there if the
+  session ends.
+- **End with proof.** Give each line its proof: the test, the page you opened or the output. Then say
+  what was not tested. Proof is for the commit you checked, so check again what a later commit
+  touches. Work that is blocked or half done is never called done.
+- **After a crash, a timeout or an unclear answer, look before you repeat.** The action may have
+  worked. Check the pull request, the branch, the deploy or the message first, and go on from what
+  you find.
+- **After two failed fixes of the same problem, stop and rethink the cause.** Say what the two tries
+  showed, and check the setup and the test too. Don't try a third version of the same idea.
+- **A risky change gets a separate reviewer.** That is a sign in screen, a checkout, or anything else
+  `e2e/changed.ts` calls risky. Start one new agent that did not build it. Give it only the
+  done list, the diff and how to run the change, and ask whether each line is met, with evidence. Check what it finds
+  and fix what is real. Other changes don't get one, to save tokens. If your agent can't start another, say so in the
+  pull request.
+
 ## Adding something
 
 `pnpm check:consistency` fails when a place is missed.
