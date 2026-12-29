@@ -46,6 +46,24 @@ const field = () => screen.getByLabelText<HTMLInputElement>("Amount");
 const type = (value: string) => fireEvent.change(field(), { target: { value } });
 const paste = (text: string) => fireEvent.paste(field(), { clipboardData: { getData: () => text } });
 
+test.each(["1٬250٫50", "١٬٢٥٠٫٥٠", "۱٬۲۵۰٫۵۰"])("keeps the decimal in %s", (text) => {
+  const onValue = vi.fn();
+  render(<Amount locale="ar-EG" onValue={onValue} />);
+  paste(text);
+  expect(onValue).toHaveBeenLastCalledWith(125050);
+});
+
+test("changing trim updates the display without changing the amount", () => {
+  const onValueChange = vi.fn();
+  const input = (trim: boolean) => <MoneyInput aria-label="Amount" value={125050} trim={trim} onValueChange={onValueChange} />;
+  const { rerender } = render(input(false));
+  rerender(input(true));
+  expect(field().value).toBe("1,250.5");
+  rerender(input(false));
+  expect(field().value).toBe("1,250.50");
+  expect(onValueChange).not.toHaveBeenCalled();
+});
+
 test("groups what is typed and gives cents", () => {
   const onValue = vi.fn();
   render(<Amount onValue={onValue} />);
