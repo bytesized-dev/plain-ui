@@ -508,7 +508,7 @@ export const DETAILS: Record<string, Details> = {
       ["Hold Enter or Space", "Deletes the row. Let go early to keep it."],
     ],
     a11y: [
-      "Each bin says what it deletes and that it has to be held.",
+      "Each button says what it deletes and that it has to be held.",
       "What was deleted is read out, and the focus goes to the next row.",
     ],
     motion: [
