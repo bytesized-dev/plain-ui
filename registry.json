@@ -3673,11 +3673,6 @@
           "target": "@components/icons/sounds/activity.ts"
         },
         {
-          "path": "components/icons/sounds/alarm-clock.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/alarm-clock.ts"
-        },
-        {
           "path": "components/icons/sounds/align-center.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/align-center.ts"
@@ -3698,24 +3693,24 @@
           "target": "@components/icons/sounds/app-window.ts"
         },
         {
+          "path": "components/icons/sounds/apple.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/apple.ts"
+        },
+        {
           "path": "components/icons/sounds/archive.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/archive.ts"
         },
         {
-          "path": "components/icons/sounds/area-chart.ts",
+          "path": "components/icons/sounds/armchair.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/area-chart.ts"
+          "target": "@components/icons/sounds/armchair.ts"
         },
         {
           "path": "components/icons/sounds/arrow-down.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/arrow-down.ts"
-        },
-        {
-          "path": "components/icons/sounds/arrow-down-left.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-down-left.ts"
         },
         {
           "path": "components/icons/sounds/arrow-down-right.ts",
@@ -3748,11 +3743,6 @@
           "target": "@components/icons/sounds/arrow-up-down.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-up-left.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-up-left.ts"
-        },
-        {
           "path": "components/icons/sounds/arrow-up-right.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/arrow-up-right.ts"
@@ -3763,19 +3753,14 @@
           "target": "@components/icons/sounds/at-sign.ts"
         },
         {
-          "path": "components/icons/sounds/award.ts",
+          "path": "components/icons/sounds/atom.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/award.ts"
+          "target": "@components/icons/sounds/atom.ts"
         },
         {
-          "path": "components/icons/sounds/badge-check.ts",
+          "path": "components/icons/sounds/balloon.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/badge-check.ts"
-        },
-        {
-          "path": "components/icons/sounds/ban.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/ban.ts"
+          "target": "@components/icons/sounds/balloon.ts"
         },
         {
           "path": "components/icons/sounds/banknote.ts",
@@ -3786,6 +3771,21 @@
           "path": "components/icons/sounds/bar-chart.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/bar-chart.ts"
+        },
+        {
+          "path": "components/icons/sounds/basketball.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/basketball.ts"
+        },
+        {
+          "path": "components/icons/sounds/bathtub.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/bathtub.ts"
+        },
+        {
+          "path": "components/icons/sounds/bed.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/bed.ts"
         },
         {
           "path": "components/icons/sounds/bell.ts",
@@ -3808,19 +3808,9 @@
           "target": "@components/icons/sounds/blocks.ts"
         },
         {
-          "path": "components/icons/sounds/bluetooth.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/bluetooth.ts"
-        },
-        {
           "path": "components/icons/sounds/bold.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/bold.ts"
-        },
-        {
-          "path": "components/icons/sounds/book.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/book.ts"
         },
         {
           "path": "components/icons/sounds/book-open.ts",
@@ -3848,6 +3838,11 @@
           "target": "@components/icons/sounds/braces.ts"
         },
         {
+          "path": "components/icons/sounds/brain.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/brain.ts"
+        },
+        {
           "path": "components/icons/sounds/briefcase.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/briefcase.ts"
@@ -3863,9 +3858,14 @@
           "target": "@components/icons/sounds/building.ts"
         },
         {
-          "path": "components/icons/sounds/calculator.ts",
+          "path": "components/icons/sounds/burger.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/calculator.ts"
+          "target": "@components/icons/sounds/burger.ts"
+        },
+        {
+          "path": "components/icons/sounds/cake.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cake.ts"
         },
         {
           "path": "components/icons/sounds/calendar.ts",
@@ -3876,16 +3876,6 @@
           "path": "components/icons/sounds/calendar-check.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/calendar-check.ts"
-        },
-        {
-          "path": "components/icons/sounds/calendar-clock.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/calendar-clock.ts"
-        },
-        {
-          "path": "components/icons/sounds/calendar-days.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/calendar-days.ts"
         },
         {
           "path": "components/icons/sounds/calendar-plus.ts",
@@ -3903,14 +3893,24 @@
           "target": "@components/icons/sounds/camera.ts"
         },
         {
-          "path": "components/icons/sounds/camera-off.ts",
+          "path": "components/icons/sounds/cap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/camera-off.ts"
+          "target": "@components/icons/sounds/cap.ts"
         },
         {
           "path": "components/icons/sounds/car.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/car.ts"
+        },
+        {
+          "path": "components/icons/sounds/cat.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cat.ts"
+        },
+        {
+          "path": "components/icons/sounds/certificate.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/certificate.ts"
         },
         {
           "path": "components/icons/sounds/check.ts",
@@ -3921,6 +3921,11 @@
           "path": "components/icons/sounds/check-check.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/check-check.ts"
+        },
+        {
+          "path": "components/icons/sounds/chef-hat.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/chef-hat.ts"
         },
         {
           "path": "components/icons/sounds/chevron-down.ts",
@@ -3943,11 +3948,6 @@
           "target": "@components/icons/sounds/chevron-up.ts"
         },
         {
-          "path": "components/icons/sounds/chevrons-down.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/chevrons-down.ts"
-        },
-        {
           "path": "components/icons/sounds/chevrons-left.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/chevrons-left.ts"
@@ -3956,11 +3956,6 @@
           "path": "components/icons/sounds/chevrons-right.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/chevrons-right.ts"
-        },
-        {
-          "path": "components/icons/sounds/chevrons-up.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/chevrons-up.ts"
         },
         {
           "path": "components/icons/sounds/chevrons-up-down.ts",
@@ -3988,34 +3983,9 @@
           "target": "@components/icons/sounds/circle-help.ts"
         },
         {
-          "path": "components/icons/sounds/circle-minus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/circle-minus.ts"
-        },
-        {
-          "path": "components/icons/sounds/circle-pause.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/circle-pause.ts"
-        },
-        {
-          "path": "components/icons/sounds/circle-play.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/circle-play.ts"
-        },
-        {
           "path": "components/icons/sounds/circle-plus.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/circle-plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/circle-stop.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/circle-stop.ts"
-        },
-        {
-          "path": "components/icons/sounds/circle-user.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/circle-user.ts"
         },
         {
           "path": "components/icons/sounds/circle-x.ts",
@@ -4028,19 +3998,14 @@
           "target": "@components/icons/sounds/clipboard.ts"
         },
         {
-          "path": "components/icons/sounds/clipboard-check.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/clipboard-check.ts"
-        },
-        {
           "path": "components/icons/sounds/clock.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/clock.ts"
         },
         {
-          "path": "components/icons/sounds/clock-check.ts",
+          "path": "components/icons/sounds/cloud-sun.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/clock-check.ts"
+          "target": "@components/icons/sounds/cloud-sun.ts"
         },
         {
           "path": "components/icons/sounds/cloud.ts",
@@ -4053,19 +4018,9 @@
           "target": "@components/icons/sounds/cloud-alert.ts"
         },
         {
-          "path": "components/icons/sounds/cloud-download.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/cloud-download.ts"
-        },
-        {
           "path": "components/icons/sounds/cloud-rain.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/cloud-rain.ts"
-        },
-        {
-          "path": "components/icons/sounds/cloud-upload.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/cloud-upload.ts"
         },
         {
           "path": "components/icons/sounds/code.ts",
@@ -4093,14 +4048,14 @@
           "target": "@components/icons/sounds/command.ts"
         },
         {
-          "path": "components/icons/sounds/compass.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/compass.ts"
-        },
-        {
           "path": "components/icons/sounds/component.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/component.ts"
+        },
+        {
+          "path": "components/icons/sounds/confetti.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/confetti.ts"
         },
         {
           "path": "components/icons/sounds/copy.ts",
@@ -4133,14 +4088,29 @@
           "target": "@components/icons/sounds/database.ts"
         },
         {
+          "path": "components/icons/sounds/desk.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/desk.ts"
+        },
+        {
+          "path": "components/icons/sounds/dice.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/dice.ts"
+        },
+        {
+          "path": "components/icons/sounds/dog.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/dog.ts"
+        },
+        {
           "path": "components/icons/sounds/dollar-sign.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/dollar-sign.ts"
         },
         {
-          "path": "components/icons/sounds/donut-chart.ts",
+          "path": "components/icons/sounds/door-open.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/donut-chart.ts"
+          "target": "@components/icons/sounds/door-open.ts"
         },
         {
           "path": "components/icons/sounds/download.ts",
@@ -4148,9 +4118,24 @@
           "target": "@components/icons/sounds/download.ts"
         },
         {
+          "path": "components/icons/sounds/drill.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/drill.ts"
+        },
+        {
           "path": "components/icons/sounds/droplet.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/droplet.ts"
+        },
+        {
+          "path": "components/icons/sounds/drum.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/drum.ts"
+        },
+        {
+          "path": "components/icons/sounds/dumbbell.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/dumbbell.ts"
         },
         {
           "path": "components/icons/sounds/error.ts",
@@ -4178,11 +4163,6 @@
           "target": "@components/icons/sounds/eye-off.ts"
         },
         {
-          "path": "components/icons/sounds/fast-forward.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/fast-forward.ts"
-        },
-        {
           "path": "components/icons/sounds/file.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/file.ts"
@@ -4191,26 +4171,6 @@
           "path": "components/icons/sounds/file-code.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/file-code.ts"
-        },
-        {
-          "path": "components/icons/sounds/file-down.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/file-down.ts"
-        },
-        {
-          "path": "components/icons/sounds/file-image.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/file-image.ts"
-        },
-        {
-          "path": "components/icons/sounds/file-plus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/file-plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/file-search.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/file-search.ts"
         },
         {
           "path": "components/icons/sounds/file-text.ts",
@@ -4223,11 +4183,6 @@
           "target": "@components/icons/sounds/file-up.ts"
         },
         {
-          "path": "components/icons/sounds/files.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/files.ts"
-        },
-        {
           "path": "components/icons/sounds/filter.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/filter.ts"
@@ -4238,9 +4193,24 @@
           "target": "@components/icons/sounds/fingerprint.ts"
         },
         {
+          "path": "components/icons/sounds/fireworks.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/fireworks.ts"
+        },
+        {
+          "path": "components/icons/sounds/first-aid-kit.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/first-aid-kit.ts"
+        },
+        {
           "path": "components/icons/sounds/flag.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/flag.ts"
+        },
+        {
+          "path": "components/icons/sounds/flower.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/flower.ts"
         },
         {
           "path": "components/icons/sounds/folder.ts",
@@ -4261,11 +4231,6 @@
           "path": "components/icons/sounds/forward.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/forward.ts"
-        },
-        {
-          "path": "components/icons/sounds/funnel.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/funnel.ts"
         },
         {
           "path": "components/icons/sounds/gauge.ts",
@@ -4318,9 +4283,24 @@
           "target": "@components/icons/sounds/grip-vertical.ts"
         },
         {
+          "path": "components/icons/sounds/guitar.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/guitar.ts"
+        },
+        {
+          "path": "components/icons/sounds/hammer.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/hammer.ts"
+        },
+        {
           "path": "components/icons/sounds/hand.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/hand.ts"
+        },
+        {
+          "path": "components/icons/sounds/handbag.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/handbag.ts"
         },
         {
           "path": "components/icons/sounds/hard-drive.ts",
@@ -4328,19 +4308,24 @@
           "target": "@components/icons/sounds/hard-drive.ts"
         },
         {
+          "path": "components/icons/sounds/hard-hat.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/hard-hat.ts"
+        },
+        {
           "path": "components/icons/sounds/hash.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/hash.ts"
         },
         {
-          "path": "components/icons/sounds/heading.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/heading.ts"
-        },
-        {
           "path": "components/icons/sounds/headphones.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/headphones.ts"
+        },
+        {
+          "path": "components/icons/sounds/heart-pulse.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/heart-pulse.ts"
         },
         {
           "path": "components/icons/sounds/heart.ts",
@@ -4358,9 +4343,9 @@
           "target": "@components/icons/sounds/home.ts"
         },
         {
-          "path": "components/icons/sounds/hourglass.ts",
+          "path": "components/icons/sounds/hospital.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hourglass.ts"
+          "target": "@components/icons/sounds/hospital.ts"
         },
         {
           "path": "components/icons/sounds/id-card.ts",
@@ -4371,16 +4356,6 @@
           "path": "components/icons/sounds/image.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/image.ts"
-        },
-        {
-          "path": "components/icons/sounds/image-plus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/image-plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/images.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/images.ts"
         },
         {
           "path": "components/icons/sounds/inbox.ts",
@@ -4408,19 +4383,14 @@
           "target": "@components/icons/sounds/key.ts"
         },
         {
-          "path": "components/icons/sounds/keyboard.ts",
+          "path": "components/icons/sounds/lamp.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/keyboard.ts"
+          "target": "@components/icons/sounds/lamp.ts"
         },
         {
           "path": "components/icons/sounds/landmark.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/landmark.ts"
-        },
-        {
-          "path": "components/icons/sounds/languages.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/languages.ts"
         },
         {
           "path": "components/icons/sounds/laptop.ts",
@@ -4438,9 +4408,14 @@
           "target": "@components/icons/sounds/layout.ts"
         },
         {
-          "path": "components/icons/sounds/lightbulb.ts",
+          "path": "components/icons/sounds/leaf.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/lightbulb.ts"
+          "target": "@components/icons/sounds/leaf.ts"
+        },
+        {
+          "path": "components/icons/sounds/library.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/library.ts"
         },
         {
           "path": "components/icons/sounds/line-chart.ts",
@@ -4458,19 +4433,9 @@
           "target": "@components/icons/sounds/list.ts"
         },
         {
-          "path": "components/icons/sounds/list-check.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/list-check.ts"
-        },
-        {
           "path": "components/icons/sounds/list-checks.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/list-checks.ts"
-        },
-        {
-          "path": "components/icons/sounds/list-filter.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/list-filter.ts"
         },
         {
           "path": "components/icons/sounds/list-ordered.ts",
@@ -4508,11 +4473,6 @@
           "target": "@components/icons/sounds/mail.ts"
         },
         {
-          "path": "components/icons/sounds/mail-open.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/mail-open.ts"
-        },
-        {
           "path": "components/icons/sounds/map.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/map.ts"
@@ -4543,34 +4503,14 @@
           "target": "@components/icons/sounds/message.ts"
         },
         {
-          "path": "components/icons/sounds/message-dots.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/message-dots.ts"
-        },
-        {
-          "path": "components/icons/sounds/message-plus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/message-plus.ts"
-        },
-        {
           "path": "components/icons/sounds/message-text.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/message-text.ts"
         },
         {
-          "path": "components/icons/sounds/messages.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/messages.ts"
-        },
-        {
           "path": "components/icons/sounds/mic.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/mic.ts"
-        },
-        {
-          "path": "components/icons/sounds/mic-off.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/mic-off.ts"
         },
         {
           "path": "components/icons/sounds/minimize.ts",
@@ -4598,24 +4538,19 @@
           "target": "@components/icons/sounds/more.ts"
         },
         {
-          "path": "components/icons/sounds/mouse.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/mouse.ts"
-        },
-        {
           "path": "components/icons/sounds/move-horizontal.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/move-horizontal.ts"
         },
         {
+          "path": "components/icons/sounds/music.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/music.ts"
+        },
+        {
           "path": "components/icons/sounds/navigation.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/navigation.ts"
-        },
-        {
-          "path": "components/icons/sounds/note.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/note.ts"
         },
         {
           "path": "components/icons/sounds/package.ts",
@@ -4628,9 +4563,9 @@
           "target": "@components/icons/sounds/package-check.ts"
         },
         {
-          "path": "components/icons/sounds/package-open.ts",
+          "path": "components/icons/sounds/paint-roller.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/package-open.ts"
+          "target": "@components/icons/sounds/paint-roller.ts"
         },
         {
           "path": "components/icons/sounds/palette.ts",
@@ -4653,9 +4588,14 @@
           "target": "@components/icons/sounds/paperclip.ts"
         },
         {
-          "path": "components/icons/sounds/passkey.ts",
+          "path": "components/icons/sounds/party-hat.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/passkey.ts"
+          "target": "@components/icons/sounds/party-hat.ts"
+        },
+        {
+          "path": "components/icons/sounds/party-popper.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/party-popper.ts"
         },
         {
           "path": "components/icons/sounds/pause.ts",
@@ -4678,9 +4618,9 @@
           "target": "@components/icons/sounds/phone.ts"
         },
         {
-          "path": "components/icons/sounds/phone-off.ts",
+          "path": "components/icons/sounds/piano.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/phone-off.ts"
+          "target": "@components/icons/sounds/piano.ts"
         },
         {
           "path": "components/icons/sounds/pie-chart.ts",
@@ -4688,9 +4628,19 @@
           "target": "@components/icons/sounds/pie-chart.ts"
         },
         {
+          "path": "components/icons/sounds/pill.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/pill.ts"
+        },
+        {
           "path": "components/icons/sounds/pin.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/pin.ts"
+        },
+        {
+          "path": "components/icons/sounds/pizza.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/pizza.ts"
         },
         {
           "path": "components/icons/sounds/plane.ts",
@@ -4716,11 +4666,6 @@
           "path": "components/icons/sounds/plus.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/power.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/power.ts"
         },
         {
           "path": "components/icons/sounds/printer.ts",
@@ -4758,6 +4703,11 @@
           "target": "@components/icons/sounds/refresh-cw.ts"
         },
         {
+          "path": "components/icons/sounds/refrigerator.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/refrigerator.ts"
+        },
+        {
           "path": "components/icons/sounds/repeat.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/repeat.ts"
@@ -4773,9 +4723,9 @@
           "target": "@components/icons/sounds/reply-all.ts"
         },
         {
-          "path": "components/icons/sounds/rewind.ts",
+          "path": "components/icons/sounds/ring.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/rewind.ts"
+          "target": "@components/icons/sounds/ring.ts"
         },
         {
           "path": "components/icons/sounds/rocket.ts",
@@ -4793,19 +4743,34 @@
           "target": "@components/icons/sounds/rotate-cw.ts"
         },
         {
-          "path": "components/icons/sounds/route.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/route.ts"
-        },
-        {
           "path": "components/icons/sounds/rows.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/rows.ts"
         },
         {
+          "path": "components/icons/sounds/ruler.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/ruler.ts"
+        },
+        {
+          "path": "components/icons/sounds/runner.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/runner.ts"
+        },
+        {
           "path": "components/icons/sounds/save.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/save.ts"
+        },
+        {
+          "path": "components/icons/sounds/school.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/school.ts"
+        },
+        {
+          "path": "components/icons/sounds/screwdriver.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/screwdriver.ts"
         },
         {
           "path": "components/icons/sounds/search.ts",
@@ -4848,11 +4813,6 @@
           "target": "@components/icons/sounds/shield.ts"
         },
         {
-          "path": "components/icons/sounds/shield-alert.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shield-alert.ts"
-        },
-        {
           "path": "components/icons/sounds/shirt.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/shirt.ts"
@@ -4866,6 +4826,11 @@
           "path": "components/icons/sounds/shopping-cart.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/shopping-cart.ts"
+        },
+        {
+          "path": "components/icons/sounds/shower.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/shower.ts"
         },
         {
           "path": "components/icons/sounds/shuffle.ts",
@@ -4898,14 +4863,29 @@
           "target": "@components/icons/sounds/smile.ts"
         },
         {
+          "path": "components/icons/sounds/sneaker.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/sneaker.ts"
+        },
+        {
+          "path": "components/icons/sounds/snowflake.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/snowflake.ts"
+        },
+        {
+          "path": "components/icons/sounds/soccer-ball.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/soccer-ball.ts"
+        },
+        {
+          "path": "components/icons/sounds/sofa.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/sofa.ts"
+        },
+        {
           "path": "components/icons/sounds/sparkles.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/sparkles.ts"
-        },
-        {
-          "path": "components/icons/sounds/spinner.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/spinner.ts"
         },
         {
           "path": "components/icons/sounds/split.ts",
@@ -4928,6 +4908,11 @@
           "target": "@components/icons/sounds/star.ts"
         },
         {
+          "path": "components/icons/sounds/stethoscope.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/stethoscope.ts"
+        },
+        {
           "path": "components/icons/sounds/store.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/store.ts"
@@ -4943,9 +4928,19 @@
           "target": "@components/icons/sounds/sun.ts"
         },
         {
+          "path": "components/icons/sounds/sunglasses.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/sunglasses.ts"
+        },
+        {
           "path": "components/icons/sounds/swatch-book.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/swatch-book.ts"
+        },
+        {
+          "path": "components/icons/sounds/syringe.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/syringe.ts"
         },
         {
           "path": "components/icons/sounds/table.ts",
@@ -4963,19 +4958,24 @@
           "target": "@components/icons/sounds/tag.ts"
         },
         {
-          "path": "components/icons/sounds/tags.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/tags.ts"
-        },
-        {
           "path": "components/icons/sounds/target.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/target.ts"
         },
         {
+          "path": "components/icons/sounds/tea.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/tea.ts"
+        },
+        {
           "path": "components/icons/sounds/terminal.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/terminal.ts"
+        },
+        {
+          "path": "components/icons/sounds/thermometer.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/thermometer.ts"
         },
         {
           "path": "components/icons/sounds/thumbs-down.ts",
@@ -4993,24 +4993,19 @@
           "target": "@components/icons/sounds/ticket.ts"
         },
         {
-          "path": "components/icons/sounds/timer.ts",
+          "path": "components/icons/sounds/toolbox.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/timer.ts"
-        },
-        {
-          "path": "components/icons/sounds/toggle-off.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/toggle-off.ts"
-        },
-        {
-          "path": "components/icons/sounds/toggle-on.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/toggle-on.ts"
+          "target": "@components/icons/sounds/toolbox.ts"
         },
         {
           "path": "components/icons/sounds/trash.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/trash.ts"
+        },
+        {
+          "path": "components/icons/sounds/tree.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/tree.ts"
         },
         {
           "path": "components/icons/sounds/trending-down.ts",
@@ -5043,6 +5038,11 @@
           "target": "@components/icons/sounds/type.ts"
         },
         {
+          "path": "components/icons/sounds/umbrella.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/umbrella.ts"
+        },
+        {
           "path": "components/icons/sounds/underline.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/underline.ts"
@@ -5068,11 +5068,6 @@
           "target": "@components/icons/sounds/user.ts"
         },
         {
-          "path": "components/icons/sounds/user-check.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/user-check.ts"
-        },
-        {
           "path": "components/icons/sounds/user-minus.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/user-minus.ts"
@@ -5083,14 +5078,14 @@
           "target": "@components/icons/sounds/user-plus.ts"
         },
         {
-          "path": "components/icons/sounds/user-x.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/user-x.ts"
-        },
-        {
           "path": "components/icons/sounds/users.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/users.ts"
+        },
+        {
+          "path": "components/icons/sounds/utensils.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/utensils.ts"
         },
         {
           "path": "components/icons/sounds/variable.ts",
@@ -5103,9 +5098,9 @@
           "target": "@components/icons/sounds/video.ts"
         },
         {
-          "path": "components/icons/sounds/video-off.ts",
+          "path": "components/icons/sounds/vinyl.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/video-off.ts"
+          "target": "@components/icons/sounds/vinyl.ts"
         },
         {
           "path": "components/icons/sounds/volume.ts",
@@ -5123,9 +5118,9 @@
           "target": "@components/icons/sounds/wallet.ts"
         },
         {
-          "path": "components/icons/sounds/webcam.ts",
+          "path": "components/icons/sounds/washing-machine.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/webcam.ts"
+          "target": "@components/icons/sounds/washing-machine.ts"
         },
         {
           "path": "components/icons/sounds/webhook.ts",
@@ -5138,9 +5133,14 @@
           "target": "@components/icons/sounds/wifi.ts"
         },
         {
-          "path": "components/icons/sounds/wifi-off.ts",
+          "path": "components/icons/sounds/wine.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/wifi-off.ts"
+          "target": "@components/icons/sounds/wine.ts"
+        },
+        {
+          "path": "components/icons/sounds/wrench.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/wrench.ts"
         },
         {
           "path": "components/icons/sounds/x.ts",
@@ -5193,22 +5193,6 @@
           "path": "components/icons/activity.tsx",
           "type": "registry:component",
           "target": "@components/icons/activity.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-alarm-clock",
-      "type": "registry:component",
-      "title": "Alarm clock icon",
-      "description": "It rings and shakes on its feet.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/alarm-clock.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/alarm-clock.tsx"
         }
       ]
     },
@@ -5277,6 +5261,22 @@
       ]
     },
     {
+      "name": "icon-apple",
+      "type": "registry:component",
+      "title": "Apple icon",
+      "description": "It drops, and the leaf flutters.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/apple.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/apple.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-archive",
       "type": "registry:component",
       "title": "Archive icon",
@@ -5293,18 +5293,18 @@
       ]
     },
     {
-      "name": "icon-area-chart",
+      "name": "icon-armchair",
       "type": "registry:component",
-      "title": "Area chart icon",
-      "description": "The hill rises from the axis.",
+      "title": "Armchair icon",
+      "description": "The cushion sinks and comes back up.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/area-chart.tsx",
+          "path": "components/icons/armchair.tsx",
           "type": "registry:component",
-          "target": "@components/icons/area-chart.tsx"
+          "target": "@components/icons/armchair.tsx"
         }
       ]
     },
@@ -5321,22 +5321,6 @@
           "path": "components/icons/arrow-down.tsx",
           "type": "registry:component",
           "target": "@components/icons/arrow-down.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-arrow-down-left",
-      "type": "registry:component",
-      "title": "Arrow down left icon",
-      "description": "It darts down to the left and springs home.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/arrow-down-left.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/arrow-down-left.tsx"
         }
       ]
     },
@@ -5437,22 +5421,6 @@
       ]
     },
     {
-      "name": "icon-arrow-up-left",
-      "type": "registry:component",
-      "title": "Arrow up left icon",
-      "description": "It darts up to the left and springs home.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/arrow-up-left.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/arrow-up-left.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-arrow-up-right",
       "type": "registry:component",
       "title": "Arrow up right icon",
@@ -5485,50 +5453,34 @@
       ]
     },
     {
-      "name": "icon-award",
+      "name": "icon-atom",
       "type": "registry:component",
-      "title": "Award icon",
-      "description": "The rosette turns and its ribbons sway.",
+      "title": "Atom icon",
+      "description": "The electrons run round their orbits.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/award.tsx",
+          "path": "components/icons/atom.tsx",
           "type": "registry:component",
-          "target": "@components/icons/award.tsx"
+          "target": "@components/icons/atom.tsx"
         }
       ]
     },
     {
-      "name": "icon-badge-check",
+      "name": "icon-balloon",
       "type": "registry:component",
-      "title": "Badge check icon",
-      "description": "The seal turns a notch and the tick is drawn.",
+      "title": "Balloon icon",
+      "description": "It floats up.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/badge-check.tsx",
+          "path": "components/icons/balloon.tsx",
           "type": "registry:component",
-          "target": "@components/icons/badge-check.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-ban",
-      "type": "registry:component",
-      "title": "Ban icon",
-      "description": "It shakes its head.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/ban.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/ban.tsx"
+          "target": "@components/icons/balloon.tsx"
         }
       ]
     },
@@ -5561,6 +5513,54 @@
           "path": "components/icons/bar-chart.tsx",
           "type": "registry:component",
           "target": "@components/icons/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-basketball",
+      "type": "registry:component",
+      "title": "Basketball icon",
+      "description": "It bounces.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/basketball.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/basketball.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-bathtub",
+      "type": "registry:component",
+      "title": "Bathtub icon",
+      "description": "The water runs in.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bathtub.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bathtub.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-bed",
+      "type": "registry:component",
+      "title": "Bed icon",
+      "description": "Someone turns over under the blanket.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/bed.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bed.tsx"
         }
       ]
     },
@@ -5629,22 +5629,6 @@
       ]
     },
     {
-      "name": "icon-bluetooth",
-      "type": "registry:component",
-      "title": "Bluetooth icon",
-      "description": "The line is drawn in one go.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/bluetooth.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/bluetooth.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-bold",
       "type": "registry:component",
       "title": "Bold icon",
@@ -5657,22 +5641,6 @@
           "path": "components/icons/bold.tsx",
           "type": "registry:component",
           "target": "@components/icons/bold.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-book",
-      "type": "registry:component",
-      "title": "Book icon",
-      "description": "It tips off the shelf and back.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/book.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/book.tsx"
         }
       ]
     },
@@ -5757,6 +5725,22 @@
       ]
     },
     {
+      "name": "icon-brain",
+      "type": "registry:component",
+      "title": "Brain icon",
+      "description": "The two halves think in turn.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/brain.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/brain.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-briefcase",
       "type": "registry:component",
       "title": "Briefcase icon",
@@ -5805,18 +5789,34 @@
       ]
     },
     {
-      "name": "icon-calculator",
+      "name": "icon-burger",
       "type": "registry:component",
-      "title": "Calculator icon",
-      "description": "The keys are pressed one after the other.",
+      "title": "Burger icon",
+      "description": "The bun is squeezed and springs back.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/calculator.tsx",
+          "path": "components/icons/burger.tsx",
           "type": "registry:component",
-          "target": "@components/icons/calculator.tsx"
+          "target": "@components/icons/burger.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-cake",
+      "type": "registry:component",
+      "title": "Cake icon",
+      "description": "The flame flickers on the candle.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cake.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cake.tsx"
         }
       ]
     },
@@ -5849,38 +5849,6 @@
           "path": "components/icons/calendar-check.tsx",
           "type": "registry:component",
           "target": "@components/icons/calendar-check.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-calendar-clock",
-      "type": "registry:component",
-      "title": "Calendar clock icon",
-      "description": "The hand of the clock goes round.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/calendar-clock.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/calendar-clock.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-calendar-days",
-      "type": "registry:component",
-      "title": "Calendar days icon",
-      "description": "The days hop up in one go.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/calendar-days.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/calendar-days.tsx"
         }
       ]
     },
@@ -5933,18 +5901,18 @@
       ]
     },
     {
-      "name": "icon-camera-off",
+      "name": "icon-cap",
       "type": "registry:component",
-      "title": "Camera off icon",
-      "description": "The line is drawn across the camera.",
+      "title": "Cap icon",
+      "description": "It is tipped.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/camera-off.tsx",
+          "path": "components/icons/cap.tsx",
           "type": "registry:component",
-          "target": "@components/icons/camera-off.tsx"
+          "target": "@components/icons/cap.tsx"
         }
       ]
     },
@@ -5961,6 +5929,38 @@
           "path": "components/icons/car.tsx",
           "type": "registry:component",
           "target": "@components/icons/car.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-cat",
+      "type": "registry:component",
+      "title": "Cat icon",
+      "description": "Its ears twitch and it blinks.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/cat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-certificate",
+      "type": "registry:component",
+      "title": "Certificate icon",
+      "description": "The seal is pressed on.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/certificate.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/certificate.tsx"
         }
       ]
     },
@@ -5993,6 +5993,22 @@
           "path": "components/icons/check-check.tsx",
           "type": "registry:component",
           "target": "@components/icons/check-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-chef-hat",
+      "type": "registry:component",
+      "title": "Chef hat icon",
+      "description": "The hat puffs up.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/chef-hat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chef-hat.tsx"
         }
       ]
     },
@@ -6061,22 +6077,6 @@
       ]
     },
     {
-      "name": "icon-chevrons-down",
-      "type": "registry:component",
-      "title": "Chevrons down icon",
-      "description": "Both chevrons drop, one behind the other.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/chevrons-down.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/chevrons-down.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-chevrons-left",
       "type": "registry:component",
       "title": "Chevrons left icon",
@@ -6105,22 +6105,6 @@
           "path": "components/icons/chevrons-right.tsx",
           "type": "registry:component",
           "target": "@components/icons/chevrons-right.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-chevrons-up",
-      "type": "registry:component",
-      "title": "Chevrons up icon",
-      "description": "Both chevrons rise, one behind the other.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/chevrons-up.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/chevrons-up.tsx"
         }
       ]
     },
@@ -6221,54 +6205,6 @@
       ]
     },
     {
-      "name": "icon-circle-minus",
-      "type": "registry:component",
-      "title": "Circle minus icon",
-      "description": "The minus draws in and springs back.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/circle-minus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-minus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-circle-pause",
-      "type": "registry:component",
-      "title": "Circle pause icon",
-      "description": "The bars squeeze together.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/circle-pause.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-pause.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-circle-play",
-      "type": "registry:component",
-      "title": "Circle play icon",
-      "description": "The arrow darts forward in its ring.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/circle-play.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-play.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-circle-plus",
       "type": "registry:component",
       "title": "Circle plus icon",
@@ -6281,38 +6217,6 @@
           "path": "components/icons/circle-plus.tsx",
           "type": "registry:component",
           "target": "@components/icons/circle-plus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-circle-stop",
-      "type": "registry:component",
-      "title": "Circle stop icon",
-      "description": "The square is pressed in.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/circle-stop.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-stop.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-circle-user",
-      "type": "registry:component",
-      "title": "Circle user icon",
-      "description": "The person nods inside the ring.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/circle-user.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-user.tsx"
         }
       ]
     },
@@ -6349,22 +6253,6 @@
       ]
     },
     {
-      "name": "icon-clipboard-check",
-      "type": "registry:component",
-      "title": "Clipboard check icon",
-      "description": "The clip bites and the tick is drawn.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/clipboard-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/clipboard-check.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-clock",
       "type": "registry:component",
       "title": "Clock icon",
@@ -6377,22 +6265,6 @@
           "path": "components/icons/clock.tsx",
           "type": "registry:component",
           "target": "@components/icons/clock.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-clock-check",
-      "type": "registry:component",
-      "title": "Clock check icon",
-      "description": "It is on time.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/clock-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/clock-check.tsx"
         }
       ]
     },
@@ -6429,22 +6301,6 @@
       ]
     },
     {
-      "name": "icon-cloud-download",
-      "type": "registry:component",
-      "title": "Cloud download icon",
-      "description": "The arrow drops out of the cloud.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/cloud-download.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/cloud-download.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-cloud-rain",
       "type": "registry:component",
       "title": "Rain icon",
@@ -6461,18 +6317,18 @@
       ]
     },
     {
-      "name": "icon-cloud-upload",
+      "name": "icon-cloud-sun",
       "type": "registry:component",
-      "title": "Cloud upload icon",
-      "description": "The arrow rises into the cloud.",
+      "title": "Partly cloudy icon",
+      "description": "The sun lights up and comes out from behind the cloud.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/cloud-upload.tsx",
+          "path": "components/icons/cloud-sun.tsx",
           "type": "registry:component",
-          "target": "@components/icons/cloud-upload.tsx"
+          "target": "@components/icons/cloud-sun.tsx"
         }
       ]
     },
@@ -6557,22 +6413,6 @@
       ]
     },
     {
-      "name": "icon-compass",
-      "type": "registry:component",
-      "title": "Compass icon",
-      "description": "The needle swings and finds north.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/compass.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/compass.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-component",
       "type": "registry:component",
       "title": "Component icon",
@@ -6585,6 +6425,22 @@
           "path": "components/icons/component.tsx",
           "type": "registry:component",
           "target": "@components/icons/component.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-confetti",
+      "type": "registry:component",
+      "title": "Confetti icon",
+      "description": "It rains down.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/confetti.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/confetti.tsx"
         }
       ]
     },
@@ -6685,6 +6541,54 @@
       ]
     },
     {
+      "name": "icon-desk",
+      "type": "registry:component",
+      "title": "Desk icon",
+      "description": "The drawer slides out.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/desk.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/desk.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-dice",
+      "type": "registry:component",
+      "title": "Dice icon",
+      "description": "It rolls.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/dice.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-dog",
+      "type": "registry:component",
+      "title": "Dog icon",
+      "description": "It tilts its head.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/dog.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dog.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-dollar-sign",
       "type": "registry:component",
       "title": "Dollar sign icon",
@@ -6701,18 +6605,18 @@
       ]
     },
     {
-      "name": "icon-donut-chart",
+      "name": "icon-door-open",
       "type": "registry:component",
-      "title": "Donut chart icon",
-      "description": "The ring turns once.",
+      "title": "Open door icon",
+      "description": "The door swings open.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/donut-chart.tsx",
+          "path": "components/icons/door-open.tsx",
           "type": "registry:component",
-          "target": "@components/icons/donut-chart.tsx"
+          "target": "@components/icons/door-open.tsx"
         }
       ]
     },
@@ -6733,6 +6637,22 @@
       ]
     },
     {
+      "name": "icon-drill",
+      "type": "registry:component",
+      "title": "Drill icon",
+      "description": "It buzzes into the wall.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/drill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/drill.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-droplet",
       "type": "registry:component",
       "title": "Drop icon",
@@ -6745,6 +6665,38 @@
           "path": "components/icons/droplet.tsx",
           "type": "registry:component",
           "target": "@components/icons/droplet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-drum",
+      "type": "registry:component",
+      "title": "Drum icon",
+      "description": "The sticks beat it.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/drum.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/drum.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-dumbbell",
+      "type": "registry:component",
+      "title": "Dumbbell icon",
+      "description": "It is lifted twice.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/dumbbell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dumbbell.tsx"
         }
       ]
     },
@@ -6813,22 +6765,6 @@
       ]
     },
     {
-      "name": "icon-fast-forward",
-      "type": "registry:component",
-      "title": "Fast forward icon",
-      "description": "The two arrows dart ahead.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/fast-forward.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/fast-forward.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-file",
       "type": "registry:component",
       "title": "File icon",
@@ -6857,70 +6793,6 @@
           "path": "components/icons/file-code.tsx",
           "type": "registry:component",
           "target": "@components/icons/file-code.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-file-down",
-      "type": "registry:component",
-      "title": "File download icon",
-      "description": "The arrow drops down the page.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/file-down.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-down.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-file-image",
-      "type": "registry:component",
-      "title": "File image icon",
-      "description": "The sun comes up.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/file-image.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-image.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-file-plus",
-      "type": "registry:component",
-      "title": "File plus icon",
-      "description": "The plus makes a half turn on the page.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/file-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-plus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-file-search",
-      "type": "registry:component",
-      "title": "File search icon",
-      "description": "The glass goes round over the page.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/file-search.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-search.tsx"
         }
       ]
     },
@@ -6957,22 +6829,6 @@
       ]
     },
     {
-      "name": "icon-files",
-      "type": "registry:component",
-      "title": "Files icon",
-      "description": "The pages slide apart and close again.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/files.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/files.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-filter",
       "type": "registry:component",
       "title": "Filter icon",
@@ -7005,6 +6861,38 @@
       ]
     },
     {
+      "name": "icon-fireworks",
+      "type": "registry:component",
+      "title": "Fireworks icon",
+      "description": "They burst.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/fireworks.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/fireworks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-first-aid-kit",
+      "type": "registry:component",
+      "title": "First aid kit icon",
+      "description": "The lid jumps and the cross pops up.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/first-aid-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/first-aid-kit.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-flag",
       "type": "registry:component",
       "title": "Flag icon",
@@ -7017,6 +6905,22 @@
           "path": "components/icons/flag.tsx",
           "type": "registry:component",
           "target": "@components/icons/flag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-flower",
+      "type": "registry:component",
+      "title": "Flower icon",
+      "description": "It turns to the sun.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/flower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flower.tsx"
         }
       ]
     },
@@ -7081,22 +6985,6 @@
           "path": "components/icons/forward.tsx",
           "type": "registry:component",
           "target": "@components/icons/forward.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-funnel",
-      "type": "registry:component",
-      "title": "Funnel icon",
-      "description": "What goes in comes out below.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/funnel.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/funnel.tsx"
         }
       ]
     },
@@ -7261,6 +7149,38 @@
       ]
     },
     {
+      "name": "icon-guitar",
+      "type": "registry:component",
+      "title": "Guitar icon",
+      "description": "The strings are strummed.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/guitar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/guitar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-hammer",
+      "type": "registry:component",
+      "title": "Hammer icon",
+      "description": "It strikes.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/hammer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hammer.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-hand",
       "type": "registry:component",
       "title": "Hand icon",
@@ -7273,6 +7193,22 @@
           "path": "components/icons/hand.tsx",
           "type": "registry:component",
           "target": "@components/icons/hand.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-handbag",
+      "type": "registry:component",
+      "title": "Handbag icon",
+      "description": "It swings from its handle.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/handbag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/handbag.tsx"
         }
       ]
     },
@@ -7293,6 +7229,22 @@
       ]
     },
     {
+      "name": "icon-hard-hat",
+      "type": "registry:component",
+      "title": "Hard hat icon",
+      "description": "It is put on.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/hard-hat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hard-hat.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-hash",
       "type": "registry:component",
       "title": "Hash icon",
@@ -7305,22 +7257,6 @@
           "path": "components/icons/hash.tsx",
           "type": "registry:component",
           "target": "@components/icons/hash.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-heading",
-      "type": "registry:component",
-      "title": "Heading icon",
-      "description": "The letter grows.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/heading.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/heading.tsx"
         }
       ]
     },
@@ -7357,6 +7293,22 @@
       ]
     },
     {
+      "name": "icon-heart-pulse",
+      "type": "registry:component",
+      "title": "Heart pulse icon",
+      "description": "The beat runs across the heart.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/heart-pulse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/heart-pulse.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-history",
       "type": "registry:component",
       "title": "History icon",
@@ -7389,18 +7341,18 @@
       ]
     },
     {
-      "name": "icon-hourglass",
+      "name": "icon-hospital",
       "type": "registry:component",
-      "title": "Hourglass icon",
-      "description": "It is turned over twice.",
+      "title": "Hospital icon",
+      "description": "The cross lights up above the door.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/hourglass.tsx",
+          "path": "components/icons/hospital.tsx",
           "type": "registry:component",
-          "target": "@components/icons/hourglass.tsx"
+          "target": "@components/icons/hospital.tsx"
         }
       ]
     },
@@ -7433,38 +7385,6 @@
           "path": "components/icons/image.tsx",
           "type": "registry:component",
           "target": "@components/icons/image.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-image-plus",
-      "type": "registry:component",
-      "title": "Image plus icon",
-      "description": "The plus turns beside the picture.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/image-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/image-plus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-images",
-      "type": "registry:component",
-      "title": "Images icon",
-      "description": "The pictures slide apart and close again.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/images.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/images.tsx"
         }
       ]
     },
@@ -7549,18 +7469,18 @@
       ]
     },
     {
-      "name": "icon-keyboard",
+      "name": "icon-lamp",
       "type": "registry:component",
-      "title": "Keyboard icon",
-      "description": "The keys are typed one after the other.",
+      "title": "Lamp icon",
+      "description": "The chain is pulled.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/keyboard.tsx",
+          "path": "components/icons/lamp.tsx",
           "type": "registry:component",
-          "target": "@components/icons/keyboard.tsx"
+          "target": "@components/icons/lamp.tsx"
         }
       ]
     },
@@ -7577,22 +7497,6 @@
           "path": "components/icons/landmark.tsx",
           "type": "registry:component",
           "target": "@components/icons/landmark.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-languages",
-      "type": "registry:component",
-      "title": "Languages icon",
-      "description": "One script gives way to the other.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/languages.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/languages.tsx"
         }
       ]
     },
@@ -7645,18 +7549,34 @@
       ]
     },
     {
-      "name": "icon-lightbulb",
+      "name": "icon-leaf",
       "type": "registry:component",
-      "title": "Lightbulb icon",
-      "description": "It flickers twice and swells as it comes on.",
+      "title": "Leaf icon",
+      "description": "It flutters on its stem.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/lightbulb.tsx",
+          "path": "components/icons/leaf.tsx",
           "type": "registry:component",
-          "target": "@components/icons/lightbulb.tsx"
+          "target": "@components/icons/leaf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-library",
+      "type": "registry:component",
+      "title": "Library icon",
+      "description": "The last book leans over.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/library.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/library.tsx"
         }
       ]
     },
@@ -7709,22 +7629,6 @@
       ]
     },
     {
-      "name": "icon-list-check",
-      "type": "registry:component",
-      "title": "List check icon",
-      "description": "It is ticked off.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/list-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/list-check.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-list-checks",
       "type": "registry:component",
       "title": "Checklist icon",
@@ -7737,22 +7641,6 @@
           "path": "components/icons/list-checks.tsx",
           "type": "registry:component",
           "target": "@components/icons/list-checks.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-list-filter",
-      "type": "registry:component",
-      "title": "List filter icon",
-      "description": "It narrows down.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/list-filter.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/list-filter.tsx"
         }
       ]
     },
@@ -7885,22 +7773,6 @@
       ]
     },
     {
-      "name": "icon-mail-open",
-      "type": "registry:component",
-      "title": "Mail open icon",
-      "description": "The flap folds, and the envelope sinks a little.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/mail-open.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mail-open.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-map",
       "type": "registry:component",
       "title": "Map icon",
@@ -7997,38 +7869,6 @@
       ]
     },
     {
-      "name": "icon-message-dots",
-      "type": "registry:component",
-      "title": "Typing icon",
-      "description": "The dots rise and sink one after another.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/message-dots.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/message-dots.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-message-plus",
-      "type": "registry:component",
-      "title": "Message plus icon",
-      "description": "The bubble puffs up and the plus turns.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/message-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/message-plus.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-message-text",
       "type": "registry:component",
       "title": "Message text icon",
@@ -8045,22 +7885,6 @@
       ]
     },
     {
-      "name": "icon-messages",
-      "type": "registry:component",
-      "title": "Messages icon",
-      "description": "The two bubbles answer each other.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/messages.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/messages.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-mic",
       "type": "registry:component",
       "title": "Mic icon",
@@ -8073,22 +7897,6 @@
           "path": "components/icons/mic.tsx",
           "type": "registry:component",
           "target": "@components/icons/mic.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-mic-off",
-      "type": "registry:component",
-      "title": "Mic off icon",
-      "description": "The line is drawn across again, and it drags the mic along a little.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/mic-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mic-off.tsx"
         }
       ]
     },
@@ -8173,22 +7981,6 @@
       ]
     },
     {
-      "name": "icon-mouse",
-      "type": "registry:component",
-      "title": "Mouse icon",
-      "description": "The wheel rolls.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/mouse.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mouse.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-move-horizontal",
       "type": "registry:component",
       "title": "Move horizontally icon",
@@ -8205,6 +7997,22 @@
       ]
     },
     {
+      "name": "icon-music",
+      "type": "registry:component",
+      "title": "Music icon",
+      "description": "It hops to the beat, the high note a touch late.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/music.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/music.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-navigation",
       "type": "registry:component",
       "title": "Navigation icon",
@@ -8217,22 +8025,6 @@
           "path": "components/icons/navigation.tsx",
           "type": "registry:component",
           "target": "@components/icons/navigation.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-note",
-      "type": "registry:component",
-      "title": "Note icon",
-      "description": "The corner of the note curls up.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/note.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/note.tsx"
         }
       ]
     },
@@ -8269,18 +8061,18 @@
       ]
     },
     {
-      "name": "icon-package-open",
+      "name": "icon-paint-roller",
       "type": "registry:component",
-      "title": "Package open icon",
-      "description": "The flaps open wide and fall back.",
+      "title": "Paint roller icon",
+      "description": "It rolls up and down.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/package-open.tsx",
+          "path": "components/icons/paint-roller.tsx",
           "type": "registry:component",
-          "target": "@components/icons/package-open.tsx"
+          "target": "@components/icons/paint-roller.tsx"
         }
       ]
     },
@@ -8349,18 +8141,34 @@
       ]
     },
     {
-      "name": "icon-passkey",
+      "name": "icon-party-hat",
       "type": "registry:component",
-      "title": "Passkey icon",
-      "description": "The key turns.",
+      "title": "Party hat icon",
+      "description": "It is put on.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/passkey.tsx",
+          "path": "components/icons/party-hat.tsx",
           "type": "registry:component",
-          "target": "@components/icons/passkey.tsx"
+          "target": "@components/icons/party-hat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-party-popper",
+      "type": "registry:component",
+      "title": "Party popper icon",
+      "description": "It goes off, and the paper flies.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/party-popper.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/party-popper.tsx"
         }
       ]
     },
@@ -8429,18 +8237,18 @@
       ]
     },
     {
-      "name": "icon-phone-off",
+      "name": "icon-piano",
       "type": "registry:component",
-      "title": "Phone off icon",
-      "description": "The line is drawn across the phone.",
+      "title": "Piano icon",
+      "description": "The keys are played one after the other.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/phone-off.tsx",
+          "path": "components/icons/piano.tsx",
           "type": "registry:component",
-          "target": "@components/icons/phone-off.tsx"
+          "target": "@components/icons/piano.tsx"
         }
       ]
     },
@@ -8461,6 +8269,22 @@
       ]
     },
     {
+      "name": "icon-pill",
+      "type": "registry:component",
+      "title": "Pill icon",
+      "description": "The capsule rocks and comes to rest.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pill.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-pin",
       "type": "registry:component",
       "title": "Pin icon",
@@ -8473,6 +8297,22 @@
           "path": "components/icons/pin.tsx",
           "type": "registry:component",
           "target": "@components/icons/pin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-pizza",
+      "type": "registry:component",
+      "title": "Pizza icon",
+      "description": "The slice is pulled away.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/pizza.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pizza.tsx"
         }
       ]
     },
@@ -8553,22 +8393,6 @@
           "path": "components/icons/plus.tsx",
           "type": "registry:component",
           "target": "@components/icons/plus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-power",
-      "type": "registry:component",
-      "title": "Power icon",
-      "description": "The bar is pressed in, and the ring answers.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/power.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/power.tsx"
         }
       ]
     },
@@ -8685,6 +8509,22 @@
       ]
     },
     {
+      "name": "icon-refrigerator",
+      "type": "registry:component",
+      "title": "Refrigerator icon",
+      "description": "The door opens a crack.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/refrigerator.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/refrigerator.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-repeat",
       "type": "registry:component",
       "title": "Repeat icon",
@@ -8733,18 +8573,18 @@
       ]
     },
     {
-      "name": "icon-rewind",
+      "name": "icon-ring",
       "type": "registry:component",
-      "title": "Rewind icon",
-      "description": "The two arrows dart back.",
+      "title": "Ring icon",
+      "description": "The stone sparkles.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/rewind.tsx",
+          "path": "components/icons/ring.tsx",
           "type": "registry:component",
-          "target": "@components/icons/rewind.tsx"
+          "target": "@components/icons/ring.tsx"
         }
       ]
     },
@@ -8797,22 +8637,6 @@
       ]
     },
     {
-      "name": "icon-route",
-      "type": "registry:component",
-      "title": "Route icon",
-      "description": "The way is drawn from one point to the other.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/route.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/route.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-rows",
       "type": "registry:component",
       "title": "Rows icon",
@@ -8829,6 +8653,38 @@
       ]
     },
     {
+      "name": "icon-ruler",
+      "type": "registry:component",
+      "title": "Ruler icon",
+      "description": "The marks are counted off.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/ruler.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ruler.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-runner",
+      "type": "registry:component",
+      "title": "Runner icon",
+      "description": "Off they go.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/runner.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/runner.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-save",
       "type": "registry:component",
       "title": "Save icon",
@@ -8841,6 +8697,38 @@
           "path": "components/icons/save.tsx",
           "type": "registry:component",
           "target": "@components/icons/save.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-school",
+      "type": "registry:component",
+      "title": "School icon",
+      "description": "The flag waves on the roof.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/school.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/school.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-screwdriver",
+      "type": "registry:component",
+      "title": "Screwdriver icon",
+      "description": "It is turned.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/screwdriver.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/screwdriver.tsx"
         }
       ]
     },
@@ -8973,22 +8861,6 @@
       ]
     },
     {
-      "name": "icon-shield-alert",
-      "type": "registry:component",
-      "title": "Shield alert icon",
-      "description": "The shield braces and the mark jumps.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/shield-alert.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/shield-alert.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-shirt",
       "type": "registry:component",
       "title": "Shirt icon",
@@ -9033,6 +8905,22 @@
           "path": "components/icons/shopping-cart.tsx",
           "type": "registry:component",
           "target": "@components/icons/shopping-cart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-shower",
+      "type": "registry:component",
+      "title": "Shower icon",
+      "description": "The water falls.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/shower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shower.tsx"
         }
       ]
     },
@@ -9133,6 +9021,70 @@
       ]
     },
     {
+      "name": "icon-sneaker",
+      "type": "registry:component",
+      "title": "Sneaker icon",
+      "description": "It taps its toe.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sneaker.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sneaker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-snowflake",
+      "type": "registry:component",
+      "title": "Snowflake icon",
+      "description": "It turns as it falls.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/snowflake.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/snowflake.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-soccer-ball",
+      "type": "registry:component",
+      "title": "Football icon",
+      "description": "It rolls and comes back.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/soccer-ball.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/soccer-ball.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-sofa",
+      "type": "registry:component",
+      "title": "Sofa icon",
+      "description": "The cushions sink and come back up.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sofa.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sofa.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-sparkles",
       "type": "registry:component",
       "title": "Sparkles icon",
@@ -9145,22 +9097,6 @@
           "path": "components/icons/sparkles.tsx",
           "type": "registry:component",
           "target": "@components/icons/sparkles.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-spinner",
-      "type": "registry:component",
-      "title": "Spinner icon",
-      "description": "It goes round.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/spinner.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/spinner.tsx"
         }
       ]
     },
@@ -9229,6 +9165,22 @@
       ]
     },
     {
+      "name": "icon-stethoscope",
+      "type": "registry:component",
+      "title": "Stethoscope icon",
+      "description": "The chest piece is pressed down and listens.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/stethoscope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stethoscope.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-store",
       "type": "registry:component",
       "title": "Store icon",
@@ -9277,6 +9229,22 @@
       ]
     },
     {
+      "name": "icon-sunglasses",
+      "type": "registry:component",
+      "title": "Sunglasses icon",
+      "description": "They drop into place.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/sunglasses.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sunglasses.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-swatch-book",
       "type": "registry:component",
       "title": "Swatches icon",
@@ -9289,6 +9257,22 @@
           "path": "components/icons/swatch-book.tsx",
           "type": "registry:component",
           "target": "@components/icons/swatch-book.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-syringe",
+      "type": "registry:component",
+      "title": "Syringe icon",
+      "description": "The plunger goes in and the needle follows.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/syringe.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/syringe.tsx"
         }
       ]
     },
@@ -9341,22 +9325,6 @@
       ]
     },
     {
-      "name": "icon-tags",
-      "type": "registry:component",
-      "title": "Price tags icon",
-      "description": "The tags swing.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/tags.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/tags.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-target",
       "type": "registry:component",
       "title": "Target icon",
@@ -9373,6 +9341,22 @@
       ]
     },
     {
+      "name": "icon-tea",
+      "type": "registry:component",
+      "title": "Tea icon",
+      "description": "The tea bag is dipped.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/tea.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tea.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-terminal",
       "type": "registry:component",
       "title": "Terminal icon",
@@ -9385,6 +9369,22 @@
           "path": "components/icons/terminal.tsx",
           "type": "registry:component",
           "target": "@components/icons/terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-thermometer",
+      "type": "registry:component",
+      "title": "Thermometer icon",
+      "description": "The line climbs up the glass.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/thermometer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thermometer.tsx"
         }
       ]
     },
@@ -9437,50 +9437,18 @@
       ]
     },
     {
-      "name": "icon-timer",
+      "name": "icon-toolbox",
       "type": "registry:component",
-      "title": "Timer icon",
-      "description": "The button is pressed and the hand jumps.",
+      "title": "Toolbox icon",
+      "description": "The lid rattles.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/timer.tsx",
+          "path": "components/icons/toolbox.tsx",
           "type": "registry:component",
-          "target": "@components/icons/timer.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-toggle-off",
-      "type": "registry:component",
-      "title": "Toggle off icon",
-      "description": "It is switched off.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/toggle-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/toggle-off.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-toggle-on",
-      "type": "registry:component",
-      "title": "Toggle on icon",
-      "description": "It is switched on.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/toggle-on.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/toggle-on.tsx"
+          "target": "@components/icons/toolbox.tsx"
         }
       ]
     },
@@ -9497,6 +9465,22 @@
           "path": "components/icons/trash.tsx",
           "type": "registry:component",
           "target": "@components/icons/trash.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-tree",
+      "type": "registry:component",
+      "title": "Tree icon",
+      "description": "The crown sways in the wind.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/tree.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tree.tsx"
         }
       ]
     },
@@ -9597,6 +9581,22 @@
       ]
     },
     {
+      "name": "icon-umbrella",
+      "type": "registry:component",
+      "title": "Umbrella icon",
+      "description": "It opens and gives in the wind.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/umbrella.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/umbrella.tsx"
+        }
+      ]
+    },
+    {
       "name": "icon-underline",
       "type": "registry:component",
       "title": "Underline icon",
@@ -9661,22 +9661,6 @@
       ]
     },
     {
-      "name": "icon-user-check",
-      "type": "registry:component",
-      "title": "User check icon",
-      "description": "The person nods and the tick is drawn.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/user-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/user-check.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-user-minus",
       "type": "registry:component",
       "title": "Remove user icon",
@@ -9709,22 +9693,6 @@
       ]
     },
     {
-      "name": "icon-user-x",
-      "type": "registry:component",
-      "title": "User x icon",
-      "description": "The person nods and the cross turns.",
-      "registryDependencies": [
-        "@plain-ui/icon"
-      ],
-      "files": [
-        {
-          "path": "components/icons/user-x.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/user-x.tsx"
-        }
-      ]
-    },
-    {
       "name": "icon-users",
       "type": "registry:component",
       "title": "Users icon",
@@ -9737,6 +9705,22 @@
           "path": "components/icons/users.tsx",
           "type": "registry:component",
           "target": "@components/icons/users.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-utensils",
+      "type": "registry:component",
+      "title": "Utensils icon",
+      "description": "The fork and the knife clink.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/utensils.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/utensils.tsx"
         }
       ]
     },
@@ -9773,18 +9757,18 @@
       ]
     },
     {
-      "name": "icon-video-off",
+      "name": "icon-vinyl",
       "type": "registry:component",
-      "title": "Video off icon",
-      "description": "The line is drawn across the camera.",
+      "title": "Vinyl record icon",
+      "description": "The record spins.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/video-off.tsx",
+          "path": "components/icons/vinyl.tsx",
           "type": "registry:component",
-          "target": "@components/icons/video-off.tsx"
+          "target": "@components/icons/vinyl.tsx"
         }
       ]
     },
@@ -9837,18 +9821,18 @@
       ]
     },
     {
-      "name": "icon-webcam",
+      "name": "icon-washing-machine",
       "type": "registry:component",
-      "title": "Webcam icon",
-      "description": "It looks around.",
+      "title": "Washing machine icon",
+      "description": "It shakes and the water swings.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/webcam.tsx",
+          "path": "components/icons/washing-machine.tsx",
           "type": "registry:component",
-          "target": "@components/icons/webcam.tsx"
+          "target": "@components/icons/washing-machine.tsx"
         }
       ]
     },
@@ -9885,18 +9869,34 @@
       ]
     },
     {
-      "name": "icon-wifi-off",
+      "name": "icon-wine",
       "type": "registry:component",
-      "title": "Wi-Fi off icon",
-      "description": "The line is drawn across the waves.",
+      "title": "Wine icon",
+      "description": "The wine swirls in the glass.",
       "registryDependencies": [
         "@plain-ui/icon"
       ],
       "files": [
         {
-          "path": "components/icons/wifi-off.tsx",
+          "path": "components/icons/wine.tsx",
           "type": "registry:component",
-          "target": "@components/icons/wifi-off.tsx"
+          "target": "@components/icons/wine.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-wrench",
+      "type": "registry:component",
+      "title": "Wrench icon",
+      "description": "It tightens a turn.",
+      "registryDependencies": [
+        "@plain-ui/icon"
+      ],
+      "files": [
+        {
+          "path": "components/icons/wrench.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wrench.tsx"
         }
       ]
     },
@@ -9984,11 +9984,6 @@
           "target": "@components/icons/activity.tsx"
         },
         {
-          "path": "components/icons/alarm-clock.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/alarm-clock.tsx"
-        },
-        {
           "path": "components/icons/align-center.tsx",
           "type": "registry:component",
           "target": "@components/icons/align-center.tsx"
@@ -10009,19 +10004,19 @@
           "target": "@components/icons/app-window.tsx"
         },
         {
+          "path": "components/icons/apple.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/apple.tsx"
+        },
+        {
           "path": "components/icons/archive.tsx",
           "type": "registry:component",
           "target": "@components/icons/archive.tsx"
         },
         {
-          "path": "components/icons/area-chart.tsx",
+          "path": "components/icons/armchair.tsx",
           "type": "registry:component",
-          "target": "@components/icons/area-chart.tsx"
-        },
-        {
-          "path": "components/icons/arrow-down-left.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/arrow-down-left.tsx"
+          "target": "@components/icons/armchair.tsx"
         },
         {
           "path": "components/icons/arrow-down-right.tsx",
@@ -10054,11 +10049,6 @@
           "target": "@components/icons/arrow-up-down.tsx"
         },
         {
-          "path": "components/icons/arrow-up-left.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/arrow-up-left.tsx"
-        },
-        {
           "path": "components/icons/arrow-up-right.tsx",
           "type": "registry:component",
           "target": "@components/icons/arrow-up-right.tsx"
@@ -10074,19 +10064,14 @@
           "target": "@components/icons/at-sign.tsx"
         },
         {
-          "path": "components/icons/award.tsx",
+          "path": "components/icons/atom.tsx",
           "type": "registry:component",
-          "target": "@components/icons/award.tsx"
+          "target": "@components/icons/atom.tsx"
         },
         {
-          "path": "components/icons/badge-check.tsx",
+          "path": "components/icons/balloon.tsx",
           "type": "registry:component",
-          "target": "@components/icons/badge-check.tsx"
-        },
-        {
-          "path": "components/icons/ban.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/ban.tsx"
+          "target": "@components/icons/balloon.tsx"
         },
         {
           "path": "components/icons/banknote.tsx",
@@ -10097,6 +10082,21 @@
           "path": "components/icons/bar-chart.tsx",
           "type": "registry:component",
           "target": "@components/icons/bar-chart.tsx"
+        },
+        {
+          "path": "components/icons/basketball.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/basketball.tsx"
+        },
+        {
+          "path": "components/icons/bathtub.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bathtub.tsx"
+        },
+        {
+          "path": "components/icons/bed.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/bed.tsx"
         },
         {
           "path": "components/icons/bell-off.tsx",
@@ -10119,11 +10119,6 @@
           "target": "@components/icons/blocks.tsx"
         },
         {
-          "path": "components/icons/bluetooth.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/bluetooth.tsx"
-        },
-        {
           "path": "components/icons/bold.tsx",
           "type": "registry:component",
           "target": "@components/icons/bold.tsx"
@@ -10132,11 +10127,6 @@
           "path": "components/icons/book-open.tsx",
           "type": "registry:component",
           "target": "@components/icons/book-open.tsx"
-        },
-        {
-          "path": "components/icons/book.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/book.tsx"
         },
         {
           "path": "components/icons/bookmark.tsx",
@@ -10159,6 +10149,11 @@
           "target": "@components/icons/braces.tsx"
         },
         {
+          "path": "components/icons/brain.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/brain.tsx"
+        },
+        {
           "path": "components/icons/briefcase.tsx",
           "type": "registry:component",
           "target": "@components/icons/briefcase.tsx"
@@ -10174,24 +10169,19 @@
           "target": "@components/icons/building.tsx"
         },
         {
-          "path": "components/icons/calculator.tsx",
+          "path": "components/icons/burger.tsx",
           "type": "registry:component",
-          "target": "@components/icons/calculator.tsx"
+          "target": "@components/icons/burger.tsx"
+        },
+        {
+          "path": "components/icons/cake.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cake.tsx"
         },
         {
           "path": "components/icons/calendar-check.tsx",
           "type": "registry:component",
           "target": "@components/icons/calendar-check.tsx"
-        },
-        {
-          "path": "components/icons/calendar-clock.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/calendar-clock.tsx"
-        },
-        {
-          "path": "components/icons/calendar-days.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/calendar-days.tsx"
         },
         {
           "path": "components/icons/calendar-plus.tsx",
@@ -10209,19 +10199,29 @@
           "target": "@components/icons/calendar.tsx"
         },
         {
-          "path": "components/icons/camera-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/camera-off.tsx"
-        },
-        {
           "path": "components/icons/camera.tsx",
           "type": "registry:component",
           "target": "@components/icons/camera.tsx"
         },
         {
+          "path": "components/icons/cap.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cap.tsx"
+        },
+        {
           "path": "components/icons/car.tsx",
           "type": "registry:component",
           "target": "@components/icons/car.tsx"
+        },
+        {
+          "path": "components/icons/cat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/cat.tsx"
+        },
+        {
+          "path": "components/icons/certificate.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/certificate.tsx"
         },
         {
           "path": "components/icons/check-check.tsx",
@@ -10232,6 +10232,11 @@
           "path": "components/icons/check.tsx",
           "type": "registry:component",
           "target": "@components/icons/check.tsx"
+        },
+        {
+          "path": "components/icons/chef-hat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/chef-hat.tsx"
         },
         {
           "path": "components/icons/chevron-down.tsx",
@@ -10254,11 +10259,6 @@
           "target": "@components/icons/chevron-up.tsx"
         },
         {
-          "path": "components/icons/chevrons-down.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/chevrons-down.tsx"
-        },
-        {
           "path": "components/icons/chevrons-left.tsx",
           "type": "registry:component",
           "target": "@components/icons/chevrons-left.tsx"
@@ -10272,11 +10272,6 @@
           "path": "components/icons/chevrons-up-down.tsx",
           "type": "registry:component",
           "target": "@components/icons/chevrons-up-down.tsx"
-        },
-        {
-          "path": "components/icons/chevrons-up.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/chevrons-up.tsx"
         },
         {
           "path": "components/icons/circle-alert.tsx",
@@ -10304,34 +10299,9 @@
           "target": "@components/icons/circle-help.tsx"
         },
         {
-          "path": "components/icons/circle-minus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-minus.tsx"
-        },
-        {
-          "path": "components/icons/circle-pause.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-pause.tsx"
-        },
-        {
-          "path": "components/icons/circle-play.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-play.tsx"
-        },
-        {
           "path": "components/icons/circle-plus.tsx",
           "type": "registry:component",
           "target": "@components/icons/circle-plus.tsx"
-        },
-        {
-          "path": "components/icons/circle-stop.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-stop.tsx"
-        },
-        {
-          "path": "components/icons/circle-user.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/circle-user.tsx"
         },
         {
           "path": "components/icons/circle-x.tsx",
@@ -10339,19 +10309,9 @@
           "target": "@components/icons/circle-x.tsx"
         },
         {
-          "path": "components/icons/clipboard-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/clipboard-check.tsx"
-        },
-        {
           "path": "components/icons/clipboard.tsx",
           "type": "registry:component",
           "target": "@components/icons/clipboard.tsx"
-        },
-        {
-          "path": "components/icons/clock-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/clock-check.tsx"
         },
         {
           "path": "components/icons/clock.tsx",
@@ -10364,19 +10324,14 @@
           "target": "@components/icons/cloud-alert.tsx"
         },
         {
-          "path": "components/icons/cloud-download.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/cloud-download.tsx"
-        },
-        {
           "path": "components/icons/cloud-rain.tsx",
           "type": "registry:component",
           "target": "@components/icons/cloud-rain.tsx"
         },
         {
-          "path": "components/icons/cloud-upload.tsx",
+          "path": "components/icons/cloud-sun.tsx",
           "type": "registry:component",
-          "target": "@components/icons/cloud-upload.tsx"
+          "target": "@components/icons/cloud-sun.tsx"
         },
         {
           "path": "components/icons/cloud.tsx",
@@ -10409,14 +10364,14 @@
           "target": "@components/icons/command.tsx"
         },
         {
-          "path": "components/icons/compass.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/compass.tsx"
-        },
-        {
           "path": "components/icons/component.tsx",
           "type": "registry:component",
           "target": "@components/icons/component.tsx"
+        },
+        {
+          "path": "components/icons/confetti.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/confetti.tsx"
         },
         {
           "path": "components/icons/copy.tsx",
@@ -10449,14 +10404,29 @@
           "target": "@components/icons/database.tsx"
         },
         {
+          "path": "components/icons/desk.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/desk.tsx"
+        },
+        {
+          "path": "components/icons/dice.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dice.tsx"
+        },
+        {
+          "path": "components/icons/dog.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dog.tsx"
+        },
+        {
           "path": "components/icons/dollar-sign.tsx",
           "type": "registry:component",
           "target": "@components/icons/dollar-sign.tsx"
         },
         {
-          "path": "components/icons/donut-chart.tsx",
+          "path": "components/icons/door-open.tsx",
           "type": "registry:component",
-          "target": "@components/icons/donut-chart.tsx"
+          "target": "@components/icons/door-open.tsx"
         },
         {
           "path": "components/icons/download.tsx",
@@ -10464,9 +10434,24 @@
           "target": "@components/icons/download.tsx"
         },
         {
+          "path": "components/icons/drill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/drill.tsx"
+        },
+        {
           "path": "components/icons/droplet.tsx",
           "type": "registry:component",
           "target": "@components/icons/droplet.tsx"
+        },
+        {
+          "path": "components/icons/drum.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/drum.tsx"
+        },
+        {
+          "path": "components/icons/dumbbell.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/dumbbell.tsx"
         },
         {
           "path": "components/icons/expand.tsx",
@@ -10489,34 +10474,9 @@
           "target": "@components/icons/eye.tsx"
         },
         {
-          "path": "components/icons/fast-forward.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/fast-forward.tsx"
-        },
-        {
           "path": "components/icons/file-code.tsx",
           "type": "registry:component",
           "target": "@components/icons/file-code.tsx"
-        },
-        {
-          "path": "components/icons/file-down.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-down.tsx"
-        },
-        {
-          "path": "components/icons/file-image.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-image.tsx"
-        },
-        {
-          "path": "components/icons/file-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-plus.tsx"
-        },
-        {
-          "path": "components/icons/file-search.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/file-search.tsx"
         },
         {
           "path": "components/icons/file-text.tsx",
@@ -10534,11 +10494,6 @@
           "target": "@components/icons/file.tsx"
         },
         {
-          "path": "components/icons/files.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/files.tsx"
-        },
-        {
           "path": "components/icons/filter.tsx",
           "type": "registry:component",
           "target": "@components/icons/filter.tsx"
@@ -10549,9 +10504,24 @@
           "target": "@components/icons/fingerprint.tsx"
         },
         {
+          "path": "components/icons/fireworks.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/fireworks.tsx"
+        },
+        {
+          "path": "components/icons/first-aid-kit.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/first-aid-kit.tsx"
+        },
+        {
           "path": "components/icons/flag.tsx",
           "type": "registry:component",
           "target": "@components/icons/flag.tsx"
+        },
+        {
+          "path": "components/icons/flower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/flower.tsx"
         },
         {
           "path": "components/icons/folder-open.tsx",
@@ -10572,11 +10542,6 @@
           "path": "components/icons/forward.tsx",
           "type": "registry:component",
           "target": "@components/icons/forward.tsx"
-        },
-        {
-          "path": "components/icons/funnel.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/funnel.tsx"
         },
         {
           "path": "components/icons/gauge.tsx",
@@ -10629,9 +10594,24 @@
           "target": "@components/icons/grip-vertical.tsx"
         },
         {
+          "path": "components/icons/guitar.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/guitar.tsx"
+        },
+        {
+          "path": "components/icons/hammer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hammer.tsx"
+        },
+        {
           "path": "components/icons/hand.tsx",
           "type": "registry:component",
           "target": "@components/icons/hand.tsx"
+        },
+        {
+          "path": "components/icons/handbag.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/handbag.tsx"
         },
         {
           "path": "components/icons/hard-drive.tsx",
@@ -10639,19 +10619,24 @@
           "target": "@components/icons/hard-drive.tsx"
         },
         {
+          "path": "components/icons/hard-hat.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/hard-hat.tsx"
+        },
+        {
           "path": "components/icons/hash.tsx",
           "type": "registry:component",
           "target": "@components/icons/hash.tsx"
         },
         {
-          "path": "components/icons/heading.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/heading.tsx"
-        },
-        {
           "path": "components/icons/headphones.tsx",
           "type": "registry:component",
           "target": "@components/icons/headphones.tsx"
+        },
+        {
+          "path": "components/icons/heart-pulse.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/heart-pulse.tsx"
         },
         {
           "path": "components/icons/heart.tsx",
@@ -10669,9 +10654,9 @@
           "target": "@components/icons/home.tsx"
         },
         {
-          "path": "components/icons/hourglass.tsx",
+          "path": "components/icons/hospital.tsx",
           "type": "registry:component",
-          "target": "@components/icons/hourglass.tsx"
+          "target": "@components/icons/hospital.tsx"
         },
         {
           "path": "components/icons/id-card.tsx",
@@ -10679,19 +10664,9 @@
           "target": "@components/icons/id-card.tsx"
         },
         {
-          "path": "components/icons/image-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/image-plus.tsx"
-        },
-        {
           "path": "components/icons/image.tsx",
           "type": "registry:component",
           "target": "@components/icons/image.tsx"
-        },
-        {
-          "path": "components/icons/images.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/images.tsx"
         },
         {
           "path": "components/icons/inbox.tsx",
@@ -10719,19 +10694,14 @@
           "target": "@components/icons/key.tsx"
         },
         {
-          "path": "components/icons/keyboard.tsx",
+          "path": "components/icons/lamp.tsx",
           "type": "registry:component",
-          "target": "@components/icons/keyboard.tsx"
+          "target": "@components/icons/lamp.tsx"
         },
         {
           "path": "components/icons/landmark.tsx",
           "type": "registry:component",
           "target": "@components/icons/landmark.tsx"
-        },
-        {
-          "path": "components/icons/languages.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/languages.tsx"
         },
         {
           "path": "components/icons/laptop.tsx",
@@ -10749,9 +10719,14 @@
           "target": "@components/icons/layout.tsx"
         },
         {
-          "path": "components/icons/lightbulb.tsx",
+          "path": "components/icons/leaf.tsx",
           "type": "registry:component",
-          "target": "@components/icons/lightbulb.tsx"
+          "target": "@components/icons/leaf.tsx"
+        },
+        {
+          "path": "components/icons/library.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/library.tsx"
         },
         {
           "path": "components/icons/line-chart.tsx",
@@ -10764,19 +10739,9 @@
           "target": "@components/icons/link.tsx"
         },
         {
-          "path": "components/icons/list-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/list-check.tsx"
-        },
-        {
           "path": "components/icons/list-checks.tsx",
           "type": "registry:component",
           "target": "@components/icons/list-checks.tsx"
-        },
-        {
-          "path": "components/icons/list-filter.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/list-filter.tsx"
         },
         {
           "path": "components/icons/list-ordered.tsx",
@@ -10819,11 +10784,6 @@
           "target": "@components/icons/log-out.tsx"
         },
         {
-          "path": "components/icons/mail-open.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mail-open.tsx"
-        },
-        {
           "path": "components/icons/mail.tsx",
           "type": "registry:component",
           "target": "@components/icons/mail.tsx"
@@ -10854,16 +10814,6 @@
           "target": "@components/icons/menu.tsx"
         },
         {
-          "path": "components/icons/message-dots.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/message-dots.tsx"
-        },
-        {
-          "path": "components/icons/message-plus.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/message-plus.tsx"
-        },
-        {
           "path": "components/icons/message-text.tsx",
           "type": "registry:component",
           "target": "@components/icons/message-text.tsx"
@@ -10872,16 +10822,6 @@
           "path": "components/icons/message.tsx",
           "type": "registry:component",
           "target": "@components/icons/message.tsx"
-        },
-        {
-          "path": "components/icons/messages.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/messages.tsx"
-        },
-        {
-          "path": "components/icons/mic-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mic-off.tsx"
         },
         {
           "path": "components/icons/mic.tsx",
@@ -10914,14 +10854,14 @@
           "target": "@components/icons/more.tsx"
         },
         {
-          "path": "components/icons/mouse.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/mouse.tsx"
-        },
-        {
           "path": "components/icons/move-horizontal.tsx",
           "type": "registry:component",
           "target": "@components/icons/move-horizontal.tsx"
+        },
+        {
+          "path": "components/icons/music.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/music.tsx"
         },
         {
           "path": "components/icons/navigation.tsx",
@@ -10929,24 +10869,19 @@
           "target": "@components/icons/navigation.tsx"
         },
         {
-          "path": "components/icons/note.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/note.tsx"
-        },
-        {
           "path": "components/icons/package-check.tsx",
           "type": "registry:component",
           "target": "@components/icons/package-check.tsx"
         },
         {
-          "path": "components/icons/package-open.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/package-open.tsx"
-        },
-        {
           "path": "components/icons/package.tsx",
           "type": "registry:component",
           "target": "@components/icons/package.tsx"
+        },
+        {
+          "path": "components/icons/paint-roller.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/paint-roller.tsx"
         },
         {
           "path": "components/icons/palette.tsx",
@@ -10969,9 +10904,14 @@
           "target": "@components/icons/paperclip.tsx"
         },
         {
-          "path": "components/icons/passkey.tsx",
+          "path": "components/icons/party-hat.tsx",
           "type": "registry:component",
-          "target": "@components/icons/passkey.tsx"
+          "target": "@components/icons/party-hat.tsx"
+        },
+        {
+          "path": "components/icons/party-popper.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/party-popper.tsx"
         },
         {
           "path": "components/icons/pause.tsx",
@@ -10989,14 +10929,14 @@
           "target": "@components/icons/percent.tsx"
         },
         {
-          "path": "components/icons/phone-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/phone-off.tsx"
-        },
-        {
           "path": "components/icons/phone.tsx",
           "type": "registry:component",
           "target": "@components/icons/phone.tsx"
+        },
+        {
+          "path": "components/icons/piano.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/piano.tsx"
         },
         {
           "path": "components/icons/pie-chart.tsx",
@@ -11004,9 +10944,19 @@
           "target": "@components/icons/pie-chart.tsx"
         },
         {
+          "path": "components/icons/pill.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pill.tsx"
+        },
+        {
           "path": "components/icons/pin.tsx",
           "type": "registry:component",
           "target": "@components/icons/pin.tsx"
+        },
+        {
+          "path": "components/icons/pizza.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/pizza.tsx"
         },
         {
           "path": "components/icons/plane.tsx",
@@ -11032,11 +10982,6 @@
           "path": "components/icons/plus.tsx",
           "type": "registry:component",
           "target": "@components/icons/plus.tsx"
-        },
-        {
-          "path": "components/icons/power.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/power.tsx"
         },
         {
           "path": "components/icons/printer.tsx",
@@ -11074,6 +11019,11 @@
           "target": "@components/icons/refresh-cw.tsx"
         },
         {
+          "path": "components/icons/refrigerator.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/refrigerator.tsx"
+        },
+        {
           "path": "components/icons/repeat.tsx",
           "type": "registry:component",
           "target": "@components/icons/repeat.tsx"
@@ -11089,9 +11039,9 @@
           "target": "@components/icons/reply.tsx"
         },
         {
-          "path": "components/icons/rewind.tsx",
+          "path": "components/icons/ring.tsx",
           "type": "registry:component",
-          "target": "@components/icons/rewind.tsx"
+          "target": "@components/icons/ring.tsx"
         },
         {
           "path": "components/icons/rocket.tsx",
@@ -11109,19 +11059,34 @@
           "target": "@components/icons/rotate-cw.tsx"
         },
         {
-          "path": "components/icons/route.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/route.tsx"
-        },
-        {
           "path": "components/icons/rows.tsx",
           "type": "registry:component",
           "target": "@components/icons/rows.tsx"
         },
         {
+          "path": "components/icons/ruler.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/ruler.tsx"
+        },
+        {
+          "path": "components/icons/runner.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/runner.tsx"
+        },
+        {
           "path": "components/icons/save.tsx",
           "type": "registry:component",
           "target": "@components/icons/save.tsx"
+        },
+        {
+          "path": "components/icons/school.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/school.tsx"
+        },
+        {
+          "path": "components/icons/screwdriver.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/screwdriver.tsx"
         },
         {
           "path": "components/icons/search.tsx",
@@ -11159,11 +11124,6 @@
           "target": "@components/icons/share.tsx"
         },
         {
-          "path": "components/icons/shield-alert.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/shield-alert.tsx"
-        },
-        {
           "path": "components/icons/shield.tsx",
           "type": "registry:component",
           "target": "@components/icons/shield.tsx"
@@ -11182,6 +11142,11 @@
           "path": "components/icons/shopping-cart.tsx",
           "type": "registry:component",
           "target": "@components/icons/shopping-cart.tsx"
+        },
+        {
+          "path": "components/icons/shower.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/shower.tsx"
         },
         {
           "path": "components/icons/shuffle.tsx",
@@ -11214,14 +11179,29 @@
           "target": "@components/icons/smile.tsx"
         },
         {
+          "path": "components/icons/sneaker.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sneaker.tsx"
+        },
+        {
+          "path": "components/icons/snowflake.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/snowflake.tsx"
+        },
+        {
+          "path": "components/icons/soccer-ball.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/soccer-ball.tsx"
+        },
+        {
+          "path": "components/icons/sofa.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sofa.tsx"
+        },
+        {
           "path": "components/icons/sparkles.tsx",
           "type": "registry:component",
           "target": "@components/icons/sparkles.tsx"
-        },
-        {
-          "path": "components/icons/spinner.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/spinner.tsx"
         },
         {
           "path": "components/icons/split.tsx",
@@ -11244,6 +11224,11 @@
           "target": "@components/icons/star.tsx"
         },
         {
+          "path": "components/icons/stethoscope.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/stethoscope.tsx"
+        },
+        {
           "path": "components/icons/store.tsx",
           "type": "registry:component",
           "target": "@components/icons/store.tsx"
@@ -11259,9 +11244,19 @@
           "target": "@components/icons/sun.tsx"
         },
         {
+          "path": "components/icons/sunglasses.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/sunglasses.tsx"
+        },
+        {
           "path": "components/icons/swatch-book.tsx",
           "type": "registry:component",
           "target": "@components/icons/swatch-book.tsx"
+        },
+        {
+          "path": "components/icons/syringe.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/syringe.tsx"
         },
         {
           "path": "components/icons/table.tsx",
@@ -11279,19 +11274,24 @@
           "target": "@components/icons/tag.tsx"
         },
         {
-          "path": "components/icons/tags.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/tags.tsx"
-        },
-        {
           "path": "components/icons/target.tsx",
           "type": "registry:component",
           "target": "@components/icons/target.tsx"
         },
         {
+          "path": "components/icons/tea.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tea.tsx"
+        },
+        {
           "path": "components/icons/terminal.tsx",
           "type": "registry:component",
           "target": "@components/icons/terminal.tsx"
+        },
+        {
+          "path": "components/icons/thermometer.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/thermometer.tsx"
         },
         {
           "path": "components/icons/thumbs-down.tsx",
@@ -11309,24 +11309,19 @@
           "target": "@components/icons/ticket.tsx"
         },
         {
-          "path": "components/icons/timer.tsx",
+          "path": "components/icons/toolbox.tsx",
           "type": "registry:component",
-          "target": "@components/icons/timer.tsx"
-        },
-        {
-          "path": "components/icons/toggle-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/toggle-off.tsx"
-        },
-        {
-          "path": "components/icons/toggle-on.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/toggle-on.tsx"
+          "target": "@components/icons/toolbox.tsx"
         },
         {
           "path": "components/icons/trash.tsx",
           "type": "registry:component",
           "target": "@components/icons/trash.tsx"
+        },
+        {
+          "path": "components/icons/tree.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/tree.tsx"
         },
         {
           "path": "components/icons/trending-down.tsx",
@@ -11359,6 +11354,11 @@
           "target": "@components/icons/type.tsx"
         },
         {
+          "path": "components/icons/umbrella.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/umbrella.tsx"
+        },
+        {
           "path": "components/icons/underline.tsx",
           "type": "registry:component",
           "target": "@components/icons/underline.tsx"
@@ -11374,11 +11374,6 @@
           "target": "@components/icons/upload.tsx"
         },
         {
-          "path": "components/icons/user-check.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/user-check.tsx"
-        },
-        {
           "path": "components/icons/user-minus.tsx",
           "type": "registry:component",
           "target": "@components/icons/user-minus.tsx"
@@ -11387,11 +11382,6 @@
           "path": "components/icons/user-plus.tsx",
           "type": "registry:component",
           "target": "@components/icons/user-plus.tsx"
-        },
-        {
-          "path": "components/icons/user-x.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/user-x.tsx"
         },
         {
           "path": "components/icons/user.tsx",
@@ -11404,19 +11394,24 @@
           "target": "@components/icons/users.tsx"
         },
         {
+          "path": "components/icons/utensils.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/utensils.tsx"
+        },
+        {
           "path": "components/icons/variable.tsx",
           "type": "registry:component",
           "target": "@components/icons/variable.tsx"
         },
         {
-          "path": "components/icons/video-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/video-off.tsx"
-        },
-        {
           "path": "components/icons/video.tsx",
           "type": "registry:component",
           "target": "@components/icons/video.tsx"
+        },
+        {
+          "path": "components/icons/vinyl.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/vinyl.tsx"
         },
         {
           "path": "components/icons/volume-off.tsx",
@@ -11434,9 +11429,9 @@
           "target": "@components/icons/wallet.tsx"
         },
         {
-          "path": "components/icons/webcam.tsx",
+          "path": "components/icons/washing-machine.tsx",
           "type": "registry:component",
-          "target": "@components/icons/webcam.tsx"
+          "target": "@components/icons/washing-machine.tsx"
         },
         {
           "path": "components/icons/webhook.tsx",
@@ -11444,14 +11439,19 @@
           "target": "@components/icons/webhook.tsx"
         },
         {
-          "path": "components/icons/wifi-off.tsx",
-          "type": "registry:component",
-          "target": "@components/icons/wifi-off.tsx"
-        },
-        {
           "path": "components/icons/wifi.tsx",
           "type": "registry:component",
           "target": "@components/icons/wifi.tsx"
+        },
+        {
+          "path": "components/icons/wine.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wine.tsx"
+        },
+        {
+          "path": "components/icons/wrench.tsx",
+          "type": "registry:component",
+          "target": "@components/icons/wrench.tsx"
         },
         {
           "path": "components/icons/x.tsx",
