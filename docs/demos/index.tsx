@@ -97,6 +97,23 @@ const DEMOS: Record<string, ComponentType> = {
   "key-reveal": demo(() => import("./key-reveal"), dynamic(() => import("./key-reveal"))),
   "setup-steps": demo(() => import("./setup-steps"), dynamic(() => import("./setup-steps"))),
   "upload-tray": demo(() => import("./upload-tray"), dynamic(() => import("./upload-tray"))),
+  "photo-viewer": demo(() => import("./photo-viewer"), dynamic(() => import("./photo-viewer"))),
+  "quiet-dial": demo(() => import("./quiet-dial"), dynamic(() => import("./quiet-dial"))),
+  "swipe-row": demo(() => import("./swipe-row"), dynamic(() => import("./swipe-row"))),
+  "compare-photos": demo(() => import("./compare-photos"), dynamic(() => import("./compare-photos"))),
+  "date-ribbon": demo(() => import("./date-ribbon"), dynamic(() => import("./date-ribbon"))),
+  "quick-add": demo(() => import("./quick-add"), dynamic(() => import("./quick-add"))),
+  "download-button": demo(() => import("./download-button"), dynamic(() => import("./download-button"))),
+  "open-hours": demo(() => import("./open-hours"), dynamic(() => import("./open-hours"))),
+  "verify-code": demo(() => import("./verify-code"), dynamic(() => import("./verify-code"))),
+  "sync-pill": demo(() => import("./sync-pill"), dynamic(() => import("./sync-pill"))),
+  "promo-code": demo(() => import("./promo-code"), dynamic(() => import("./promo-code"))),
+  "hold-delete": demo(() => import("./hold-delete"), dynamic(() => import("./hold-delete"))),
+  "undo-send": demo(() => import("./undo-send"), dynamic(() => import("./undo-send"))),
+  "invite-people": demo(() => import("./invite-people"), dynamic(() => import("./invite-people"))),
+  "response-bars": demo(() => import("./response-bars"), dynamic(() => import("./response-bars"))),
+  "vote-list": demo(() => import("./vote-list"), dynamic(() => import("./vote-list"))),
+  "password-field": demo(() => import("./password-field"), dynamic(() => import("./password-field"))),
 };
 
 /** The live preview for one component, by registry name. The page opens without waiting for its code. */

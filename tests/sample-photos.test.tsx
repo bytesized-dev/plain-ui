@@ -16,7 +16,10 @@ const written = ["docs/samples", "docs/screen-demos"].flatMap((folder) =>
 );
 const gallery = [...readFileSync("docs/screen-demos/gallery-auth-screen.tsx", "utf8").matchAll(/^ {2}\["(\w+)", "/gm)].map(([, name]) => `gallery-${name}`);
 
-const used = new Set([...written, ...gallery, ...KINDS.flatMap((kind) => [picture(kind), picture(kind, true)].map(nameOf)), ...PRODUCTS.flatMap((product) => inMarkup(product.image))]);
+/** The ones that the components show in their demos, by address. */
+const shown = ["docs/demos", "docs/examples"].flatMap((folder) => readdirSync(folder).flatMap((file) => [...readFileSync(`${folder}/${file}`, "utf8").matchAll(/"\/photos\/([\w-]+)\.webp"/g)].map(([, name]) => name)));
+
+const used = new Set([...written, ...shown, ...gallery, ...KINDS.flatMap((kind) => [picture(kind), picture(kind, true)].map(nameOf)), ...PRODUCTS.flatMap((product) => inMarkup(product.image))]);
 
 test("every photo of the samples is there, and none is left over", () => {
   expect(readdirSync(FOLDER).map((file) => file.replace(".webp", "")).sort()).toEqual([...used].sort());
