@@ -28,7 +28,7 @@ permissions:
 jobs:
   install:
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os || vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -91,7 +91,7 @@ jobs:
     name: Open or close the issue
     needs: install
     if: always() && github.event_name != 'pull_request'
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     permissions:
       issues: write
     env:

@@ -31,7 +31,7 @@ env:
 jobs:
   build:
     name: Build the preview
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
       playwright: ${{ steps.playwright.outputs.version }}
@@ -84,7 +84,7 @@ jobs:
     name: ${{ matrix.browser }} ${{ matrix.part }}
     needs: build
     if: needs.build.outputs.browsers != '[]'
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -178,7 +178,7 @@ jobs:
     name: Works in every browser
     needs: [build, use]
     if: always()
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       BUILD: ${{ needs.build.result }}
@@ -196,7 +196,7 @@ jobs:
     name: Open or close the issue
     needs: use
     if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       issues: write
