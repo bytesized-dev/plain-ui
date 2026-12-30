@@ -17,7 +17,7 @@ permissions:
 jobs:
   check:
     name: Lint, types, lists, tests and build
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       # Only a branch of this repository: what a fork calls its own is its business.
@@ -56,7 +56,7 @@ jobs:
 
   install:
     name: Install every item into a fresh Next app
-    runs-on: ${{ vars.PLAIN_DOCKER_CI == '1' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && 'plain-docker' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
