@@ -433,7 +433,8 @@ walk({
     await press(theirs.getByRole("button", { name: "Reply" }));
     await type(page.getByRole("textbox", { name: "Reply to Theo Lindqvist" }), "I made it optional.");
     await press(theirs.getByRole("button", { name: "Reply" }));
-    await expect(theirs.getByText("I made it optional.")).toBeVisible();
+    /* The box still holds the same words until the reply is posted, so only the posted paragraph counts. */
+    await expect(theirs.getByRole("paragraph").filter({ hasText: "I made it optional." })).toBeVisible();
     await press(button(page, "Comment"));
     await expect(page.getByText("Write something first.")).toBeVisible();
     await type(page.getByRole("textbox", { name: "Say something about this part" }), "Ask for the last name too?");
