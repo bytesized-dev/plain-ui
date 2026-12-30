@@ -35,9 +35,7 @@ export function ComparePhotos({ before, after, alt, beforeLabel = "Before", afte
   }, [box, width])
 
   /* The hand holds the string in one place. Its ends come after. */
-   
   const at = useSpring(defaultValue, () => draw(), { stiffness: 300, damping: 30 })
-   
   const ends = useSpring(defaultValue, () => draw(), { stiffness: 210, damping: 11 })
 
   function draw() {

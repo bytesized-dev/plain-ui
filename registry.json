@@ -1813,7 +1813,7 @@
       "name": "hold-delete",
       "type": "registry:ui",
       "title": "Hold to delete",
-      "description": "Delete for good without a dialog. Red grows out of the bin while you hold it, and goes back in when you let go early.",
+      "description": "Delete for good without a dialog. Red grows out of the button while you hold it, and goes back in when you let go early.",
       "registryDependencies": [
         "utils",
         "@plain-ui/tokens",

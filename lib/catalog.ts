@@ -3239,8 +3239,8 @@ export function Order({ check }: { check: (code: string) => Promise<PromoAnswer>
     name: "hold-delete",
     title: "Hold to delete",
     category: "animated",
-    description: "Delete for good without a dialog. Red grows out of the bin while you hold it, and goes back in when you let go early.",
-    summary: "Hold the bin to delete a row. Let go to keep it.",
+    description: "Delete for good without a dialog. Red grows out of the button while you hold it, and goes back in when you let go early.",
+    summary: "Hold the button to delete a row. Let go to keep it.",
     usage: `"use client"
 
 import { HoldDelete, type HoldItem } from "@/components/ui/hold-delete"

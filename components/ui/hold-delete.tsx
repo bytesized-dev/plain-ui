@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 import { panel, Problem, Said, useSave } from "@/lib/motion-parts"
 
 /*
- * Job: delete something for good, without a dialog. Red grows out of the bin
+ * Job: delete something for good, without a dialog. Red grows out of the button
  * under the finger until it is the whole row, and goes back in when you let go
  * early. A full row folds shut and the others close the gap.
  */
