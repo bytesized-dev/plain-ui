@@ -2946,6 +2946,447 @@ export function Documents() {
       ["labels", "Partial<UploadTrayLabels>", "", "Its words, for another language."],
     ],
   },
+  {
+    name: "photo-viewer",
+    title: "Photo viewer",
+    category: "animated",
+    description: "Photos on a small wall. The one you press grows into the view, goes sideways to the next and flies back to its own place when you pull it down.",
+    summary: "Photos that grow out of their place and fly back to it.",
+    usage: `"use client"
+
+import { PhotoViewer, type ViewerPhoto } from "@/components/ui/photo-viewer"
+
+export function Trip({ photos }: { photos: ViewerPhoto[] }) {
+  return <PhotoViewer photos={photos} />
+}`,
+    notes: [
+      "Six photos fill the wall. Show the rest on a page of their own.",
+      "alt is read out, and name shows on the open photo.",
+      "It opens inside its own box, so it needs no dialog and never covers the page.",
+    ],
+    props: [
+      ["photos", "ViewerPhoto[]", "", "id, src, alt and an optional name."],
+      ["labels", "Partial<PhotoViewerLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "quiet-dial",
+    title: "Quiet hours",
+    category: "animated",
+    description: "The hours when nothing may ring, as a piece of night on a clock of 24 hours. Pull either end or turn the whole night.",
+    summary: "The hours when nothing may ring, as a piece of night.",
+    usage: `"use client"
+
+import { QuietDial } from "@/components/ui/quiet-dial"
+
+export function Notifications({ onSave }: { onSave: (from: number, to: number) => Promise<void> }) {
+  return <QuietDial defaultFrom={22 * 60} defaultTo={7 * 60} onChange={onSave} />
+}`,
+    notes: [
+      "Times are minutes from midnight, so 22:30 is 1350.",
+      "It saves when the hand lets go, not on every step.",
+      "The night lasts between 1 and 23 hours.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["defaultFrom", "number", "1320", "When it gets quiet, in minutes from midnight."],
+      ["defaultTo", "number", "420", "When it ends."],
+      ["onChange", "(from: number, to: number) => SaveAnswer | Promise<SaveAnswer>", "", "Saves the two times."],
+      ["step", "number", "15", "How fine the times are, in minutes."],
+      ["labels", "Partial<QuietDialLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "swipe-row",
+    title: "Swipe inbox",
+    category: "animated",
+    description: "Messages that you push to the right to archive and to the left to see later. The accent shows once letting go would do it, and there is always an undo.",
+    summary: "Push a message aside to archive it or see it later.",
+    usage: `"use client"
+
+import { SwipeRow, type SwipeAction, type SwipeMessage } from "@/components/ui/swipe-row"
+
+export function Inbox({ messages, onAction }: { messages: SwipeMessage[]; onAction: (id: string, action: SwipeAction) => Promise<void> }) {
+  return <SwipeRow messages={messages} onAction={onAction} />
+}`,
+    notes: [
+      "With a mouse or the keyboard the same two actions are buttons on the row.",
+      "A message that is gone stays in messages until you take it out, so undo can bring it back.",
+      "Without onUndo there is no undo button.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["messages", "SwipeMessage[]", "", "id, from, subject, text, when and unread. from has a name and a picture in src."],
+      ["onAction", "(id: string, action: \"archive\" | \"later\") => SaveAnswer | Promise<SaveAnswer>", "", "Saves what was done."],
+      ["onUndo", "(id: string) => SaveAnswer | Promise<SaveAnswer>", "", "Takes the last one back."],
+      ["labels", "Partial<SwipeRowLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "compare-photos",
+    title: "Compare photos",
+    category: "animated",
+    description: "Two versions of one photo with an edge between them. The edge is a string that bends behind a fast hand and swings straight when it stops.",
+    summary: "A photo before and after, with an edge that swings.",
+    usage: `"use client"
+
+import { ComparePhotos } from "@/components/ui/compare-photos"
+
+export function Edit({ before, after }: { before: string; after: string }) {
+  return <ComparePhotos before={before} after={after} alt="The living room" />
+}`,
+    notes: [
+      "Both pictures need the same shape, or the edge does not line up.",
+      "alt says what both of them show.",
+    ],
+    props: [
+      ["before", "string", "", "The address of the first picture."],
+      ["after", "string", "", "The address of the second one."],
+      ["alt", "string", "", "What both show."],
+      ["beforeLabel", "string", "\"Before\"", "The word on the left. afterLabel is the one on the right."],
+      ["defaultValue", "number", "50", "Where the edge starts, from 0 to 100."],
+      ["label", "string", "\"Compare\"", "The name of the slider for screen readers."],
+    ],
+  },
+  {
+    name: "date-ribbon",
+    title: "Date ribbon",
+    category: "animated",
+    description: "Choose the first and last day of a stay with one ribbon. Pull it from day to day, over the end of a week and onto the next one.",
+    summary: "The first and last day of a stay, on one ribbon.",
+    usage: `"use client"
+
+import { DateRibbon } from "@/components/ui/date-ribbon"
+
+export function Stay({ onPick }: { onPick: (stay: { from: string; to: string }) => void }) {
+  return <DateRibbon defaultValue={{ from: "2027-03-11", to: "2027-03-16" }} onChange={onPick} />
+}`,
+    notes: [
+      "Days are text such as 2027-03-11, with no time and no time zone.",
+      "The ribbon stops in front of a day that is taken.",
+      "total writes the price of a number of nights. Check the price on your server too.",
+    ],
+    props: [
+      ["defaultValue", "{ from: string; to: string }", "", "The first and last day."],
+      ["onChange", "(stay: { from: string; to: string }) => void", "", "Called with each new stay."],
+      ["taken", "string[]", "[]", "Days that can't be in a stay."],
+      ["min", "string", "", "The first day that can be picked."],
+      ["total", "(nights: number) => string", "", "The price to show at the top right."],
+      ["locale", "string", "\"en-US\"", "Writes the days and the month."],
+      ["labels", "Partial<DateRibbonLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "quick-add",
+    title: "Quick add",
+    category: "animated",
+    description: "A round plus button that opens into a small menu, and the line you pick becomes the form. It is one surface all the way.",
+    summary: "A plus button that becomes the menu and then the form.",
+    usage: `"use client"
+
+import { QuickAdd, type QuickAddKind } from "@/components/ui/quick-add"
+
+export function Add({ kinds, onAdd }: { kinds: QuickAddKind[]; onAdd: (kind: string, text: string) => Promise<void> }) {
+  return <QuickAdd kinds={kinds} onAdd={onAdd} />
+}`,
+    notes: [
+      "Three or four kinds fit. For more, open a dialog.",
+      "What was typed stays when saving fails or the menu closes.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["kinds", "QuickAddKind[]", "", "id, name, icon and placeholder."],
+      ["onAdd", "(kind: string, text: string) => SaveAnswer | Promise<SaveAnswer>", "", "Saves the new thing."],
+      ["labels", "Partial<QuickAddLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "download-button",
+    title: "Download button",
+    category: "animated",
+    description: "A button that fills up like water as the file comes in. It can be stopped half way, and when it is full the button opens the file.",
+    summary: "A button that fills up while the file comes in.",
+    usage: `"use client"
+
+import { DownloadButton } from "@/components/ui/download-button"
+
+export function Report({ fetchReport, open }: { fetchReport: (report: (part: number) => void, signal: AbortSignal) => Promise<void>; open: () => void }) {
+  return <DownloadButton name="Report.pdf" size="2.4 MB" onDownload={fetchReport} onOpen={open} />
+}`,
+    notes: [
+      "Call report with a number from 0 to 1 as the file comes in.",
+      "Pass signal to fetch, so Stop really stops it.",
+      "It goes on when someone looks at another page. Stop it yourself if your app should not.",
+      "It fails by throwing or by answering { error }.",
+    ],
+    props: [
+      ["name", "string", "", "The name of the file."],
+      ["size", "string", "", "Its size, already written, such as 18.4 MB."],
+      ["onDownload", "(report, signal) => Promise<void | { error: string }>", "", "Fetches the file and says how far it is."],
+      ["onOpen", "() => void", "", "Opens the file once it is here."],
+      ["labels", "Partial<DownloadButtonLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "open-hours",
+    title: "Open hours",
+    category: "animated",
+    description: "The hours of a whole week as seven bars. Pull an end, move a whole day, or press its letter to close it.",
+    summary: "The open hours of a week, as seven bars to pull.",
+    usage: `"use client"
+
+import { OpenHours, type OpenDay } from "@/components/ui/open-hours"
+
+export function Hours({ week, onSave }: { week: OpenDay[]; onSave: (week: OpenDay[]) => Promise<void> }) {
+  return <OpenHours defaultValue={week} onChange={onSave} />
+}`,
+    notes: [
+      "Hours are numbers from midnight, so 9.5 is 9:30.",
+      "Always pass seven days, Monday first.",
+      "It saves when the hand lets go.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["defaultValue", "OpenDay[]", "", "Seven days with from, to and open."],
+      ["onChange", "(days: OpenDay[]) => SaveAnswer | Promise<SaveAnswer>", "", "Saves the week."],
+      ["from", "number", "6", "The hour where the bars begin."],
+      ["to", "number", "24", "The hour where they end."],
+      ["step", "number", "0.5", "How fine the times are, in hours."],
+      ["labels", "Partial<OpenHoursLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "verify-code",
+    title: "Verify code",
+    category: "animated",
+    description: "A field for the code from an email or an app. The last number sends it, and when it is right the places run together into one tick.",
+    summary: "A code field whose places run together when it is right.",
+    usage: `"use client"
+
+import { VerifyCode } from "@/components/ui/verify-code"
+
+export function Check({ verify, resend }: { verify: (code: string) => Promise<void>; resend: () => Promise<void> }) {
+  return <VerifyCode onVerify={verify} onResend={resend} />
+}`,
+    notes: [
+      "It sends by itself when the last number is in.",
+      "Pasting a whole code works, also with spaces in it.",
+      "Without onResend there is no button for a new code.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["onVerify", "(code: string) => SaveAnswer | Promise<SaveAnswer>", "", "Checks the code."],
+      ["onResend", "() => SaveAnswer | Promise<SaveAnswer>", "", "Sends a new one."],
+      ["digits", "number", "6", "How long the code is."],
+      ["labels", "Partial<VerifyCodeLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "sync-pill",
+    title: "Sync pill",
+    category: "animated",
+    description: "A pill that counts what waits while there is no connection. It opens to show each change, lets them go one by one when the line is back, and then leaves.",
+    summary: "What waits while you are offline, sent when the line is back.",
+    usage: `"use client"
+
+import { SyncPill, type SyncChange } from "@/components/ui/sync-pill"
+
+export function Status({ online, changes, send }: { online: boolean; changes: SyncChange[]; send: (id: string) => Promise<void> }) {
+  return <SyncPill online={online} changes={changes} onSend={send} />
+}`,
+    notes: [
+      "Your app says whether it is online. The events online and offline of the browser are a good start.",
+      "Changes go one after another, in the order of changes.",
+      "When one fails it stays, and the reason shows.",
+      "Keep the changes in the browser, so a reload does not lose them.",
+    ],
+    props: [
+      ["online", "boolean", "", "Whether there is a connection."],
+      ["changes", "SyncChange[]", "", "id, name, what was done and an optional picture."],
+      ["onSend", "(id: string) => SaveAnswer | Promise<SaveAnswer>", "", "Sends one change."],
+      ["onDone", "() => void", "", "Everything was sent and the pill has left."],
+      ["labels", "Partial<SyncPillLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "promo-code",
+    title: "Promo code",
+    category: "animated",
+    description: "A code before paying. One pill is the question, the field and the answer, and the total rolls down to what is really paid.",
+    summary: "One pill for a code, and a total that rolls down.",
+    usage: `"use client"
+
+import { PromoCode, type PromoAnswer } from "@/components/ui/promo-code"
+
+export function Order({ check }: { check: (code: string) => Promise<PromoAnswer> }) {
+  return <PromoCode item={{ name: "Ash bowl", detail: "Stoneware" }} price={6400} onApply={check} />
+}`,
+    notes: [
+      "Amounts are in the smallest unit of the currency.",
+      "onApply answers { off, says } or { error }.",
+      "Check the code again on your server when someone pays.",
+    ],
+    props: [
+      ["item", "{ name: string; detail: string; picture?: string }", "", "What is bought."],
+      ["price", "number", "", "What it costs, in the smallest unit."],
+      ["onApply", "(code: string) => PromoAnswer | Promise<PromoAnswer>", "", "Checks the code."],
+      ["onRemove", "() => void", "", "The code was taken off again."],
+      ["currency", "string", "\"USD\"", "An ISO code. locale goes with it."],
+      ["labels", "Partial<PromoCodeLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "hold-delete",
+    title: "Hold to delete",
+    category: "animated",
+    description: "Delete for good without a dialog. Red grows out of the bin while you hold it, and goes back in when you let go early.",
+    summary: "Hold the bin to delete a row. Let go to keep it.",
+    usage: `"use client"
+
+import { HoldDelete, type HoldItem } from "@/components/ui/hold-delete"
+
+export function Files({ files, onDelete }: { files: HoldItem[]; onDelete: (id: string) => Promise<void> }) {
+  return <HoldDelete items={files} onDelete={onDelete} />
+}`,
+    notes: [
+      "A short press does nothing.",
+      "When deleting fails, the row comes back.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["items", "HoldItem[]", "", "id, name, detail and an optional picture."],
+      ["onDelete", "(id: string) => SaveAnswer | Promise<SaveAnswer>", "", "Deletes it."],
+      ["hold", "number", "900", "How long to hold, in milliseconds."],
+      ["labels", "Partial<HoldDeleteLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "undo-send",
+    title: "Undo send",
+    category: "animated",
+    description: "A send button with a few seconds to take it back. It opens into a longer pill, its own edge runs down, and the message leaves when the edge is gone.",
+    summary: "A send button with a few seconds to take it back.",
+    usage: `"use client"
+
+import { UndoSend } from "@/components/ui/undo-send"
+
+export function Send({ send }: { send: () => Promise<void> }) {
+  return <UndoSend onSend={send} />
+}`,
+    notes: [
+      "onSend is called when the time is over, not on the press.",
+      "The message still goes when someone moves to another page of your app.",
+      "Closing the tab in those seconds stops it, so save a draft on the press.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["onSend", "() => SaveAnswer | Promise<SaveAnswer>", "", "Sends it."],
+      ["onUndo", "() => void", "", "It was taken back."],
+      ["seconds", "number", "5", "How long there is to undo."],
+      ["labels", "Partial<UndoSendLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "invite-people",
+    title: "Invite people",
+    category: "animated",
+    description: "Ask people in by email. An address you type closes into a face and joins the others, and one that could not be reached gets a red ring.",
+    summary: "Emails that turn into faces as you type them.",
+    usage: `"use client"
+
+import { InvitePeople } from "@/components/ui/invite-people"
+
+export function Team({ invite, photos }: { invite: (emails: string[]) => Promise<string[]>; photos: Record<string, string> }) {
+  return <InvitePeople onInvite={invite} pictureOf={(email) => photos[email]} />
+}`,
+    notes: [
+      "pictureOf gives the picture of someone you know. The others show their letters.",
+      "onInvite may answer the emails that could not be reached. They stay, with a red ring.",
+      "Press a face to take it out.",
+    ],
+    props: [
+      ["onInvite", "(emails: string[]) => void | string[] | { error: string }, or a Promise of it", "", "Sends the invites."],
+      ["defaultEmails", "string[]", "[]", "The ones that are in already."],
+      ["pictureOf", "(email: string) => string | undefined", "", "The address of a picture."],
+      ["labels", "Partial<InvitePeopleLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "response-bars",
+    title: "Response time",
+    category: "animated",
+    description: "How fast a service answers, with one bar for each check. A new one pushes in from the right, and the large number is the check under the pointer.",
+    summary: "How fast a service answers, one bar for each check.",
+    usage: `"use client"
+
+import { ResponseBars, type ResponseCheck } from "@/components/ui/response-bars"
+
+export function Health({ checks, check }: { checks: ResponseCheck[]; check: () => Promise<ResponseCheck> }) {
+  return <ResponseBars name="api.example.com" checks={checks} onCheck={check} />
+}`,
+    notes: [
+      "Pass the oldest first. The last 32 are shown.",
+      "ms is null when nothing answered.",
+      "Without onCheck there is no button to check again.",
+    ],
+    props: [
+      ["name", "string", "", "What is checked."],
+      ["checks", "ResponseCheck[]", "", "id, ms and when."],
+      ["slow", "number", "300", "From here on a check counts as slow."],
+      ["onCheck", "() => ResponseCheck | { error: string }, or a Promise of it", "", "Checks once more and answers the new one."],
+      ["labels", "Partial<ResponseBarsLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "vote-list",
+    title: "Feature votes",
+    category: "animated",
+    description: "Ideas that people vote for. The fill behind each one is its share of the votes, and an idea that wins its place climbs over the one above.",
+    summary: "Ideas that climb as people vote for them.",
+    usage: `"use client"
+
+import { VoteList, type VoteIdea } from "@/components/ui/vote-list"
+
+export function Roadmap({ ideas, onVote }: { ideas: VoteIdea[]; onVote: (id: string, voted: boolean) => Promise<void> }) {
+  return <VoteList ideas={ideas} onVote={onVote} />
+}`,
+    notes: [
+      "It sorts by votes by itself.",
+      "A second press takes the vote back.",
+      "Three to eight ideas fit.",
+      "Every callback may be async. It fails by throwing or by answering { error }, and the part goes back to what it showed.",
+    ],
+    props: [
+      ["ideas", "VoteIdea[]", "", "id, title, votes, and voted when this person did."],
+      ["onVote", "(id: string, voted: boolean) => SaveAnswer | Promise<SaveAnswer>", "", "Saves the vote, or takes it back."],
+      ["labels", "Partial<VoteListLabels>", "", "Its words, for another language."],
+    ],
+  },
+  {
+    name: "password-field",
+    title: "New password",
+    category: "animated",
+    description: "A field for a new password. The line under it grows from loose beads into one solid bar, and Suggest writes a strong one that settles letter by letter.",
+    summary: "A new password, with a line that grows solid.",
+    usage: `"use client"
+
+import { PasswordField } from "@/components/ui/password-field"
+
+export function SignUp({ onPassword }: { onPassword: (value: string, strong: boolean) => void }) {
+  return <PasswordField onChange={onPassword} />
+}`,
+    notes: [
+      "It is a real field with a name, so it works in a form and with a password manager.",
+      "strong is true when every rule is met.",
+      "Suggest makes the password in the browser with crypto. Nothing is sent.",
+    ],
+    props: [
+      ["onChange", "(value: string, strong: boolean) => void", "", "Called with each letter."],
+      ["rules", "PasswordRule[]", "", "id, name and test. Four rules when left out."],
+      ["name", "string", "\"new-password\"", "The name in the form."],
+      ["labels", "Partial<PasswordFieldLabels>", "", "Its words, for another language."],
+    ],
+  },
 ];
 
 export const COUNT = COMPONENTS.length;

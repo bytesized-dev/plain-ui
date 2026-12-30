@@ -11,7 +11,7 @@ part to try, is at https://plainui.dev.
 - **Tokens.** One file, `registry/plain/tokens.css`, holds every colour (light
   and dark), radius and density size, plus `--brand`, the accent, blue
   until you set your own.
-- **78 components.** Actions: button, button group, copy button, toggle, toggle
+- **95 components.** Actions: button, button group, copy button, toggle, toggle
   group, kbd. Forms: field, input, textarea, label, select, checkbox, radio
   group, switch, slider, number field, money input, input OTP, input group, search field,
   combobox, autocomplete, tag input, composer, calendar, date picker, file
@@ -22,7 +22,9 @@ part to try, is at https://plainui.dev.
   block, log view, diff view, code editor, JSON tree, data grid, skeleton,
   separator, scroll area, table, data table, spinner, progress, meter, empty
   state, stat, trend chart, QR code, timeline, tree view, carousel, resizable. Animated: key reveal,
-  setup steps, upload tray.
+  setup steps, upload tray, photo viewer, quiet hours, swipe inbox, compare photos, date ribbon,
+  quick add, download button, open hours, verify code, sync pill, promo code, hold to delete,
+  undo send, invite people, response time, feature votes, new password.
 - **Screens.** Whole pages, each with a look of its own: ten sign in and sign
   up flows, fifteen onboarding flows and eight workspace screens (a board,
   an issue, a calendar, a CRM, support, files, orders and a home page), two

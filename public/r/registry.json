@@ -1595,6 +1595,342 @@
       ]
     },
     {
+      "name": "photo-viewer",
+      "type": "registry:ui",
+      "title": "Photo viewer",
+      "description": "Photos on a small wall. The one you press grows into the view, goes sideways to the next and flies back to its own place when you pull it down.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-x",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/photo-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quiet-dial",
+      "type": "registry:ui",
+      "title": "Quiet hours",
+      "description": "The hours when nothing may ring, as a piece of night on a clock of 24 hours. Pull either end or turn the whole night.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-moon",
+        "@plain-ui/icon-sun",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/quiet-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Swipe inbox",
+      "description": "Messages that you push to the right to archive and to the left to see later. The accent shows once letting go would do it, and there is always an undo.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-archive",
+        "@plain-ui/icon-clock",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/swipe-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compare-photos",
+      "type": "registry:ui",
+      "title": "Compare photos",
+      "description": "Two versions of one photo with an edge between them. The edge is a string that bends behind a fast hand and swings straight when it stops.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/compare-photos.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-ribbon",
+      "type": "registry:ui",
+      "title": "Date ribbon",
+      "description": "Choose the first and last day of a stay with one ribbon. Pull it from day to day, over the end of a week and onto the next one.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-left",
+        "@plain-ui/icon-chevron-right",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/date-ribbon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quick-add",
+      "type": "registry:ui",
+      "title": "Quick add",
+      "description": "A round plus button that opens into a small menu, and the line you pick becomes the form. It is one surface all the way.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-plus",
+        "@plain-ui/block-utils",
+        "@plain-ui/spinner",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/quick-add.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "download-button",
+      "type": "registry:ui",
+      "title": "Download button",
+      "description": "A button that fills up like water as the file comes in. It can be stopped half way, and when it is full the button opens the file.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-down",
+        "@plain-ui/icon-file-text",
+        "@plain-ui/icon-x",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/download-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "open-hours",
+      "type": "registry:ui",
+      "title": "Open hours",
+      "description": "The hours of a whole week as seven bars. Pull an end, move a whole day, or press its letter to close it.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/open-hours.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "verify-code",
+      "type": "registry:ui",
+      "title": "Verify code",
+      "description": "A field for the code from an email or an app. The last number sends it, and when it is right the places run together into one tick.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/verify-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sync-pill",
+      "type": "registry:ui",
+      "title": "Sync pill",
+      "description": "A pill that counts what waits while there is no connection. It opens to show each change, lets them go one by one when the line is back, and then leaves.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-cloud-alert",
+        "@plain-ui/block-utils",
+        "@plain-ui/spinner",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sync-pill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "promo-code",
+      "type": "registry:ui",
+      "title": "Promo code",
+      "description": "A code before paying. One pill is the question, the field and the answer, and the total rolls down to what is really paid.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-tag",
+        "@plain-ui/icon-x",
+        "@plain-ui/block-utils",
+        "@plain-ui/spinner",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/promo-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-delete",
+      "type": "registry:ui",
+      "title": "Hold to delete",
+      "description": "Delete for good without a dialog. Red grows out of the bin while you hold it, and goes back in when you let go early.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-trash",
+        "@plain-ui/block-utils",
+        "@plain-ui/less-motion",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hold-delete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "undo-send",
+      "type": "registry:ui",
+      "title": "Undo send",
+      "description": "A send button with a few seconds to take it back. It opens into a longer pill, its own edge runs down, and the message leaves when the edge is gone.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-check",
+        "@plain-ui/block-utils",
+        "@plain-ui/less-motion",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/undo-send.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "invite-people",
+      "type": "registry:ui",
+      "title": "Invite people",
+      "description": "Ask people in by email. An address you type closes into a face and joins the others, and one that could not be reached gets a red ring.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-arrow-up",
+        "@plain-ui/icon-check",
+        "@plain-ui/block-utils",
+        "@plain-ui/spinner",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/invite-people.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "response-bars",
+      "type": "registry:ui",
+      "title": "Response time",
+      "description": "How fast a service answers, with one bar for each check. A new one pushes in from the right, and the large number is the check under the pointer.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/response-bars.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vote-list",
+      "type": "registry:ui",
+      "title": "Feature votes",
+      "description": "Ideas that people vote for. The fill behind each one is its share of the votes, and an idea that wins its place climbs over the one above.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-chevron-up",
+        "@plain-ui/block-utils",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/vote-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "New password",
+      "description": "A field for a new password. The line under it grows from loose beads into one solid bar, and Suggest writes a strong one that settles letter by letter.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/tokens",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-eye",
+        "@plain-ui/icon-eye-off",
+        "@plain-ui/icon-refresh-cw",
+        "@plain-ui/less-motion",
+        "@plain-ui/motion-parts"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "code-tokens",
       "type": "registry:lib",
       "title": "Code tokens",
@@ -1691,6 +2027,24 @@
           "path": "lib/less-motion.ts",
           "type": "registry:lib",
           "target": "@lib/less-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "motion-parts",
+      "type": "registry:lib",
+      "title": "Motion parts",
+      "description": "What the animated components share: a spring, a drag, digits that roll, words that cross over and a save that can fail.",
+      "registryDependencies": [
+        "utils",
+        "@plain-ui/block-utils",
+        "@plain-ui/less-motion"
+      ],
+      "files": [
+        {
+          "path": "lib/motion-parts.tsx",
+          "type": "registry:lib",
+          "target": "@lib/motion-parts.tsx"
         }
       ]
     },
