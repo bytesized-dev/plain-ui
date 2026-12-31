@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Gradient } from "@/components/ui/gradient";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FREE_GRADIENTS } from "@/lib/gradients";
+import { partWidth } from "@/lib/page-size";
 import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
 import { LivePart } from "./live-part";
-import { ProPicture } from "./pro-picture";
+import { PartGround, ProPicture } from "./pro-picture";
 
 /** The surface every component stands on in the list. All in one group are one shape, so names line up and nothing moves as they load. */
 export const PREVIEW = "relative aspect-[4/3] w-full overflow-hidden rounded-card bg-canvas dark:bg-surface";
@@ -109,11 +110,11 @@ export function ProPreview({ name, title, pictures, tall }: { name: string; titl
     <div data-item-box className={boxOf(tall)}>
       <div data-item-thing className="absolute inset-0">
         {size && (
-          <LivePart live={`/view/${name}`} size={size} title={title} className="absolute inset-0 [container-type:size]">
+          <LivePart live={`/view/${name}`} size={size} title={title} ground={!size.room && <PartGround pictures={pictures} sizes="420px" />} className="absolute inset-0 [container-type:size]">
             <span className="absolute inset-0 grid place-items-center">
               {/* As large as it will be when it runs, with the same room around it (live-part.tsx). */}
-              <span className="relative block" style={{ aspectRatio: `${size.width} / ${size.height}`, width: `min(${size.width}px, ${(100 * size.width) / (size.width + 48)}cqw, ${(100 * size.width) / (size.height + 48)}cqh)` }}>
-                <ProPicture pictures={pictures} sizes="420px" alt="" className="absolute inset-0 size-full rounded-card object-contain" />
+              <span className="relative block" style={{ aspectRatio: `${size.width} / ${size.height}`, width: partWidth(size) }}>
+                <ProPicture pictures={pictures} sizes="420px" alt="" className={cn("absolute inset-0 size-full object-contain", /* The box it was cut out of can leave a thin line on the edge. */ !size.room && "[clip-path:inset(3px_round_14px)]")} />
               </span>
             </span>
           </LivePart>
