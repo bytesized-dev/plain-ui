@@ -1,6 +1,7 @@
 name: Browser tests of one half
 
-# Builds the kit's preview app or the website and opens it in the browsers. browsers.yml calls it for each.
+# Builds the website and opens it in the browsers, for the kit's tests (e2e/) or the website's own (apps/website/e2e/).
+# browsers.yml calls it for each.
 # It gets no secret, because it runs the code of every package.
 on:
   workflow_call:
@@ -36,16 +37,17 @@ jobs:
       browsers: ${{ steps.plan.outputs.browsers }}
       parts: ${{ steps.plan.outputs.parts }}
     env:
-      NEXT: ${{ inputs.half == 'website' && '.next' || 'preview/.next' }}
+      NEXT: ${{ inputs.half == 'website' && '.next' || 'apps/website/.next' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 2
 
-      - uses: ./.github/actions/kit
-        if: inputs.half == 'kit'
+      # Both halves open the website. The kit's tests run at the root, so they need its packages too.
       - uses: ./.github/actions/website
-        if: inputs.half == 'website'
+      - run: pnpm install --frozen-lockfile
+        if: inputs.half == 'kit'
+        working-directory: .
 
       - name: Which browsers, and why
         id: plan
@@ -53,13 +55,7 @@ jobs:
 
       # Saved by the CI workflow.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        if: steps.plan.outputs.browsers != '[]' && inputs.half == 'kit'
-        with:
-          path: preview/.next/cache
-          key: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        if: steps.plan.outputs.browsers != '[]' && inputs.half == 'website'
+        if: steps.plan.outputs.browsers != '[]'
         with:
           path: apps/website/.next/cache
           key: next-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}-${{ github.sha }}
@@ -67,7 +63,7 @@ jobs:
 
       # Once Pro is on sale the live site has accounts, so the tests try it with them (build-site.yml does the same).
       - name: Are there accounts
-        if: inputs.half == 'website'
+        working-directory: apps/website
         run: |
           if grep -q '^export const ON_SALE = true;' lib/pricing.ts; then echo NEXT_PUBLIC_ACCOUNTS=1 >> "$GITHUB_ENV"; fi
 
@@ -75,6 +71,7 @@ jobs:
       # ahead (lib/ahead.ts). The CI workflow makes every page of a release.
       - run: pnpm build
         if: steps.plan.outputs.browsers != '[]'
+        working-directory: apps/website
         env:
           PLAIN_QUICK_BUILD: ${{ inputs.steps == 'changed' && '1' || '' }}
 
@@ -114,10 +111,11 @@ jobs:
         with:
           fetch-depth: 2
 
-      - uses: ./.github/actions/kit
-        if: inputs.half == 'kit'
+      # Both halves open the website. The kit's tests run at the root, so they need its packages too.
       - uses: ./.github/actions/website
-        if: inputs.half == 'website'
+      - run: pnpm install --frozen-lockfile
+        if: inputs.half == 'kit'
+        working-directory: .
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -147,7 +145,7 @@ jobs:
 
       # The tests read this too: some are only for a site with accounts, and some only for one without.
       - name: Are there accounts
-        if: inputs.half == 'website'
+        working-directory: apps/website
         run: |
           if grep -q '^export const ON_SALE = true;' lib/pricing.ts; then echo NEXT_PUBLIC_ACCOUNTS=1 >> "$GITHUB_ENV"; fi
 

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 
 import { everything } from "./changed";
-import { COMPONENT_PAGES, LISTS, SCREEN_VIEWS, type Opened } from "./pages";
+import { COMPONENT_PAGES, SCREEN_VIEWS, type Opened } from "./pages";
 import { SIZES, expect, faults, open, pick, settled, test } from "./test";
 
 /*
@@ -86,6 +86,5 @@ const same = (path: string) => path;
 /* A screen with a look of its own says which mode it opens in, so ask for the other one too. */
 const pinned = (path: string, mode: string) => `${path}${path.includes("?") ? "&" : "?"}mode=${mode}`;
 
-opens("List", LISTS, same);
 opens("Component", COMPONENT_PAGES, same);
 opens("Screen", SCREEN_VIEWS, pinned);

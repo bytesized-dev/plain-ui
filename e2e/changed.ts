@@ -25,7 +25,7 @@ function changedFiles() {
 }
 
 /** These are under every page, and no import says so. */
-const UNDER_ALL = /^(registry\/|public\/r\/index|preview\/(app\/(globals\.css|fonts)|next\.config)|package\.json|pnpm-lock|tsconfig|playwright\.config|e2e\/(changed|open\.spec|pages|test)\.ts)/;
+const UNDER_ALL = /^(registry\/|public\/r\/index|apps\/website\/(app\/(globals\.css|fonts)|next\.config|package\.json|pnpm-lock|scripts\/kit-|lib\/site-look)|package\.json|pnpm-lock|tsconfig|playwright\.config|e2e\/(changed|open\.spec|pages|test)\.ts)/;
 
 /** No page is made from these. Anything that is not here counts, so a new folder is tested. */
 const QUIET = /^(tests|scripts|public\/r|\.claude|\.changes|\.github|\.vscode)\/|^[^/]+\.md$|^(LICENSE|\.gitignore|eslint(\.links)?\.config\.mjs|vitest\.config\.mts)$/;
@@ -35,6 +35,9 @@ const QUIET = /^(tests|scripts|public\/r|\.claude|\.changes|\.github|\.vscode)\/
  * touches the others. One that is added or changed is found by its own files.
  */
 const LISTS = /^(docs\/((screen-)?demos\/index|example|icon-drawings)|lib\/(screens|catalog|icons|examples|details\/index))\.tsx?$/;
+
+/* The pages the tests open are the website's. */
+const SITE = "apps/website";
 
 const parsed = new Map<string, string[]>();
 
@@ -54,7 +57,8 @@ function imports(file: string) {
 function reach(file: string, seen = new Set<string>()) {
   if (seen.has(file)) return seen;
   seen.add(file);
-  if (/\.tsx?$/.test(file) && existsSync(file) && !LISTS.test(file)) for (const next of imports(file)) reach(next, seen);
+  /* A page of the website counts itself and not what it imports: that is the website's, which has tests of its own. */
+  if (/\.tsx?$/.test(file) && existsSync(file) && !LISTS.test(file) && !file.startsWith(`${SITE}/`)) for (const next of imports(file)) reach(next, seen);
   return seen;
 }
 
@@ -68,19 +72,19 @@ function madeOf(file: string) {
 export function filesOf(address: string) {
   const parts = address.split("?")[0].split("/").filter(Boolean);
   const fits = (file: string) => {
-    const folders = dirname(file).split("/").slice(2).filter((one) => !one.startsWith("("));
+    const folders = dirname(file).split("/").slice(3).filter((one) => !one.startsWith("("));
     return folders.length === parts.length && folders.every((one, at) => one.startsWith("[") || one === parts[at]);
   };
-  const pages = globSync("preview/app/**/page.tsx").filter(fits);
+  const pages = globSync(`${SITE}/app/**/page{,.local}.tsx`).filter(fits);
   /* A folder with a real name wins over one that takes any. */
   const page = pages.sort((one, other) => one.split("[").length - other.split("[").length)[0];
   if (!page) throw new Error(`No page.tsx answers ${address}`);
   const files = [page];
-  for (let folder = dirname(page); folder !== "preview"; folder = dirname(folder)) if (existsSync(`${folder}/layout.tsx`)) files.push(`${folder}/layout.tsx`);
+  for (let folder = dirname(page); folder !== SITE; folder = dirname(folder)) for (const layout of [`${folder}/layout.tsx`, `${folder}/layout.local.tsx`]) if (existsSync(layout)) files.push(layout);
   /* The live part of a page comes from a list. */
-  const demo = { components: "demos", view: "screen-demos" }[parts[0]];
+  const demo = { demo: "demos", view: "screen-demos" }[parts[0]];
   if (demo && existsSync(`docs/${demo}/${parts[1]}.tsx`)) files.push(`docs/${demo}/${parts[1]}.tsx`);
-  if (parts[0] === "components" && existsSync(`docs/examples/${parts[1]}.tsx`)) files.push(`docs/examples/${parts[1]}.tsx`);
+  if (parts[0] === "demo" && existsSync(`docs/examples/${parts[1]}.tsx`)) files.push(`docs/examples/${parts[1]}.tsx`);
   return files;
 }
 
@@ -116,7 +120,7 @@ export function touchedProduct(name: string) {
 const MANY = 12;
 
 /** What is around every page. */
-const frame = madeOf("preview/app/layout.tsx");
+const frame = new Set([`${SITE}/app/layout.tsx`, `${SITE}/app/view/layout.tsx`, `${SITE}/app/(forms)/layout.local.tsx`]);
 
 /** The changed files that many screens are made of. */
 const shared = new Set<string>();
