@@ -52,20 +52,12 @@ function ThemeRow() {
   );
 }
 
-type Props = MenuProps & {
-  /** What is around everything that opens it. A press in there is not one outside the menu. */
-  buttons: React.RefObject<HTMLElement | null>;
-  labelledBy: string;
-  onPointerEnter: React.PointerEventHandler;
-  onPointerLeave: React.PointerEventHandler;
-};
-
 /**
  * What the picture in the header opens, but for a phone, which has me-sheet.tsx. nav-account.tsx loads it when someone reaches for it. It hangs from a span
  * over the buttons, so they stay where they are when this arrives. The page behind it still takes the mouse
  * (`modal`), or nothing would say that the mouse has left the button.
  */
-export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, onPointerEnter, onPointerLeave }: Props) {
+export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, onPointerEnter, onPointerLeave }: MenuProps) {
   const me = useMe();
   const leave = useSignOut();
   const shown = open !== false;

@@ -97,6 +97,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/component-list.tsx`: every component on `/components`, with what narrows them. `component-preview.tsx` is what
   stands on a card. The one in a card moves into the view and back, and is never drawn twice. The category is in the address
   (`/components#forms`), and so are the type (`#animated`, or `?type=animated` beside a category), `?show=` and `?q=`.
+- `lib/use-small.ts`: whether the window is as narrow as a phone, for a part that is another one there.
 - `lib/use-list-params.ts`: what the address asks of a list, also while something of the list is open over it.
 - `components/site/library-card.tsx`: a picture with its name under it, on the home page and on the pages with
   every screen or block.

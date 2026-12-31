@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
 import { useCallOff, useOnDemand } from "@/components/site/on-demand";
 import { Button } from "@/components/ui/button";
 import { ACCOUNTS_ON } from "@/lib/accounts";
+import { useSmall } from "@/lib/use-small";
 import { cn } from "@/lib/utils";
 
 import { faceNow, HeaderFace, isFresh, keepFace, keepImage, useFace } from "./face";
@@ -20,34 +21,16 @@ const loadWindow = () => import("./join-window").then((m) => m.JoinWindow);
 /** Safari does not focus a button that is pressed, and closing gives the focus back to it. */
 const focusOn = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.focus();
 
-/* Where the menu is a sheet from the bottom. A menu under the picture would cover most of so narrow a window. */
-const PHONE = "(max-width: 639px)";
-const onPhone = (tell: () => void) => {
-  const query = window.matchMedia?.(PHONE);
-  query?.addEventListener("change", tell);
-  return () => query?.removeEventListener("change", tell);
-};
-const usePhone = () => useSyncExternalStore(onPhone, () => window.matchMedia?.(PHONE).matches ?? false, () => false);
-
 /**
  * The picture, and beside it Unlock Pro with an arrow. The picture and the arrow open the same menu. Pointing at one
  * with a mouse opens it too, and leaving closes that again. On a phone it is a sheet, which only a press opens. Where Unlock Pro has no room (`className`), or nobody needs it, there is only the picture.
  */
-function Me({ who, className }: { who: Who; className?: string }) {
+function Me({ who, phone, className }: { who: Who; phone: boolean; className?: string }) {
   /* "over" closes when the mouse leaves. "press" stays until it is closed. */
   const [open, setOpen] = useState<false | "over" | "press">(false);
   const close = useCallback(() => setOpen(false), []);
-  const phone = usePhone();
-  const [Menu, wantMenu] = useOnDemand(loadMenu, close);
-  const [Sheet, wantSheet] = useOnDemand(loadSheet, close);
-  const want = phone ? wantSheet : wantMenu;
-  useCallOff(open !== false && !(phone ? Sheet : Menu), close);
-  /* A window that turns narrow or wide starts over: the other one may not be here yet. */
-  const [was, setWas] = useState(phone);
-  if (was !== phone) {
-    setWas(phone);
-    setOpen(false);
-  }
+  const [Menu, want] = useOnDemand(phone ? loadSheet : loadMenu, close);
+  useCallOff(open !== false && !Menu, close);
   const both = useRef<HTMLDivElement>(null);
   /* The one that opened it. It gets the focus back. */
   const button = useRef<HTMLButtonElement>(null);
@@ -124,9 +107,7 @@ function Me({ who, className }: { who: Who; className?: string }) {
         </div>
       )}
       {/* The menu goes with the person, so the next one never sees the name in it. */}
-      {phone
-        ? Sheet && who !== "visitor" && <Sheet pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} />
-        : Menu && who !== "visitor" && <Menu pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} buttons={both} labelledBy={id} onPointerEnter={stay} onPointerLeave={leave} />}
+      {Menu && who !== "visitor" && <Menu pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} buttons={both} labelledBy={id} onPointerEnter={stay} onPointerLeave={leave} />}
     </div>
   );
 }
@@ -159,6 +140,8 @@ function Joining() {
 export function NavAccount({ className, children }: { className?: string; children: React.ReactNode }) {
   const who = useWho();
   const face = useFace();
+  /* A menu under the picture would cover most of so narrow a window, so there it is a sheet. */
+  const phone = useSmall();
   useLayoutEffect(() => {
     /* The first `who` and `face` are always a visitor's, because the page is a file. So this asks again. */
     if (whoNow() === "visitor" && faceNow()) keepFace(null);
@@ -181,7 +164,8 @@ export function NavAccount({ className, children }: { className?: string; childr
       ) : (
         <div className="contents member:hidden">{children}</div>
       )}
-      <Me who={who} className={className} />
+      {/* The key starts it over when the window turns narrow or wide, so an open menu never waits for the other one. */}
+      <Me key={String(phone)} who={who} phone={phone} className={className} />
       <Joining />
     </>
   );

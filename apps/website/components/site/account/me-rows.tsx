@@ -26,6 +26,11 @@ export type MenuProps = {
   onClose: () => void;
   /** The button gets the focus back. */
   button: React.RefObject<HTMLButtonElement | null>;
+  /** What is around everything that opens it. A press in there is not one outside the menu. */
+  buttons: React.RefObject<HTMLElement | null>;
+  labelledBy: string;
+  onPointerEnter: React.PointerEventHandler;
+  onPointerLeave: React.PointerEventHandler;
 };
 
 const UNLOCK = NOTIFY ? { href: "/notify", label: "Get notified", Icon: LockOpenIcon } : { href: "/pricing", label: "Unlock Pro", Icon: LockOpenIcon };
