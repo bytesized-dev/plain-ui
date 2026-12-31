@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/icons/plus.tsx",
-      "content": "import { Icon, turn, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"plus\", as: \"line\", d: \"M3 8h10\" },\n  { part: \"plus\", as: \"line\", d: \"M8 3v10\", joined: true, stone: true },\n]\n\n/* Half a turn that runs a little past and rocks back, which leaves a plus where it was. */\nconst motion: IconMotion = {\n  plus: turn(180),\n}\n\nfunction PlusIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"plus\" {...props} />\n}\n\nexport { PlusIcon }\n",
+      "content": "import { Icon, pop, turn, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"plus\", as: \"line\", d: \"M3 8h10\" },\n  { part: \"plus\", as: \"line\", d: \"M8 3v10\", joined: true, stone: true },\n]\n\n/* It winds back, gathers itself in half a turn and springs out where it was. */\nconst motion: IconMotion = {\n  plus: [turn(180, \"8px 8px\", { duration: 760 }), pop(0.78, \"8px 8px\", { duration: 760 })],\n}\n\nfunction PlusIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"plus\" {...props} />\n}\n\nexport { PlusIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/plus.tsx"
     }

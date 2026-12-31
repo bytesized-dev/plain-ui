@@ -4012,1509 +4012,679 @@
           "target": "@components/icons/icon-player.ts"
         },
         {
+          "path": "components/icons/icon-scores.ts",
+          "type": "registry:component",
+          "target": "@components/icons/icon-scores.ts"
+        },
+        {
           "path": "components/icons/sounds/LICENSE.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/LICENSE.ts"
         },
         {
-          "path": "components/icons/sounds/accessibility.ts",
+          "path": "components/icons/sounds/anvil-strike.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/accessibility.ts"
+          "target": "@components/icons/sounds/anvil-strike.ts"
         },
         {
-          "path": "components/icons/sounds/activity.ts",
+          "path": "components/icons/sounds/apple-bite.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/activity.ts"
+          "target": "@components/icons/sounds/apple-bite.ts"
         },
         {
-          "path": "components/icons/sounds/align-center.ts",
+          "path": "components/icons/sounds/bag-crinkle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/align-center.ts"
+          "target": "@components/icons/sounds/bag-crinkle.ts"
         },
         {
-          "path": "components/icons/sounds/align-left.ts",
+          "path": "components/icons/sounds/ball-bounce.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/align-left.ts"
+          "target": "@components/icons/sounds/ball-bounce.ts"
         },
         {
-          "path": "components/icons/sounds/align-right.ts",
+          "path": "components/icons/sounds/ball-kick.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/align-right.ts"
+          "target": "@components/icons/sounds/ball-kick.ts"
         },
         {
-          "path": "components/icons/sounds/app-window.ts",
+          "path": "components/icons/sounds/bed-creak.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/app-window.ts"
+          "target": "@components/icons/sounds/bed-creak.ts"
         },
         {
-          "path": "components/icons/sounds/apple.ts",
+          "path": "components/icons/sounds/bell-large.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/apple.ts"
+          "target": "@components/icons/sounds/bell-large.ts"
         },
         {
-          "path": "components/icons/sounds/archive.ts",
+          "path": "components/icons/sounds/belt-buckle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/archive.ts"
+          "target": "@components/icons/sounds/belt-buckle.ts"
         },
         {
-          "path": "components/icons/sounds/armchair.ts",
+          "path": "components/icons/sounds/bird-chirp.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/armchair.ts"
+          "target": "@components/icons/sounds/bird-chirp.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-down.ts",
+          "path": "components/icons/sounds/bongo.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-down.ts"
+          "target": "@components/icons/sounds/bongo.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-down-right.ts",
+          "path": "components/icons/sounds/book-cover.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-down-right.ts"
+          "target": "@components/icons/sounds/book-cover.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-left.ts",
+          "path": "components/icons/sounds/book-down.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-left.ts"
+          "target": "@components/icons/sounds/book-down.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-left-right.ts",
+          "path": "components/icons/sounds/book-pile.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-left-right.ts"
+          "target": "@components/icons/sounds/book-pile.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-right.ts",
+          "path": "components/icons/sounds/bubble-wrap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-right.ts"
+          "target": "@components/icons/sounds/bubble-wrap.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-up.ts",
+          "path": "components/icons/sounds/button-press.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-up.ts"
+          "target": "@components/icons/sounds/button-press.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-up-down.ts",
+          "path": "components/icons/sounds/card-lay.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-up-down.ts"
+          "target": "@components/icons/sounds/card-lay.ts"
         },
         {
-          "path": "components/icons/sounds/arrow-up-right.ts",
+          "path": "components/icons/sounds/card-place.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/arrow-up-right.ts"
+          "target": "@components/icons/sounds/card-place.ts"
         },
         {
-          "path": "components/icons/sounds/at-sign.ts",
+          "path": "components/icons/sounds/card-slide.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/at-sign.ts"
+          "target": "@components/icons/sounds/card-slide.ts"
         },
         {
-          "path": "components/icons/sounds/atom.ts",
+          "path": "components/icons/sounds/cards-riffle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/atom.ts"
+          "target": "@components/icons/sounds/cards-riffle.ts"
         },
         {
-          "path": "components/icons/sounds/balloon.ts",
+          "path": "components/icons/sounds/cat-meow.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/balloon.ts"
+          "target": "@components/icons/sounds/cat-meow.ts"
         },
         {
-          "path": "components/icons/sounds/banknote.ts",
+          "path": "components/icons/sounds/chip-lay.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/banknote.ts"
+          "target": "@components/icons/sounds/chip-lay.ts"
         },
         {
-          "path": "components/icons/sounds/bar-chart.ts",
+          "path": "components/icons/sounds/chips-touch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bar-chart.ts"
+          "target": "@components/icons/sounds/chips-touch.ts"
         },
         {
-          "path": "components/icons/sounds/basketball.ts",
+          "path": "components/icons/sounds/clave.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/basketball.ts"
+          "target": "@components/icons/sounds/clave.ts"
         },
         {
-          "path": "components/icons/sounds/bathtub.ts",
+          "path": "components/icons/sounds/clip-snap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bathtub.ts"
+          "target": "@components/icons/sounds/clip-snap.ts"
         },
         {
-          "path": "components/icons/sounds/bed.ts",
+          "path": "components/icons/sounds/clock-tick.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bed.ts"
+          "target": "@components/icons/sounds/clock-tick.ts"
         },
         {
-          "path": "components/icons/sounds/bell.ts",
+          "path": "components/icons/sounds/cloth-pat.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bell.ts"
+          "target": "@components/icons/sounds/cloth-pat.ts"
         },
         {
-          "path": "components/icons/sounds/bell-off.ts",
+          "path": "components/icons/sounds/cloth-rustle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bell-off.ts"
+          "target": "@components/icons/sounds/cloth-rustle.ts"
         },
         {
-          "path": "components/icons/sounds/bell-ring.ts",
+          "path": "components/icons/sounds/coin.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bell-ring.ts"
+          "target": "@components/icons/sounds/coin.ts"
         },
         {
-          "path": "components/icons/sounds/blocks.ts",
+          "path": "components/icons/sounds/coin-ring.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/blocks.ts"
+          "target": "@components/icons/sounds/coin-ring.ts"
         },
         {
-          "path": "components/icons/sounds/bold.ts",
+          "path": "components/icons/sounds/coins-handful.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bold.ts"
+          "target": "@components/icons/sounds/coins-handful.ts"
         },
         {
-          "path": "components/icons/sounds/book-open.ts",
+          "path": "components/icons/sounds/coins-settle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/book-open.ts"
+          "target": "@components/icons/sounds/coins-settle.ts"
         },
         {
-          "path": "components/icons/sounds/bookmark.ts",
+          "path": "components/icons/sounds/dart-hit.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bookmark.ts"
+          "target": "@components/icons/sounds/dart-hit.ts"
         },
         {
-          "path": "components/icons/sounds/bot.ts",
+          "path": "components/icons/sounds/dice-land.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bot.ts"
+          "target": "@components/icons/sounds/dice-land.ts"
         },
         {
-          "path": "components/icons/sounds/box.ts",
+          "path": "components/icons/sounds/dice-roll.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/box.ts"
+          "target": "@components/icons/sounds/dice-roll.ts"
         },
         {
-          "path": "components/icons/sounds/braces.ts",
+          "path": "components/icons/sounds/disk-spin.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/braces.ts"
+          "target": "@components/icons/sounds/disk-spin.ts"
         },
         {
-          "path": "components/icons/sounds/brain.ts",
+          "path": "components/icons/sounds/dog-bark.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/brain.ts"
+          "target": "@components/icons/sounds/dog-bark.ts"
         },
         {
-          "path": "components/icons/sounds/briefcase.ts",
+          "path": "components/icons/sounds/door-handle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/briefcase.ts"
+          "target": "@components/icons/sounds/door-handle.ts"
         },
         {
-          "path": "components/icons/sounds/bug.ts",
+          "path": "components/icons/sounds/door-knock.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/bug.ts"
+          "target": "@components/icons/sounds/door-knock.ts"
         },
         {
-          "path": "components/icons/sounds/building.ts",
+          "path": "components/icons/sounds/door-latch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/building.ts"
+          "target": "@components/icons/sounds/door-latch.ts"
         },
         {
-          "path": "components/icons/sounds/burger.ts",
+          "path": "components/icons/sounds/door-shut.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/burger.ts"
+          "target": "@components/icons/sounds/door-shut.ts"
         },
         {
-          "path": "components/icons/sounds/cake.ts",
+          "path": "components/icons/sounds/drawer-shut.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cake.ts"
+          "target": "@components/icons/sounds/drawer-shut.ts"
         },
         {
-          "path": "components/icons/sounds/calendar.ts",
+          "path": "components/icons/sounds/drawer-wood.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/calendar.ts"
+          "target": "@components/icons/sounds/drawer-wood.ts"
         },
         {
-          "path": "components/icons/sounds/calendar-check.ts",
+          "path": "components/icons/sounds/drill-run.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/calendar-check.ts"
+          "target": "@components/icons/sounds/drill-run.ts"
         },
         {
-          "path": "components/icons/sounds/calendar-plus.ts",
+          "path": "components/icons/sounds/engine-diesel.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/calendar-plus.ts"
+          "target": "@components/icons/sounds/engine-diesel.ts"
         },
         {
-          "path": "components/icons/sounds/calendar-x.ts",
+          "path": "components/icons/sounds/engine-start.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/calendar-x.ts"
+          "target": "@components/icons/sounds/engine-start.ts"
         },
         {
-          "path": "components/icons/sounds/camera.ts",
+          "path": "components/icons/sounds/fingers-scuttle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/camera.ts"
+          "target": "@components/icons/sounds/fingers-scuttle.ts"
         },
         {
-          "path": "components/icons/sounds/cap.ts",
+          "path": "components/icons/sounds/flag-flap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cap.ts"
+          "target": "@components/icons/sounds/flag-flap.ts"
         },
         {
-          "path": "components/icons/sounds/car.ts",
+          "path": "components/icons/sounds/fork-plate.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/car.ts"
+          "target": "@components/icons/sounds/fork-plate.ts"
         },
         {
-          "path": "components/icons/sounds/cat.ts",
+          "path": "components/icons/sounds/fridge-open.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cat.ts"
+          "target": "@components/icons/sounds/fridge-open.ts"
         },
         {
-          "path": "components/icons/sounds/certificate.ts",
+          "path": "components/icons/sounds/fridge-shut.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/certificate.ts"
+          "target": "@components/icons/sounds/fridge-shut.ts"
         },
         {
-          "path": "components/icons/sounds/check.ts",
+          "path": "components/icons/sounds/gas-ignite.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/check.ts"
+          "target": "@components/icons/sounds/gas-ignite.ts"
         },
         {
-          "path": "components/icons/sounds/check-check.ts",
+          "path": "components/icons/sounds/gavel.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/check-check.ts"
+          "target": "@components/icons/sounds/gavel.ts"
         },
         {
-          "path": "components/icons/sounds/chef-hat.ts",
+          "path": "components/icons/sounds/glass-tap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chef-hat.ts"
+          "target": "@components/icons/sounds/glass-tap.ts"
         },
         {
-          "path": "components/icons/sounds/chevron-down.ts",
+          "path": "components/icons/sounds/glasses-touch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevron-down.ts"
+          "target": "@components/icons/sounds/glasses-touch.ts"
         },
         {
-          "path": "components/icons/sounds/chevron-left.ts",
+          "path": "components/icons/sounds/hammer-nail.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevron-left.ts"
+          "target": "@components/icons/sounds/hammer-nail.ts"
         },
         {
-          "path": "components/icons/sounds/chevron-right.ts",
+          "path": "components/icons/sounds/hands-clap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevron-right.ts"
+          "target": "@components/icons/sounds/hands-clap.ts"
         },
         {
-          "path": "components/icons/sounds/chevron-up.ts",
+          "path": "components/icons/sounds/heart-dub.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevron-up.ts"
+          "target": "@components/icons/sounds/heart-dub.ts"
         },
         {
-          "path": "components/icons/sounds/chevrons-left.ts",
+          "path": "components/icons/sounds/heart-lub.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevrons-left.ts"
+          "target": "@components/icons/sounds/heart-lub.ts"
         },
         {
-          "path": "components/icons/sounds/chevrons-right.ts",
+          "path": "components/icons/sounds/heavy-switch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevrons-right.ts"
+          "target": "@components/icons/sounds/heavy-switch.ts"
         },
         {
-          "path": "components/icons/sounds/chevrons-up-down.ts",
+          "path": "components/icons/sounds/ice-cubes.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/chevrons-up-down.ts"
+          "target": "@components/icons/sounds/ice-cubes.ts"
         },
         {
-          "path": "components/icons/sounds/circle-check.ts",
+          "path": "components/icons/sounds/key-in.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-check.ts"
+          "target": "@components/icons/sounds/key-in.ts"
         },
         {
-          "path": "components/icons/sounds/circle-dashed.ts",
+          "path": "components/icons/sounds/key-turn.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-dashed.ts"
+          "target": "@components/icons/sounds/key-turn.ts"
         },
         {
-          "path": "components/icons/sounds/circle-dot.ts",
+          "path": "components/icons/sounds/keyboard-key.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-dot.ts"
+          "target": "@components/icons/sounds/keyboard-key.ts"
         },
         {
-          "path": "components/icons/sounds/circle-help.ts",
+          "path": "components/icons/sounds/knife-cut.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-help.ts"
+          "target": "@components/icons/sounds/knife-cut.ts"
         },
         {
-          "path": "components/icons/sounds/circle-plus.ts",
+          "path": "components/icons/sounds/knuckle-crack.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-plus.ts"
+          "target": "@components/icons/sounds/knuckle-crack.ts"
         },
         {
-          "path": "components/icons/sounds/circle-x.ts",
+          "path": "components/icons/sounds/lamp-switch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/circle-x.ts"
+          "target": "@components/icons/sounds/lamp-switch.ts"
         },
         {
-          "path": "components/icons/sounds/clipboard.ts",
+          "path": "components/icons/sounds/laptop-key.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/clipboard.ts"
+          "target": "@components/icons/sounds/laptop-key.ts"
         },
         {
-          "path": "components/icons/sounds/clock.ts",
+          "path": "components/icons/sounds/leather-strap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/clock.ts"
+          "target": "@components/icons/sounds/leather-strap.ts"
         },
         {
-          "path": "components/icons/sounds/cloud-sun.ts",
+          "path": "components/icons/sounds/leaves-rustle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cloud-sun.ts"
+          "target": "@components/icons/sounds/leaves-rustle.ts"
         },
         {
-          "path": "components/icons/sounds/cloud.ts",
+          "path": "components/icons/sounds/lever.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cloud.ts"
+          "target": "@components/icons/sounds/lever.ts"
         },
         {
-          "path": "components/icons/sounds/cloud-alert.ts",
+          "path": "components/icons/sounds/lid-open.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cloud-alert.ts"
+          "target": "@components/icons/sounds/lid-open.ts"
         },
         {
-          "path": "components/icons/sounds/cloud-rain.ts",
+          "path": "components/icons/sounds/lid-shut.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cloud-rain.ts"
+          "target": "@components/icons/sounds/lid-shut.ts"
         },
         {
-          "path": "components/icons/sounds/code.ts",
+          "path": "components/icons/sounds/lighter-spark.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/code.ts"
+          "target": "@components/icons/sounds/lighter-spark.ts"
         },
         {
-          "path": "components/icons/sounds/coffee.ts",
+          "path": "components/icons/sounds/marker-board.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/coffee.ts"
+          "target": "@components/icons/sounds/marker-board.ts"
         },
         {
-          "path": "components/icons/sounds/coins.ts",
+          "path": "components/icons/sounds/marker-line.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/coins.ts"
+          "target": "@components/icons/sounds/marker-line.ts"
         },
         {
-          "path": "components/icons/sounds/columns.ts",
+          "path": "components/icons/sounds/match-strike.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/columns.ts"
+          "target": "@components/icons/sounds/match-strike.ts"
         },
         {
-          "path": "components/icons/sounds/command.ts",
+          "path": "components/icons/sounds/metal-click.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/command.ts"
+          "target": "@components/icons/sounds/metal-click.ts"
         },
         {
-          "path": "components/icons/sounds/component.ts",
+          "path": "components/icons/sounds/metal-latch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/component.ts"
+          "target": "@components/icons/sounds/metal-latch.ts"
         },
         {
-          "path": "components/icons/sounds/confetti.ts",
+          "path": "components/icons/sounds/owl-hoot.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/confetti.ts"
+          "target": "@components/icons/sounds/owl-hoot.ts"
         },
         {
-          "path": "components/icons/sounds/copy.ts",
+          "path": "components/icons/sounds/page-over.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/copy.ts"
+          "target": "@components/icons/sounds/page-over.ts"
         },
         {
-          "path": "components/icons/sounds/corner-down-left.ts",
+          "path": "components/icons/sounds/page-turn.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/corner-down-left.ts"
+          "target": "@components/icons/sounds/page-turn.ts"
         },
         {
-          "path": "components/icons/sounds/cpu.ts",
+          "path": "components/icons/sounds/panel-switch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/cpu.ts"
+          "target": "@components/icons/sounds/panel-switch.ts"
         },
         {
-          "path": "components/icons/sounds/credit-card.ts",
+          "path": "components/icons/sounds/paper-crumple.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/credit-card.ts"
+          "target": "@components/icons/sounds/paper-crumple.ts"
         },
         {
-          "path": "components/icons/sounds/dashboard.ts",
+          "path": "components/icons/sounds/paper-flick.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/dashboard.ts"
+          "target": "@components/icons/sounds/paper-flick.ts"
         },
         {
-          "path": "components/icons/sounds/database.ts",
+          "path": "components/icons/sounds/paper-rip.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/database.ts"
+          "target": "@components/icons/sounds/paper-rip.ts"
         },
         {
-          "path": "components/icons/sounds/desk.ts",
+          "path": "components/icons/sounds/pen-cap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/desk.ts"
+          "target": "@components/icons/sounds/pen-cap.ts"
         },
         {
-          "path": "components/icons/sounds/dice.ts",
+          "path": "components/icons/sounds/pen-click.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/dice.ts"
+          "target": "@components/icons/sounds/pen-click.ts"
         },
         {
-          "path": "components/icons/sounds/dog.ts",
+          "path": "components/icons/sounds/pencil-long.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/dog.ts"
+          "target": "@components/icons/sounds/pencil-long.ts"
         },
         {
-          "path": "components/icons/sounds/dollar-sign.ts",
+          "path": "components/icons/sounds/pencil-short.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/dollar-sign.ts"
+          "target": "@components/icons/sounds/pencil-short.ts"
         },
         {
-          "path": "components/icons/sounds/door-open.ts",
+          "path": "components/icons/sounds/person-giggle.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/door-open.ts"
+          "target": "@components/icons/sounds/person-giggle.ts"
         },
         {
-          "path": "components/icons/sounds/download.ts",
+          "path": "components/icons/sounds/phone-bell.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/download.ts"
+          "target": "@components/icons/sounds/phone-bell.ts"
         },
         {
-          "path": "components/icons/sounds/drill.ts",
+          "path": "components/icons/sounds/phone-buzz.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/drill.ts"
+          "target": "@components/icons/sounds/phone-buzz.ts"
         },
         {
-          "path": "components/icons/sounds/droplet.ts",
+          "path": "components/icons/sounds/piano-note.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/droplet.ts"
+          "target": "@components/icons/sounds/piano-note.ts"
         },
         {
-          "path": "components/icons/sounds/drum.ts",
+          "path": "components/icons/sounds/plate-set.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/drum.ts"
+          "target": "@components/icons/sounds/plate-set.ts"
         },
         {
-          "path": "components/icons/sounds/dumbbell.ts",
+          "path": "components/icons/sounds/popper-bang.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/dumbbell.ts"
+          "target": "@components/icons/sounds/popper-bang.ts"
         },
         {
-          "path": "components/icons/sounds/error.ts",
+          "path": "components/icons/sounds/popper-bits.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/error.ts"
+          "target": "@components/icons/sounds/popper-bits.ts"
         },
         {
-          "path": "components/icons/sounds/expand.ts",
+          "path": "components/icons/sounds/popper-pop.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/expand.ts"
+          "target": "@components/icons/sounds/popper-pop.ts"
         },
         {
-          "path": "components/icons/sounds/external-link.ts",
+          "path": "components/icons/sounds/pot-lid.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/external-link.ts"
+          "target": "@components/icons/sounds/pot-lid.ts"
         },
         {
-          "path": "components/icons/sounds/eye.ts",
+          "path": "components/icons/sounds/power-switch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/eye.ts"
+          "target": "@components/icons/sounds/power-switch.ts"
         },
         {
-          "path": "components/icons/sounds/eye-off.ts",
+          "path": "components/icons/sounds/printer-feed.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/eye-off.ts"
+          "target": "@components/icons/sounds/printer-feed.ts"
         },
         {
-          "path": "components/icons/sounds/file.ts",
+          "path": "components/icons/sounds/rain-roof.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/file.ts"
+          "target": "@components/icons/sounds/rain-roof.ts"
         },
         {
-          "path": "components/icons/sounds/file-code.ts",
+          "path": "components/icons/sounds/ratchet.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/file-code.ts"
+          "target": "@components/icons/sounds/ratchet.ts"
         },
         {
-          "path": "components/icons/sounds/file-text.ts",
+          "path": "components/icons/sounds/record-scratch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/file-text.ts"
+          "target": "@components/icons/sounds/record-scratch.ts"
         },
         {
-          "path": "components/icons/sounds/file-up.ts",
+          "path": "components/icons/sounds/register-open.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/file-up.ts"
+          "target": "@components/icons/sounds/register-open.ts"
         },
         {
-          "path": "components/icons/sounds/filter.ts",
+          "path": "components/icons/sounds/relay-click.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/filter.ts"
+          "target": "@components/icons/sounds/relay-click.ts"
         },
         {
-          "path": "components/icons/sounds/fingerprint.ts",
+          "path": "components/icons/sounds/rim-click.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/fingerprint.ts"
+          "target": "@components/icons/sounds/rim-click.ts"
         },
         {
-          "path": "components/icons/sounds/fireworks.ts",
+          "path": "components/icons/sounds/rocket-launch.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/fireworks.ts"
+          "target": "@components/icons/sounds/rocket-launch.ts"
         },
         {
-          "path": "components/icons/sounds/first-aid-kit.ts",
+          "path": "components/icons/sounds/rubber-squeak.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/first-aid-kit.ts"
+          "target": "@components/icons/sounds/rubber-squeak.ts"
         },
         {
-          "path": "components/icons/sounds/flag.ts",
+          "path": "components/icons/sounds/screw-turn.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/flag.ts"
+          "target": "@components/icons/sounds/screw-turn.ts"
         },
         {
-          "path": "components/icons/sounds/flower.ts",
+          "path": "components/icons/sounds/shower-run.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/flower.ts"
+          "target": "@components/icons/sounds/shower-run.ts"
         },
         {
-          "path": "components/icons/sounds/folder.ts",
+          "path": "components/icons/sounds/shutter-close.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/folder.ts"
+          "target": "@components/icons/sounds/shutter-close.ts"
         },
         {
-          "path": "components/icons/sounds/folder-open.ts",
+          "path": "components/icons/sounds/shutter-open.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/folder-open.ts"
+          "target": "@components/icons/sounds/shutter-open.ts"
         },
         {
-          "path": "components/icons/sounds/folder-plus.ts",
+          "path": "components/icons/sounds/snare-drum.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/folder-plus.ts"
+          "target": "@components/icons/sounds/snare-drum.ts"
         },
         {
-          "path": "components/icons/sounds/forward.ts",
+          "path": "components/icons/sounds/snow-step.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/forward.ts"
+          "target": "@components/icons/sounds/snow-step.ts"
         },
         {
-          "path": "components/icons/sounds/gauge.ts",
+          "path": "components/icons/sounds/sofa-sit.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/gauge.ts"
+          "target": "@components/icons/sounds/sofa-sit.ts"
         },
         {
-          "path": "components/icons/sounds/gift.ts",
+          "path": "components/icons/sounds/soft-ding.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/gift.ts"
+          "target": "@components/icons/sounds/soft-ding.ts"
         },
         {
-          "path": "components/icons/sounds/git-branch.ts",
+          "path": "components/icons/sounds/spoon-cup.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/git-branch.ts"
+          "target": "@components/icons/sounds/spoon-cup.ts"
         },
         {
-          "path": "components/icons/sounds/git-commit.ts",
+          "path": "components/icons/sounds/stapler.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/git-commit.ts"
+          "target": "@components/icons/sounds/stapler.ts"
         },
         {
-          "path": "components/icons/sounds/git-merge.ts",
+          "path": "components/icons/sounds/step-concrete.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/git-merge.ts"
+          "target": "@components/icons/sounds/step-concrete.ts"
         },
         {
-          "path": "components/icons/sounds/git-pull-request.ts",
+          "path": "components/icons/sounds/step-heel.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/git-pull-request.ts"
+          "target": "@components/icons/sounds/step-heel.ts"
         },
         {
-          "path": "components/icons/sounds/globe.ts",
+          "path": "components/icons/sounds/step-tile.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/globe.ts"
+          "target": "@components/icons/sounds/step-tile.ts"
         },
         {
-          "path": "components/icons/sounds/graduation-cap.ts",
+          "path": "components/icons/sounds/string-pluck.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/graduation-cap.ts"
+          "target": "@components/icons/sounds/string-pluck.ts"
         },
         {
-          "path": "components/icons/sounds/grid.ts",
+          "path": "components/icons/sounds/tom-drum.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/grid.ts"
+          "target": "@components/icons/sounds/tom-drum.ts"
         },
         {
-          "path": "components/icons/sounds/grip-vertical.ts",
+          "path": "components/icons/sounds/typewriter-key.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/grip-vertical.ts"
+          "target": "@components/icons/sounds/typewriter-key.ts"
         },
         {
-          "path": "components/icons/sounds/guitar.ts",
+          "path": "components/icons/sounds/washer-spin.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/guitar.ts"
+          "target": "@components/icons/sounds/washer-spin.ts"
         },
         {
-          "path": "components/icons/sounds/hammer.ts",
+          "path": "components/icons/sounds/water-drop.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hammer.ts"
+          "target": "@components/icons/sounds/water-drop.ts"
         },
         {
-          "path": "components/icons/sounds/hand.ts",
+          "path": "components/icons/sounds/water-plop.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hand.ts"
+          "target": "@components/icons/sounds/water-plop.ts"
         },
         {
-          "path": "components/icons/sounds/handbag.ts",
+          "path": "components/icons/sounds/weight-down.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/handbag.ts"
+          "target": "@components/icons/sounds/weight-down.ts"
         },
         {
-          "path": "components/icons/sounds/hard-drive.ts",
+          "path": "components/icons/sounds/wheel-spin.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hard-drive.ts"
+          "target": "@components/icons/sounds/wheel-spin.ts"
         },
         {
-          "path": "components/icons/sounds/hard-hat.ts",
+          "path": "components/icons/sounds/wheels-roll.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hard-hat.ts"
+          "target": "@components/icons/sounds/wheels-roll.ts"
         },
         {
-          "path": "components/icons/sounds/hash.ts",
+          "path": "components/icons/sounds/window-tap.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/hash.ts"
+          "target": "@components/icons/sounds/window-tap.ts"
         },
         {
-          "path": "components/icons/sounds/headphones.ts",
+          "path": "components/icons/sounds/wood-knock.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/headphones.ts"
+          "target": "@components/icons/sounds/wood-knock.ts"
         },
         {
-          "path": "components/icons/sounds/heart-pulse.ts",
+          "path": "components/icons/sounds/wrench-click.ts",
           "type": "registry:component",
-          "target": "@components/icons/sounds/heart-pulse.ts"
-        },
-        {
-          "path": "components/icons/sounds/heart.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/heart.ts"
-        },
-        {
-          "path": "components/icons/sounds/history.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/history.ts"
-        },
-        {
-          "path": "components/icons/sounds/home.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/home.ts"
-        },
-        {
-          "path": "components/icons/sounds/hospital.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/hospital.ts"
-        },
-        {
-          "path": "components/icons/sounds/id-card.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/id-card.ts"
-        },
-        {
-          "path": "components/icons/sounds/image.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/image.ts"
-        },
-        {
-          "path": "components/icons/sounds/inbox.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/inbox.ts"
-        },
-        {
-          "path": "components/icons/sounds/info.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/info.ts"
-        },
-        {
-          "path": "components/icons/sounds/italic.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/italic.ts"
-        },
-        {
-          "path": "components/icons/sounds/kanban.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/kanban.ts"
-        },
-        {
-          "path": "components/icons/sounds/key.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/key.ts"
-        },
-        {
-          "path": "components/icons/sounds/lamp.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/lamp.ts"
-        },
-        {
-          "path": "components/icons/sounds/landmark.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/landmark.ts"
-        },
-        {
-          "path": "components/icons/sounds/laptop.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/laptop.ts"
-        },
-        {
-          "path": "components/icons/sounds/layers.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/layers.ts"
-        },
-        {
-          "path": "components/icons/sounds/layout.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/layout.ts"
-        },
-        {
-          "path": "components/icons/sounds/leaf.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/leaf.ts"
-        },
-        {
-          "path": "components/icons/sounds/library.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/library.ts"
-        },
-        {
-          "path": "components/icons/sounds/line-chart.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/line-chart.ts"
-        },
-        {
-          "path": "components/icons/sounds/link.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/link.ts"
-        },
-        {
-          "path": "components/icons/sounds/list.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/list.ts"
-        },
-        {
-          "path": "components/icons/sounds/list-checks.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/list-checks.ts"
-        },
-        {
-          "path": "components/icons/sounds/list-ordered.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/list-ordered.ts"
-        },
-        {
-          "path": "components/icons/sounds/loader.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/loader.ts"
-        },
-        {
-          "path": "components/icons/sounds/locate.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/locate.ts"
-        },
-        {
-          "path": "components/icons/sounds/lock.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/lock.ts"
-        },
-        {
-          "path": "components/icons/sounds/log-in.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/log-in.ts"
-        },
-        {
-          "path": "components/icons/sounds/log-out.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/log-out.ts"
-        },
-        {
-          "path": "components/icons/sounds/mail.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/mail.ts"
-        },
-        {
-          "path": "components/icons/sounds/map.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/map.ts"
-        },
-        {
-          "path": "components/icons/sounds/map-pin.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/map-pin.ts"
-        },
-        {
-          "path": "components/icons/sounds/maximize.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/maximize.ts"
-        },
-        {
-          "path": "components/icons/sounds/megaphone.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/megaphone.ts"
-        },
-        {
-          "path": "components/icons/sounds/menu.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/menu.ts"
-        },
-        {
-          "path": "components/icons/sounds/message.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/message.ts"
-        },
-        {
-          "path": "components/icons/sounds/message-text.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/message-text.ts"
-        },
-        {
-          "path": "components/icons/sounds/mic.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/mic.ts"
-        },
-        {
-          "path": "components/icons/sounds/minimize.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/minimize.ts"
-        },
-        {
-          "path": "components/icons/sounds/minus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/minus.ts"
-        },
-        {
-          "path": "components/icons/sounds/monitor.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/monitor.ts"
-        },
-        {
-          "path": "components/icons/sounds/moon.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/moon.ts"
-        },
-        {
-          "path": "components/icons/sounds/more.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/more.ts"
-        },
-        {
-          "path": "components/icons/sounds/move-horizontal.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/move-horizontal.ts"
-        },
-        {
-          "path": "components/icons/sounds/music.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/music.ts"
-        },
-        {
-          "path": "components/icons/sounds/navigation.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/navigation.ts"
-        },
-        {
-          "path": "components/icons/sounds/package.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/package.ts"
-        },
-        {
-          "path": "components/icons/sounds/package-check.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/package-check.ts"
-        },
-        {
-          "path": "components/icons/sounds/paint-roller.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/paint-roller.ts"
-        },
-        {
-          "path": "components/icons/sounds/palette.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/palette.ts"
-        },
-        {
-          "path": "components/icons/sounds/panel-left.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/panel-left.ts"
-        },
-        {
-          "path": "components/icons/sounds/panel-right.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/panel-right.ts"
-        },
-        {
-          "path": "components/icons/sounds/paperclip.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/paperclip.ts"
-        },
-        {
-          "path": "components/icons/sounds/party-hat.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/party-hat.ts"
-        },
-        {
-          "path": "components/icons/sounds/party-popper.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/party-popper.ts"
-        },
-        {
-          "path": "components/icons/sounds/pause.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pause.ts"
-        },
-        {
-          "path": "components/icons/sounds/pencil.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pencil.ts"
-        },
-        {
-          "path": "components/icons/sounds/percent.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/percent.ts"
-        },
-        {
-          "path": "components/icons/sounds/phone.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/phone.ts"
-        },
-        {
-          "path": "components/icons/sounds/piano.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/piano.ts"
-        },
-        {
-          "path": "components/icons/sounds/pie-chart.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pie-chart.ts"
-        },
-        {
-          "path": "components/icons/sounds/pill.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pill.ts"
-        },
-        {
-          "path": "components/icons/sounds/pin.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pin.ts"
-        },
-        {
-          "path": "components/icons/sounds/pizza.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/pizza.ts"
-        },
-        {
-          "path": "components/icons/sounds/plane.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/plane.ts"
-        },
-        {
-          "path": "components/icons/sounds/play.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/play.ts"
-        },
-        {
-          "path": "components/icons/sounds/plug.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/plug.ts"
-        },
-        {
-          "path": "components/icons/sounds/plug-sparkle.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/plug-sparkle.ts"
-        },
-        {
-          "path": "components/icons/sounds/plus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/printer.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/printer.ts"
-        },
-        {
-          "path": "components/icons/sounds/puzzle.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/puzzle.ts"
-        },
-        {
-          "path": "components/icons/sounds/qr-code.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/qr-code.ts"
-        },
-        {
-          "path": "components/icons/sounds/quote.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/quote.ts"
-        },
-        {
-          "path": "components/icons/sounds/receipt.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/receipt.ts"
-        },
-        {
-          "path": "components/icons/sounds/redo.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/redo.ts"
-        },
-        {
-          "path": "components/icons/sounds/refresh-cw.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/refresh-cw.ts"
-        },
-        {
-          "path": "components/icons/sounds/refrigerator.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/refrigerator.ts"
-        },
-        {
-          "path": "components/icons/sounds/repeat.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/repeat.ts"
-        },
-        {
-          "path": "components/icons/sounds/reply.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/reply.ts"
-        },
-        {
-          "path": "components/icons/sounds/reply-all.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/reply-all.ts"
-        },
-        {
-          "path": "components/icons/sounds/ring.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/ring.ts"
-        },
-        {
-          "path": "components/icons/sounds/rocket.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/rocket.ts"
-        },
-        {
-          "path": "components/icons/sounds/rotate-ccw.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/rotate-ccw.ts"
-        },
-        {
-          "path": "components/icons/sounds/rotate-cw.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/rotate-cw.ts"
-        },
-        {
-          "path": "components/icons/sounds/rows.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/rows.ts"
-        },
-        {
-          "path": "components/icons/sounds/ruler.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/ruler.ts"
-        },
-        {
-          "path": "components/icons/sounds/runner.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/runner.ts"
-        },
-        {
-          "path": "components/icons/sounds/save.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/save.ts"
-        },
-        {
-          "path": "components/icons/sounds/school.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/school.ts"
-        },
-        {
-          "path": "components/icons/sounds/screwdriver.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/screwdriver.ts"
-        },
-        {
-          "path": "components/icons/sounds/search.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/search.ts"
-        },
-        {
-          "path": "components/icons/sounds/send.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/send.ts"
-        },
-        {
-          "path": "components/icons/sounds/server.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/server.ts"
-        },
-        {
-          "path": "components/icons/sounds/service-bell.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/service-bell.ts"
-        },
-        {
-          "path": "components/icons/sounds/settings.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/settings.ts"
-        },
-        {
-          "path": "components/icons/sounds/shapes.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shapes.ts"
-        },
-        {
-          "path": "components/icons/sounds/share.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/share.ts"
-        },
-        {
-          "path": "components/icons/sounds/shield.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shield.ts"
-        },
-        {
-          "path": "components/icons/sounds/shirt.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shirt.ts"
-        },
-        {
-          "path": "components/icons/sounds/shopping-bag.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shopping-bag.ts"
-        },
-        {
-          "path": "components/icons/sounds/shopping-cart.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shopping-cart.ts"
-        },
-        {
-          "path": "components/icons/sounds/shower.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shower.ts"
-        },
-        {
-          "path": "components/icons/sounds/shuffle.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/shuffle.ts"
-        },
-        {
-          "path": "components/icons/sounds/skip-back.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/skip-back.ts"
-        },
-        {
-          "path": "components/icons/sounds/skip-forward.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/skip-forward.ts"
-        },
-        {
-          "path": "components/icons/sounds/sliders.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sliders.ts"
-        },
-        {
-          "path": "components/icons/sounds/smartphone.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/smartphone.ts"
-        },
-        {
-          "path": "components/icons/sounds/smile.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/smile.ts"
-        },
-        {
-          "path": "components/icons/sounds/sneaker.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sneaker.ts"
-        },
-        {
-          "path": "components/icons/sounds/snowflake.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/snowflake.ts"
-        },
-        {
-          "path": "components/icons/sounds/soccer-ball.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/soccer-ball.ts"
-        },
-        {
-          "path": "components/icons/sounds/sofa.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sofa.ts"
-        },
-        {
-          "path": "components/icons/sounds/sparkles.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sparkles.ts"
-        },
-        {
-          "path": "components/icons/sounds/split.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/split.ts"
-        },
-        {
-          "path": "components/icons/sounds/square.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/square.ts"
-        },
-        {
-          "path": "components/icons/sounds/square-pen.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/square-pen.ts"
-        },
-        {
-          "path": "components/icons/sounds/star.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/star.ts"
-        },
-        {
-          "path": "components/icons/sounds/stethoscope.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/stethoscope.ts"
-        },
-        {
-          "path": "components/icons/sounds/store.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/store.ts"
-        },
-        {
-          "path": "components/icons/sounds/strikethrough.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/strikethrough.ts"
-        },
-        {
-          "path": "components/icons/sounds/sun.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sun.ts"
-        },
-        {
-          "path": "components/icons/sounds/sunglasses.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/sunglasses.ts"
-        },
-        {
-          "path": "components/icons/sounds/swatch-book.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/swatch-book.ts"
-        },
-        {
-          "path": "components/icons/sounds/syringe.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/syringe.ts"
-        },
-        {
-          "path": "components/icons/sounds/table.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/table.ts"
-        },
-        {
-          "path": "components/icons/sounds/tablet.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/tablet.ts"
-        },
-        {
-          "path": "components/icons/sounds/tag.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/tag.ts"
-        },
-        {
-          "path": "components/icons/sounds/target.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/target.ts"
-        },
-        {
-          "path": "components/icons/sounds/tea.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/tea.ts"
-        },
-        {
-          "path": "components/icons/sounds/terminal.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/terminal.ts"
-        },
-        {
-          "path": "components/icons/sounds/thermometer.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/thermometer.ts"
-        },
-        {
-          "path": "components/icons/sounds/thumbs-down.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/thumbs-down.ts"
-        },
-        {
-          "path": "components/icons/sounds/thumbs-up.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/thumbs-up.ts"
-        },
-        {
-          "path": "components/icons/sounds/ticket.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/ticket.ts"
-        },
-        {
-          "path": "components/icons/sounds/toolbox.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/toolbox.ts"
-        },
-        {
-          "path": "components/icons/sounds/trash.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/trash.ts"
-        },
-        {
-          "path": "components/icons/sounds/tree.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/tree.ts"
-        },
-        {
-          "path": "components/icons/sounds/trending-down.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/trending-down.ts"
-        },
-        {
-          "path": "components/icons/sounds/trending-up.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/trending-up.ts"
-        },
-        {
-          "path": "components/icons/sounds/triangle-alert.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/triangle-alert.ts"
-        },
-        {
-          "path": "components/icons/sounds/trophy.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/trophy.ts"
-        },
-        {
-          "path": "components/icons/sounds/truck.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/truck.ts"
-        },
-        {
-          "path": "components/icons/sounds/type.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/type.ts"
-        },
-        {
-          "path": "components/icons/sounds/umbrella.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/umbrella.ts"
-        },
-        {
-          "path": "components/icons/sounds/underline.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/underline.ts"
-        },
-        {
-          "path": "components/icons/sounds/undo.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/undo.ts"
-        },
-        {
-          "path": "components/icons/sounds/unlock.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/unlock.ts"
-        },
-        {
-          "path": "components/icons/sounds/upload.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/upload.ts"
-        },
-        {
-          "path": "components/icons/sounds/user.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/user.ts"
-        },
-        {
-          "path": "components/icons/sounds/user-minus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/user-minus.ts"
-        },
-        {
-          "path": "components/icons/sounds/user-plus.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/user-plus.ts"
-        },
-        {
-          "path": "components/icons/sounds/users.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/users.ts"
-        },
-        {
-          "path": "components/icons/sounds/utensils.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/utensils.ts"
-        },
-        {
-          "path": "components/icons/sounds/variable.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/variable.ts"
-        },
-        {
-          "path": "components/icons/sounds/video.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/video.ts"
-        },
-        {
-          "path": "components/icons/sounds/vinyl.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/vinyl.ts"
-        },
-        {
-          "path": "components/icons/sounds/volume.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/volume.ts"
-        },
-        {
-          "path": "components/icons/sounds/volume-off.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/volume-off.ts"
-        },
-        {
-          "path": "components/icons/sounds/wallet.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/wallet.ts"
-        },
-        {
-          "path": "components/icons/sounds/washing-machine.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/washing-machine.ts"
-        },
-        {
-          "path": "components/icons/sounds/webhook.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/webhook.ts"
-        },
-        {
-          "path": "components/icons/sounds/wifi.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/wifi.ts"
-        },
-        {
-          "path": "components/icons/sounds/wine.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/wine.ts"
-        },
-        {
-          "path": "components/icons/sounds/wrench.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/wrench.ts"
-        },
-        {
-          "path": "components/icons/sounds/x.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/x.ts"
-        },
-        {
-          "path": "components/icons/sounds/zap.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/zap.ts"
-        },
-        {
-          "path": "components/icons/sounds/zoom-in.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/zoom-in.ts"
-        },
-        {
-          "path": "components/icons/sounds/zoom-out.ts",
-          "type": "registry:component",
-          "target": "@components/icons/sounds/zoom-out.ts"
+          "target": "@components/icons/sounds/wrench-click.ts"
         }
       ]
     },

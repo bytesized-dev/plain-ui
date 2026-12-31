@@ -156,7 +156,7 @@ const ICON_PAGE: DocContent = {
       id: "sound",
       title: "Sound",
       blocks: [
-        "Every icon on Plain Icons has its own sound. Press one on the [icons page](/icons) to hear it. In your app nothing plays until you add this to your layout and someone turns it on.",
+        "Every icon on Plain Icons has a sound. Press one on the [icons page](/icons) to hear it. In your app nothing plays until you add this to your layout and someone turns it on.",
         { command: "add @plain-ui/sounds" },
         { name: "layout.tsx", code: `import { IconSounds } from "@/components/icons/icon-sounds"\n\n<IconSounds />` },
         { name: "settings.tsx", code: `const { on } = useIconSounds()\n\n<Switch checked={on} onCheckedChange={(on) => setIconSounds({ on })} />` },

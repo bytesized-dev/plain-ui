@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/icons/check-check.tsx",
-      "content": "import { Icon, draw, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"first\", as: \"line\", d: \"M1.5 8.75l3 3 5.5-7\" },\n  { part: \"second\", as: \"line\", d: \"M8 11.25l.5.5 6-7.25\", stone: true },\n]\n\n/* Both ticks are drawn again, the second a beat after the first. */\nconst motion: IconMotion = {\n  first: draw(),\n  second: draw({ delay: 90 }),\n}\n\nfunction CheckCheckIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"check-check\" {...props} />\n}\n\nexport { CheckCheckIcon }\n",
+      "content": "import { Icon, draw, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"first\", as: \"line\", d: \"M1.5 8.75l3 3 5.5-7\" },\n  { part: \"second\", as: \"line\", d: \"M8 11.25l.5.5 6-7.25\", stone: true },\n]\n\n/* The tick of the check icon, twice: the second is drawn when the first is there. */\nconst motion: IconMotion = {\n  first: draw(),\n  second: draw({ delay: 240 }),\n}\n\nfunction CheckCheckIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"check-check\" {...props} />\n}\n\nexport { CheckCheckIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/check-check.tsx"
     }

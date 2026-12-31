@@ -217,20 +217,23 @@ another one. Provider logos are the only exception.
 
 ## Sound
 
-An icon can have a sound. It is cut from real recordings, with a small studio click where one
-is needed, never from an oscillator. It is an MP3 in `components/icons/sounds/`.
+An icon can have a sound. It is cut from real recordings, never from an oscillator. The recordings are MP3s in
+`components/icons/sounds/`, and `icon-scores.ts` says which of them an icon plays, and when.
 
 - Off until the app or the visitor turns it on. Sound never says something that is not also seen.
 - Only a click, a tap or a key plays it, never the pointer passing by.
-- One sound for each icon, never shared, and it is the thing itself: a shutter for the camera,
-  a cup set down for the coffee. A person can name it within a second.
+- It is the thing itself: a shutter for the camera, a cup set down for the coffee. A person can name it within a second.
+  No rush of air.
+- Icons of one family share their recordings. Every arrow is the same card on the table, on its own side. Two ticks are
+  the same tick twice.
+- Every icon is heard in the same small room. Its echo is over in less than half a second.
 - Every movement has its part of the sound. An icon that goes out and comes back is heard twice,
-  the second time softer, and the hit is on the moment the part gets there. Measure the motion,
-  don't guess it.
+  the second time softer, and the hit is within 35 milliseconds of the moment the part gets there.
+  Measure the motion, don't guess it. `tests/icon-scores.test.ts` does.
 - It goes left and right with the icon. It lasts about a second, with nothing harsh, and all sounds are equally loud.
 - Hold it to a phone: a tone under 200 Hz needs something above it, or a small speaker plays nothing.
 - Less motion is not less sound. The icon stands still, and the sound starts at once.
-- Use only recordings that are free for everyone to pass on, and add them to `sounds/LICENSE.ts`.
+- Use only recordings that are free for everyone to pass on and whose author is known, and add them to `sounds/LICENSE.ts`.
 
 ## Gradients
 
