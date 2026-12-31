@@ -16,7 +16,7 @@ import { CONTENT_ID } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { NavAccount } from "./account/nav-account";
-import { AppMenu } from "./app-menu";
+import { AppMenu, MARK } from "./app-menu";
 import { AppSidebar, under } from "./app-sidebar";
 import { Logo } from "./logo";
 import { PanelFrame } from "./panel-frame";
@@ -39,7 +39,7 @@ function Bar({ nav }: { nav: AppNav }) {
     <header data-site-bar data-silent className="sticky top-0 z-40 bg-page/90 backdrop-blur-md lg:top-2 print:static">
       <div className="flex h-14 items-center gap-x-2 px-4 [--control:36px] sm:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-3 lg:px-3">
         <div className="shrink-0 lg:min-w-0">
-          <Logo mark="size-5" href={home} className="lg:hidden" />
+          <Logo mark={MARK} href={home} className="lg:hidden" />
           <SidebarToggle />
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:justify-end lg:w-auto lg:justify-center print:hidden">

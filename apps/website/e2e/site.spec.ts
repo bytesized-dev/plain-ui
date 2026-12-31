@@ -1754,6 +1754,24 @@ test("the menu on a phone opens a page", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
 });
 
+/* The bar's logo and the menu's are one to the eye: the same place and size, over the dark and the menu. */
+test("the logo stays where it is while the menu of a phone is open", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const path of ["/", "/screens"]) {
+    await open(page, path);
+    const logo = page.getByRole("link", { name: "Plain UI", exact: true }).filter({ visible: true }).and(page.locator("[data-logo]"));
+    const before = await logo.first().boundingBox();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    const held = page.getByRole("dialog").locator("[data-logo]");
+    await expect(held).toBeVisible();
+    expect(await held.boundingBox()).toEqual(before);
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeVisible();
+  }
+});
+
 /* How far the row of screens on the home page has moved to the left of where it ends. */
 const rowAt = (page: Page) => page.locator(".home-row-track").evaluate((el) => el.getBoundingClientRect().left);
 /* Safari's engine puts a row that stops a pixel or two back, a moment later. */
