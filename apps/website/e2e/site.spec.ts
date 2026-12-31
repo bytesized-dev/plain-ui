@@ -572,6 +572,51 @@ test.describe("desktop", () => {
     await expect(button).toHaveCSS("opacity", "1");
   });
 
+  test("on a phone the search button becomes the field, and nothing in the window is cut at its sides", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 393, height: 852 });
+    await open(page, "/screens");
+    const button = page.getByRole("banner").getByRole("button", { name: /^Search/ });
+    const at = (await button.boundingBox())!;
+    const menu = (await page.getByRole("banner").getByRole("button", { name: "Menu" }).boundingBox())!;
+    await button.click();
+    const search = page.getByRole("dialog", { name: "Search" });
+    await expect(search.getByRole("group", { name: "Good places to start" }).getByRole("option").first()).toBeVisible();
+    await expect(search.getByRole("combobox")).toBeFocused();
+    await settled(page);
+    /* Every step is asked for, because a busy browser doesn't draw them all. */
+    const steps = await search.evaluate((whole: HTMLElement) => {
+      whole.style.transition = "none";
+      const steps = [];
+      for (let step = 0; step <= 20; step++) {
+        whole.style.setProperty("--grown", `${step / 20}`);
+        const { left, top, width, height } = whole.querySelector(".search-field")!.getBoundingClientRect();
+        const { clipPath } = getComputedStyle(whole.querySelector(".search-ground")!);
+        const [right, side] = [/^inset\(\S+ ([\d.]+)px/, /([\d.]+)px round/].map((part) => Number(part.exec(clipPath)?.[1] ?? 0));
+        steps.push({ field: [left, top, width, height], seen: Number(getComputedStyle(whole.querySelector(".search-card")!).opacity), cut: Math.max(right, side) });
+      }
+      whole.style.removeProperty("--grown");
+      void whole.offsetWidth;
+      whole.style.removeProperty("transition");
+      return steps;
+    });
+    [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(steps[0].field[n] - side), `${steps[0].field}`).toBeLessThanOrEqual(1));
+    for (const { seen, cut } of steps) expect(seen === 0 || cut < 8, `${seen} seen, ${cut} cut`).toBe(true);
+    expect(steps[20].seen).toBe(1);
+    /* Closing is where the menu was, right beside the field. What else stands in the bar depends on the accounts. */
+    const close = (await search.getByRole("button", { name: "Close", exact: true }).boundingBox())!;
+    expect(Math.abs(close.x - menu.x) + Math.abs(close.y - menu.y), `${close.x} ${close.y}`).toBeLessThanOrEqual(1);
+    expect(steps[20].field[0] + steps[20].field[2]).toBeLessThan(close.x);
+    /* The words are for this window alone: the list behind it can't be seen, so it is as it was. */
+    await page.keyboard.type("checkout");
+    await expect(search.getByRole("option", { name: /^Checkout/ }).first()).toBeVisible();
+    await search.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(search).toHaveCount(0);
+    await expect(page).toHaveURL(/\/screens$/);
+    await expect(button).toBeFocused();
+    await expect(button).toHaveCSS("opacity", "1");
+  });
+
   test("the search opens at its own height, and keeps it from the first frame", async ({ page }) => {
     /* The list comes late, so the pictures come after the window. */
     await page.route(/\/api\/(library|docs-search)$/, async (route) => {
@@ -739,6 +784,93 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /AI assistant app/ })).toBeVisible();
   });
 
+  test("a product grows out of its card and Back puts it into the same card", async ({ page }) => {
+    /* What moves, in the order it starts: into the page, or out of it and into a card. */
+    await page.addInitScript(() => {
+      const moves: string[] = ((window as unknown as { moves: string[] }).moves = []);
+      const { animate } = Element.prototype;
+      Element.prototype.animate = function (...how) {
+        if (this.matches("[data-item-stage]")) moves.push(this.closest("[data-page-copy]") ? "out" : "in");
+        return animate.apply(this, how);
+      };
+    });
+    const moves = () => page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
+    const still = async () => {
+      await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+      await expect(page.locator('main [style*="visibility"]')).toHaveCount(0);
+    };
+    const card = (name: string) => page.getByRole("main").getByRole("link", { name });
+    await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
+    /* Safari's engine scrolls to it a moment later. A card that nobody sees has nothing to grow out of. */
+    await card("Payments app").focus();
+    await expect(card("Payments app")).toBeInViewport({ ratio: 0.5 });
+    await card("Payments app").press("Enter");
+    await page.waitForURL("**/products/payments-app");
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    const more = page.getByRole("region", { name: "More products" }).getByRole("link");
+    const next = (await more.first().getAttribute("href"))!;
+    await more.first().click();
+    await page.waitForURL(`**${next}`);
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    /* Its card is in the row at the foot of the page before. */
+    await page.goBack();
+    await page.waitForURL("**/products/payments-app");
+    await expect(page.getByRole("region", { name: "More products" }).getByRole("link").first()).toBeFocused();
+    await page.evaluate(() => scrollTo(0, 0));
+    await moves();
+    await page.goBack();
+    await expect(card("Payments app")).toBeFocused();
+    await expect(card("Payments app")).toBeInViewport();
+    expect(await moves()).toEqual(["out"]);
+    await still();
+    /* A link from the side has no card, so the pages only fade. */
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Booking", exact: true }).click();
+    await page.waitForURL("**/products/booking-app");
+    await still();
+    expect(await moves()).toEqual([]);
+  });
+
+  test("a page someone goes to while a product is still coming is never covered", async ({ page }) => {
+    await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
+    let go = () => {};
+    const held = new Promise<void>((done) => (go = done));
+    await page.route(/\/products\/booking-app/, async (route) => { await held; await route.continue().catch(() => {}); });
+    await page.getByRole("main").getByRole("link", { name: "Booking app" }).click();
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Changelog", exact: true }).click();
+    await page.waitForURL("**/changelog");
+    await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+    go();
+  });
+
+  test("View preview gives a product the whole window, at an address of its own", async ({ page }) => {
+    await open(page, "/products/booking-app#flows");
+    const whole = page.getByRole("dialog", { name: "Booking app, preview" });
+    const link = page.getByRole("link", { name: "View preview" });
+    await link.press("Enter");
+    await expect(whole).toBeFocused();
+    await expect(page).toHaveURL(/\/try\/booking-app$/);
+    /* Nothing behind it can be reached. */
+    await expect(page.locator("[inert]").filter({ has: link })).not.toHaveCount(0);
+    await page.keyboard.press("Tab");
+    await expect(whole.getByRole("button", { name: "Back to the page of the Booking app" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(whole).toHaveCount(0);
+    await expect(link).toBeFocused();
+    await expect(page).toHaveURL(/\/products\/booking-app$/);
+    /* Forward opens it from another tab too. */
+    await page.getByRole("tab", { name: /^Screens/ }).click();
+    await page.goForward();
+    await expect(whole).toBeVisible();
+    /* The same address on its own is a page. */
+    await page.reload();
+    await ready(page);
+    await expect(page.getByRole("heading", { level: 1, name: "Booking app" })).toBeVisible();
+  });
+
   test("a product is new for 14 days, and nothing says so after that", async ({ page }) => {
     const main = page.getByRole("main");
     const badge = main.locator(".new-badge");
@@ -825,7 +957,7 @@ test.describe("desktop", () => {
     /* Far enough that the card is under the window. A second Escape while it closes doesn't leave the product. */
     await cards.first().click();
     for (let step = 0; step < 20; step++) await view.press("ArrowRight");
-    await expect(view.getByText(/^21 of/).first()).toBeVisible();
+    await expect(view.getByText(/^21 of/).filter({ visible: true })).toBeVisible();
     await view.getByRole("button", { name: "Back" }).click();
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
@@ -883,15 +1015,17 @@ test.describe("desktop", () => {
     await through(main);
   });
 
-  test("the tabs of a product share one row with View preview, which ends at the right edge", async ({ page }) => {
+  test("the tabs of a product share one row with the buttons, which end at the right edge", async ({ page }) => {
     await open(page, "/products/booking-app");
-    const tabs = page.getByRole("tab");
+    const tabs = page.getByRole("tablist").first().getByRole("tab");
     const preview = page.getByRole("link", { name: "View preview" });
+    /* From a tablet up the way to get it comes after View preview. */
+    const ends = preview.locator("xpath=..").locator("a, button").filter({ visible: true }).last();
     const boxOf = async (part: Locator) => (await part.boundingBox())!;
     for (const width of [360, 768, 980, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await settled(page);
-      const [row, button, card] = [await boxOf(tabs.first()), await boxOf(preview), await boxOf(page.getByRole("tabpanel", { name: "Preview" }))];
+      const [row, button, card] = [await boxOf(tabs.first()), await boxOf(ends), await boxOf(page.getByRole("tabpanel", { name: "Preview" }))];
       expect(Math.round(row.y + row.height / 2)).toBe(Math.round(button.y + button.height / 2));
       expect(Math.round(button.x + button.width)).toBe(Math.round(card.x + card.width));
       /* On a phone the last name is behind the buttons until someone scrolls to it. */
@@ -972,21 +1106,27 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /Payments app/ })).toBeVisible();
   });
 
-  test("View preview opens a product in a new tab, and its page stays", async ({ page: from, context }) => {
+  test("the whole window of a product goes through the pictures, and opens in a tab of its own", async ({ page: from, context }) => {
     await open(from, "/products/ai-assistant-app");
-    const opened = context.waitForEvent("page");
     await from.getByRole("link", { name: "View preview" }).press("Enter");
+    const whole = from.getByRole("dialog", { name: "AI assistant app, preview" });
+    /* There is no live app next to the tests, so the window goes through the pictures. */
+    const through = async (inside: Locator) => {
+      const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
+      await links.getByRole("button", { name: "Open All chats" }).first().click();
+      await expect(inside.getByRole("button", { name: "Back to the page before" })).toBeVisible();
+    };
+    await through(whole);
+    const opened = context.waitForEvent("page");
+    await whole.getByRole("link", { name: "Open the AI assistant app in a new tab" }).press("Enter");
     const page = await opened;
     await page.waitForURL("**/try/ai-assistant-app");
     await ready(page);
-    expect(new URL(from.url()).pathname).toBe("/products/ai-assistant-app");
-    /* There is no live app next to the tests, so the window goes through the pictures. */
-    const links = page.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-    await links.getByRole("button", { name: "Open All chats" }).first().click();
-    await expect(page.getByRole("button", { name: "Back to the page before" })).toBeVisible();
+    await through(page.getByRole("main"));
     await page.getByRole("link", { name: "Back to the page of the AI assistant app" }).click();
     await page.waitForURL("**/products/ai-assistant-app");
-    await expect(page.getByRole("link", { name: "From $79 a year" })).toHaveAttribute("href", "/pricing");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(whole).toBeVisible();
   });
 
   test("the old address of a set of screens opens its group", async ({ page }) => {
@@ -2463,7 +2603,7 @@ for (const width of [1024, 768, 375, 320])
     boxes.forEach((box, n) => expect(box.left, `part ${n}`).toBeGreaterThanOrEqual(n ? boxes[n - 1].right - 1 : 0));
     expect(boxes.at(-1)!.right).toBeLessThanOrEqual(width);
     expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(800);
-    await bar.getByRole("button", { name: "Go to the options" }).press("Enter");
+    await bar.getByRole("button", { name: "Options", exact: true }).press("Enter");
     await expect(page.getByRole("group", { name: "Theme" }).getByRole("button", { name: "Dark" }).filter({ visible: true })).toBeInViewport();
     await expect(bar).toBeInViewport();
     /* The code comes into view, also when the preview was scrolled away. */
@@ -2476,7 +2616,7 @@ for (const height of [844, 667])
     await page.setViewportSize({ width: 390, height });
     await open(page, "/products/booking-app/calendar-bar");
     const button = (await page.locator("[data-item-panel] aside").getByRole("link", { name: "Unlock Pro" }).boundingBox())!;
-    const bar = (await page.locator("[data-item-bar] > div").boundingBox())!;
+    const bar = (await page.locator("[data-item-bar] > div").last().boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
   });
 
@@ -2908,4 +3048,53 @@ test("on a phone the search of the app shell is one button, and the bar fits", a
     expect((await button.boundingBox())!.width).toBeLessThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
+});
+
+test("on a phone the options button opens and closes, and a swipe goes on to the next one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await open(page, "/gradients");
+  await page.getByRole("link", { name: "Deep water" }).first().click();
+  await settled(page);
+  const bar = page.locator("[data-item-bar]");
+  /* The bar has what changes the view, and the way back stands beside it. */
+  await expect(bar.getByRole("button", { name: "Previous" })).toBeHidden();
+  const options = bar.getByRole("button", { name: "Options", exact: true });
+  const top = () => page.locator("[data-item-view=open]").evaluate((el) => el.scrollTop);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(top).toBeGreaterThan(200);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(top).toBe(0);
+  await options.click();
+  await expect.poll(top).toBeGreaterThan(200);
+  await page.keyboard.press("Escape");
+  await expect.poll(top).toBe(0);
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+
+  /* No engine sends a real finger from here, so the events are made where it would be. */
+  const swipe = (dx: number) =>
+    page.evaluate(async (dx) => {
+      const under = document.elementFromPoint(200, 120)!;
+      const send = (type: string, x: number) => {
+        const touch = { clientX: x, clientY: 120, screenX: x, screenY: 120 };
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperties(event, { touches: { value: type === "touchend" ? [] : [touch] }, changedTouches: { value: [touch] } });
+        under.dispatchEvent(event);
+      };
+      const from = dx < 0 ? 330 : 60;
+      send("touchstart", from);
+      for (let n = 1; n <= 8; n++) {
+        send("touchmove", from + (dx * n) / 8);
+        await new Promise(requestAnimationFrame);
+      }
+      send("touchend", from + dx);
+    }, dx);
+  /* The first one springs back. */
+  await swipe(220);
+  /* It has sprung back once it no longer says that it slides. */
+  await expect(page.locator("[data-item-panel]")).not.toHaveAttribute("data-sliding");
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+  await swipe(-220);
+  await expect(page).toHaveURL(/\/gradients\/sunrise/);
 });

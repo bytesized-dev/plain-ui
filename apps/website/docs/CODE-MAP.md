@@ -19,9 +19,14 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   a component. Each is a `registry:block` item in `registry.json`.
 - `app/view/[name]/` shows a screen alone for the preview frames. `app/try/[name]/` is
   where people use one: that frame as large as the window, under a thin bar
-  (`components/site/try-window.tsx`). "View preview" on the page of a product opens the live app in a
-  new tab, at the address of that product (`components/site/preview-link.tsx`). Where Plain Pro doesn't run it opens
-  `/try/<product>`, which uses the shared item viewer with linked pictures or a live app (`components/site/product-window.tsx`).
+  (`components/site/try-window.tsx`). "View preview" on the page of a product (`view-preview.tsx`) grows its
+  preview to the whole window in place, at `/try/<product>`. That address on its own is a page, which uses the shared item viewer
+  with linked pictures or a live app (`components/site/product-window.tsx`). `components/site/preview-link.tsx` opens the app in a new tab.
+- `components/site/product-motion.tsx`: how a product opens. Its card grows into the preview on the page of the product, and Back puts it into
+  its card again, with the movement of the library (`item/grow.ts`). A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
+  the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview, on the page and in the whole window,
+  and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
+- `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview", the same for a free product and one of Pro.
 - `components/site/product-video.tsx`: the fallback video in the Preview tab of a product. When demos are open, the active tab uses ItemFrame. `video` in
   `lib/showcase.ts` turns it on and says which files it needs.
 - `components/site/film-place.tsx`: why a film that goes round carries on after a reload. Every such video uses it.
@@ -160,7 +165,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   before anyone types. The website searches everything and the docs only the docs. A page can also hand the window a
   scope of its own, as the icons do. `lib/docs-search.ts` has every page
   and heading of the docs with what it says, at `/api/docs-search`.
-- `components/site/search-dialog.tsx`: the window of every search. How it grows out of its button is in `app/search.css`, which loads with it. `lib/find.ts` ranks the list
+- `components/site/search-dialog.tsx`: the window of every search. How it grows out of its button is in `app/search.css`, which loads with it. On a phone it fills the window, its button becomes the field, and the list behind doesn't follow the words. `lib/find.ts` ranks the list
   and reads typing mistakes, `lib/recent.ts` keeps what was opened and searched for last in the
   browser, and `lib/list-query.ts` lets the Screens and Blocks pages follow the words
   through `?q=`. The words, `/api/library` and the pictures load when it opens.

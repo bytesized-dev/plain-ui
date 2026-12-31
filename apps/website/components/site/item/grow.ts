@@ -22,7 +22,7 @@ const corner = (el: Element) => parseFloat(getComputedStyle(el).borderTopLeftRad
  * What is around the stage fades in at its place. Only transform, clip-path and opacity change, so nothing is laid out
  * again on the way. Without a card in sight, and for less motion, it fades.
  */
-export function grow(view: HTMLElement, { box, thing, out = false }: { /** The box of the card. */ box?: Element | null; /** Where the thing is in that box, and how large. */ thing?: { rect: DOMRect; scale?: number; /** It is as wide as the box, and starts at its top. */ fills?: boolean }; out?: boolean }) {
+export function grow(view: HTMLElement, { box, thing, out = false, under }: { /** The box of the card. */ box?: Element | null; /** Where the thing is in that box, and how large. */ thing?: { rect: DOMRect; scale?: number; /** It is as wide as the box, and starts at its top. */ fills?: boolean }; out?: boolean; /** The view is a page and not over one. This is the page before it, which fades out, and the bar at the top stays. `"itself"` when `view` is the page that goes back into a card. */ under?: HTMLElement | "itself" }) {
   const stage = view.querySelector<HTMLElement>("[data-item-stage]")!;
   /* Another example can be in the place of the one that came out of the card. */
   const inside = [...view.querySelectorAll<HTMLElement>(`[data-item-stage] ${THING}`)].find((el) => el.getClientRects().length);
@@ -41,8 +41,9 @@ export function grow(view: HTMLElement, { box, thing, out = false }: { /** The b
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const seen = from && from.width > 0 && from.bottom > 0 && from.top < innerHeight;
 
-  play(view.querySelector("[data-item-behind]")!, [{ opacity: 0 }, { opacity: 1 }], { easing: "ease-out" });
-  const bar = document.querySelector(BAR);
+  if (under && under !== "itself") play(under, [{ opacity: 1 }, { opacity: 0 }], { easing: "ease-out" });
+  else play(view.querySelector("[data-item-behind]")!, [{ opacity: 0 }, { opacity: 1 }], { easing: "ease-out" });
+  const bar = under ? null : document.querySelector(BAR);
   /* What is in it goes first. Its background waits until the page under it is covered, or that would shine through. */
   if (bar) {
     play(bar.firstElementChild!, [{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { easing: "linear" });

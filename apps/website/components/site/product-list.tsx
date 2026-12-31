@@ -92,7 +92,9 @@ function Card({ product: { href, title, logo, pictures, pro, line, screens, newU
   return (
     <li className="min-w-0">
       <Link href={href} prefetch={WHOLE_PAGES ? false : undefined} className="group/card relative block rounded-xl focus-ring sm:rounded-card">
-        <PagePicture pictures={pictures} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
+        <span data-item-box className="block rounded-xl sm:rounded-card">
+          <PagePicture pictures={pictures} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
+        </span>
         <span className="mt-3 flex items-start gap-2.5">
           <LogoTile logo={logo} className="size-8 shrink-0 max-sm:size-6" />
           <span className="min-w-0 flex-1">
