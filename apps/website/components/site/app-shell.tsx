@@ -26,7 +26,7 @@ import { SidebarToggle } from "./sidebar-toggle";
 import { ThemeButton } from "./theme-button";
 import { useHome } from "./use-home";
 
-function Bar({ nav }: { nav: AppNav }) {
+function Bar({ nav, github }: { nav: AppNav; github: React.ReactNode }) {
   const path = usePathname();
   const home = useHome();
   /* The icons remember what was picked, which is more than the page. */
@@ -48,6 +48,7 @@ function Bar({ nav }: { nav: AppNav }) {
         </div>
         <div className="ms-auto flex items-center gap-1.5 lg:ms-0 lg:justify-self-end lg:gap-2 print:hidden">
           <ThemeButton className={cn(ACCOUNTS_ON && "max-[359px]:hidden")} />
+          {github}
           <NavAccount className="max-sm:hidden">
             {docs ? null : (
               <Button asChild className="max-sm:hidden">
@@ -62,7 +63,8 @@ function Bar({ nav }: { nav: AppNav }) {
   );
 }
 
-export function AppShell({ nav, children }: { nav: AppNav; children: React.ReactNode }) {
+/** `github` is the way to the code, from github-link.tsx. */
+export function AppShell({ nav, github, children }: { nav: AppNav; github: React.ReactNode; children: React.ReactNode }) {
   const [motion, setMotion] = useState<React.ReactNode>();
   /* How a product opens. It comes after the page, so no page waits for it. */
   useEffect(() => whenQuiet(() => void import("./product-motion").then((m) => setMotion(<m.ProductMotion />), () => {})), []);
@@ -74,7 +76,7 @@ export function AppShell({ nav, children }: { nav: AppNav; children: React.React
         <PanelFrame>
           <div className="flex min-h-[calc(100dvh-1rem)] flex-col bg-page print:min-h-0">
             <Suspense fallback={<div className="h-16" />}>
-              <Bar nav={nav} />
+              <Bar nav={nav} github={github} />
             </Suspense>
             <main id={CONTENT_ID} className="flex flex-1 flex-col outline-none">
               {children}

@@ -16,7 +16,7 @@ const RECEIPT = { id: "order-1", date: "2026-12-24T09:00:00Z", amount: 7900, cur
 const YEARLY: Purchase = { pro: true, key: KEY, plan: "yearly", renewal: { state: "on", until: "2027-12-24T09:00:00Z" }, receipts: [RECEIPT] };
 
 async function server(page: Page, start: { email?: string; name?: string; picture?: string; saved?: string[]; purchase?: Purchase } = {}) {
-  const now = { email: start.email, name: start.name, picture: start.picture, news: false, saved: start.saved ?? [], purchase: start.purchase && { ...start.purchase }, down: false, bought: [] as unknown[], /** What each question for a receipt gets. The last one stays. */ receipt: [{}] as { url?: string; error?: string }[], asked: [] as string[] };
+  const now = { email: start.email, name: start.name, picture: start.picture, news: false, saved: start.saved ?? [], purchase: start.purchase && { ...start.purchase }, down: false, bought: [] as unknown[], /** What each question for a receipt gets. The last one stays. */ receipt: [{}] as { url?: string; error?: string; status?: number }[], asked: [] as string[] };
   await page.route(/\/api\/(account|auth|code|bought)\b/, async (route) => {
     const request = route.request();
     const { pathname } = new URL(request.url());
@@ -43,7 +43,7 @@ async function server(page: Page, start: { email?: string; name?: string; pictur
     if (what === "GET /pro") return answer({ purchase: now.purchase && { email: now.email, ...now.purchase } });
     if (what.startsWith("GET /receipt/")) {
       const one = now.receipt.length > 1 ? now.receipt.shift()! : now.receipt[0];
-      return answer(one, one.url ? 200 : one.error ? 503 : 202);
+      return answer(one, one.status ?? (one.url ? 200 : one.error ? 503 : 202));
     }
     if (what === "PUT /news") now.news = body.on;
     if (what === "POST /key") return answer({ key: (now.purchase!.key = "PLAIN-SAMPLE-NEW1") });
@@ -134,6 +134,24 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await expect(page.getByText(said)).toHaveCount(0);
       await page.waitForURL("**/docs");
       expect(now.asked.slice(asked).filter((one) => one.includes("/receipt/order-1"))).toHaveLength(3);
+    });
+
+    test("a receipt that there is none of is not offered again", async ({ page }) => {
+      const now = await server(page, { email: "mara@example.com", purchase: YEARLY });
+      await open(page, "/account#billing");
+      const said = "There is no receipt for this order. Write to support@plainui.dev if you need one.";
+      now.receipt = [{ error: said, status: 404 }];
+      const button = page.getByRole("button", { name: "Open the receipt of 24 Dec 2026" });
+      await button.click();
+      await expect(page.getByRole("alert").filter({ hasText: said })).toBeVisible();
+      await expect(button).toHaveText("Open");
+    });
+
+    test("an order that cost nothing has no receipt to open", async ({ page }) => {
+      await server(page, { email: "mara@example.com", purchase: { pro: true, key: KEY, plan: "once", receipts: [{ ...RECEIPT, amount: 0 }] } });
+      await open(page, "/account#billing");
+      await expect(page.getByRole("listitem").filter({ hasText: "24 Dec 2026" })).toHaveText(/\$0\s*Free, so no receipt$/);
+      await expect(page.getByRole("button", { name: /receipt of/ })).toHaveCount(0);
     });
 
     test("nothing scrolls sideways, and a scan finds nothing", async ({ page, browserName }) => {
