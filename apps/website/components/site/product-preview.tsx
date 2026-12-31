@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
 
 import { useProClosed } from "@/components/docs/pro-open";
@@ -28,6 +29,7 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
   const known = useSyncExternalStore(onCover, coverNow, noCover);
   const cover = known?.slug === slug ? known : undefined;
   const there = cover?.there ?? true;
+  const path = usePathname();
   const home = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   const [whole, setWhole] = useState<"open" | "leaving">();
@@ -53,7 +55,6 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
   };
   const open = () => {
     if (whole === "open") return;
-    closing.current = false;
     void move(false);
     view.current?.focus({ preventScroll: true });
   };
@@ -64,11 +65,20 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
   const back = () => {
     if (closing.current) return;
     closing.current = true;
-    window.history.back();
+    /* The app in the frame can have steps of its own, and history.back() would go through those first. */
+    const { navigation: nav } = window as { navigation?: Navigation };
+    if (!nav?.canGoBack) return window.history.back();
+    const { committed, finished } = nav.back();
+    /* Firefox stops both when Next writes to the history in the same moment, and still goes back. */
+    committed?.catch(() => {});
+    finished?.catch(() => {
+      closing.current = false;
+    });
   };
 
-  /* A press, and Back and Forward. */
+  /* A press, Back and Forward, and a link to here from the search. */
   const follow = useEffectEvent((to: string) => {
+    closing.current = false;
     if (takeAsked(slug)) {
       if (window.location.pathname !== address) window.history.pushState(null, "", address);
       open();
@@ -91,7 +101,7 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
       window.removeEventListener(ASKED, heard);
       window.removeEventListener("popstate", heard);
     };
-  }, []);
+  }, [path]);
   /* Whoever leaves the page takes the whole window and the picture away with it. */
   useLayoutEffect(
     () => () => {
@@ -135,7 +145,7 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
 
   return (
     /* It keeps its place on the page while what is in it has the window. */
-    <div ref={home} className="relative aspect-[1/2] max-h-[780px] w-full rounded-card sm:aspect-[16/10] sm:max-h-none">
+    <div ref={home} className={cn("relative aspect-[16/10] w-full rounded-card", !closed && "max-sm:aspect-[1/2] max-sm:max-h-[780px]")}>
       <div ref={view} tabIndex={whole && -1} role={whole && "dialog"} aria-modal={whole && true} aria-label={whole && `${stage.title}, preview`} className={whole ? "fixed inset-0 z-45 flex flex-col outline-none" : "size-full"}>
         <div data-item-behind hidden={!whole} className="absolute inset-0 bg-page" />
         <div data-item-around hidden={!whole} className={cn("relative h-13 shrink-0 items-center gap-1.5 px-3", whole && "flex")}>
@@ -153,8 +163,8 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
           <div data-item-room className={cn("absolute inset-0", closed && whole && "overflow-auto")}>
             {closed ? (
               <div data-item-thing="" data-item-sheet="" className="relative size-full">
-                {video ? <ProductVideo key={stage.product} name={stage.product} title={stage.title} /> : <ProStage {...stage} size="desktop" />}
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-fill/90 px-3 py-1 text-[13px] text-ink">{video ? "Video preview" : "Linked screenshots"}</span>
+                {video && !whole ? <ProductVideo key={stage.product} name={stage.product} title={stage.title} /> : <ProStage {...stage} />}
+                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-fill/90 px-3 py-1 text-[13px] text-ink">{video && !whole ? "Video preview" : "Linked screenshots"}</span>
                 {cover?.picture && (
                   // eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already
                   <img src={cover.picture} alt="" data-item-cover decoding="sync" className={cn("pointer-events-none absolute inset-x-0 top-0 w-full", there && "opacity-0 transition-opacity duration-(--motion-base) motion-reduce:transition-none")} />

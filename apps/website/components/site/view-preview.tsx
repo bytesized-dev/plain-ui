@@ -8,7 +8,7 @@ import { openTab } from "./product-tabs";
  * Grows the preview of a product to the whole window, on its page (product-preview.tsx). It is a link to /try/<product>, so it
  * can be opened in a tab too, and that is the address it has while it is open.
  */
-export function ViewPreview({ slug, ...props }: { slug: string } & Omit<React.ComponentProps<"a">, "href">) {
+export function ViewPreview({ slug, ...props }: { slug: string } & Omit<React.ComponentProps<"a">, "href" | "onClick">) {
   return (
     <a
       {...props}

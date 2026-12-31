@@ -24,6 +24,8 @@ const subscribe = (tell: () => void) => {
 const kept = new Map<string, string>();
 const tabOf = (home: string) => {
   if (location.pathname === home) kept.set(home, location.hash.slice(1));
+  /* The whole window grows out of the preview, so Forward to it opens that tab. */
+  else if (location.pathname === home.replace("/products/", "/try/")) kept.delete(home);
   return kept.get(home) ?? "";
 };
 

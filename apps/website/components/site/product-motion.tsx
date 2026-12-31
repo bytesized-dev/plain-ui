@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
 
@@ -79,7 +79,7 @@ export function ProductMotion() {
   const path = usePathname();
   /* On Back the address is the new one before anything here hears of it. */
   const at = useRef(path);
-  useEffect(() => {
+  useLayoutEffect(() => {
     at.current = path;
   }, [path]);
 
@@ -182,6 +182,8 @@ export function ProductMotion() {
       /* Each frame, before it is drawn: is the next page here, and does it stand still? */
       const look = (now: number) => {
         frame = requestAnimationFrame(look);
+        /* Someone went on to something else before it came. */
+        if (at.current !== here && at.current !== to) return mine.stop();
         if (!gone) {
           if (seen(old)) {
             copy.scrollTop = scrollY;
