@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { ShadcnCommand } from "@/components/site/install";
-import { NOTIFY } from "@/lib/accounts";
 import { cn } from "@/lib/utils";
 
 import { LINK } from "./account/box";
@@ -10,10 +9,13 @@ import { UnlockPro } from "./unlock-pro";
 
 type Props = { /** What the shadcn CLI installs. */ item: string; free: boolean };
 
-/** How a product gets into an app, under its preview. It is the same for a free one and one of Pro. The command opens nothing: the key does. */
+/**
+ * How a product gets into an app, under its preview. A free one shows it to everyone. One of Pro shows it only to someone who
+ * has Pro, because the command works with their key. It is in the page before MEMBER_SCRIPT runs, so it never appears late.
+ */
 export function ProductInstall({ item, free }: Props) {
   return (
-    <section id="get-it" aria-labelledby="install" className="mt-14 scroll-mt-20 sm:mt-18">
+    <section id="get-it" aria-labelledby="install" className={cn("mt-14 scroll-mt-20 sm:mt-18", !free && "not-pro:hidden")}>
       <h2 id="install" className="mb-5 text-[22px] font-medium tracking-[-0.025em] sm:mb-6">
         Install
       </h2>
@@ -27,20 +29,12 @@ export function ProductInstall({ item, free }: Props) {
             </Link>
           </p>
         ) : (
-          <>
-            <p className="text-[13px] text-ink-2 pro:hidden">
-              It works with the key that comes with Pro.{" "}
-              <Link href={NOTIFY ? "/notify" : "/pricing"} className={LINK}>
-                {NOTIFY ? "Get notified" : "See pricing"}
-              </Link>
-            </p>
-            <p className="text-[13px] text-ink-2 not-pro:hidden">
-              Included in your Pro.{" "}
-              <Link href="/account#pro" className={LINK}>
-                Your key
-              </Link>
-            </p>
-          </>
+          <p className="text-[13px] text-ink-2">
+            Included in your Pro.{" "}
+            <Link href="/account#pro" className={LINK}>
+              Your key
+            </Link>
+          </p>
         )}
       </div>
     </section>

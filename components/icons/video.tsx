@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The lens slides out to focus as the body gives, and both spring back. */
 const motion: IconMotion = {
-  body: stretch(0.94, "10.5px 8px"),
-  lens: stretch(1.22, "10.5px 8px"),
-  rec: pop(0.3, "4.7px 6.5px"),
+  body: stretch(0.84, "10.5px 8px"),
+  lens: stretch(1.28, "10.5px 8px"),
+  rec: [stretch(0.84, "10.5px 8px"), pop(0.2, "4.7px 6.5px")],
 }
 
 function VideoIcon(props: IconProps) {

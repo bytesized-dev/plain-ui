@@ -1,4 +1,4 @@
-import { Icon, nudge, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, pop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "cone", as: "body", d: "M4.9 6.35l4.75 4.75c.45.45.35.95-.25 1.2L2.9 14.4c-.95.35-1.65-.35-1.3-1.3L3.7 6.6c.25-.6.75-.7 1.2-.25Z" },
@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* It goes off, and the paper flies. */
 const motion: IconMotion = {
-  cone: nudge(-0.7, 0.7),
-  streams: pop(1.18, "7px 9px", { delay: 70 }),
-  bits: pop(1.25, "7px 9px", { delay: 100 }),
+  cone: nudge(-1.2, 1.2),
+  streams: pop(1.4, "7px 9px", { delay: 40 }),
+  bits: [pop(1.5, "7px 9px", { delay: 70 }), swing(12, "7px 9px")],
 }
 
 function PartyPopperIcon(props: IconProps) {

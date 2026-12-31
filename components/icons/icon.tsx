@@ -8,6 +8,9 @@ import {
   act,
   beat,
   blink,
+  bounce,
+  buzz,
+  dart,
   draw,
   drift,
   flip,
@@ -18,10 +21,16 @@ import {
   lean,
   look,
   nudge,
+  open,
   pop,
+  press,
+  pull,
+  push,
   scribble,
   settle,
+  span,
   squash,
+  stamp,
   stretch,
   stretchY,
   sway,
@@ -32,6 +41,7 @@ import {
   twist,
   wave,
   type IconCurve,
+  type IconWay,
 } from "@/components/icons/icon-motion"
 
 /*
@@ -127,5 +137,5 @@ const SOLID = { fill: "currentColor", stroke: "none", fillRule: "evenodd" } as c
 
 export { Icon, SOLID }
 export { EASE_IN, EASE_OUT }
-export { act, beat, blink, draw, drift, flip, fly, hold, hop, jiggle, lean, look, nudge, pop, scribble, settle, squash, stretch, stretchY, sway, swing, tip, trail, turn, twist, wave }
-export type { IconCurve, IconPose, IconDrawing, IconShape, IconProps, IconMotion, IconMove, IconHandle, IconPlay, IconVariant }
+export { act, beat, blink, bounce, buzz, dart, draw, drift, flip, fly, hold, hop, jiggle, lean, look, nudge, open, pop, press, pull, push, scribble, settle, span, squash, stamp, stretch, stretchY, sway, swing, tip, trail, turn, twist, wave }
+export type { IconCurve, IconWay, IconPose, IconDrawing, IconShape, IconProps, IconMotion, IconMove, IconHandle, IconPlay, IconVariant }

@@ -16,7 +16,12 @@ const slugOf = (path: string) => PRODUCT.exec(path)?.[1];
 const LATE = 10_000;
 /** How long a page that came may take to show the card. A list can load its cards. */
 const SEARCH = 400;
-const FADE = 240;
+/** How long the still of a preview may take after its page. The page before it stays for that. */
+const STILL = 3000;
+/** How long a page that nobody waits for any more stays covered. */
+const PASSES = 2400;
+const FADE = 300;
+const PUSH = 420;
 
 const main = () => document.getElementById(CONTENT_ID);
 /** Next keeps a page that someone left, hidden. */
@@ -33,6 +38,8 @@ const cardOf = (slug: string) => {
   const link = [...(main()?.querySelectorAll<HTMLAnchorElement>(`a[href="/products/${slug}"]`) ?? [])].find((one) => seen(one) && seen(boxIn(one)));
   return link && { link, box: boxIn(link)! };
 };
+/** The products in the order of the sidebar. */
+const placeOf = (slug: string) => [...document.querySelectorAll<HTMLAnchorElement>('[data-sidebar] a[href^="/products/"]')].findIndex((link) => slugOf(link.pathname) === slug);
 const pictureOf = (box: Element) => [...box.querySelectorAll("img")].find(seen)?.currentSrc ?? "";
 
 /**
@@ -44,7 +51,8 @@ function copyOf(page: HTMLElement) {
   const box = document.createElement("div");
   box.ariaHidden = "true";
   box.dataset.pageCopy = "";
-  box.style.cssText = `position:fixed;z-index:1;top:0;bottom:0;left:${left}px;width:${width}px;overflow:hidden;opacity:0;pointer-events:none`;
+  /* Over a row of filters that sticks, and under the bar at the top. */
+  box.style.cssText = `position:fixed;z-index:35;top:0;bottom:0;left:${left}px;width:${width}px;overflow:hidden;opacity:0;pointer-events:none`;
   const behind = document.createElement("div");
   behind.dataset.itemBehind = "";
   behind.style.cssText = "position:fixed;inset:0;background:var(--page)";
@@ -60,6 +68,8 @@ function copyOf(page: HTMLElement) {
   for (const el of body.querySelectorAll("iframe, video, script, [role=status]")) el.remove();
   for (const el of body.querySelectorAll("*:not(svg *)")) for (const name of ["id", "name", "data-item", "data-product", "autofocus"]) el.removeAttribute(name);
   for (const img of body.querySelectorAll("img")) img.decoding = "sync";
+  /* What ran is not in the copy, so the still over it comes back. */
+  for (const el of body.querySelectorAll<HTMLElement>("[data-item-cover]")) el.style.cssText = "opacity:1;transition:none";
   inner.append(body);
   box.append(behind, inner);
   /* In the shell, for its variables. */
@@ -68,12 +78,13 @@ function copyOf(page: HTMLElement) {
   return box;
 }
 
-type Trip = { to: string; stop: () => void };
+type Trip = { to: string; stop: () => void; /** While its page before still covers the next one: hands that over, and ends. */ hand: () => { copy: HTMLElement; left?: string } | undefined };
 
 /**
  * The card of a product grows into the preview on the page of that product, and Back puts it into its card again. It is the
- * movement of the library (item/grow.ts), only that here one page takes the place of another. Without a card, from the sidebar or
- * the search, the two pages fade into each other. It never holds up a page: Next opens it as always, and this only draws over it.
+ * movement of the library (item/grow.ts), only that here one page takes the place of another. From one product to another in the
+ * sidebar the next preview pushes the one before out of its place, from the side it has in that list. Without a preview on both
+ * pages the first fades away before the second shows. It never holds up a page: Next opens it as always, and this only draws over it.
  */
 export function ProductMotion() {
   const path = usePathname();
@@ -85,53 +96,99 @@ export function ProductMotion() {
 
   useEffect(() => {
     let trip: Trip | undefined;
-    /** Where the page of a product was opened from. Back to there goes into its card, and any other way comes out of one. */
+    /** Where someone was on the way to, one press after another, and did not wait for. */
+    const given = new Set<string>();
+    /** Where the page of a product grew out of a card. Back to there goes into it again. */
     const from = new Map<string, string>();
 
     function start(to: string, link?: HTMLAnchorElement) {
       const here = at.current;
       const next = slugOf(to);
-      const left = slugOf(here);
+      let left = slugOf(here);
       const page = main();
       if (to === here || to === trip?.to || (!next && !left) || !page) return;
       /* A flow that is open over the page of its product is not another page. */
-      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`)) || to === `/try/${left}` || here === `/try/${next}`) return;
+      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`))) return;
+      if (trip) given.add(trip.to);
+      else given.clear();
+      /* When the page that came has not shown yet, someone still sees the one before it, so that goes on from here. */
+      const held = trip?.hand();
       trip?.stop();
 
-      if (link && next) from.set(next, here);
       const back = !link && !!left && (!next || from.get(left) === to);
-      const old = page.querySelector<HTMLElement>("[data-product]") && left ? pageOf(left) : ([...page.children].find(seen) as HTMLElement | undefined);
-      if (!old) return;
-      const pressed = !back && next ? (link ? page.contains(link) && boxIn(link) : cardOf(next)?.box) : undefined;
-      const card = pressed && inWindow(pressed) ? pressed : undefined;
+      /* The page of a product can still be on its way, with nothing in it. */
+      const old = (left && pageOf(left)) || ([...page.children].find(seen) as HTMLElement | undefined);
+      if (!old) return held?.copy.remove();
+      /* A link beside the page has a card too, when the page shows one of the same product. */
+      const pressed = back || !next ? undefined : link && page.contains(link) ? boxIn(link) : !left || from.get(next) === here ? cardOf(next)?.box : undefined;
+      const card = !held && pressed && inWindow(pressed) ? pressed : undefined;
+      if (link && next) {
+        if (card) from.set(next, here);
+        else from.delete(next);
+      }
       const picture = card && pictureOf(card);
       const stage = back ? old.querySelector<HTMLElement>("[data-item-stage]") : null;
-      const goes = !!stage && seen(stage) && stage.getBoundingClientRect().bottom > innerHeight / 4 && stage.getBoundingClientRect().top < innerHeight;
+      const goes = !held && !!stage && seen(stage) && stage.getBoundingClientRect().bottom > innerHeight / 4 && stage.getBoundingClientRect().top < innerHeight;
       card?.setAttribute("data-from", "");
-      const copy = copyOf(page);
+      const copy = held?.copy ?? copyOf(page);
+      if (held) left = held.left;
       card?.removeAttribute("data-from");
       const copied = copy.querySelector<HTMLElement>("[data-from]");
 
       let frame = 0;
       let motion: ReturnType<typeof grow> | undefined;
-      let fade: Animation | undefined;
+      const plays: Animation[] = [];
       let undo = () => {};
+      let covers = !!held;
       const mine: Trip = {
         to,
+        hand: () => {
+          if (!covers) return;
+          cancelAnimationFrame(frame);
+          trip = undefined;
+          return { copy, left };
+        },
         stop: () => {
           if (trip === mine) trip = undefined;
           cancelAnimationFrame(frame);
           undo();
           copy.remove();
           motion?.stop();
-          fade?.cancel();
+          for (const play of plays) play.cancel();
         },
       };
       trip = mine;
 
       const fades = () => {
-        fade = copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, easing: "ease-out", fill: "both" });
-        fade.finished.then(mine.stop, () => {});
+        const how: KeyframeAnimationOptions = { duration: FADE, fill: "both" };
+        plays.push(
+          copy.lastElementChild!.animate([{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }], how),
+          copy.animate([{ opacity: 1 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], how),
+        );
+        plays[1].finished.then(mine.stop, () => {});
+      };
+
+      /** From one product to another. What is around the preview is at the same place on both pages, so it changes at once, and only the previews move. */
+      const pushes = (view: HTMLElement) => {
+        const [before, after] = [copy, view].map((page) => [...page.querySelectorAll<HTMLElement>("[data-item-stage]")].find(seen));
+        if (!before || !after || !left || !next) return fades();
+        if (left === next || matchMedia("(prefers-reduced-motion: reduce)").matches) return mine.stop();
+        copy.scrollTop = 0;
+        const { left: x, width, top } = after.getBoundingClientRect();
+        const was = before.getBoundingClientRect();
+        /* A name with more lines, or a window of another size. */
+        if (Math.abs(was.left - x) > 2 || Math.abs(was.width - width) > 2 || Math.abs(was.top - top) > 2) return fades();
+        copy.firstElementChild!.remove();
+        copy.style.pointerEvents = "none";
+        (copy.lastElementChild as HTMLElement).style.visibility = "hidden";
+        before.style.cssText = "visibility:visible;background:none";
+        const way = placeOf(next) < placeOf(left) ? -100 : 100;
+        const how: KeyframeAnimationOptions = { duration: PUSH, easing: "cubic-bezier(0.3, 0, 0.1, 1)", fill: "both" };
+        plays.push(
+          before.querySelector("[data-item-room]")!.animate([{ transform: "none" }, { transform: `translateY(${-way}%)` }], how),
+          after.querySelector("[data-item-room]")!.animate([{ transform: `translateY(${way}%)` }, { transform: "none" }], how),
+        );
+        plays[0].finished.then(mine.stop, () => {});
       };
 
       /** Out of its card, into the preview of the page that came. */
@@ -141,7 +198,7 @@ export function ProductMotion() {
         const rect = copied.getBoundingClientRect();
         flushSync(() => setCover({ slug: next, picture: picture ?? "", there: false }));
         /* Over the page that fades out. */
-        target.style.zIndex = "2";
+        target.style.zIndex = "36";
         undo = () => {
           target.style.zIndex = "";
           /* Someone who left already took it away. */
@@ -179,21 +236,32 @@ export function ProductMotion() {
       const begun = performance.now();
       let gone = 0;
       let last = "";
+      /** The still of the next preview: on its way, or there. */
+      let still: "comes" | "there" | undefined;
       /* Each frame, before it is drawn: is the next page here, and does it stand still? */
       const look = (now: number) => {
         frame = requestAnimationFrame(look);
         /* Someone went on to something else before it came. */
-        if (at.current !== here && at.current !== to) return mine.stop();
+        const passes = at.current !== here && at.current !== to;
+        if (passes && !given.has(at.current)) return mine.stop();
         if (!gone) {
           if (seen(old)) {
-            copy.scrollTop = scrollY;
+            if (!held) copy.scrollTop = scrollY;
             if (now - begun > LATE) mine.stop();
             return;
           }
           gone = now;
           copy.style.opacity = "1";
+          covers = true;
           /* A second press of a double press would be on the page that came. */
           copy.style.pointerEvents = "auto";
+        }
+        /* A page that was pressed before this one can still come first. Nobody asks for it any more, so it stays covered for a while. */
+        if (passes) {
+          if (now - gone < PASSES) return;
+          cancelAnimationFrame(frame);
+          covers = false;
+          return fades();
         }
         const view = !back && next ? pageOf(next) : undefined;
         const found = goes && left ? cardOf(left) : undefined;
@@ -207,9 +275,25 @@ export function ProductMotion() {
           last = place;
           return;
         }
+        /* A card brings its own picture. Without one the page before waits for the still, so the preview is never empty. */
+        if (view && !card && still !== "there") {
+          const img = [...view.querySelectorAll<HTMLImageElement>("[data-item-stage] img")].find(seen);
+          /* A lazy one can wait until nothing lies over it. */
+          if (img) img.loading = "eager";
+          if (!still && img?.complete) {
+            still = "comes";
+            const come = () => void (still = "there");
+            img.decode().then(come, come);
+          }
+          /* Another tab is open, or the preview is on its way. */
+          if (!img && (location.hash || now - gone > SEARCH)) still = "there";
+          if (now - gone < STILL && still !== "there") return;
+        }
         cancelAnimationFrame(frame);
+        covers = false;
         if (view && card) goIn(view);
         else if (found) goOut(found);
+        else if (view && left) pushes(view);
         else fades();
       };
       frame = requestAnimationFrame(look);

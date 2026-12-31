@@ -8,7 +8,7 @@ const drawing: IconDrawing = [
 /* The cross makes a quarter turn and rocks back. */
 const motion: IconMotion = {
   cross: turn(90, "12.7px 8px"),
-  speaker: pop(0.95, "4px 8px"),
+  speaker: pop(0.84, "4px 8px"),
 }
 
 function VolumeOffIcon(props: IconProps) {

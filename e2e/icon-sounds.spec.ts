@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 
+import { SCORES } from "../components/icons/icon-scores";
 import { ICONS } from "../lib/icons";
 import { expect, ready, test } from "./test";
 
@@ -12,7 +13,7 @@ async function listen(page: Page) {
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...when) {
       heard.started++;
-      for (const ear of [0, 1]) for (const x of this.buffer!.getChannelData(ear)) heard.loudest = Math.max(heard.loudest, Math.abs(x));
+      for (let ear = 0; ear < this.buffer!.numberOfChannels; ear++) for (const x of this.buffer!.getChannelData(ear)) heard.loudest = Math.max(heard.loudest, Math.abs(x));
       this.addEventListener("ended", () => heard.ended++);
       return start.apply(this, when);
     };
@@ -60,10 +61,10 @@ test("a click or a key plays the sound of the icon with its motion, and pointing
   await icon(page, "Heart").focus();
   expect((await heard(page)).started).toBe(started);
   await page.keyboard.press("Enter");
-  await expect.poll(async () => (await heard(page)).started).toBe(started + 1);
+  await expect.poll(async () => (await heard(page)).started).toBe(started + SCORES.heart.length);
   expect(await icon(page, "Heart").locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
   await icon(page, "Key").click();
-  await expect.poll(async () => (await heard(page)).started).toBe(started + 2);
+  await expect.poll(async () => (await heard(page)).started).toBe(started + SCORES.heart.length + SCORES.key.length);
 });
 
 test("many fast presses share one context, never pile up and are all cleaned up", async ({ page }) => {
@@ -78,37 +79,64 @@ test("many fast presses share one context, never pile up and are all cleaned up"
   });
   const during = await heard(page);
   expect(during.contexts).toBe(1);
-  expect(during.started - during.ended, "Sounds at once").toBeLessThanOrEqual(6);
+  /* Three icons at once, and the ones that fade, each with two or three recordings. */
+  expect(during.started - during.ended, "Recordings at once").toBeLessThanOrEqual(18);
   expect(during.loudest).toBeGreaterThan(0.1);
   await expect.poll(async () => { const now = await heard(page); return now.started - now.ended; }).toBe(0);
 });
 
-test("every sound can be read, and starts when its icon does", async ({ page }) => {
+test("a recording that can't be read fails quietly, also when it is pressed twice", async ({ page }) => {
+  const errors: Error[] = [];
+  page.on("pageerror", (error) => errors.push(error));
+  await listen(page);
+  await open(page);
+  const { started } = await heard(page);
+  const tries = await page.evaluate(async () => {
+    let tries = 0;
+    OfflineAudioContext.prototype.decodeAudioData = () => (tries++, Promise.reject(new Error("Not a sound")));
+    const button = document.querySelector<HTMLElement>('button[aria-label="Heart"]')!;
+    /* The same icon in two places, so the second press is not taken for the first one. */
+    const other = button.cloneNode(true) as HTMLElement;
+    button.after(other);
+    button.click();
+    other.click();
+    await new Promise((next) => setTimeout(next, 300));
+    return tries;
+  });
+  expect(tries).toBeGreaterThan(0);
+  expect((await heard(page)).started).toBe(started);
+  expect(errors).toEqual([]);
+});
+
+test("every icon is heard on its movement", async ({ page }) => {
   /* Set before the page opens, because the first sound can take long on a busy machine. */
   test.setTimeout(180_000);
   await listen(page);
   await open(page);
-  /* Click each button once. Wait for the audio node itself so this also tests a cold load. */
-  const files = await page.evaluate(async () => {
-    const starts: { sound: string; elapsed: number; heardAt: number }[] = [];
+  /* Click each button once. Wait for the audio nodes themselves so this also tests a cold load. */
+  const counts = Object.fromEntries(Object.entries(SCORES).map(([name, score]) => [name, score.length]));
+  const starts = await page.evaluate(async (counts) => {
+    const starts: { icon: string; cue: number; elapsed: number; firstAt: number; rate: number }[] = [];
     let pressed = 0;
-    let sound = "";
+    let icon = "";
+    let cue = 0;
     let next: () => void;
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (when = 0, offset = 0, ...rest) {
       const elapsed = performance.now() - pressed;
       const { currentTime, outputLatency, baseLatency } = this.context as AudioContext;
       const latency = (outputLatency || baseLatency || 0) * 1000;
-      const left = this.buffer!.getChannelData(0);
-      const right = this.buffer!.getChannelData(1);
-      const loudest = Math.max(...[left, right].map((ear) => ear.reduce((most, x) => Math.max(most, Math.abs(x)), 0)));
-      const first = left.findIndex((x, i) => Math.max(Math.abs(x), Math.abs(right[i])) > loudest / 10) / this.buffer!.sampleRate;
-      starts.push({ sound, elapsed, heardAt: latency + (first - offset + Math.max(0, when - currentTime)) * 1000 });
+      const rate = this.playbackRate.value;
+      const data = this.buffer!.getChannelData(0);
+      const loudest = data.reduce((most, x) => Math.max(most, Math.abs(x)), 0);
+      const first = data.findIndex((x) => Math.abs(x) > loudest / 10) / this.buffer!.sampleRate;
+      starts.push({ icon, cue: cue++, elapsed, rate, firstAt: latency + ((first - offset) / rate + Math.max(0, when - currentTime)) * 1000 });
       start.call(this, when, offset, ...rest);
-      next();
+      if (cue === counts[icon]) next();
     };
     for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-sound]")) {
-      sound = svg.dataset.sound!;
+      icon = svg.dataset.sound!;
+      cue = 0;
       await new Promise<void>((resolve) => {
         next = resolve;
         pressed = performance.now();
@@ -116,12 +144,14 @@ test("every sound can be read, and starts when its icon does", async ({ page }) 
       });
     }
     return starts;
-  });
-  expect(files.length).toBe(ICONS.length);
-  for (const { sound, elapsed, heardAt } of files) {
-    const { at } = (await import(`../components/icons/sounds/${sound}`))[`${sound.replace(/-(.)/g, (_, letter) => letter.toUpperCase())}Sound`] as { at: number };
+  }, counts);
+  expect(new Set(starts.map(({ icon }) => icon)).size).toBe(ICONS.length);
+  for (const { icon, cue, elapsed, firstAt, rate } of starts) {
+    const { sound, at } = SCORES[icon][cue];
+    const { at: first, hit } = (await import(`../components/icons/sounds/${sound}`))[`${sound.replace(/-(.)/g, (_, letter) => letter.toUpperCase())}Sound`] as { at: number; hit: number };
+    const heardAt = firstAt + (hit - first) / rate;
     /* The player can trim the time spent loading, but never more than that. */
-    expect(heardAt, sound).toBeLessThan(at + 15);
-    expect(heardAt + elapsed, sound).toBeGreaterThan(at - 15);
+    expect(heardAt, `${icon}: ${sound}`).toBeLessThan(at + 15);
+    expect(heardAt + elapsed, `${icon}: ${sound}`).toBeGreaterThan(at - 15);
   }
 });

@@ -10,16 +10,16 @@ import { ItemCards } from "@/components/site/item/item-cards";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
 import { ProBadge } from "@/components/site/pro-badge";
 import { PieceCard } from "@/components/site/piece-card";
+import { PreviewLink } from "@/components/site/preview-link";
 import { ProductAction, ProductInstall } from "@/components/site/product-install";
 import { ProductPreview } from "@/components/site/product-preview";
 import { ProductIcon } from "@/components/site/product-icon";
 import { ProductTabs } from "@/components/site/product-tabs";
 import { Showcase } from "@/components/site/showcase";
-import { ViewPreview } from "@/components/site/view-preview";
 import { Button } from "@/components/ui/button";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
-import { SHOWCASE, moreLike, startOf } from "@/lib/showcase";
+import { PRODUCT_CARDS, SHOWCASE, moreLike, startOf } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ product: string }> };
@@ -76,16 +76,17 @@ async function Content({ params }: Props) {
             <>
               <SaveButton icon name={home.slice(1)} title={product.title} />
               <Button asChild size="md" variant="outline" className="@max-[700px]:w-9 @max-[700px]:px-0!">
-                <ViewPreview slug={slug}>
+                <PreviewLink slug={slug} live={start.live}>
                   <EyeIcon />
                   <span className="@max-[700px]:sr-only">View preview</span>
-                </ViewPreview>
+                  <span className="sr-only">, in a new tab</span>
+                </PreviewLink>
               </Button>
               <ProductAction item={item} title={product.title} free={!!product.free} quiet className="max-sm:hidden" />
             </>
           }
           tabs={[
-            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} /> },
+            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} still={PRODUCT_CARDS.find((card) => card.slug === slug)!.pictures} others={PRODUCT_CARDS.filter((card) => card.slug !== slug).map((card) => card.pictures)} /> },
             { id: "flows", label: "Flows", count: product.flows.length, content: <Flows product={product} /> },
             ...(["screen", "block", "component"] as const).map((kind) => ({ id: `${kind}s`, label: { screen: "Screens", block: "Blocks", component: "Components" }[kind], count: partsOfKind(product, kind).length, content: <Parts product={product} kind={kind} /> })),
           ]}

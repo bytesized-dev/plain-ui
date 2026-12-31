@@ -9,10 +9,10 @@ const drawing: IconDrawing = [
 
 /* The keys are played one after the other. */
 const motion: IconMotion = {
-  keys: settle(0.25),
-  lines: settle(0.25),
-  left: stretchY(1.18, "8px 2.5px"),
-  right: stretchY(1.18, "8px 2.5px", { delay: 100 }),
+  keys: settle(0.8),
+  lines: [settle(0.8), stretchY(0.55, "8px 13.5px", { delay: 75 })],
+  left: [settle(0.8), stretchY(1.28, "8px 2.5px")],
+  right: [settle(0.8), stretchY(1.28, "8px 2.5px", { delay: 150 })],
 }
 
 function PianoIcon(props: IconProps) {

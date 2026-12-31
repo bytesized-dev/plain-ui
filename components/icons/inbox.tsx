@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* Something lands in the tray: it dips under the weight and springs back. */
 const motion: IconMotion = {
-  tray: settle(0.6),
-  slot: nudge(0, 1.1, { delay: 40 }),
+  tray: settle(1.2),
+  slot: nudge(0, 1.5, { delay: 40 }),
 }
 
 function InboxIcon(props: IconProps) {

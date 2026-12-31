@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The glass comes closer and the plus grows with it. */
-const coming = pop(1.08, "7px 7px")
+const coming = pop(1.18, "7px 7px")
 const motion: IconMotion = {
   lens: coming,
-  mark: [coming, pop(1.25, "7px 7px", { delay: 50 })],
+  mark: [coming, pop(1.35, "7px 7px", { delay: 50 })],
   handle: [coming, trail(coming, 6, "7px 7px")],
 }
 

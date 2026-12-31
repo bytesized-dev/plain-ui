@@ -76,8 +76,8 @@ const beforeInstall = () =>
 /** The source of every file an item writes. */
 const sources = (name: string, note: string) => {
   const files = filesOf(name);
-  /* Show the sound control. The player lists hundreds of imports, and the clips are encoded audio. */
-  const audio = (path: string) => path === "components/icons/icon-player.ts" || path.startsWith("components/icons/sounds/");
+  /* Show the sound control. The player and the scores are long lists, and the recordings are encoded audio. */
+  const audio = (path: string) => ["components/icons/icon-player.ts", "components/icons/icon-scores.ts"].includes(path) || path.startsWith("components/icons/sounds/");
   return sourcesOf(name).flatMap((path, n) => audio(path) ? [] : [`${n ? "It comes with" : "This is"} \`${files[n]}\`${n ? "." : `, ${note}`}`, fence(path.endsWith(".css") ? "css" : "tsx", read(path))]);
 };
 
@@ -367,7 +367,7 @@ export function helperMarkdown(name: string, { source = true }: { source?: boole
   const out = [
     `# ${item.title}`,
     item.description,
-    list([`Registry name: \`@plain-ui/${name}\``, name === "sounds" ? "Files: \`components/icons/icon-sounds.tsx\`, \`components/icons/icon-player.ts\` and one clip per icon in \`components/icons/sounds/\`." : `File: ${code(filesOf(name))}`]),
+    list([`Registry name: \`@plain-ui/${name}\``, name === "sounds" ? "Files: \`components/icons/icon-sounds.tsx\`, \`components/icons/icon-player.ts\`, \`components/icons/icon-scores.ts\` and the recordings they share in \`components/icons/sounds/\`." : `File: ${code(filesOf(name))}`]),
     name === "sounds" ? `Put \`<IconSounds />\` in the layout once. How to turn it on: ${DOCS_ORIGIN}/docs/icons#sound` : "The screens that use it bring it along. To add it on its own:",
     fence("bash", installCommand([name])),
   ];
