@@ -57,7 +57,8 @@ node --no-warnings scripts/release.ts plan
 ```
 
 The checks and Test website must have succeeded on this exact main commit.
-Staging is manual. If either result is missing, failed or pending, or another
+Staging is published after each merge. When merges come close together only the newest
+commit gets it. If either result is missing, failed or pending, or another
 release is open, say so and stop. Never substitute an earlier run.
 
 `plan` prints the notes, the registry items that changed since the last tag and

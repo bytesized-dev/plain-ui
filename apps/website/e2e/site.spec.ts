@@ -21,29 +21,28 @@ async function signIn(page: Page, url: string) {
 test.describe("desktop", () => {
   test.use({ viewport: SIZES.desktop });
 
-  test("the links at the top open their pages", async ({ page }) => {
+  const LINKS = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
+  /* A link in the library has its count after its name. */
+  const linkTo = (page: Page, name: string) => page.getByRole("navigation", { name: "Main" }).getByRole("link", LINKS.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
+
+  /* open.spec.ts opens the page of each. */
+  test("the links at the top have the addresses of their pages", async ({ page }) => {
     await open(page, "/");
-    const nav = page.getByRole("navigation", { name: "Main" });
-    const library = nav.getByRole("button", { name: "Library" });
-    const names = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
-    /* A link in the library has its count after its name. */
-    const linkTo = (name: string) => nav.getByRole("link", names.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
-    await library.click();
-    for (const name of [...names.listed, ...names.bar]) await expect(linkTo(name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
-    /* open.spec.ts opens the page of each. */
-    await page.keyboard.press("Escape");
-    for (const name of ["Components", "Pricing", "Docs"]) {
-      if (names.listed.includes(name)) await library.click();
-      const link = linkTo(name);
-      const href = (await link.getAttribute("href"))!;
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+    for (const name of [...LINKS.listed, ...LINKS.bar]) await expect(linkTo(page, name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
+  });
+
+  for (const name of ["Components", "Pricing", "Docs"])
+    test(`the link ${name} at the top opens its page`, async ({ page }) => {
+      await open(page, "/");
+      if (LINKS.listed.includes(name)) await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+      const link = linkTo(page, name);
       /* It opens in the same tab. */
       await expect(link).not.toHaveAttribute("target");
       await link.click();
-      await page.waitForURL(`**${href}`);
+      await page.waitForURL(`**/${name.toLowerCase()}`);
       await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
-      await open(page, "/");
-    }
-  });
+    });
 
   /* Resting on a card loads its page ahead, unless it opens over the list. The copy on Cloudflare asks for that in a way of its own, so test-site.yml runs this there too. */
   const LISTS = { "/products": "/products/" };
@@ -507,10 +506,14 @@ test.describe("desktop", () => {
     await page.addInitScript(() => {
       const seen: number[] = [];
       const moves: string[] = [];
-      Object.assign(window, { seen, moves });
+      const ends: number[] = [];
+      Object.assign(window, { seen, moves, ends });
       const look = () => {
         const box = document.querySelector(".search-shell")?.getBoundingClientRect();
         if (box) seen.push(box.height);
+        const copy = document.querySelector(".search-face");
+        const button = [...document.querySelectorAll<HTMLElement>(".search-button")].find((one) => one.offsetWidth);
+        if (button) ends.push(Number(getComputedStyle(button).opacity) + (copy && getComputedStyle(copy).visibility === "visible" ? Number(getComputedStyle(copy).opacity) : 0));
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
@@ -538,9 +541,28 @@ test.describe("desktop", () => {
       return [left, top, width, height];
     });
     [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(small[n] - side), `${small}`).toBeLessThanOrEqual(2));
+    /* On its way the words of the field, what was found and the words of the button take turns, so no two are in one place. */
+    const seen = await search.evaluate((box: HTMLElement) => {
+      box.style.transition = "none";
+      const seen = [];
+      for (let step = 0; step <= 20; step++) {
+        box.style.setProperty("--grown", `${step / 20}`);
+        const of = (part: string) => Number(getComputedStyle(box.querySelector(part)!).opacity);
+        seen.push({ field: of(".search-field > input"), found: of(".search-card"), button: of(".search-face") });
+      }
+      box.style.removeProperty("--grown");
+      void box.offsetWidth;
+      box.style.removeProperty("transition");
+      return seen;
+    });
+    for (const { field, found, button } of seen) expect(button === 0 || field + found === 0, JSON.stringify({ field, found, button })).toBe(true);
+    expect(seen[0]).toEqual({ field: 0, found: 0, button: 1 });
+    expect(seen[20]).toEqual({ field: 1, found: 1, button: 0 });
     await page.keyboard.press("Escape");
     await expect(search).toHaveCount(0);
     expect(await moves()).toEqual(["open", "closed"]);
+    /* The button and its copy in the window look the same and can be seen through, so both at once would flash. */
+    expect(Math.max(...(await page.evaluate(() => (window as unknown as { ends: number[] }).ends)))).toBeLessThanOrEqual(1);
     await expect(button).toHaveCSS("opacity", "1");
     /* Closed while it still grows. */
     await page.keyboard.press("ControlOrMeta+k");
