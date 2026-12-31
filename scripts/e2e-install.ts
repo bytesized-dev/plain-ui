@@ -4,7 +4,8 @@
  *
  * 1. Scaffolds a fresh app (create-next-app at the repo's Next version, or
  *    shadcn's Vite template) outside the repo.
- * 2. Runs shadcn init with the repo's own shadcn CLI (or --shadcn latest).
+ * 2. Runs shadcn init with the repo's own shadcn CLI (or --shadcn latest), in the Base UI
+ *    style that a new project gets by itself. --style radix is the other common one.
  * 3. Builds public/r and serves it on 127.0.0.1, unless --registry points at
  *    a live registry.
  * 4. Adds a few items one at a time, each into its own copy of the app, and
@@ -16,7 +17,7 @@
  *    its CSS.
  *
  * pnpm test:install [--template next|vite] [--registry <url with {name}>]
- *                   [--shadcn local|latest] [--dir <path>] [--keep] [--quick]
+ *                   [--shadcn local|latest] [--style base|radix] [--dir <path>] [--keep] [--quick]
  *
  * --quick stops after the file, dependency and import checks: no typecheck and
  * no build. The nightly run uses it on Windows, where only the paths can differ.
@@ -44,6 +45,7 @@ const { values: flags } = parseArgs({
     template: { type: "string", default: "next" },
     registry: { type: "string" },
     shadcn: { type: "string", default: "local" },
+    style: { type: "string", default: "base" },
     dir: { type: "string" },
     keep: { type: "boolean", default: false },
     quick: { type: "boolean", default: false },
@@ -52,6 +54,8 @@ const { values: flags } = parseArgs({
 
 const template = flags.template;
 if (template !== "next" && template !== "vite") throw new Error("--template is next or vite");
+const style = flags.style;
+if (style !== "base" && style !== "radix") throw new Error("--style is base or radix");
 
 const root = process.cwd();
 const isWindows = process.platform === "win32";
@@ -246,7 +250,7 @@ async function scaffold() {
     step("Scaffold shadcn's Vite template");
     await retry("shadcn init -t vite", () => {
       rmSync(app, { recursive: true, force: true });
-      const args = ["init", "-t", "vite", "-n", "app", "-b", "radix", "-p", "nova", "-y", "--no-monorepo"];
+      const args = ["init", "-t", "vite", "-n", "app", "-b", style, "-p", "nova", "-y", "--no-monorepo"];
       return shadcn(args, "scaffold", work);
     });
   }
@@ -274,7 +278,7 @@ async function main() {
   /* The pages of a whole app, and the helper that only they use, are for Next. Its parts are for every template. */
   const items = list.items.filter((item) => template === "next" || !(item.name === "fresh-start" || item.files?.some((file) => file.type === "registry:page")));
   scope = "@" + list.name;
-  console.log("Plain install test: " + items.length + " items, template " + template + ", shadcn " + flags.shadcn);
+  console.log("Plain install test: " + items.length + " items, template " + template + ", style " + style + ", shadcn " + flags.shadcn);
   console.log("Fixture: " + app);
 
   if (!registry) {
@@ -291,7 +295,7 @@ async function main() {
 
     if (template === "next") {
       step("shadcn init");
-      await retry("shadcn init", () => shadcn(["init", "-b", "radix", "-p", "nova", "-y", "--no-monorepo", "--no-reinstall", "-f"], "init"));
+      await retry("shadcn init", () => shadcn(["init", "-b", style, "-p", "nova", "-y", "--no-monorepo", "--no-reinstall", "-f"], "init"));
     }
     if (!existsSync(join(app, "components.json"))) throw new Error("shadcn init wrote no components.json (did it stop at a prompt?)");
     if (!existsSync(join(app, "lib", "utils.ts")) && !existsSync(join(app, "src", "lib", "utils.ts"))) {
@@ -355,7 +359,7 @@ async function main() {
  * until the next one, so the screen is the first of these that is there.
  */
 const screenIn = (items: RegistryItem[]) => ["pill-auth-screen", "status-screen"].find((name) => items.some((item) => item.name === name))!;
-const alone = (items: RegistryItem[]) => ["button", "calendar", "provider-buttons", screenIn(items), "icon-bell"];
+const alone = (items: RegistryItem[]) => ["button", "dialog", "calendar", "provider-buttons", screenIn(items), "icon-bell"];
 
 async function addAlone(items: RegistryItem[], source: string) {
   for (const name of alone(items)) {
