@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import type { Locator, Page } from "@playwright/test";
 
+import { SCORES } from "@/components/icons/icon-scores";
 import { ON_SALE } from "@/lib/pricing";
 
 import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
@@ -1443,7 +1444,8 @@ test("an icon sounds when it is picked, and stays quiet once someone turns the s
     await expect(cell.locator(`svg[data-sound=${name}]`)).toBeVisible();
     await cell.focus();
     await page.keyboard.press("Enter");
-    await expect.poll(played).toBe(before + 1);
+    /* An icon plays one recording for each of its movements, all of them at once. */
+    await expect.poll(played).toBe(before + SCORES[name].length);
   }
   /* A kind has an icon that can sound, and choosing it is no reason to. */
   const picked = await played();

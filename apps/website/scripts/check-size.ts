@@ -21,7 +21,8 @@ const GOAL = 200;
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   ["/blocks/", 255],
-  ["/screens/", 275],
+  /* Every icon brings its motion with it, and the moves of the icon families are 0.6 KB on each of these pages. */
+  ["/screens/", 277],
   ["/view/", 365],
   ["/try/", 200],
   ["/icons/", 275],
