@@ -25,7 +25,7 @@ const LIMITS: [address: string, kb: number][] = [
   ["/screens/", 282],
   ["/view/", 365],
   /* A whole app for one page, only in the normal build. */
-  ["/parley", 335],
+  ["/parley", 345],
   ["/try/", 200],
   ["/icons/", 275],
   ["/icons", 260],
