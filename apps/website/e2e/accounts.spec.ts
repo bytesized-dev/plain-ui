@@ -406,6 +406,40 @@ test("a gradient is saved from its view, and waits in the account", async ({ pag
   await expect(page.getByRole("link", { name: "Sunrise" })).toBeVisible();
 });
 
+test("what is saved opens in place in the library and in the account, and one that is taken away there leaves the list after it", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  const view = page.locator("[data-item-view=open]");
+  const steps = view.locator("[data-item-steps]").filter({ visible: true });
+  for (const [path, home] of [["/library", /\/library$/], ["/account#saved", /\/account#saved$/]] as const) {
+    const now = await server(page, { email: "mara@example.com", saved: ["screens/pill-auth-screen", "components/button", "products/ai-assistant-app", "gradients/sunrise", "products/ai-assistant-app/flow-sign-up"] });
+    await page.goto("about:blank");
+    await open(page, path);
+    if (path === "/library") await page.getByRole("button", { name: "Saved", exact: true }).click();
+    const main = page.getByRole("main");
+    await main.getByRole("link", { name: "Pill auth" }).click();
+    await expect(page).toHaveURL(/\/screens\/pill-auth-screen$/);
+    /* The whole product has a page of its own, so the arrows leave it out. */
+    await expect(steps).toContainText("1 of 4");
+    for (const at of [/\/components\/button$/, /\/gradients\/sunrise$/, /\/products\/ai-assistant-app\/flow-sign-up$/]) {
+      await steps.getByRole("button", { name: "Next" }).click();
+      await expect(page).toHaveURL(at);
+    }
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(home);
+    await expect(main.getByRole("link", { name: /^Sign up/ })).toBeFocused();
+
+    await main.getByRole("link", { name: "Button" }).click();
+    await view.getByRole("button", { name: "Save Button" }).click();
+    await expect.poll(() => now.saved).not.toContain("components/button");
+    await expect(steps).toContainText("2 of 4");
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(home);
+    await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Button" })).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Pill auth" })).toBeVisible();
+  }
+});
+
 test("Save changes before the server answers, says nothing when it worked, and goes back when it didn't", async ({ page, context, baseURL }) => {
   const now = await server(page, { email: "mara@example.com" });
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);

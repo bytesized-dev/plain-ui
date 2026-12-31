@@ -13,3 +13,11 @@ export function onAddress(listener: () => void) {
     for (const name of events) window.removeEventListener(name, listener);
   };
 }
+
+/* The list something is open over (components/site/item/item-cards.tsx). The address is the one of what is open then. */
+let over: string | undefined;
+export function setOver(list: string | undefined) {
+  over = list;
+  sayAddress();
+}
+export const listNow = () => over;

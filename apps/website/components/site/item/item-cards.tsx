@@ -7,12 +7,14 @@ import { usePathname } from "next/navigation";
 import { warm } from "@/components/site/live-frames";
 import { useLook } from "@/components/site/look";
 import { whenQuiet } from "@/components/site/quiet";
+import { setOver } from "@/lib/address";
 import type { ItemData, ItemKind } from "@/lib/item-data";
+import type { ListItem } from "@/lib/list-item";
 import { partScale } from "@/lib/page-size";
 import { CONTENT_ID } from "@/lib/site";
 
 import { BAR, BOX, THING, grow } from "./grow";
-import type { ItemView, ViewItem } from "./item-view";
+import type { ItemView } from "./item-view";
 
 /* The view comes in a file of its own once the list has nothing left to do, or when someone gets near a card. A press before that waits for it. */
 let here: typeof ItemView | undefined;
@@ -45,6 +47,9 @@ const ask = async (kind: ItemKind, name: string): Promise<ItemData> => {
 /* How long someone rests on a card before its view is made ready. */
 const REST = 60;
 
+/* How many are left when a list that is still loading asks for more. */
+const AHEAD = 12;
+
 type Shown = { name: string; /** Ready and unseen, open, or on its way back into its card. */ is: "ready" | "open" | "leaving"; /** It has the live thing of its card, and needs none of its own. */ lent?: boolean; /** The picture on its card. */ picture?: string; /** It has grown to its place. */ there?: boolean };
 
 /** The one that shows. A picture can be there for light and for dark. */
@@ -58,8 +63,9 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind, items, onReach, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
-  const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kind}s/${name}`), [kind]);
+export function ItemCards({ kind: usual = "screen", items, total, onMore, onReach, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
+  const kindOf = useCallback((name: string) => items.find((one) => one.name === name)?.kind ?? usual, [items, usual]);
+  const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kindOf(name)}s/${name}`), [kindOf]);
   const path = usePathname();
   const [{ View }, setView] = useState(() => ({ View: here }));
   const need = useCallback(() => void bring().then((View) => View && setView((now) => (now.View ? now : { View }))), []);
@@ -70,7 +76,12 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
   const [shown, setShown] = useState<Shown>();
   const [data, setData] = useState<Record<string, ItemData>>({});
   const [lost, setLost] = useState("");
-  const item = shown && items.find(({ name }) => name === shown.name);
+  const found = shown && items.find(({ name }) => name === shown.name);
+  /* It can leave the list while it is open, as something that is no longer saved. The view still needs it to close. */
+  const [last, setLast] = useState(found);
+  if (found && found.name !== last?.name) setLast(found);
+  const item = found ?? (shown && last?.name === shown.name ? last : undefined);
+  const kind = item?.kind ?? usual;
   /* The live thing of a card, while it is in the view. It is the same one, so what someone typed in it stays. */
   const lent = useRef<{ name: string; node: HTMLElement; home: HTMLElement; scale: number }>(undefined);
   /* Someone asked to close it, and the address is on its way back. */
@@ -97,12 +108,12 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
   const want = useCallback(
     (name: string) => {
       setLost((now) => (now === name ? "" : now));
-      void ask(kind, name).then(
+      void ask(kindOf(name), name).then(
         (answer) => setData((now) => (now[name] ? now : { ...now, [name]: answer })),
         () => setLost(name),
       );
     },
-    [kind],
+    [kindOf],
   );
 
   /* How large a part of the live demos is in its card, next to in the view. The card is a picture of it alone, or has it with room around it (live-part.tsx). */
@@ -128,7 +139,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
   /* What runs in the live demos is not on its card, only a picture of it. */
   const isAway = useCallback((name: string) => items.some((one) => one.name === name && (one.pro || one.of)), [items]);
   /** Its card has the thing itself. */
-  const lends = useCallback((name: string) => kind === "skill" || (kind === "component" && !isAway(name) && !items.some((one) => one.name === name && one.own)), [kind, isAway, items]);
+  const lends = useCallback((name: string) => !items.some((one) => one.name === name && one.own) && (kindOf(name) === "skill" || (kindOf(name) === "component" && !isAway(name))), [kindOf, isAway, items]);
   /** Moves the live thing of the card into the view, which has just been drawn for it. */
   const lend = useCallback((name: string, el: HTMLElement, thing?: HTMLElement | null) => {
     const slot = el.querySelector<HTMLElement>("[data-item-slot]");
@@ -264,6 +275,16 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
   }, []);
 
   const out = shown?.is === "open";
+  /* The address of the list. The sidebar stays on it while something is open, or it would change behind the view on its way. */
+  const home = useRef(path);
+  useEffect(() => {
+    if (!items.some((one) => path === addressOf(one.name))) home.current = path;
+  }, [path, items, addressOf]);
+  useLayoutEffect(() => {
+    if (!out) return;
+    setOver(home.current);
+    return () => setOver(undefined);
+  }, [out]);
   /* The page behind holds still, and the bar at the top makes room. */
   useLayoutEffect(() => {
     if (!out) return;
@@ -320,7 +341,13 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
     [giveBack, fill],
   );
 
-  const at = item ? items.indexOf(item) : -1;
+  const at = found ? items.indexOf(found) : -1;
+  /* The next ones come before someone gets to the last that is here. */
+  const ends = out && !!total && total > items.length && at > items.length - AHEAD;
+  const more = useEffectEvent(() => onMore?.());
+  useEffect(() => {
+    if (ends) more();
+  }, [ends, items.length]);
   /* Another one takes its place. It is not a step for the Back button, which closes it whatever was looked at. */
   const go = useCallback(
     (name: string) => {
@@ -339,7 +366,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
     },
     [reach, lends, giveBack, lend, fill, want, addressOf],
   );
-  const step = useCallback((by: 1 | -1) => items[at + by] && go(items[at + by].name), [items, at, go]);
+  const step = useCallback((by: 1 | -1) => (items[at + by] ? go(items[at + by].name) : by > 0 && onMore?.()), [items, at, go, onMore]);
   const follows = useCallback(
     (link: HTMLAnchorElement) => {
       const next = link.origin === window.location.origin && !link.target && !link.hash && items.find(({ name }) => link.pathname === addressOf(name));
@@ -382,11 +409,11 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
       const one = items.find((one) => one.name === name)!;
       /* Where one in the live demos runs comes with what is known about it. */
       if (one.pro || one.of)
-        void ask(kind, name).then(
-          ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!one.size, mode: one.mode ?? mode }),
+        void ask(kindOf(name), name).then(
+          ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!(one.size || one.small), mode: one.mode ?? mode }),
           () => {},
         );
-      else if (kind === "screen") warm({ live: `/view/${name}`, mode: one.mode ?? mode });
+      else if (kindOf(name) === "screen") warm({ live: `/view/${name}`, mode: one.mode ?? mode });
       setShown((now) => (now && now.is !== "ready" ? now : { name, is: "ready", picture: pictureOf(cardOf(name)) }));
     }, REST);
   };
@@ -417,19 +444,20 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
         {children}
       </div>
       {View &&
+        shown &&
         item &&
         createPortal(
           <View
             ref={view}
             kind={item.of ? "part" : kind}
-            item={kind === "screen" || item.pro || item.of ? { ...item, picture: shown.picture } : item}
+            item={kind === "screen" || item.pro || item.of ? { ...item, picture: item.small ? data[item.name]?.views?.[0].pictures?.[item.mode ?? mode ?? "light"]?.src : shown.picture } : item}
             data={data[item.name]}
             state={shown.is}
             lent={shown.lent}
             there={shown.there}
             onAgain={lost === item.name ? () => want(item.name) : undefined}
             onBack={back}
-            place={{ at, count: items.length, onStep: step }}
+            place={at < 0 ? undefined : { at, count: Math.max(total ?? 0, items.length), onStep: step }}
             onGo={follows}
           />,
           document.body,

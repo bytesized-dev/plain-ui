@@ -4,11 +4,12 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import type { CardFile } from "@/lib/cards";
 import type { LibraryCard } from "@/lib/latest";
+import { itemOf } from "@/lib/list-item";
 
 /** What came of a list so far. */
-type Loaded = { cards: LibraryCard[]; /** How many there are in all. */ total: number; /** The files that came. */ files: number; busy?: boolean; failed?: boolean };
+type Loaded = { cards: LibraryCard[]; /** How many there are in all. */ total: number; /** How many of them open in place. */ opens: number; /** The files that came. */ files: number; busy?: boolean; failed?: boolean };
 
-const EMPTY: Loaded = { cards: [], total: Infinity, files: 0 };
+const EMPTY: Loaded = { cards: [], total: Infinity, opens: 0, files: 0 };
 /** After this a connection that hangs counts as lost, so there is a way to try again. */
 const PATIENCE = 15_000;
 
@@ -31,13 +32,13 @@ async function next(list: string) {
   try {
     const answer = await fetch(`/api/cards/${list}-${now.files}`, { signal: AbortSignal.timeout(PATIENCE) });
     /* The site was published again and the list got shorter, so this is its end. */
-    if (answer.status === 404 && now.files > 0) return put(list, { ...now, busy: false, failed: false, total: now.cards.length });
+    if (answer.status === 404 && now.files > 0) return put(list, { ...now, busy: false, failed: false, total: now.cards.length, opens: now.cards.filter(itemOf).length });
     if (!answer.ok) throw new Error(`The cards answered ${answer.status}`);
     const file = (await answer.json()) as CardFile;
     /* When a new one was added in the meantime, everything moved down and the last cards come again. */
     const known = new Set(now.cards.map(({ href }) => href));
     const cards = [...now.cards, ...file.cards.filter(({ href }) => !known.has(href))];
-    put(list, { cards, files: now.files + 1, total: file.cards.length === 0 ? cards.length : Math.max(file.total, cards.length) });
+    put(list, { cards, files: now.files + 1, opens: file.opens, total: file.cards.length === 0 ? cards.length : Math.max(file.total, cards.length) });
   } catch {
     put(list, { ...now, busy: false, failed: true });
   }
@@ -45,7 +46,7 @@ async function next(list: string) {
 
 /** The cards of a list that came, and `want`, which asks for the next file. */
 export function useCards(list: string) {
-  const { cards, total, files, failed } = useSyncExternalStore(
+  const { cards, total, opens, files, failed } = useSyncExternalStore(
     subscribe,
     () => lists.get(list) ?? EMPTY,
     () => EMPTY,
@@ -60,5 +61,5 @@ export function useCards(list: string) {
     window.addEventListener("online", want);
     return () => window.removeEventListener("online", want);
   }, [failed, want]);
-  return { cards, total, files, failed: !!failed, want };
+  return { cards, total, opens, files, failed: !!failed, want };
 }

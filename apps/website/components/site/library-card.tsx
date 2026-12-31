@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LibraryCard } from "@/lib/latest";
+import { itemOf } from "@/lib/list-item";
 import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
@@ -28,8 +29,8 @@ function CardPicture({ card: { kind, pictures, thumb, mode }, eager }: { card: L
   return <span className={cn(WIDE, "relative block overflow-hidden rounded-card bg-fill after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line")}>{thumb && <Thumb {...thumb} />}</span>;
 }
 
-/** What it is called where it opens (item/item-cards.tsx). A part of a product has its product in it. */
-export const nameOf = ({ href }: Pick<LibraryCard, "href">) => /^\/(?:screens\/([^/]+)|products\/([^/]+\/[^/]+))$/.exec(href)?.slice(1).find(Boolean);
+/** What it is called where it opens (item/item-cards.tsx). A part of a product has its product in it. A whole product has its own page. */
+export const nameOf = (card: LibraryCard) => itemOf(card)?.name;
 
 /** What moves in the box of a picture until the picture is there. */
 const CARD_LOADING = <Skeleton className="absolute inset-0 rounded-xl bg-hover sm:rounded-card" />;
