@@ -894,31 +894,6 @@ test.describe("desktop", () => {
     go();
   });
 
-  test("View preview gives a product the whole window, at an address of its own", async ({ page }) => {
-    await open(page, "/products/booking-app#flows");
-    const whole = page.getByRole("dialog", { name: "Booking app, preview" });
-    const link = page.getByRole("link", { name: "View preview" });
-    await link.press("Enter");
-    await expect(whole).toBeFocused();
-    await expect(page).toHaveURL(/\/try\/booking-app$/);
-    /* Nothing behind it can be reached. */
-    await expect(page.locator("[inert]").filter({ has: link })).not.toHaveCount(0);
-    await page.keyboard.press("Tab");
-    await expect(whole.getByRole("button", { name: "Back to the page of the Booking app" })).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(whole).toHaveCount(0);
-    await expect(link).toBeFocused();
-    await expect(page).toHaveURL(/\/products\/booking-app$/);
-    /* Forward opens it from another tab too. */
-    await page.getByRole("tab", { name: /^Screens/ }).click();
-    await page.goForward();
-    await expect(whole).toBeVisible();
-    /* The same address on its own is a page. */
-    await page.reload();
-    await ready(page);
-    await expect(page.getByRole("heading", { level: 1, name: "Booking app" })).toBeVisible();
-  });
-
   test("a product is new for 14 days, and nothing says so after that", async ({ page }) => {
     const main = page.getByRole("main");
     const badge = main.locator(".new-badge");
@@ -1045,21 +1020,21 @@ test.describe("desktop", () => {
   });
 
   test("the pictures of a product can be clicked through like the app, at both sizes", async ({ page }) => {
-    /* Every product shows its video on its page, so its pictures are behind "View preview". */
+    /* Every product shows its video on its page, so its pictures are at /try where Plain Pro isn't open. */
     const through = async (inside: Locator) => {
       const now = inside.locator("p[role=status]");
       const first = (await now.textContent())!;
       const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-      await links.getByRole("button", { name: "Open Payments", exact: true }).first().click();
-      await expect(now).toHaveText("Payments");
+      await links.getByRole("button", { name: "Open Explore", exact: true }).first().click();
+      await expect(now).toHaveText("Explore");
       await inside.getByRole("button", { name: "Back to the page before" }).click();
       await expect(now).toHaveText(first);
     };
-    await open(page, "/try/payments-app");
+    await open(page, "/try/inspiration-gallery");
     const main = page.getByRole("main");
     await through(main);
     await page.getByRole("button", { name: "Phone" }).click();
-    await expect(main.getByRole("img", { name: /^Payments app, .+, on a phone$/ })).toBeVisible();
+    await expect(main.getByRole("img", { name: /^Inspiration gallery, .+, on a phone$/ })).toBeVisible();
     await through(main);
   });
 
@@ -1136,7 +1111,7 @@ test.describe("desktop", () => {
 
   test("a page of a product with no links on it has a button to the next one", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, "/try/product-analytics-app");
+    await open(page, "/try/payments-app");
     const now = page.getByRole("main").locator("p[role=status]");
     const first = await now.textContent();
     await page.getByRole("button", { name: "Go to the next page" }).click();
@@ -1154,27 +1129,21 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /Payments app/ })).toBeVisible();
   });
 
-  test("the whole window of a product goes through the pictures, and opens in a tab of its own", async ({ page: from, context }) => {
+  test("View preview opens a product in a new tab, and the page stays as it was", async ({ page: from, context }) => {
     await open(from, "/products/ai-assistant-app");
-    await from.getByRole("link", { name: "View preview" }).press("Enter");
-    const whole = from.getByRole("dialog", { name: "AI assistant app, preview" });
-    /* There is no live app next to the tests, so the window goes through the pictures. */
-    const through = async (inside: Locator) => {
-      const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-      await links.getByRole("button", { name: "Open All chats" }).first().click();
-      await expect(inside.getByRole("button", { name: "Back to the page before" })).toBeVisible();
-    };
-    await through(whole);
     const opened = context.waitForEvent("page");
-    await whole.getByRole("link", { name: "Open the AI assistant app in a new tab" }).press("Enter");
+    await from.getByRole("link", { name: "View preview" }).press("Enter");
     const page = await opened;
+    /* There is no live app next to the tests, so the tab has the pictures to click through. */
     await page.waitForURL("**/try/ai-assistant-app");
     await ready(page);
-    await through(page.getByRole("main"));
+    const main = page.getByRole("main");
+    await main.getByRole("group", { name: "Links on this page" }).filter({ visible: true }).getByRole("button", { name: "Open All chats" }).first().click();
+    await expect(main.getByRole("button", { name: "Back to the page before" })).toBeVisible();
     await page.getByRole("link", { name: "Back to the page of the AI assistant app" }).click();
     await page.waitForURL("**/products/ai-assistant-app");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(whole).toBeVisible();
+    await expect(from).toHaveURL(/\/products\/ai-assistant-app$/);
+    await expect(from.getByRole("dialog")).toHaveCount(0);
   });
 
   test("the old address of a set of screens opens its group", async ({ page }) => {

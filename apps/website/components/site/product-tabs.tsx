@@ -24,13 +24,11 @@ const subscribe = (tell: () => void) => {
 const kept = new Map<string, string>();
 const tabOf = (home: string) => {
   if (location.pathname === home) kept.set(home, location.hash.slice(1));
-  /* The whole window grows out of the preview, so Forward to it opens that tab. */
-  else if (location.pathname === home.replace("/products/", "/try/")) kept.delete(home);
   return kept.get(home) ?? "";
 };
 
 /** The first tab has the bare address. */
-export function openTab(id?: string) {
+function openTab(id?: string) {
   window.history.replaceState(null, "", `${location.pathname}${location.search}${id ? `#${id}` : ""}`);
   window.dispatchEvent(new Event(CHANGED));
 }

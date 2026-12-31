@@ -31,6 +31,19 @@ async function link(live: string) {
   return [before, screen.getByRole("link").getAttribute("href")];
 }
 
+test("an old link to the preview of a product goes on to its demo, and leaves no step to come back to", async () => {
+  answer.mockImplementation(async () => Response.json({ open: true, addresses: { loft: "https://ai-assistant.test" } }));
+  const replace = vi.fn();
+  const here = window.location;
+  vi.stubGlobal("location", Object.assign(new URL("https://plainui.test/try/ai-assistant-app"), { replace }));
+  await open();
+  expect(replace).toHaveBeenCalledOnce();
+  expect(replace.mock.calls[0][0]).toMatch(/^https:\/\/ai-assistant\.test\/preview\?to=%2Floft&mode=(light|dark)$/);
+  expect(screen.queryByText("Linked screenshots")).toBeNull();
+  /* Only this one. The setup's own stand-ins stay. */
+  vi.stubGlobal("location", here);
+});
+
 test("View preview opens a product at its own address, and at the shared one until it has that", async () => {
   answer.mockImplementation(async () => Response.json({ open: true, addresses: { loft: "https://ai-assistant.test" } }));
   const [before, after] = await link("/preview?to=%2Floft");

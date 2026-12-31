@@ -17,7 +17,7 @@ const LATE = 10_000;
 /** How long a page that came may take to show the card. A list can load its cards. */
 const SEARCH = 400;
 /** How long the still of a preview may take after its page. The page before it stays for that. */
-const STILL = 1200;
+const STILL = 3000;
 /** How long a page that nobody waits for any more stays covered. */
 const PASSES = 2400;
 const FADE = 300;
@@ -108,7 +108,7 @@ export function ProductMotion() {
       const page = main();
       if (to === here || to === trip?.to || (!next && !left) || !page) return;
       /* A flow that is open over the page of its product is not another page. */
-      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`)) || to === `/try/${left}` || here === `/try/${next}`) return;
+      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`))) return;
       if (trip) given.add(trip.to);
       else given.clear();
       /* When the page that came has not shown yet, someone still sees the one before it, so that goes on from here. */
