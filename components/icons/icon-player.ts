@@ -18,21 +18,17 @@ type IconSound = {
 
 /** The recordings that the scores play. Icons of a family share them. */
 const RECORDINGS: Readonly<Record<string, () => Promise<IconSound>>> = {
+  tap: () => import("./sounds/tap").then((file) => file.tapSound),
   tick: () => import("./sounds/tick").then((file) => file.tickSound),
-  air: () => import("./sounds/air").then((file) => file.airSound),
-  spin: () => import("./sounds/spin").then((file) => file.spinSound),
+  notch: () => import("./sounds/notch").then((file) => file.notchSound),
+  button: () => import("./sounds/button").then((file) => file.buttonSound),
+  wood: () => import("./sounds/wood").then((file) => file.woodSound),
   ding: () => import("./sounds/ding").then((file) => file.dingSound),
   lub: () => import("./sounds/lub").then((file) => file.lubSound),
   dub: () => import("./sounds/dub").then((file) => file.dubSound),
-  paper: () => import("./sounds/paper").then((file) => file.paperSound),
   lid: () => import("./sounds/lid").then((file) => file.lidSound),
   latch: () => import("./sounds/latch").then((file) => file.latchSound),
-  bolt: () => import("./sounds/bolt").then((file) => file.boltSound),
   rattle: () => import("./sounds/rattle").then((file) => file.rattleSound),
-  press: () => import("./sounds/press").then((file) => file.pressSound),
-  release: () => import("./sounds/release").then((file) => file.releaseSound),
-  wood: () => import("./sounds/wood").then((file) => file.woodSound),
-  page: () => import("./sounds/page").then((file) => file.pageSound),
 }
 
 /** Every sound, by the name an icon asks for with data-sound. Each is a file of its own, so a page gets only the ones it uses. */

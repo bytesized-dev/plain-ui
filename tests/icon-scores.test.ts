@@ -20,7 +20,9 @@ function moments({ curve = "act", duration = 500, delay = 0, lag = 0, draw, to }
   const step = 5;
   const path = Array.from({ length: Math.ceil(duration / step) + 1 }, (_, at) => valueAt(curve, (at * step) / duration));
   const speed = path.slice(1).map((value, at) => value - path[at]);
-  return speed.flatMap((now, at): [number, number][] => {
+  /* Something that goes round clicks at every quarter. */
+  const quarters = curve === "turn" && to.rotate ? [0.25, 0.5, 0.75, 1].map((part) => delay + path.findIndex((value) => value >= part) * step) : [];
+  const turning = speed.flatMap((now, at): [number, number][] => {
     const before = speed[at - 1] ?? 0;
     const after = speed[at + 1] ?? 0;
     const turns = now * after <= 0 && now !== after;
@@ -28,6 +30,7 @@ function moments({ curve = "act", duration = 500, delay = 0, lag = 0, draw, to }
     const time = delay + (at + 1) * step;
     return turns || fastest ? [[time, time]] : [];
   });
+  return [...turning, ...quarters.map((time): [number, number] => [time, time])];
 }
 
 test.each(Object.keys(SCORES))("%s is heard when it is seen", (name) => {
@@ -56,6 +59,5 @@ test("one drawing turned another way is one sound", () => {
 });
 
 test("two ticks are the same tick twice", () => {
-  const [one] = SCORES.check;
-  expect(SCORES["check-check"]).toEqual([one, { ...one, at: one.at + 240 }]);
+  expect(SCORES["check-check"]).toEqual([...SCORES.check, ...SCORES.check.map((cue) => ({ ...cue, at: cue.at + 240 }))]);
 });
