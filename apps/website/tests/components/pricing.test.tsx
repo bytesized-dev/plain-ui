@@ -12,7 +12,9 @@ test("before Pro is on sale, the cards show each price and no button that looks 
   render(<Cards />);
   const [free, once, yearly] = screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.closest("li")!);
   expect(free.textContent).toContain("$0");
-  expect(once.textContent).toContain(`Full price $${PRICE.full}$${PRICE.early}once`);
+  /* No sale either. */
+  expect(once.textContent).toContain(`$${PRICE.full}once`);
+  expect(within(once).queryByText(/Full price/)).toBeNull();
   expect(yearly.textContent).toContain(`$${PRICE.yearly}/ year`);
   for (const card of [once, yearly]) {
     expect(within(card).getByText("Not on sale yet")).toBeTruthy();
@@ -44,7 +46,7 @@ test("the paid cards lead to the checkout where accounts are on", async () => {
   document.addEventListener("submit", (e) => (sent(e), e.preventDefault()));
   const yearly = screen.getByRole("button", { name: "Unlock Pro yearly" });
   await userEvent.click(yearly);
-  expect(asked).toEqual([{ buy: "yearly" }]);
+  expect(asked).toEqual([{ buy: "yearly", sale: true }]);
   expect(document.activeElement).toBe(yearly);
   document.cookie = "plain_account=free";
   act(() => void window.dispatchEvent(new Event("focus")));

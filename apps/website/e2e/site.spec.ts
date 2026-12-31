@@ -3213,10 +3213,32 @@ test("every skill comes with Pro, shows two real pages, and an old address still
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(SIZES.phone.width);
 });
 
+test("the sale leaves every page when it ends, also one that is open", async ({ page }) => {
+  const words = () => page.evaluate(() => document.body.innerText);
+  const sums = async () => (await words()).match(/\$(99|149)\b/g) ?? [];
+  await page.clock.install({ time: new Date("2027-01-16T11:59:00Z") });
+  await open(page, "/pricing");
+  expect(await sums()).toContain("$99");
+  await expect(page.getByText("Until January 15.", { exact: true })).toBeVisible();
+  await page.clock.fastForward(61_000);
+  await expect(page.getByRole("complementary", { name: "Offer" })).toBeHidden();
+  await expect.poll(sums).not.toContain("$99");
+  expect(await sums()).toContain("$149");
+  for (const path of ["/", "/pro", "/pricing", "/products"]) {
+    await open(page, path);
+    expect(await words(), path).not.toMatch(/\$99\b|New Year|January 15/);
+  }
+  await expect(page.getByRole("complementary", { name: "Offer" })).toBeHidden();
+});
+
+/** The offer is gone after its sale, and these look at it. */
+const DURING_SALE = new Date("2027-01-05T10:00:00Z");
+
 test("the offer above the header closes with the keyboard and stays closed", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await open(page, "/");
   const offer = page.getByRole("complementary", { name: "Offer" });
-  await expect(offer).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(offer).toContainText("New Year sale: Pro is $99 instead of $149, until January 15.", { useInnerText: true });
   await page.setViewportSize(SIZES.phone);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.getByRole("button", { name: "Close the offer" }).press("Enter");
@@ -3227,6 +3249,7 @@ test("the offer above the header closes with the keyboard and stays closed", asy
 });
 
 test("the offer of the app shell is in the sidebar, and closing it there closes it everywhere", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await page.setViewportSize({ width: 1366, height: 600 });
   await open(page, "/products");
   const offer = page.getByRole("complementary", { name: "Offer" });
@@ -3236,7 +3259,7 @@ test("the offer of the app shell is in the sidebar, and closing it there closes 
   /* A low window has one line of it, so the list keeps its room. */
   expect((await inSidebar.boundingBox())!.height).toBeLessThan(40);
   await page.setViewportSize(SIZES.desktop);
-  await expect(inSidebar).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(inSidebar).toContainText("$99 instead of $149 for Pro, until January 15", { useInnerText: true });
   await inSidebar.getByRole("button", { name: "Close the offer" }).press("Enter");
   await expect(offer).toBeHidden();
   expect(await page.evaluate(() => Boolean(document.activeElement!.closest("[data-sidebar-foot]")))).toBe(true);
@@ -3245,13 +3268,14 @@ test("the offer of the app shell is in the sidebar, and closing it there closes 
 });
 
 test("a phone has the offer in the menu, and the keyboard stays there once it is closed", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await page.setViewportSize(SIZES.phone);
   await open(page, "/screens");
   const offer = page.getByRole("complementary", { name: "Offer" });
   await expect(offer).toBeHidden();
   await page.getByRole("button", { name: "Menu", exact: true }).press("Enter");
   const menu = page.getByRole("dialog", { name: "Menu" });
-  await expect(menu.getByRole("complementary", { name: "Offer" })).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(menu.getByRole("complementary", { name: "Offer" })).toContainText("$99 instead of $149 for Pro, until January 15", { useInnerText: true });
   await menu.getByRole("button", { name: "Close the offer" }).press("Enter");
   await expect(offer).toBeHidden();
   await expect(menu).toBeFocused();

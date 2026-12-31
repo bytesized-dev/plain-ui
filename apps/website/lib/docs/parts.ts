@@ -230,7 +230,7 @@ const PRO: DocContent = {
       title: "Plain Pro",
       blocks: [
         `Pro is the paid part: whole [products](/products), their [blocks](/blocks), more [screens](/screens), animated components, ${PRO_ICONS.length.toLocaleString("en")} more [icons](/icons), more [gradients](/gradients) and [skills](/skills) for a coding agent. It has a Pro badge wherever you meet it.`,
-        `It costs $${PRICE.full} once or $${PRICE.yearly} a year. Both bring all of Pro. ${ON_SALE ? "" : "It is not on sale yet, and there is no date. "}[Pricing](/pricing) has the details.`,
+        `It costs $${PRICE.full} once or $${PRICE.yearly} a year. Both bring all of Pro. ${ON_SALE ? "" : "It is not on sale yet, and there is no date. "}[Pricing](/pricing) has the details, and any sale.`,
         "It is the interface only. There is no server with it: you connect your own accounts, database, payments and emails.",
         "The free MCP server names what is in Pro, but has none of its source and no command to install it.",
       ],

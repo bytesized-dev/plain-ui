@@ -44,7 +44,7 @@ export function LandingHero({ children, ...words }: { /** What is in the window 
       made.measure();
     };
     const watch = new MutationObserver(day);
-    watch.observe(root, { attributeFilter: ["class", "data-member", "data-offer-closed"] });
+    watch.observe(root, { attributeFilter: ["class", "data-member", "data-offer-closed", "data-sale-over"] });
     day();
     void document.fonts.ready.then(made.measure);
     return () => {

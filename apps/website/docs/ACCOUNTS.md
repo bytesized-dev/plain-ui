@@ -40,6 +40,21 @@ the checkout of that plan. `JOIN_BEFORE_BUYING` in `lib/accounts.ts` turns that 
 pay first, and paying makes the account. The plan waits in the browser (`Wish` in
 `components/site/account/api.ts`), so it survives Google and the link in the email.
 
+## A sale
+
+`SALE` in `lib/pricing.ts` is the only place for a lower price: its name, price and end, and `on`. Every page has both
+prices in it, and `lib/sale.ts` shows the normal one from the end on, with no release. The checkout takes the lower
+price from a discount in the payment service. Its price and its end have to be the same as in `SALE`:
+
+1. Change the discount there: the name, what it takes off, no limit of uses, and the end as `SALE.ends` says it. Its
+   page may show another time zone.
+2. Release the site right after. Until then the old words are on it.
+
+The form that leads to the checkout says which price its page showed (`sale`, `on` or `over`). When the page showed the
+lower price and the discount is over, no checkout opens. The person comes back to `/pricing?buy=ended`, which has the
+normal price. So nobody pays more than the page said. A checkout that was opened before the end keeps its price while it
+is open, which is one day at most.
+
 ## Who answers
 
 This repository has the pages only. A server that is not here keeps the accounts, talks to
