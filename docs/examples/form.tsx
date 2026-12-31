@@ -16,14 +16,14 @@ export function TakenEmail() {
       onSubmit={(event) => {
         event.preventDefault()
         const email = new FormData(event.currentTarget).get("email")
-        // A real app asks its server. This one pretends sam@acme.co has an account.
-        setTimeout(() => setState(email === "sam@acme.co" ? "taken" : "sent"), 400)
+        // A real app asks its server. This one pretends sam@plainui.dev has an account.
+        setTimeout(() => setState(email === "sam@plainui.dev" ? "taken" : "sent"), 400)
       }}
     >
       <FormField name="email" serverInvalid={state === "taken"}>
         <FormLabel>Work email</FormLabel>
         <FormControl asChild>
-          <Input type="email" required placeholder="sam@acme.co" />
+          <Input type="email" required placeholder="sam@plainui.dev" />
         </FormControl>
         <FormMessage match="valueMissing">Enter an email address.</FormMessage>
         <FormMessage match="typeMismatch" forceMatch={state === "taken"}>

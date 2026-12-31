@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Stepper, StepperItem } from "@/components/ui/stepper";
 
 const STEPS = [
-  ["Workspace", "Name and URL"],
-  ["Team", "Invite people"],
-  ["Billing", "Pick a plan"],
+  ["Add the kit", "One command"],
+  ["Pick a look", "Light or dark"],
+  ["Build", "Your first page"],
 ];
 
 export default function StepperDemo() {

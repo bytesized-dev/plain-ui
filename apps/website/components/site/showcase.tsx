@@ -21,7 +21,9 @@ export function Showcase({ products, eager = false, marksNew = false, className 
       {products.map(({ href, title, logo, pictures, pro, note, newUntil }, n) => (
         <li key={href} className="min-w-0">
           <Link href={href} prefetch={WHOLE_PAGES ? false : undefined} className="relative block rounded-xl focus-ring sm:rounded-card">
-            <PagePicture pictures={pictures} sizes={SIZES} eager={eager && n === 0} />
+            <span data-item-box className="block rounded-xl sm:rounded-card">
+              <PagePicture pictures={pictures} sizes={SIZES} eager={eager && n === 0} />
+            </span>
             <span className="mt-2.5 flex items-center gap-2 text-[13.5px] leading-5 font-medium sm:mt-3 sm:text-[15px]">
               <LogoTile logo={logo} className="size-8 sm:size-6" />
               {/* On a phone the badge goes under the name, which needs the width. So it does elsewhere when it is long. */}

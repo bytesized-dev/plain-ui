@@ -62,9 +62,9 @@ export function MoveToProject() {
 
 export function SearchByEmail() {
   const people = [
-    { value: "ana", label: "Ana Costa", email: "ana@acme.co" },
+    { value: "ana", label: "Ana Costa", email: "ana@plainui.dev" },
     { value: "jo", label: "Jo Rivera", email: "jo.rivera@northwind.io" },
-    { value: "sam", label: "Sam Okafor", email: "sam@acme.co" },
+    { value: "sam", label: "Sam Okafor", email: "sam@plainui.dev" },
     { value: "mia", label: "Mia Andersson", email: "mia@fjord.studio" },
     { value: "kai", label: "Kai Dvorak", email: "kai@northwind.io" },
   ]

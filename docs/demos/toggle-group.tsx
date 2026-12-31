@@ -1,41 +1,40 @@
 "use client";
 
-import { AlignCenterIcon } from "@/components/icons/align-center";
-import { AlignLeftIcon } from "@/components/icons/align-left";
-import { AlignRightIcon } from "@/components/icons/align-right";
-import { BoldIcon } from "@/components/icons/bold";
-import { ItalicIcon } from "@/components/icons/italic";
-import { UnderlineIcon } from "@/components/icons/underline";
+import { MonitorIcon } from "@/components/icons/monitor";
+import { SmartphoneIcon } from "@/components/icons/smartphone";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+const ROW = "flex items-center justify-between gap-6 text-ink-2";
 
 export default function ToggleGroupDemo() {
   return (
-    <div className="flex flex-col items-center gap-4">
-      <ToggleGroup type="single" defaultValue="left" aria-label="Align text">
-        <ToggleGroupItem value="left" aria-label="Left">
-          <AlignLeftIcon />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="center" aria-label="Centre">
-          <AlignCenterIcon />
-        </ToggleGroupItem>
-        <ToggleGroupItem value="right" aria-label="Right">
-          <AlignRightIcon />
-        </ToggleGroupItem>
-      </ToggleGroup>
-      <ToggleGroup type="multiple" defaultValue={["bold"]} aria-label="Text style">
-        <ToggleGroupItem value="bold">
-          <BoldIcon />
-          Bold
-        </ToggleGroupItem>
-        <ToggleGroupItem value="italic">
-          <ItalicIcon />
-          Italic
-        </ToggleGroupItem>
-        <ToggleGroupItem value="underline">
-          <UnderlineIcon />
-          Underline
-        </ToggleGroupItem>
-      </ToggleGroup>
+    <div className="grid w-full max-w-[280px] gap-3">
+      <div className={ROW}>
+        Theme
+        <ToggleGroup type="single" defaultValue="dark" aria-label="Theme">
+          <ToggleGroupItem value="light">Light</ToggleGroupItem>
+          <ToggleGroupItem value="dark">Dark</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      <div className={ROW}>
+        Window
+        <ToggleGroup type="single" defaultValue="computer" aria-label="Window">
+          <ToggleGroupItem value="computer" aria-label="Computer">
+            <MonitorIcon />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="phone" aria-label="Phone">
+            <SmartphoneIcon />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      <div className={ROW}>
+        Show
+        <ToggleGroup type="multiple" defaultValue={["free", "pro"]} aria-label="Show">
+          <ToggleGroupItem value="free">Free</ToggleGroupItem>
+          <ToggleGroupItem value="pro">Pro</ToggleGroupItem>
+          <ToggleGroupItem value="new">New</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
     </div>
   );
 }

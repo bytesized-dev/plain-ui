@@ -19,15 +19,17 @@ import { ItemCards } from "./item/item-cards";
 import { useKeptPlace } from "./keep-place";
 import { LibraryCardItem, cardPlaceholders, nameOf } from "./library-card";
 import { ListNote } from "./list-note";
+import { Listed, type ListGroups } from "./listed";
 import { MoreOnScroll } from "./more-on-scroll";
 
 type ListProps = ListPage & {
   /** Every card of the page, the newest first. */
   cards: LibraryCard[];
-  /** The groups, each with a page of its own. */
-  groups: { id: string; label: string; href: string; pro: boolean; /** Free and Pro. */ mixed?: boolean }[];
+  groups: ListGroups;
   /** The group whose page this is. Left out, it is the page with all of them. */
   at?: string;
+  /** How the page shows them until someone searches or sorts them by name, in place of one long list. */
+  rows?: React.ReactNode;
 };
 type Asked = { query: string; show: Access; sort: "latest" | "name" };
 
@@ -35,6 +37,8 @@ const SORT = [
   { id: "latest", label: "Latest" },
   { id: "name", label: "A to Z" },
 ] as const;
+/* With rows, each product has one. */
+const SORT_PRODUCTS = [{ id: "latest", label: "By product" }, SORT[1]] as const;
 
 /** How many it shows at first, and how many more come at a time. It is whole rows, whatever fits in one. */
 const STEP = 24;
@@ -67,7 +71,7 @@ function Live(props: ListProps) {
   return <List {...props} {...read(useListParams(home))} />;
 }
 
-function List({ kind, group, cards, groups, at, query, show, sort }: ListProps & Asked) {
+function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListProps & Asked) {
   const { entries, failed, want } = useLibrary();
   /* The field has what was typed, spaces and all. The address has it trimmed, and the search of the site writes it too. */
   const [typed, setTyped] = useState(query);
@@ -93,6 +97,11 @@ function List({ kind, group, cards, groups, at, query, show, sort }: ListProps &
   const listed = all.filter((card) => show === "all" || card.pro === (show === "pro"));
   if (sort === "name") listed.sort((a, b) => a.title.localeCompare(b.title));
 
+  /* A block has a plain name, such as "Sign in form", so a list with the ones of every product says which each is from. */
+  const productOf = ({ href }: LibraryCard) => (rows ? groups.find(({ id }) => href.startsWith(`/products/${id}/`)) : undefined);
+  /* The rows and the long list are two sets of cards, and Forward leads to what was opened from either. */
+  const [visited] = useState(() => new Set<string>());
+
   function pick(asked: Partial<Record<"show" | "sort", string>>) {
     const url = new URL(window.location.href);
     for (const [key, value] of Object.entries(asked)) {
@@ -114,8 +123,6 @@ function List({ kind, group, cards, groups, at, query, show, sort }: ListProps &
 
   const mixed = cards.some(({ pro }) => pro) && cards.some(({ pro }) => !pro);
   const noun = `${kind}s`;
-  /* A block has a plain name, such as "Sign in form", so the list of all of them says which product each is from. */
-  const productOf = (href: string) => (kind === "block" && !at ? groups.find(({ id }) => href.startsWith(`/products/${id}/`))?.label : undefined);
   return (
     /* The same cards come in another order, and the browser would follow one of them away from the top. */
     <div className="[overflow-anchor:none]">
@@ -128,19 +135,21 @@ function List({ kind, group, cards, groups, at, query, show, sort }: ListProps &
         search={{ value: typed, label: `Search ${noun}`, onChange: (words) => (setTyped(words), writeListQuery(words)) }}
         filters={[
           ...(mixed ? [{ label: "Access", picked: show, usual: "all", choices: ACCESS, onPick: (show: string) => pick({ show }) }] : []),
-          { label: "Sort", picked: sort, usual: "latest", choices: SORT, onPick: (sort: string) => pick({ sort }) },
+          { label: "Sort", picked: sort, usual: "latest", choices: rows ? SORT_PRODUCTS : SORT, onPick: (sort: string) => pick({ sort }) },
         ]}
       />
       <section aria-label={query ? `Matches for ${query}` : `Every ${kind}`} className={cn(GUTTER, "@container pt-4")}>
         <p role="status" className={cn("text-[14px] text-ink-2 tabular-nums", query ? "mb-4" : "sr-only")}>
           {(!query || entries) && `${listed.length} ${listed.length === 1 ? kind : noun}`}
         </p>
-        {listed.length > 0 ? (
+        {listed.length > 0 ? rows && !query && sort === "latest" ? (
+          <Listed value={{ cards: listed, visited }}>{rows}</Listed>
+        ) : (
           <>
-            <ItemCards kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
+            <ItemCards visited={visited} kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
               <ul role="list" className={GALLERY}>
                 {listed.slice(0, count).map((card, n) => (
-                  <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} meta={productOf(card.href)} />
+                  <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
                 ))}
               </ul>
             </ItemCards>

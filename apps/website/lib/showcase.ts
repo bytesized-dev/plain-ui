@@ -1,5 +1,6 @@
 import { newUntil } from "@/lib/new";
-import { PRO_PRODUCTS, partsOfKind, picturesOf, type ProFlow, type ProProduct } from "@/lib/pro";
+import { PRO_PRODUCTS, flowSlug, partsOfKind, pictureName, picturesOf, type ProFlow, type ProProduct } from "@/lib/pro";
+import { liveOf } from "@/lib/pro-live";
 import { PRODUCT_LOGOS } from "@/lib/product-logos";
 import type { Screen } from "@/lib/screens";
 
@@ -79,6 +80,14 @@ const ORDER: [product: ProProduct["slug"], flow: ProFlow["id"]][] = [
 const placeOf = ({ slug }: ProProduct) => (ORDER.findIndex(([one]) => one === slug) + ORDER.length + 1) % (ORDER.length + 1);
 
 const flowOf = (product: ProProduct) => product.flows.find(({ id }) => id === ORDER[placeOf(product)]?.[1])?.id ?? SHOWCASE[product.slug].cover;
+
+/** The page of a product that its card shows. Its preview starts there too, so the card grows into the same page. */
+export function startOf(product: ProProduct) {
+  const id = flowOf(product);
+  const picture = `${product.name}-flow-${id}`;
+  const flow = product.flows.find((one) => one.id === id)!;
+  return { id, live: liveOf({ kind: "flow", slug: flowSlug(flow), title: flow.title, description: flow.text, words: flow.words, picture: pictureName(picture), flow }) };
+}
 
 /** Every product as a card, in the order of the products page. */
 export const PRODUCT_CARDS = [...PRO_PRODUCTS]

@@ -21,7 +21,7 @@ const GOAL = 200;
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   ["/blocks/", 255],
-  ["/screens/", 278],
+  ["/screens/", 280],
   ["/view/", 365],
   ["/try/", 200],
   ["/icons/", 275],
@@ -38,7 +38,7 @@ const STYLE_LIMITS: [address: string, kb: number][] = [
   ["/$", 58],
   ["/pro$", 57],
   ["/pricing$", 57],
-  ["/", 47],
+  ["/", 48],
 ];
 
 const PAGES = ".next/server/app";

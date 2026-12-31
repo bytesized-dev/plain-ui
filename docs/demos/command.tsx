@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-import { FolderIcon } from "@/components/icons/folder";
-import { InboxIcon } from "@/components/icons/inbox";
-import { PlusIcon } from "@/components/icons/plus";
-import { UsersIcon } from "@/components/icons/users";
+import { BlocksIcon } from "@/components/icons/blocks";
+import { ComponentIcon } from "@/components/icons/component";
+import { CopyIcon } from "@/components/icons/copy";
+import { MoonIcon } from "@/components/icons/moon";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/command";
 
 export default function CommandDemo() {
@@ -18,28 +18,28 @@ export default function CommandDemo() {
         <CommandInput placeholder="Search" />
         <CommandList>
           <CommandEmpty>Nothing found.</CommandEmpty>
-          <CommandGroup heading="Pages">
+          <CommandGroup heading="Go to">
             <CommandItem>
-              <InboxIcon />
-              Inbox
-              <CommandShortcut>G I</CommandShortcut>
+              <ComponentIcon />
+              Components
+              <CommandShortcut>G C</CommandShortcut>
             </CommandItem>
             <CommandItem>
-              <FolderIcon />
-              Projects
-              <CommandShortcut>G P</CommandShortcut>
+              <BlocksIcon />
+              Blocks
+              <CommandShortcut>G B</CommandShortcut>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Actions">
             <CommandItem>
-              <PlusIcon />
-              New issue
+              <CopyIcon />
+              Copy install command
               <CommandShortcut>C</CommandShortcut>
             </CommandItem>
             <CommandItem>
-              <UsersIcon />
-              Invite people
+              <MoonIcon />
+              Switch to dark
             </CommandItem>
           </CommandGroup>
         </CommandList>

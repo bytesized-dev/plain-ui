@@ -34,8 +34,8 @@ export default function StatDemo() {
         </StatHint>
       </Stat>
       <Stat className="col-span-2 rounded-xl border border-line bg-surface p-4 shadow-card">
-        <StatLabel>Open issues</StatLabel>
-        <StatValue>128</StatValue>
+        <StatLabel>Refunds</StatLabel>
+        <StatValue>3</StatValue>
         <StatHint>
           <StatDelta trend="flat">No change</StatDelta>
           this week

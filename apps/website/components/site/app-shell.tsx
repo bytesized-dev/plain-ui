@@ -4,7 +4,7 @@
  * The app shell of every page but the landing page: the sidebar, and the panel set beside it with its bar at
  * the top. It has no footer, so a short page and a long one end alike. The legal pages are in the sidebar.
  */
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -20,6 +20,7 @@ import { AppMenu, MARK } from "./app-menu";
 import { AppSidebar, under } from "./app-sidebar";
 import { Logo } from "./logo";
 import { PanelFrame } from "./panel-frame";
+import { whenQuiet } from "./quiet";
 import { Search } from "./search";
 import { SidebarToggle } from "./sidebar-toggle";
 import { ThemeButton } from "./theme-button";
@@ -62,6 +63,9 @@ function Bar({ nav }: { nav: AppNav }) {
 }
 
 export function AppShell({ nav, children }: { nav: AppNav; children: React.ReactNode }) {
+  const [motion, setMotion] = useState<React.ReactNode>();
+  /* How a product opens. It comes after the page, so no page waits for it. */
+  useEffect(() => whenQuiet(() => void import("./product-motion").then((m) => setMotion(<m.ProductMotion />), () => {})), []);
   return (
       <div data-shell className="relative min-h-dvh bg-canvas text-ink [--bar-room:3.5rem] lg:[--bar-room:4rem]">
         <Suspense fallback={<div className="fixed inset-y-0 left-0 hidden w-(--rail) bg-canvas lg:block" />}>
@@ -77,6 +81,7 @@ export function AppShell({ nav, children }: { nav: AppNav; children: React.React
             </main>
           </div>
         </PanelFrame>
+        {motion}
       </div>
   );
 }

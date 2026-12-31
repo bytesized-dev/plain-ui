@@ -8,8 +8,8 @@ import { Switch } from "@/components/ui/switch";
 export default function SwitchDemo() {
   const id = useId();
   const rows = [
-    { label: "Email digest", hint: "Every Monday at 9:00", on: true },
-    { label: "Mentions", hint: "When someone tags you", on: false },
+    { label: "Icon sounds", hint: "A short sound with each press", on: true },
+    { label: "Less motion", hint: "Icons and panels hold still", on: false },
   ];
   return (
     <div className="w-full max-w-[280px]">

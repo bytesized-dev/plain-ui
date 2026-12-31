@@ -60,7 +60,7 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind, items, onReach, own, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; own?: OwnParts; className?: string; children: React.ReactNode }) {
+export function ItemCards({ kind, items, onReach, visited: shared, own, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; /** Addresses that were opened, where a page has more than one of these for the same things. */ visited?: Set<string>; own?: OwnParts; className?: string; children: React.ReactNode }) {
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kind}s/${name}`), [kind]);
   const path = usePathname();
   const [{ View }, setView] = useState(() => ({ View: own && !own.here() ? undefined : here }));
@@ -210,10 +210,13 @@ export function ItemCards({ kind, items, onReach, own, className, children }: { 
         flushSync(() => setShown(undefined));
         motion.stop();
         moving.current = undefined;
-        card?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
+        /* In a window of another size its row can have fewer cards, and then the focus goes to the one before it. */
+        let at = items.findIndex((one) => one.name === name);
+        while (at > 0 && !cardOf(items[at].name)) at--;
+        cardOf(items[at]?.name)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
       });
     },
-    [cardOf, giveBack, fill, sizeOf, shrunk],
+    [cardOf, giveBack, fill, sizeOf, shrunk, items],
   );
 
   /* A link to a part of the page leads to an address with nothing from Next in it. A card opened from there writes over it, and Next then loads the whole page again on the way back. So it gets what the list came with. */
@@ -229,17 +232,18 @@ export function ItemCards({ kind, items, onReach, own, className, children }: { 
   }, []);
 
   /* What was opened from this list, by address. */
-  const visited = useRef(new Set<string>());
+  const [seen] = useState(() => new Set<string>());
+  const visited = shared ?? seen;
   useEffect(() => {
-    if (shown?.is === "open") visited.current.add(addressOf(shown.name));
-  }, [shown, addressOf]);
+    if (shown?.is === "open") visited.add(addressOf(shown.name));
+  }, [shown, addressOf, visited]);
 
   /* Back, Forward and the end of a close all come through the address. */
   const follow = useEffectEvent((path: string) => {
     /* The page of a group is under the same address, and is a list too. */
     const name = items.find((one) => path === addressOf(one.name))?.name;
     /* The list was narrowed since, and has no card for it now. Then its page comes. */
-    if (!name && visited.current.has(path)) return window.location.reload();
+    if (!name && visited.has(path)) return window.location.reload();
     if (name && !View) return need();
     if (name && shown?.is !== "open") {
       want(name);
@@ -343,6 +347,27 @@ export function ItemCards({ kind, items, onReach, own, className, children }: { 
     [reach, lends, giveBack, lend, fill, want, addressOf],
   );
   const step = useCallback((by: 1 | -1) => items[at + by] && go(items[at + by].name), [items, at, go]);
+  const peek = useCallback(
+    (by: 1 | -1) => {
+      const next = items[at + by];
+      if (!next) return;
+      const card = reach(next.name);
+      return { name: next.name, title: next.title, picture: pictureOf(card), demo: kind === "component" && !next.pro && !next.own, gradient: kind === "gradient" && !next.pro };
+    },
+    [items, at, reach, kind],
+  );
+  /* The ones on both sides are asked for early, so a swipe never brings in an empty page. */
+  useEffect(() => {
+    if (shown?.is !== "open" || !shown.there || !matchMedia("(max-width: 639px)").matches) return;
+    const soon = requestAnimationFrame(() => {
+      for (const next of [items[at - 1], items[at + 1]]) {
+        if (!next) continue;
+        want(next.name);
+        for (const img of reach(next.name)?.querySelectorAll("img") ?? []) img.loading = "eager";
+      }
+    });
+    return () => cancelAnimationFrame(soon);
+  }, [shown, items, at, want, reach]);
   const follows = useCallback(
     (link: HTMLAnchorElement) => {
       const next = link.origin === window.location.origin && !link.target && !link.hash && items.find(({ name }) => link.pathname === addressOf(name));
@@ -433,7 +458,7 @@ export function ItemCards({ kind, items, onReach, own, className, children }: { 
             there={shown.there}
             onAgain={lost === item.name ? () => want(item.name) : undefined}
             onBack={back}
-            place={{ at, count: items.length, onStep: step }}
+            place={{ at, count: items.length, onStep: step, peek }}
             onGo={follows}
           />,
           document.body,

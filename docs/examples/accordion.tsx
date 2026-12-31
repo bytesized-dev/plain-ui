@@ -19,7 +19,7 @@ export function AlwaysOneOpen() {
       </AccordionItem>
       <AccordionItem value="refund">
         <AccordionTrigger>Can I get a refund?</AccordionTrigger>
-        <AccordionContent>Yes, within 14 days of the first payment. Write to billing@acme.co.</AccordionContent>
+        <AccordionContent>Yes, within 14 days of the first payment. Write to billing@plainui.dev.</AccordionContent>
       </AccordionItem>
     </Accordion>
   )

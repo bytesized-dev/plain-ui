@@ -23,7 +23,7 @@ export function OrDivider() {
         or
         <Separator className="flex-1" />
       </div>
-      <Input type="email" placeholder="you@acme.co" aria-label="Email" />
+      <Input type="email" placeholder="you@plainui.dev" aria-label="Email" />
       <Button>Continue with email</Button>
     </div>
   )

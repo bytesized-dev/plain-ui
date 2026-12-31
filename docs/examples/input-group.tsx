@@ -10,7 +10,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 
 export function WorkspaceUrl() {
-  const [slug, setSlug] = useState("Acme Corp")
+  const [slug, setSlug] = useState("Plain UI")
   const invalid = slug !== "" && !/^[a-z0-9-]+$/.test(slug)
 
   return (
@@ -29,7 +29,7 @@ export function WorkspaceUrl() {
       </InputGroup>
       <FieldDescription>This is the address your team will use.</FieldDescription>
       <FieldError id="workspace-url-error">
-        {invalid && "Use lowercase letters, numbers and hyphens only, like acme-corp."}
+        {invalid && "Use lowercase letters, numbers and hyphens only, like plain-ui."}
       </FieldError>
     </Field>
   )
@@ -96,7 +96,7 @@ export function Managed() {
         <InputGroupAddon>
           <LockIcon />
         </InputGroupAddon>
-        <InputGroupInput id="login-email" type="email" defaultValue="sam@acme.co" disabled />
+        <InputGroupInput id="login-email" type="email" defaultValue="sam@plainui.dev" disabled />
       </InputGroup>
       <FieldDescription>Your company login manages this address.</FieldDescription>
     </Field>

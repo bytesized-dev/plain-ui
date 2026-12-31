@@ -12,14 +12,14 @@ export default function MenubarDemo() {
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
           <MenubarItem>
-            New issue <MenubarShortcut>⌘N</MenubarShortcut>
+            New screen <MenubarShortcut>⌘N</MenubarShortcut>
           </MenubarItem>
           <MenubarItem>
             Open <MenubarShortcut>⌘O</MenubarShortcut>
           </MenubarItem>
           <MenubarSeparator />
           <MenubarItem>
-            Export as CSV <MenubarShortcut>⌘E</MenubarShortcut>
+            Export as code <MenubarShortcut>⌘E</MenubarShortcut>
           </MenubarItem>
         </MenubarContent>
       </MenubarMenu>
