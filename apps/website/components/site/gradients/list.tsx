@@ -7,7 +7,7 @@ import { ShuffleIcon } from "@/components/icons/shuffle";
 import { ACCESS, CollectionBar, type Access } from "@/components/site/collection-bar";
 import { PILL } from "@/components/site/filter-row";
 import { GALLERY, GUTTER } from "@/components/site/frame";
-import { ItemCards } from "@/components/site/item/item-cards";
+import { ItemCards, type OwnParts } from "@/components/site/item/item-cards";
 import { CardName } from "@/components/site/library-card";
 import { ListNote } from "@/components/site/list-note";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,11 @@ import { FREE_GRADIENTS, GRADIENTS, GRADIENT_KINDS, drawnAt, proGradientPicture 
 import { cn } from "@/lib/utils";
 
 import { useClock } from "./editor";
+import { warmGradient } from "./pro-address";
+import { bringGradientParts } from "./ready";
+import { gradientParts } from "./ready-parts";
+
+const OWN: OwnParts = { here: gradientParts, bring: bringGradientParts, near: (one) => one.pro && warmGradient() };
 
 const ALL = { id: "all", label: "All gradients" };
 const KINDS: { id: string; label: string }[] = [ALL, ...GRADIENT_KINDS.map((kind) => ({ id: kind, label: kind }))];
@@ -94,7 +99,7 @@ export function GradientList() {
         <p role="status" className="sr-only">
           {shown.length} gradients
         </p>
-        <ItemCards kind="gradient" items={shown.map(({ name, title, pro }) => ({ name, title, pro }))}>
+        <ItemCards kind="gradient" own={OWN} items={shown.map(({ name, title, pro }) => ({ name, title, pro }))}>
           <ul role="list" className={GALLERY}>
             {shown.map((one) => (
               <Card key={one.name} {...one} />
