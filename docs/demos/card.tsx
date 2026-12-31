@@ -8,10 +8,10 @@ export default function CardDemo() {
   return (
     <Card className="w-full max-w-[320px]">
       <CardHeader>
-        <CardTitle level={2}>Plain Pro</CardTitle>
-        <CardDescription>Whole apps to start from, with every page and state.</CardDescription>
+        <CardTitle level={2}>Forms app</CardTitle>
+        <CardDescription>A whole app to start from, with every page and state.</CardDescription>
         <CardAction>
-          <Badge variant="brand">One payment</Badge>
+          <Badge variant="ok">Free</Badge>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -19,7 +19,7 @@ export default function CardDemo() {
       </CardContent>
       <CardFooter>
         <Button variant="ghost">See what is in it</Button>
-        <Button>Unlock Pro</Button>
+        <Button>Get the code</Button>
       </CardFooter>
     </Card>
   );

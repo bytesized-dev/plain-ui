@@ -54,8 +54,8 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
   const [show, setShow] = useState(kept.show);
   const [query, setQuery] = useState(kept.query);
   const [grown, setGrown] = useState(kept.grown);
-  const [box, columns] = useColumns<HTMLDivElement>();
-  useEffect(() => {
+  const bar = useRef<HTMLDivElement>(null);
+    useEffect(() => {
     kept = { at, show, query, grown };
   }, [at, show, query, grown]);
   useKeptPlace(grown, setGrown);
@@ -64,6 +64,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
    * ?type=animated or ?type=basic, which are groups now. While a component is open over the list, the address is the one of that.
    */
   const here = usePathname() === "/components";
+  const [box, columns] = useColumns<HTMLDivElement>(here);
   const read = useEffectEvent(() => {
     const known = [...COMPONENT_GROUPS, ...categories, ...products].map(({ id }) => id as string);
     const id = window.location.hash.slice(1);
@@ -116,6 +117,14 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
     };
   }, [at, show, query]);
 
+  /* A press on such a link takes the link itself away, so the group that is picked now gets the focus. */
+  const went = useRef(false);
+  const goTo = (event: React.MouseEvent<HTMLAnchorElement>) => void (went.current = stay(event));
+  useEffect(() => {
+    if (went.current) bar.current?.querySelector<HTMLElement>("[aria-pressed=true]")?.focus({ preventScroll: true });
+    went.current = false;
+  }, [at]);
+
   const product = products.find(({ id }) => id === at);
   const category = categories.find(({ id }) => id === at);
   const group = product ? "products" : category ? "plain-ui" : (at as ComponentGroup | "");
@@ -160,13 +169,13 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
   const pick = (id: string) => (setAt(id === "all" ? "" : id), undefined);
   const clear = () => (setQuery(""), setAt(""), setShow("all"));
   const seeAll = (id: string, label: string) => (
-    <Link href={`#${id}`} onClick={stay} prefetch={false} className={HEADING_LINK}>
+    <Link href={`#${id}`} onClick={goTo} prefetch={false} className={HEADING_LINK}>
       See all<span className="sr-only"> of {label}</span>
     </Link>
   );
   const choices = group === "plain-ui" ? categories.map(({ id, label }) => ({ id, label, count: of(id).length })) : group === "products" ? products.map(({ id, short, logo }) => ({ id, label: short, logo, count: of(id).length })) : undefined;
   return (
-    <div className="[overflow-anchor:none]">
+    <div ref={bar} className="[overflow-anchor:none]">
       <CollectionBar
         groups={{ label: "Kind of component", picked: group || "all", choices: [{ id: "all", label: "All", count: open.length }, ...COMPONENT_GROUPS.map(({ id, label }) => ({ id, label, count: inGroup(id).length }))], onPick: pick }}
         category={choices && { label: group === "products" ? "Product" : "Category", picked: at, choices: [{ id: group, label: group === "products" ? "All products" : "All categories" }, ...choices.filter(({ id, count }) => id === at || count)], onPick: pick }}
@@ -218,7 +227,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
               {tiles.map(({ id, short, logo, pro, sample, count }) => (
                 <li key={id} className="group relative min-w-0">
                   <ProductSample sample={sample} />
-                  <Link href={`#${id}`} onClick={stay} prefetch={false} className="mt-3 flex items-center gap-2 text-[14px] outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
+                  <Link href={`#${id}`} onClick={goTo} prefetch={false} className="mt-3 flex items-center gap-2 text-[14px] outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
                     <LogoTile logo={logo} className="size-6" />
                     <span className="min-w-0">{short}</span>
                     {pro && <ProBadge small />}

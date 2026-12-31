@@ -1600,16 +1600,16 @@ test("a tab has an outline for the keyboard, and none after a press", async ({ p
   await open(page, "/components/tabs");
   const tab = (name: string) => page.getByRole("tab", { name, exact: true });
   const outline = (name: string) => tab(name).evaluate((node) => getComputedStyle(node).outlineStyle);
-  for (const name of ["Members", "General"]) {
+  for (const name of ["Code", "Preview"]) {
     await tab(name).click();
     await expect(tab(name)).toBeFocused();
     expect(await outline(name), name).toBe("none");
   }
   await page.keyboard.press("ArrowRight");
-  await expect(tab("Members")).toBeFocused();
-  expect(await outline("Members")).toBe("solid");
-  await tab("Members").click();
-  expect(await outline("Members")).toBe("none");
+  await expect(tab("Code")).toBeFocused();
+  expect(await outline("Code")).toBe("solid");
+  await tab("Code").click();
+  expect(await outline("Code")).toBe("none");
 });
 
 test("the code of a screen comes when its tab opens, and a dropped connection can be tried again", async ({ page, problems }) => {
@@ -2084,6 +2084,57 @@ test("the components stand in three groups, and See all, Back and an old address
   await open(page, "/components?type=animated");
   await expect(main.locator("[data-item=quiet-dial]")).toBeVisible();
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
+});
+
+test("a press on See all by keyboard goes on in the new list, and no card is behind the row on a phone", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "See all of Animated" }).press("Enter");
+  await expect(main.getByRole("button", { name: /^Animated/ })).toBeFocused();
+  const card = main.locator("[data-item-link]").nth(8);
+  await card.scrollIntoViewIfNeeded();
+  await card.focus();
+  for (let n = 0; n < 5; n++) {
+    await page.keyboard.press("Shift+Tab");
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement!.getBoundingClientRect().top - document.querySelector("main [data-row-stays]")!.getBoundingClientRect().bottom))
+      .toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("a component stays open when the window turns and its list has other rows", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await open(page, "/components");
+  const view = page.locator("[data-item-view=open]");
+  const fourth = page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").nth(3);
+  await expect(fourth).toBeVisible();
+  await fourth.press("Enter");
+  await expect(view).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await settled(page);
+  await expect(view).toBeVisible();
+  await page.goBack();
+  await expect(view).toHaveCount(0);
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]")).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+});
+
+test("Forward opens a block again after the blocks were sorted another way", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/blocks?sort=name");
+  const { cards } = listOf(page);
+  const link = cards.nth(5).getByRole("link");
+  const href = (await link.getAttribute("href"))!;
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await page.goBack();
+  await expect(page.locator("[data-item-view=open]")).toHaveCount(0);
+  await pickFrom(page, "Sort", "By product");
+  await expect(page).toHaveURL(/\/blocks$/);
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.getByRole("link", { name: "See all blocks of the AI assistant app" })).toHaveCount(0);
 });
 
 test("the blocks have a row for each product, with the way to all of its blocks", async ({ page }) => {

@@ -58,7 +58,7 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind, items, onReach, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
+export function ItemCards({ kind, items, onReach, visited: shared, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; /** Addresses that were opened, where a page has more than one of these for the same things. */ visited?: Set<string>; className?: string; children: React.ReactNode }) {
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kind}s/${name}`), [kind]);
   const path = usePathname();
   const [{ View }, setView] = useState(() => ({ View: here }));
@@ -226,17 +226,18 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
   }, []);
 
   /* What was opened from this list, by address. */
-  const visited = useRef(new Set<string>());
+  const [own] = useState(() => new Set<string>());
+  const visited = shared ?? own;
   useEffect(() => {
-    if (shown?.is === "open") visited.current.add(addressOf(shown.name));
-  }, [shown, addressOf]);
+    if (shown?.is === "open") visited.add(addressOf(shown.name));
+  }, [shown, addressOf, visited]);
 
   /* Back, Forward and the end of a close all come through the address. */
   const follow = useEffectEvent((path: string) => {
     /* The page of a group is under the same address, and is a list too. */
     const name = items.find((one) => path === addressOf(one.name))?.name;
     /* The list was narrowed since, and has no card for it now. Then its page comes. */
-    if (!name && visited.current.has(path)) return window.location.reload();
+    if (!name && visited.has(path)) return window.location.reload();
     if (name && !View) return need();
     if (name && shown?.is !== "open") {
       want(name);

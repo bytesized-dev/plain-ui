@@ -496,13 +496,11 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             {/* What is in a product says which one, and leads to it. */}
             {kind === "part" && (
               <Row label="From" className="-mb-2">
-                {data?.part?.logo ? (
+                {data?.part?.logo && (
                   <Link href={data.part.href} className="flex min-w-0 items-center gap-2 rounded-md text-ink hover:underline focus-ring">
                     <LogoTile logo={data.part.logo} className="size-5" />
                     <span className="truncate">{data.part.title}</span>
                   </Link>
-                ) : (
-                  <Skeleton className="h-5 w-32" />
                 )}
               </Row>
             )}

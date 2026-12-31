@@ -10,7 +10,7 @@ export default function ButtonDemo() {
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="flex flex-wrap items-center justify-center gap-2.5">
-        <Button>Unlock Pro</Button>
+        <Button>Get started</Button>
         <Button variant="secondary">View preview</Button>
         <Button variant="outline">All icons</Button>
         <Button variant="ghost">Not now</Button>
@@ -49,7 +49,7 @@ export default function ButtonDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         <Button size="md" ripple>
-          Get started
+          Join free
         </Button>
         <Button size="md" variant="outline" ripple>
           Browse the library

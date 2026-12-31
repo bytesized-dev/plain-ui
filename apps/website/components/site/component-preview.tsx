@@ -34,7 +34,7 @@ const CURATED: Record<string, React.ReactNode> = {
     <div className="flex flex-col items-center gap-3">
       <div className="flex gap-2.5">
         <Button size="lg" className="px-5">
-          Unlock Pro <ArrowRightIcon />
+          Get started <ArrowRightIcon />
         </Button>
         <Button size="lg" variant="secondary" className="px-5">
           <EyeIcon /> View preview

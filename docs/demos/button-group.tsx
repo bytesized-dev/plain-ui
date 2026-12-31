@@ -16,16 +16,16 @@ export default function ButtonGroupDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <ButtonGroup>
-        <Button size="lg">Unlock Pro</Button>
+        <Button size="lg">Copy code</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="icon-lg" aria-label="More ways to pay" className="border-l-page/25">
+            <Button size="icon-lg" aria-label="More to copy" className="border-l-page/25">
               <ChevronDownIcon />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Pay once</DropdownMenuItem>
-            <DropdownMenuItem>Pay each year</DropdownMenuItem>
+            <DropdownMenuItem>Copy prompt</DropdownMenuItem>
+            <DropdownMenuItem>Copy link</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </ButtonGroup>

@@ -93,9 +93,15 @@ body > :is([role="dialog"], [role="alertdialog"], [data-radix-popper-content-wra
   html:has([data-site-bar]):has(main [data-row-stays]) {
     scroll-padding-top: 7.5rem;
   }
+  /* With the large groups on a line of their own, on a phone. */
+  @media (width < 40rem) {
+    html:has([data-site-bar]):has(main [data-row-stays="two"]) {
+      scroll-padding-top: 10.25rem;
+    }
+  }
   /* What is in that row is in sight already. Without this, a menu that gives its button the focus back scrolls to the top. */
   [data-row-stays] :is(button, a, input) {
-    scroll-margin-top: -7.5rem;
+    scroll-margin-top: -10.25rem;
   }
   body {
     @apply bg-background text-foreground antialiased;

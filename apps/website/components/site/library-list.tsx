@@ -98,9 +98,9 @@ function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListP
   if (sort === "name") listed.sort((a, b) => a.title.localeCompare(b.title));
 
   /* A block has a plain name, such as "Sign in form", so a list with the ones of every product says which each is from. */
-  const many = kind === "block" && !at;
-  const productOf = ({ href }: LibraryCard) => (many ? groups.find(({ id }) => href.startsWith(`/products/${id}/`)) : undefined);
-  const byProduct = rows && !query && sort === "latest";
+  const productOf = ({ href }: LibraryCard) => (rows ? groups.find(({ id }) => href.startsWith(`/products/${id}/`)) : undefined);
+  /* The rows and the long list are two sets of cards, and Forward leads to what was opened from either. */
+  const [visited] = useState(() => new Set<string>());
 
   function pick(asked: Partial<Record<"show" | "sort", string>>) {
     const url = new URL(window.location.href);
@@ -142,11 +142,11 @@ function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListP
         <p role="status" className={cn("text-[14px] text-ink-2 tabular-nums", query ? "mb-4" : "sr-only")}>
           {(!query || entries) && `${listed.length} ${listed.length === 1 ? kind : noun}`}
         </p>
-        {listed.length > 0 && byProduct ? (
-          <Listed value={listed}>{rows}</Listed>
-        ) : listed.length > 0 ? (
+        {listed.length > 0 ? rows && !query && sort === "latest" ? (
+          <Listed value={{ cards: listed, visited }}>{rows}</Listed>
+        ) : (
           <>
-            <ItemCards kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
+            <ItemCards visited={visited} kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
               <ul role="list" className={GALLERY}>
                 {listed.slice(0, count).map((card, n) => (
                   <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
