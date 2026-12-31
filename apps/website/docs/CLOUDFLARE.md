@@ -60,6 +60,7 @@ server, so `scripts/cloudflare.ts` does those parts:
   first answer slower, so look at the size of `.cloudflare/worker.js` after such a change.
 - Cloudflare sends a file whole, and Safari plays a video only from a server that sends parts. So the
   Worker answers for the videos (`lib/ranges.ts`). A new folder with videos needs a line in `wrangler.jsonc`.
+  The films on the cards of the products go past the Worker: `components/site/product-film.ts` loads each one whole.
 - The free plan runs the Worker 100,000 times a day for all sites of the account together. After that, what runs code answers 429
   until midnight UTC, the home page too. So what a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
   that start with `!` in `wrangler.jsonc`. A new product with parts needs its line there, and a test says so.

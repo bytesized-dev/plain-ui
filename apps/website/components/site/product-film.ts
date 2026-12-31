@@ -101,18 +101,49 @@ function make(film: Film, size: Size, shows: (video: HTMLVideoElement) => void) 
   video.className = LOOK;
   const look = () => !video.seeking && !video.paused && video.readyState >= 2 && shows(video);
   for (const event of ["playing", "seeked", "timeupdate"]) video.addEventListener(event, look);
-  video.addEventListener("error", () => {
-    if (!video.hasAttribute("src")) return;
-    film.broken.add(size);
+  /* Without `lost` the file is no good, and nobody asks for it again. A lost connection can be back when the card is next seen. */
+  const fail = (lost = false) => {
+    /* It was taken away while it loaded. */
+    if (film.video !== video && film.next !== video) return;
+    if (!lost) film.broken.add(size);
     video.remove();
     if (film.next === video) film.next = undefined;
     if (film.video === video) {
       film.video = undefined;
-      update(film);
+      if (!lost) update(film);
     }
-  });
-  video.src = `${filmFile(film.name, size)}.mp4`;
+  };
+  video.addEventListener("error", () => fail());
+  whole(`${filmFile(film.name, size)}.mp4`).then(
+    (src) => {
+      if (film.video !== video && film.next !== video) return;
+      video.src = src;
+      /* Someone can be gone, or have paused them, since it was asked for. */
+      if (film.next === video) play(video);
+      else update(film);
+    },
+    (why) => fail(why !== MISSING),
+  );
   return video;
+}
+
+/**
+ * A film as a whole, in one request. A browser that plays it from its address asks for it in parts, which takes code on
+ * Cloudflare for each part (docs/CLOUDFLARE.md), and a list has eleven. They are small, so all of one is here in a moment.
+ */
+const files = new Map<string, Promise<string>>();
+const MISSING = "missing";
+function whole(address: string) {
+  let file = files.get(address);
+  if (!file) {
+    file = fetch(address).then(async (answer) => {
+      if (!answer.ok) throw answer.status === 404 ? MISSING : new Error(`${address} answered ${answer.status}`);
+      return URL.createObjectURL(await answer.blob());
+    });
+    files.set(address, file);
+    file.catch(() => files.delete(address));
+  }
+  return file;
 }
 
 function begin(film: Film, size: Size) {
@@ -169,19 +200,45 @@ function sharpen(film: Film) {
 /* A browser that saves power can say no, and then the still stays. */
 const play = (video: HTMLVideoElement) => void video.play().catch(() => {});
 
+/** Which file it needs, when it has to play. */
+const wanted = (film: Film) => (film.place && film.seen && filmsNow() === "play" && document.readyState === "complete" ? sizeFor(film) : undefined);
+const sharpens = (film: Film, size: Size) => size === "large" && film.size === "small" && film.video?.dataset.shows === "" && !film.next;
+
+/*
+ * To start a film is work for the browser, and six at once can hold up the page. So they start one after the other,
+ * and not while a page moves (product-motion.tsx). One that plays already is left alone, and plays on in that movement.
+ */
+const line = new Set<Film>();
+const APART = 120;
+let turn: ReturnType<typeof setTimeout> | undefined;
+function take() {
+  turn = undefined;
+  const [film] = line;
+  if (!film) return;
+  if (!document.querySelector("[data-page-copy]")) {
+    line.delete(film);
+    const size = wanted(film);
+    /* The large one comes over the small one, which is here sooner. */
+    if (size && !film.video) begin(film, size === "large" && !film.broken.has("small") ? "small" : size);
+    else if (size && film.video!.paused && film.video!.src) play(film.video!);
+    else if (size && sharpens(film, size)) sharpen(film);
+  }
+  turn = setTimeout(take, APART);
+}
+
 function update(film: Film) {
-  const size = sizeFor(film);
-  const runs = !!film.place && film.seen && !!size && filmsNow() === "play" && document.readyState === "complete";
-  if (!runs) {
+  const size = wanted(film);
+  if (!size) {
+    line.delete(film);
     film.video?.pause();
     film.next?.remove();
     film.next = undefined;
     if (film.video && filmsNow() === "never") delete film.video.dataset.shows;
     return;
   }
-  if (!film.video) begin(film, size);
-  if (film.video!.paused) play(film.video!);
-  if (size === "large" && film.size === "small" && film.video!.dataset.shows === "" && !film.next) sharpen(film);
+  if (film.video && !(film.video.paused && film.video.src) && !sharpens(film, size)) return;
+  line.add(film);
+  turn ??= setTimeout(take);
 }
 
 /** Takes its video away. The next one goes on from the same moment. */
@@ -249,7 +306,8 @@ function start() {
   phone?.addEventListener("change", () =>
     films.forEach((film) => {
       drop(film);
-      /* The one for a phone is another film. */
+      /* The one for a phone is another film, and the picture that was kept has another shape. */
+      film.place?.style.removeProperty("background-image");
       film.goal = undefined;
       try {
         sessionStorage.removeItem(stored(film.name));

@@ -10,7 +10,19 @@ import type { Pictures } from "@/lib/pro";
  *
  * The first two have the same length and the same pictures. Plain Pro makes them, and pictures.json brings them.
  */
-const FILMS: Record<string, "wide" | "wide and phone"> = {};
+const FILMS: Record<string, "wide" | "wide and phone"> = {
+  loft: "wide and phone",
+  trellis: "wide and phone",
+  alcove: "wide and phone",
+  coffer: "wide and phone",
+  parley: "wide and phone",
+  vane: "wide and phone",
+  latch: "wide and phone",
+  gantry: "wide and phone",
+  tender: "wide and phone",
+  sorrel: "wide and phone",
+  weft: "wide and phone",
+};
 
 /** The name of the film of a product in Plain Pro, such as loft, when it has one. */
 export const filmOf = (name: string) => (FILMS[name] ? name : undefined);

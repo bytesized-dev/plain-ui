@@ -2196,14 +2196,14 @@ test("the video of a product goes on from where it was after a reload", async ({
   const at = () => video.evaluate((el: HTMLVideoElement) => (el.seeking || el.paused ? 0 : el.currentTime));
   /* A page keeps the picture of a film that was seen. It is a moment later there than the place is right, and nobody reloads in between. */
   const plays = async () => {
-    await expect.poll(at).toBeGreaterThan(15);
+    await expect.poll(at).toBeGreaterThan(8);
     await expect(video).toBeVisible();
   };
   await video.scrollIntoViewIfNeeded();
   await expect.poll(at).toBeGreaterThan(0);
   /* The first time it starts at the beginning. */
   expect(await at()).toBeLessThan(8);
-  await video.evaluate((el: HTMLVideoElement) => void (el.currentTime = 15));
+  await video.evaluate((el: HTMLVideoElement) => void (el.currentTime = 8));
   await plays();
   await page.reload();
   /* Its last picture stands there until it plays again. */
@@ -2215,7 +2215,7 @@ test("the video of a product goes on from where it was after a reload", async ({
     new MutationObserver((all) => all.forEach(({ target }) => target instanceof HTMLElement && target.style.backgroundImage === "none" && gone.push("none"))).observe(document, { subtree: true, attributeFilter: ["style"] });
   });
   await page.reload();
-  await expect.poll(at).toBeGreaterThan(15);
+  await expect.poll(at).toBeGreaterThan(8);
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
@@ -2264,9 +2264,13 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
       await expect(film).toHaveCount(0);
       await page.getByRole("button", { name: "Play videos" }).press("Enter");
     } else {
+      await page.evaluate(() => scrollTo(0, 300));
       await page.getByRole("button", { name: "Filter" }).click();
       await page.getByText("Paused", { exact: true }).click();
       await expect.poll(runs).toBe(false);
+      /* The list is the same, so the page stays. */
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(250);
+      await page.evaluate(() => scrollTo(0, 0));
       await page.getByRole("button", { name: "Filter: Paused" }).click();
       await page.getByText("Play", { exact: true }).click();
     }

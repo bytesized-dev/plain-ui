@@ -46,5 +46,5 @@ const CHOICES = [
 /** The same for the menu of a phone. */
 export function useFilmChoice(): FilterGroup[] {
   const now = useFilms();
-  return now === "never" ? [] : [{ label: "Videos", choices: CHOICES, picked: now, usual: "play", onPick: (id) => pauseFilms(id === "pause") }];
+  return now === "never" ? [] : [{ label: "Videos", choices: CHOICES, picked: now, usual: "play", stays: true, onPick: (id) => pauseFilms(id === "pause") }];
 }
