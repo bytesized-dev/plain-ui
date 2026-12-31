@@ -2680,6 +2680,25 @@ for (const [size, viewport] of Object.entries(SIZES))
       await expect(card.locator("[data-item-link]")).toBeFocused();
     });
 
+for (const [size, viewport] of Object.entries(SIZES))
+  test(`the page of a Pro product has Install only for someone with Pro, on ${size}`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize(viewport);
+    await page.route("**/api/account", (route) => route.fulfill({ json: { email: "mara@example.com", name: "Mara Stone", saved: [], pro: true, bought: true } }));
+    const install = page.getByRole("heading", { name: "Install", exact: true });
+    const key = page.getByRole("link", { name: "Your key" });
+    const more = page.getByRole("heading", { name: "More products" });
+    for (const plan of [undefined, "free", "pro"]) {
+      await context.clearCookies();
+      if (plan) await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
+      await open(page, "/products/ai-assistant-app");
+      await expect(more).toBeVisible();
+      await expect(install).toBeVisible({ visible: plan === "pro" });
+      await expect(key).toBeVisible({ visible: plan === "pro" });
+      await open(page, "/products/forms-and-surveys-app");
+      await expect(install).toBeVisible();
+    }
+  });
+
 test("only someone with Pro sees that a Pro screen has a Code tab, and it has the command and no code", async ({ page }) => {
   await open(page, "/screens/till-checkout-screen");
   const code = page.getByRole("button", { name: "Code", exact: true });
