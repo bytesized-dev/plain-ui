@@ -28,6 +28,7 @@ import sharp from "sharp";
 
 import { SCALE, SMALL, hasSmall, partsOfKind, type ProCatalogue, type ProComponent, type ProLink, type ProLinks, type ProProduct, type ProScreen } from "@/lib/pro";
 import type { Mode } from "@/lib/look";
+import { PART_ROOM } from "@/lib/page-size";
 
 import { HIDE, fourAtOnce, siteUrl } from "./pictures";
 
@@ -56,7 +57,7 @@ const asked = new Set(args);
 const taken = new Set<string>();
 
 /** The size of each picture, and for a flow that has none of its own the name of the one it shows. */
-const sizes: Record<string, [number, number] | string> = JSON.parse(readFileSync(SIZES, "utf8"));
+const sizes: Record<string, [width: number, height: number, room?: number] | string> = JSON.parse(readFileSync(SIZES, "utf8"));
 const catalogue: ProCatalogue = JSON.parse(readFileSync("content/pro/catalogue.json", "utf8"));
 
 type Shot = {
@@ -67,8 +68,8 @@ type Shot = {
   phone?: boolean;
   /** In a window of a tablet, where a part shows that a wide one hides. */
   narrow?: boolean;
-  /** Its page has nothing else on it, so it is not made to fill it. */
-  alone?: boolean;
+  /** The name of a component that has its page to itself. */
+  alone?: string;
   path: string;
   /** Runs once the page is open. It may answer the one element to take. */
   act?: (page: Page) => Promise<unknown>;
@@ -737,7 +738,32 @@ function shotsOfProduct(product: ProProduct): Shot[] {
 
 /** A component without a product, alone on its page. */
 function shotsOfComponent({ name }: ProComponent): Shot[] {
-  return (["light", "dark"] as const).map((mode) => ({ alone: true, file: `${name}-${mode}`, of: [name], mode, path: `/view/${name}?mode=${mode}`, act: async (page) => page.locator(`[data-slot="${name}"]`), wait: 2500 }));
+  return (["light", "dark"] as const).map((mode) => ({ alone: name, file: `${name}-${mode}`, of: [name], mode, path: `/view/${name}?mode=${mode}`, wait: 2500 }));
+}
+
+/** The dark of this website, which a component has here in place of the black of the kit. */
+function siteDark() {
+  const [, colours] = /html\.dark \.ld-loop \{([^}]+)\}/.exec(readFileSync("app/site.css", "utf8")) ?? [];
+  if (!colours) throw new Error("app/site.css has no colours for dark where this script looks for them.");
+  return `:root.dark.dark { ${colours} }`;
+}
+
+/**
+ * A component in a window as large as itself and the room around it, which is how it runs in the live demos. Its ground is
+ * clear and its colours are the ones of this site, so on a card nobody sees where the picture ends or when it starts to run.
+ */
+async function takeAlone(page: Page, name: string) {
+  await page.addStyleTag({ content: `html, html body { background: transparent !important; } ${HIDE} ${siteDark()}` });
+  /* In a narrow window it can be another size, so the window follows it until both agree. */
+  for (let tries = 0; tries < 4; tries++) {
+    const box = (await page.locator(`[data-slot="${name}"]`).first().boundingBox())!;
+    const window = { width: Math.ceil(box.width) + 2 * PART_ROOM, height: Math.ceil(box.height) + 2 * PART_ROOM };
+    const now = page.viewportSize()!;
+    if (window.width === now.width && window.height === now.height) break;
+    await page.setViewportSize(window);
+    await page.waitForTimeout(400);
+  }
+  return { png: await page.screenshot({ omitBackground: true }), ...page.viewportSize()! };
 }
 
 /* The least a part takes up, and the room around it. Plain Pro shows a small part in the middle of a wide box, and a card would make it tiny. */
@@ -839,7 +865,7 @@ const morning = (workday: boolean) => `{
 }`;
 
 async function take(browser: Browser, shot: Shot) {
-  const context: BrowserContext = await browser.newContext({ viewport: shot.phone ? PHONE : shot.clip ? CLOSE : shot.narrow ? TABLET : WIDE, deviceScaleFactor: shot.phone || shot.clip ? 2 : SCALE, reducedMotion: "reduce", locale: "en-US", timezoneId: "America/New_York" });
+  const context: BrowserContext = await browser.newContext({ viewport: shot.phone ? PHONE : shot.clip ? CLOSE : shot.narrow ? TABLET : WIDE, deviceScaleFactor: shot.phone || shot.clip || shot.alone ? 2 : SCALE, reducedMotion: "reduce", locale: "en-US", timezoneId: "America/New_York" });
   try {
     await context.addInitScript((mode) => {
       /* It runs in every frame, and the code of a visitor's own page is in one that may store nothing. */
@@ -886,6 +912,7 @@ async function take(browser: Browser, shot: Shot) {
     );
     const box = element && typeof element === "object" && "screenshot" in element ? (element as ReturnType<Page["locator"]>) : null;
     const { png, width, height } = await (async () => {
+      if (shot.alone) return takeAlone(page, shot.alone);
       if (box) return cutOut(await box.screenshot());
       const whole = await page.screenshot();
       if (!shot.clip) return { png: whole, ...page.viewportSize()! };
@@ -896,9 +923,9 @@ async function take(browser: Browser, shot: Shot) {
     if (problems.length) throw new Error(problems[0]);
     const { size } = await sharp(png).avif({ quality: 50, effort: 3 }).toFile(join(FOLDER, `${shot.file}.avif`));
     taken.add(join(FOLDER, `${shot.file}.avif`));
-    sizes[shot.file] = [Math.round(width), Math.round(height)];
+    sizes[shot.file] = shot.alone ? [width, height, PART_ROOM] : [Math.round(width), Math.round(height)];
     /* One colour from edge to edge packs into almost nothing. */
-    if (!box && size < 2500) console.warn(`${shot.file} looks empty`);
+    if (!box && !shot.alone && size < 2500) console.warn(`${shot.file} looks empty`);
   } finally {
     await context.close();
   }
