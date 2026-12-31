@@ -41,6 +41,19 @@ function placeOf(button: HTMLButtonElement | null): Place | undefined {
   };
 }
 
+/* A phone brings its keyboard only while it handles a press, and the field of the window comes later. This one has the focus until then. */
+function holdKeys(label: string, type: (letters: string) => void) {
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  const held = document.createElement("input");
+  held.dataset.held = "";
+  held.ariaLabel = label;
+  held.className = "fixed top-0 left-0 size-px text-[16px] opacity-0";
+  held.addEventListener("input", (e) => type((e as InputEvent).data ?? ""));
+  held.addEventListener("blur", () => held.remove());
+  document.body.append(held);
+  held.focus({ preventScroll: true });
+}
+
 /* The dialog, and the list with it, come with the first search and not with every page. */
 const loadDialog = () => import("./search-dialog").then((m) => m.SearchDialog);
 
@@ -137,7 +150,7 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
   return (
     <>
       {/* It is the window while that is open (data-away), and is back when the window has landed on it (app/search.css). A field on every window is named by the words in it. */}
-      <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => show()}>
+      <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => (holdKeys(name, (letters) => change((q) => q + letters)), show())}>
         {inside}
       </Button>
 

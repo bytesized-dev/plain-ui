@@ -572,6 +572,47 @@ test.describe("desktop", () => {
     await expect(button).toHaveCSS("opacity", "1");
   });
 
+  test("on a phone the search button becomes the field, and nothing in the window is cut at its sides", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 393, height: 852 });
+    await open(page, "/screens");
+    const button = page.getByRole("banner").getByRole("button", { name: /^Search/ });
+    const at = (await button.boundingBox())!;
+    await button.click();
+    const search = page.getByRole("dialog", { name: "Search" });
+    await expect(search.getByRole("group", { name: "Good places to start" }).getByRole("option").first()).toBeVisible();
+    await expect(search.getByRole("combobox")).toBeFocused();
+    await settled(page);
+    /* Every step is asked for, because a busy browser doesn't draw them all. */
+    const steps = await search.evaluate((whole: HTMLElement) => {
+      whole.style.transition = "none";
+      const steps = [];
+      for (let step = 0; step <= 20; step++) {
+        whole.style.setProperty("--grown", `${step / 20}`);
+        const { left, top, width, height } = whole.querySelector(".search-field")!.getBoundingClientRect();
+        const [, right, , side] = getComputedStyle(whole.querySelector(".search-ground")!).clipPath.match(/-?[\d.]+(?=px|%| |\))/g)!.map(Number);
+        steps.push({ field: [left, top, width, height], seen: Number(getComputedStyle(whole.querySelector(".search-card")!).opacity), cut: Math.max(right, side ?? right) });
+      }
+      whole.style.removeProperty("--grown");
+      void whole.offsetWidth;
+      whole.style.removeProperty("transition");
+      return steps;
+    });
+    [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(steps[0].field[n] - side), `${steps[0].field}`).toBeLessThanOrEqual(1));
+    for (const { seen, cut } of steps) expect(seen === 0 || cut < 8, `${seen} seen, ${cut} cut`).toBe(true);
+    expect(steps[20].seen).toBe(1);
+    /* Its field ends where the button did, so what is beside it stays in place. */
+    expect(Math.abs(steps[20].field[0] + steps[20].field[2] - at.x - at.width)).toBeLessThanOrEqual(1);
+    /* The words are for this window alone: the list behind it can't be seen, so it is as it was. */
+    await page.keyboard.type("checkout");
+    await expect(search.getByRole("option", { name: /^Checkout/ }).first()).toBeVisible();
+    await search.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(search).toHaveCount(0);
+    await expect(page).toHaveURL(/\/screens$/);
+    await expect(button).toBeFocused();
+    await expect(button).toHaveCSS("opacity", "1");
+  });
+
   test("the search opens at its own height, and keeps it from the first frame", async ({ page }) => {
     /* The list comes late, so the pictures come after the window. */
     await page.route(/\/api\/(library|docs-search)$/, async (route) => {
