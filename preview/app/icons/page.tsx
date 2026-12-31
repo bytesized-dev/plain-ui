@@ -9,9 +9,9 @@ import { Page } from "../../parts/page";
 
 export const metadata: Metadata = { title: "Icons" };
 
-/** Every icon in one style, ?style=solid for example. With ?sound=on a press plays its sound. */
-export default async function IconsPage({ searchParams }: { searchParams: Promise<{ style?: string; sound?: string }> }) {
-  const { style, sound } = await searchParams;
+/** Every icon in one style, ?style=solid for example. With ?sound=on a press plays its sound, and ?icon= marks one. */
+export default async function IconsPage({ searchParams }: { searchParams: Promise<{ style?: string; sound?: string; icon?: string }> }) {
+  const { style, sound, icon } = await searchParams;
   const picked = ICON_STYLES.find((one) => one.id === style) ?? ICON_STYLES[0];
   return (
     <Page title="Icons" text={`${ICONS.length} icons in ${ICON_STYLES.length} styles. Point at one to see it move.`}>
@@ -27,7 +27,7 @@ export default async function IconsPage({ searchParams }: { searchParams: Promis
         {ICONS.map(({ name, title }) => {
           const Icon = DRAWINGS[name];
           return (
-            <li key={name} className="grid justify-items-center gap-2 text-center text-ink-2 [&_svg]:size-5 [&_svg]:text-ink">
+            <li key={name} id={`icon-${name}`} data-picked={name === icon || undefined} className="grid scroll-mt-6 rounded-lg data-picked:bg-fill justify-items-center gap-2 text-center text-ink-2 [&_svg]:size-5 [&_svg]:text-ink">
               <button type="button" aria-label={title} className="grid size-11 place-items-center rounded-lg focus-ring">
                 <Icon variant={picked.id} />
               </button>
