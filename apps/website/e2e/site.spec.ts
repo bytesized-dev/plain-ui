@@ -1307,6 +1307,86 @@ test("the library keeps its row in sight, and picking what is shown starts at th
   await expect(library.getByRole("listitem").first()).toBeInViewport();
 });
 
+/* No engine sends a real finger from here, so the events are made where it would be. */
+const swipe = (page: Page, dx: number) =>
+  page.evaluate(async (dx) => {
+    const under = document.elementFromPoint(200, 120)!;
+    const send = (type: string, x: number) => {
+      const touch = { clientX: x, clientY: 120, screenX: x, screenY: 120 };
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperties(event, { touches: { value: type === "touchend" ? [] : [touch] }, changedTouches: { value: [touch] } });
+      under.dispatchEvent(event);
+    };
+    const from = dx < 0 ? 330 : 60;
+    send("touchstart", from);
+    for (let n = 1; n <= 8; n++) {
+      send("touchmove", from + (dx * n) / 8);
+      await new Promise(requestAnimationFrame);
+    }
+    send("touchend", from + dx);
+  }, dx);
+
+test("a card of the library opens in place, moves on through its list, and closes into the same place", async ({ page }) => {
+  for (const [size, tab] of [["desktop", "Latest"], ["phone", "Blocks"]] as const) {
+    await page.setViewportSize(SIZES[size]);
+    await open(page, "/library");
+    const library = page.getByRole("region", { name: "The library" });
+    const picked = library.getByRole("button", { name: tab, exact: true });
+    await picked.click();
+    await expect(picked).toHaveAttribute("aria-pressed", "true");
+    const marked = page.locator("[data-sidebar] [aria-current=page]");
+    const cards = library.locator("[data-item]");
+    const link = cards.nth(7).locator("[data-item-link]");
+    await link.scrollIntoViewIfNeeded();
+    const href = (await link.getAttribute("href"))!;
+    const at = () => page.evaluate(() => scrollY);
+    const y = await at();
+    const view = page.locator("[data-item-view=open]");
+
+    /* Escape, the Back button of the browser and the arrow in the view all lead to the card. */
+    for (const leave of [() => page.keyboard.press("Escape"), () => page.goBack(), () => view.getByRole("button", { name: "Back", exact: true }).filter({ visible: true }).click()]) {
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      await expect(view).toBeVisible();
+      /* The page of the library is still there under it. */
+      await expect(page.locator("main h1")).toHaveText("Library");
+      await expect(marked).toHaveCount(0);
+      await leave();
+      await expect(page).toHaveURL(/\/library$/);
+      await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+      await expect(link).toBeFocused();
+      await expect(picked).toHaveAttribute("aria-pressed", "true");
+      expect(Math.abs((await at()) - y)).toBeLessThan(2);
+    }
+
+    /* It goes on past the cards that are drawn, and closes into the one it got to. */
+    await link.press("Enter");
+    const steps = view.locator("[data-item-steps]").filter({ visible: true });
+    await settled(page);
+    for (let n = 9; n < 17; n++) {
+      const before = page.url();
+      /* On a phone a finger does it. */
+      if (size === "phone") await swipe(page, -220);
+      else await steps.getByRole("button", { name: "Next" }).click();
+      await expect(page).not.toHaveURL(before);
+      if (size === "phone") await expect(page.locator("[data-item-panel]").filter({ visible: true })).not.toHaveAttribute("data-sliding");
+      else await expect(steps).toContainText(new RegExp(`^${n} of [\\d,]{3,}$`));
+    }
+    const last = new URL(page.url()).pathname;
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/\/library$/);
+    await expect(library.locator(`a[href="${last}"]`)).toBeFocused();
+    await expect(library.locator(`a[href="${last}"]`)).toBeInViewport();
+  }
+});
+
+test("a whole product in the library leads to its own page", async ({ page }) => {
+  await open(page, "/library");
+  await page.getByRole("region", { name: "The library" }).getByRole("link", { name: /^AI assistant app/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^AI assistant app/ })).toBeVisible();
+  await expect(page.locator("[data-item-view]")).toHaveCount(0);
+});
+
 test("a button that is only an icon says its name, by mouse and by keyboard, and Escape still closes the view", async ({ page }) => {
   await open(page, "/components");
   await page.locator('a[href="/components/button"]').first().click();
@@ -3216,29 +3296,11 @@ test("on a phone the options button opens and closes, and a swipe goes on to the
   await expect.poll(top).toBe(0);
   await expect(page).toHaveURL(/\/gradients\/deep-water/);
 
-  /* No engine sends a real finger from here, so the events are made where it would be. */
-  const swipe = (dx: number) =>
-    page.evaluate(async (dx) => {
-      const under = document.elementFromPoint(200, 120)!;
-      const send = (type: string, x: number) => {
-        const touch = { clientX: x, clientY: 120, screenX: x, screenY: 120 };
-        const event = new Event(type, { bubbles: true, cancelable: true });
-        Object.defineProperties(event, { touches: { value: type === "touchend" ? [] : [touch] }, changedTouches: { value: [touch] } });
-        under.dispatchEvent(event);
-      };
-      const from = dx < 0 ? 330 : 60;
-      send("touchstart", from);
-      for (let n = 1; n <= 8; n++) {
-        send("touchmove", from + (dx * n) / 8);
-        await new Promise(requestAnimationFrame);
-      }
-      send("touchend", from + dx);
-    }, dx);
   /* The first one springs back. */
-  await swipe(220);
+  await swipe(page, 220);
   /* It has sprung back once it no longer says that it slides. */
   await expect(page.locator("[data-item-panel]")).not.toHaveAttribute("data-sliding");
   await expect(page).toHaveURL(/\/gradients\/deep-water/);
-  await swipe(-220);
+  await swipe(page, -220);
   await expect(page).toHaveURL(/\/gradients\/sunrise/);
 });

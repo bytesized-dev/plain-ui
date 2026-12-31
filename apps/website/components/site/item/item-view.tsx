@@ -53,22 +53,24 @@ const ItemDemo = later(demo, undefined, dynamic(demo));
 const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
-const LaterStage = dynamic(stage);
+/* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
+// eslint-disable-next-line shadcn/no-inline-styles -- the picture is another one for each gradient
+const LaterStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
 /** Drawn at once where a list has brought it, because the card grows into it. Its own page has it in the HTML. */
 function GradientStage(props: React.ComponentProps<typeof LaterStage>) {
   const [Stage] = useState(() => gradientParts()?.Stage ?? LaterStage);
   return <Stage {...props} />;
 }
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
-const GradientDownload = dynamic(saves);
+const GradientDownload = later(saves, undefined, dynamic(saves));
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const LaterControls = dynamic(controls);
+const LaterControls = later(controls, undefined, dynamic(controls));
 function GradientControls(props: React.ComponentProps<typeof LaterControls>) {
   const [Controls] = useState(() => gradientParts()?.Controls ?? LaterControls);
   return <Controls {...props} />;
 }
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
-const GradientCopies = dynamic(copies);
+const GradientCopies = later(copies, undefined, dynamic(copies));
 /** What the view needs at once, before the rest has come. */
 export type ViewItem = {
   name: string;
