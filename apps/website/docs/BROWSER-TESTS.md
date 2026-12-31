@@ -100,7 +100,7 @@ page looks, and the flows inside the other screens.
 Open the run on GitHub. The job's name says which half and which browser. Its log has the error, and
 under "What was on the page" the text of the page at that moment, which is as far as an
 agent in a cloud session gets:
-`gh api repos/bytesized-dev/plain-ui/actions/jobs/<id>/logs`. At the bottom of the run's page
+`gh api repos/cjjutba/plain-ui/actions/jobs/<id>/logs`. At the bottom of the run's page
 is a file with `first-run`, the pictures of what failed, and `test-results`, a
 recording of a second run. Open a recording with
 `pnpm exec playwright show-trace <trace.zip>`. The second run only records: it can't

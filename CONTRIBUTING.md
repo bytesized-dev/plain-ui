@@ -23,7 +23,7 @@ opening an issue.
 You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
 `packageManager` in `package.json`; `corepack enable` picks it up.
 
-1. Press Fork on [the repository](https://github.com/bytesized-dev/plain-ui), then clone your fork:
+1. Press Fork on [the repository](https://github.com/cjjutba/plain-ui), then clone your fork:
 
    ```bash
    git clone https://github.com/<you>/plain-ui.git
