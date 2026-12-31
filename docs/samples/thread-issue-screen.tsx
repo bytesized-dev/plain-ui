@@ -27,6 +27,8 @@ import type {
   ThreadType,
 } from "@/components/screens/thread-issue-screen";
 
+import { personAt } from "./free-photo";
+
 /*
  * Pressroom is a small server that Acme gives away. A shop puts it on an old
  * computer, and every till can print to the label printer. These are its issues
@@ -34,42 +36,26 @@ import type {
  */
 export const NOW = "2026-12-23T10:24:00Z";
 
-/** A small drawn face: a head, some hair and the shoulders. */
-function Drawn({ back, skin, hair, coat, long, glasses }: { back: string; skin: string; hair: string; coat: string; long?: boolean; glasses?: boolean }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" fill={back} />
-      {long && <path d="M8.5 24V13.5a7.5 7.5 0 0 1 15 0V24Z" fill={hair} />}
-      <path d="M4.5 32a11.5 9.5 0 0 1 23 0Z" fill={coat} />
-      <path d="M13.4 19h5.2v4.6a2.6 2.6 0 0 1-5.2 0Z" fill={skin} />
-      <ellipse cx="16" cy="15.2" rx="5.7" ry="6.6" fill={skin} />
-      <path d="M9.8 14.6c-.6-5.2 2.2-8 6.2-8s6.9 2.6 6.2 8c-1-2.6-2.6-3.9-5-4.1-2.7 1.5-5.2 1.8-7.4 4.1Z" fill={hair} />
-      {glasses && (
-        <g fill="none" stroke="#2b2b2b" strokeWidth=".9">
-          <circle cx="13.4" cy="15.6" r="1.9" />
-          <circle cx="18.6" cy="15.6" r="1.9" />
-        </g>
-      )}
-    </svg>
-  );
-}
+/** A photo of somebody made up. The people with none show their initials. */
+/* eslint-disable-next-line @next/next/no-img-element */
+const face = (name: string) => <img src={personAt(name)} alt="" className="size-full object-cover" />;
 
 export const ME: ThreadPerson = {
   id: "jo",
   login: "jorivera",
   name: "Jo Rivera",
   role: "Maintainer",
-  avatar: <Drawn back="#f2d7b6" skin="#c98d62" hair="#3a241b" coat="#2f6f62" long />,
+  avatar: face("sam"),
 };
 export const PEOPLE: ThreadPerson[] = [
   ME,
-  { id: "tomasz", login: "twilk", name: "Tomasz Wilk", role: "Maintainer", avatar: <Drawn back="#cfe3ee" skin="#eac3a2" hair="#8a5a2b" coat="#33475b" glasses /> },
-  { id: "amara", login: "amarao", name: "Amara Okafor", role: "Maintainer", avatar: <Drawn back="#f6cf65" skin="#7a4a2e" hair="#1d1412" coat="#a43d2f" /> },
-  { id: "linh", login: "linhdao", name: "Linh Dao", role: "Contributor", avatar: <Drawn back="#dcd3f0" skin="#e8bf98" hair="#1c1b22" coat="#59468f" long /> },
-  { id: "mateo", login: "mferrer", name: "Mateo Ferrer", role: "Contributor", avatar: <Drawn back="#c9e6c4" skin="#d9a47a" hair="#40291c" coat="#2b5230" /> },
-  { id: "ingrid", login: "solheim", name: "Ingrid Solheim", avatar: <Drawn back="#f3c9c1" skin="#f3d3bb" hair="#d9b36a" coat="#96404c" long glasses /> },
-  { id: "kenji", login: "karai", name: "Kenji Arai", avatar: <Drawn back="#d8dde3" skin="#e5bb93" hair="#23262b" coat="#1f2a38" /> },
-  { id: "priya", login: "priyan", name: "Priya Nambiar", role: "Contributor", avatar: <Drawn back="#ffd9a8" skin="#a96f48" hair="#20140f" coat="#1c6b86" long /> },
+  { id: "tomasz", login: "twilk", name: "Tomasz Wilk", role: "Maintainer", avatar: face("theo") },
+  { id: "amara", login: "amarao", name: "Amara Okafor", role: "Maintainer" },
+  { id: "linh", login: "linhdao", name: "Linh Dao", role: "Contributor" },
+  { id: "mateo", login: "mferrer", name: "Mateo Ferrer", role: "Contributor" },
+  { id: "ingrid", login: "solheim", name: "Ingrid Solheim", avatar: face("lena") },
+  { id: "kenji", login: "karai", name: "Kenji Arai" },
+  { id: "priya", login: "priyan", name: "Priya Nambiar", role: "Contributor", avatar: face("priya") },
   { id: "bot", login: "pressroom-bot", name: "Pressroom bot", color: "#57606a" },
 ];
 

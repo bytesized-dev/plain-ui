@@ -5,7 +5,7 @@ The site runs on Cloudflare, twice:
 | Address | Worker | What it is | When it changes |
 | --- | --- | --- | --- |
 | https://plainui.dev | `plain-live` | Production, for visitors | Only when the maintainer asks for a release |
-| https://staging.plainui.dev | `plain-site` | Staging, for trying things | Run Test website on `main` by hand |
+| https://staging.plainui.dev | `plain-site` | Staging, for trying things | Every push to `main`, by the workflow Test website |
 
 Staging has a "Staging" sign in the corner and in the title of its tab, and search engines stay away.
 Its accounts and buying are in test mode.
@@ -72,7 +72,7 @@ server, so `scripts/cloudflare.ts` does those parts:
 
 `.github/workflows/live-site.yml` does it, and never by itself after a merge.
 
-1. Run Test website on `main` and verify the deployed commit before reviewing https://staging.plainui.dev.
+1. Wait until Test website has published the commit on `main`, and verify it before reviewing https://staging.plainui.dev.
 2. The maintainer asks an agent for a release, which starts the workflow on `main`. By hand: on GitHub open Actions, Live website, and press "Run workflow".
 3. It builds the site and tries everything in three browsers. If one test fails, nothing goes live. A release with a
    version was tried on its branch already (`docs/RELEASING.md`), and goes live only if that passed on the same files.
@@ -124,7 +124,7 @@ checks of `ci.yml`, and never `Works in every browser`: that one runs before the
 
 ## How staging is published
 
-`.github/workflows/test-site.yml` does it, when someone starts it on `main`. GitHub builds the site (`build-site.yml`, the same for
+`.github/workflows/test-site.yml` does it after every push to `main`, or when someone starts it there. GitHub builds the site (`build-site.yml`, the same for
 both), and Cloudflare only keeps the files.
 
 The name `staging.plainui.dev` is set in Cloudflare by hand, in the Worker's Settings under
