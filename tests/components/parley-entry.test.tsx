@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { SAMPLE_CODE, sampleApi } from "@/components/parley/app/sample-api"
+import { sampleApi } from "@/components/parley/app/sample-api"
 import { ParleyTwoStep } from "@/components/parley/blocks/two-step"
 
 const step = { spare: false, trust: false }
@@ -13,7 +13,7 @@ describe("the second step, in the sample server", () => {
     const soon = vi.spyOn(globalThis, "setTimeout").mockImplementation(((done: () => void) => void Promise.resolve().then(done)) as never)
     localStorage.clear()
     await sampleApi.logIn("jo@example.com", "long-enough")
-    codes = ((await sampleApi.setTwoStep(true, SAMPLE_CODE)) as { codes: string[] }).codes
+    codes = ((await sampleApi.setTwoStep(true, "135790")) as { codes: string[] }).codes
     await sampleApi.signOut()
     return () => soon.mockRestore()
   })
@@ -22,9 +22,9 @@ describe("the second step, in the sample server", () => {
   it("lets nobody in with the password alone", async () => {
     expect(await logIn()).toEqual({ secondStep: true })
     expect(await sampleApi.load()).toBeNull()
-    expect(await sampleApi.giveCode({ ...step, code: "111111" })).toMatch("not right")
+    expect(await sampleApi.giveCode({ ...step, code: "404404" })).toMatch("not right")
     expect(await sampleApi.load()).toBeNull()
-    expect(await sampleApi.giveCode({ ...step, code: SAMPLE_CODE })).toBeUndefined()
+    expect(await sampleApi.giveCode({ ...step, code: "135790" })).toBeUndefined()
     expect(await sampleApi.load()).not.toBeNull()
   })
 
@@ -42,18 +42,18 @@ describe("the second step, in the sample server", () => {
     await logIn()
     expect(await sampleApi.giveCode({ code: codes[0], spare: true, trust: false })).toMatch("was used")
     /* The code of the app is no spare code, and the other way round. */
-    expect(await sampleApi.giveCode({ code: SAMPLE_CODE, spare: true, trust: false })).toMatch("spare code")
+    expect(await sampleApi.giveCode({ code: "135790", spare: true, trust: false })).toMatch("spare code")
   })
 
   it("does not ask a device that is trusted, or once it is off", async () => {
     await logIn()
-    await sampleApi.giveCode({ code: SAMPLE_CODE, spare: false, trust: true })
+    await sampleApi.giveCode({ code: "135790", spare: false, trust: true })
     await sampleApi.signOut()
     expect(await logIn()).toBeUndefined()
-    await sampleApi.setTwoStep(true, SAMPLE_CODE)
+    await sampleApi.setTwoStep(true, "135790")
     await sampleApi.signOut()
     expect(await logIn()).toEqual({ secondStep: true })
-    await sampleApi.giveCode({ ...step, code: SAMPLE_CODE })
+    await sampleApi.giveCode({ ...step, code: "135790" })
     await sampleApi.setTwoStep(false)
     await sampleApi.signOut()
     expect(await logIn()).toBeUndefined()
