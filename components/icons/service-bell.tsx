@@ -1,4 +1,4 @@
-import { Icon, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pop, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "button", as: "line", d: "M8 2.5V5M6.5 2.5h3", stone: true },
@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The button is pressed and springs up, and the dome gives. */
-const giving = settle(0.35, { delay: 80 })
+const giving = settle(0.9, { delay: 200 })
 const motion: IconMotion = {
-  button: [giving, stretchY(0.6, "8px 5px")],
-  dome: giving,
+  button: [giving, stretchY(0.55, "8px 5px")],
+  dome: [giving, pop(1.07, "8px 11.5px", { delay: 60 })],
 }
 
 function ServiceBellIcon(props: IconProps) {

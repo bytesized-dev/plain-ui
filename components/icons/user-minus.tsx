@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The person nods as the minus draws in and springs back out. */
 const motion: IconMotion = {
-  head: nudge(0, 1.1),
-  minus: stretch(0.4, "12.75px 5px"),
-  shoulders: settle(0.5, { delay: 80 }),
+  head: nudge(0, 1.7),
+  minus: stretch(0.3, "12.75px 5px"),
+  shoulders: settle(0.9, { delay: 80 }),
 }
 
 function UserMinusIcon(props: IconProps) {

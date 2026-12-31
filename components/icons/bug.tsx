@@ -1,4 +1,4 @@
-import { Icon, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, jiggle, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "left", as: "line", d: "M4.6 7.6L2 6.25M4.5 10.25h-3M4.9 12.5l-2.4 1.6", low: true },
@@ -9,13 +9,13 @@ const drawing: IconDrawing = [
 ]
 
 /* The legs scuttle, one side after the other, and the body bobs along. */
-const bobbing = nudge(0, -0.6)
+const scuttling = nudge(0, -1.7)
 const motion: IconMotion = {
-  left: [bobbing, swing(6, "4.5px 10px")],
-  right: [bobbing, swing(-6, "11.5px 10px", { delay: 60 })],
-  body: bobbing,
-  spots: bobbing,
-  feelers: [bobbing, swing(7, "8px 4.8px", { delay: 40 })],
+  left: [scuttling, jiggle(11, "4.5px 10px")],
+  right: [scuttling, jiggle(-11, "11.5px 10px", { delay: 60 })],
+  body: scuttling,
+  spots: scuttling,
+  feelers: [scuttling, swing(12, "8px 4.8px", { delay: 40 })],
 }
 
 function BugIcon(props: IconProps) {

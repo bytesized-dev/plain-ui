@@ -44,8 +44,9 @@ it, under this license:
 ## The sounds of the icons
 
 `components/icons/sounds/` ships in the registry as `@plain-ui/sounds`. The sounds are cut and mixed
-from sounds of earshot (MIT License, Copyright (c) 2026 Leon Lin) and from sounds in the public domain.
-[LICENSE.ts](components/icons/sounds/LICENSE.ts) in that folder has the whole license and installs with them.
+from sounds of earshot (MIT License, Copyright (c) 2026 Leon Lin) and from recordings in the public domain.
+[LICENSE.ts](components/icons/sounds/LICENSE.ts) in that folder names every recording with its author, has the whole license
+and installs with them.
 
 ## Not from anyone else
 

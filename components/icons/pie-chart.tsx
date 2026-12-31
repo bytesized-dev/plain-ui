@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The slice is pulled out and springs back. */
 const motion: IconMotion = {
-  slice: nudge(0.9, -0.9),
-  pie: nudge(-0.4, 0.4),
+  slice: nudge(1.6, -1.6),
+  pie: nudge(-0.7, 0.7),
 }
 
 function PieChartIcon(props: IconProps) {

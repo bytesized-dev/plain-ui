@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* Someone lets go of it: the lock swings from the top of its bow, and the heavy body follows a little later and stays shut. */
-const hanging = swing(10, "8px 1.5px")
+const hanging = swing(17, "8px 1.5px")
 const motion: IconMotion = {
   bow: hanging,
-  body: [hanging, trail(hanging, 3, "8px 6.5px", 60)],
+  body: [hanging, trail(hanging, 4, "8px 6.5px", 60)],
 }
 
 function LockIcon(props: IconProps) {

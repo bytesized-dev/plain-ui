@@ -11,9 +11,9 @@ const drawing: IconDrawing = [
 
 /* The rows slide along and spring back, one after the other. */
 const motion: IconMotion = {
-  one: nudge(1.3, 0),
-  two: nudge(1.3, 0, { delay: 60 }),
-  three: nudge(1.3, 0, { delay: 120 }),
+  one: nudge(1.9, 0),
+  two: nudge(1.9, 0, { delay: 60 }),
+  three: nudge(1.9, 0, { delay: 120 }),
 }
 
 function ListIcon(props: IconProps) {

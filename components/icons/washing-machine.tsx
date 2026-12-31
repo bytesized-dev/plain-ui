@@ -7,11 +7,13 @@ const drawing: IconDrawing = [
   { part: "water", as: "line", d: "M6.4 9.7c.55-.45 1.05-.45 1.6 0s1.05.45 1.6 0", cut: true, stone: true },
 ]
 
-/* It shakes and the water swings. */
+/* It spins so fast that it walks, and the water is thrown about. */
+const spinning = jiggle(5, "8px 14.5px")
 const motion: IconMotion = {
-  case: jiggle(1.5),
-  dials: jiggle(1.5),
-  water: swing(35, "8px 9.4px"),
+  case: spinning,
+  dials: spinning,
+  drum: spinning,
+  water: [spinning, swing(85, "8px 9.4px")],
 }
 
 function WashingMachineIcon(props: IconProps) {

@@ -1,14 +1,16 @@
-import { Icon, stretch, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pull, span, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "line", as: "line", d: "M2 8h12" },
-  { part: "heads", as: "line", d: "M4.5 11L1.95 8.45Q1.34 8 1.95 7.55L4.5 5M11.5 5L14.05 7.55Q14.66 8 14.05 8.45L11.5 11", joined: true, stone: true },
+  { part: "left", as: "line", d: "M4.5 11L1.95 8.45Q1.34 8 1.95 7.55L4.5 5", joined: true, stone: true },
+  { part: "right", as: "line", d: "M11.5 5L14.05 7.55Q14.66 8 14.05 8.45L11.5 11", joined: true, stone: true },
 ]
 
-/* It pulls both ways. */
+/* It is squeezed from both ends and springs wide. The line stretches between the two heads. */
 const motion: IconMotion = {
-  line: stretch(1.1),
-  heads: stretch(1.1),
+  left: pull("left", "1.34px 8px"),
+  line: span(12),
+  right: pull("right", "14.66px 8px"),
 }
 
 function MoveHorizontalIcon(props: IconProps) {

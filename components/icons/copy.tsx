@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The copy peels off the sheet behind it and they clap back together. */
 const motion: IconMotion = {
-  back: nudge(-0.8, -0.8),
-  front: nudge(1, 1),
+  back: nudge(-1.3, -1.3),
+  front: nudge(1.4, 1.4),
 }
 
 function CopyIcon(props: IconProps) {

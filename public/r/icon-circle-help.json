@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-circle-help",
   "title": "Help icon",
-  "description": "The question mark tilts its head, waits, and tilts it the other way.",
+  "description": "The question mark tilts its head both ways as its dot jumps.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/circle-help.tsx",
-      "content": "import { Icon, pop, swing, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"ring\", as: \"body\", d: \"M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z\", low: true },\n  { part: \"mark\", as: \"line\", d: \"M6.25 6.25c.1-1.05.8-1.75 1.8-1.75 1.05 0 1.8.7 1.8 1.65C9.85 7.4 8 7.6 8 8.85\", cut: true },\n  { part: \"dot\", as: \"dot\", d: \"M8.75 11.25a.75 .75 0 1 1 -1.5 0a.75 .75 0 1 1 1.5 0Z\", cut: true, stone: true },\n]\n\n/* The question mark tilts its head, waits, and tilts it the other way. */\nconst motion: IconMotion = {\n  mark: swing(15, \"8px 9px\"),\n  dot: pop(0.6, \"8px 11.4px\"),\n  ring: pop(0.95),\n}\n\nfunction CircleHelpIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"circle-help\" {...props} />\n}\n\nexport { CircleHelpIcon }\n",
+      "content": "import { Icon, hop, pop, swing, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"ring\", as: \"body\", d: \"M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z\", low: true },\n  { part: \"mark\", as: \"line\", d: \"M6.25 6.25c.1-1.05.8-1.75 1.8-1.75 1.05 0 1.8.7 1.8 1.65C9.85 7.4 8 7.6 8 8.85\", cut: true },\n  { part: \"dot\", as: \"dot\", d: \"M8.75 11.25a.75 .75 0 1 1 -1.5 0a.75 .75 0 1 1 1.5 0Z\", cut: true, stone: true },\n]\n\n/* The question mark tilts its head both ways as its dot jumps. */\nconst motion: IconMotion = {\n  mark: swing(22, \"8px 9px\"),\n  dot: hop(1.2, \"8px 12px\"),\n  ring: pop(0.9),\n}\n\nfunction CircleHelpIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"circle-help\" {...props} />\n}\n\nexport { CircleHelpIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/circle-help.tsx"
     }

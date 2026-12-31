@@ -1,4 +1,4 @@
-import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pull, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "up", as: "line", d: "M4.5 13.5v-11" },
@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
   { part: "down", as: "line", d: "M14.25 11L11.95 13.3Q11.5 13.91 11.05 13.3L8.75 11", stone: true },
 ]
 
-/* One arrow darts up as the other darts down, a beat apart. */
+/* One arrow shoots up as the other shoots down, a beat apart. */
 const motion: IconMotion = {
-  up: nudge(0, -1.3),
-  down: nudge(0, 1.3, { delay: 60 }),
+  up: pull("up", "4.5px 2.09px"),
+  down: pull("down", "11.5px 13.91px", { delay: 60 }),
 }
 
 function ArrowUpDownIcon(props: IconProps) {

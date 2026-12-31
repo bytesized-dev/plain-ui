@@ -1,0 +1,8 @@
+const fingersScuttleSound = {
+  /* Fingers run over a table. */
+  at: 57.5,
+  hit: 66.3,
+  mp3: "//tQxAADwAABpAAAACAAADSAAAAEAAFYFlKGZhigodO4zHDmqORIvqcEhuFJymKaZoqZ6EwtA4oBoDEVJKx6zLjPIgIAgNB94PnwQDAgBCHxGHxACBwEC4f/iB1EP+sP/////+Jw/GERqND4PH4fEPBYBQMtcRAiz5jUXAcDdRliNJrAyyUaS5IcDNMrOFGaM+R1p8E4A9skck6XegvyRByUUEyFnXGiEsMZUjjdWbXJCNUjqQ6grE+AwJxQVjzP1Q8gx1uhwKxWKBL0urM3+//7UsRdgAo0NuB1l4ACXqVttzTyQv//+EYRSsVB/rTHh5/in////+t0zH+/3mv871nf//////////8cPrQk5//yk4UVAALl4oREBGIRhm52AhNNAUpoZghxoyRgzgGJK3oJo6gqCCaH5WNhKKLFZ5ydtdgGBpIxKeeNlq6Wuy6AYdpZyU3dWKGVRqnjLsuzLfppTGYZltnLuNnKrS0tLZpd3LNn8u7xx5l+6tLS8y///HHeOOP7pceb/+4483jjjzWONLS8/WVbEFagMCoK8Sgq//tSxEaDkkT/WH2sAAGonujNtI4hGlCUFfRtwJOIg8wxuPhBDWgMBFYOPDAAcRAhmBKDk0wsMMZBkx5AiEBgYEBKVYKBW1pDR0ApkKl4QWOhkaDR1tCqkiXJWmsoiImosxIUTVWyVtj6gEO381/th1SK9Xn56/PadXnw/XE+RVwqnxR2lQAYAQDJlg6QlQIqT6K85rvP6f0KDKVYwY8OFrDmUw3sEtnhbtJLGthdl3WG4yaXs5pXdgFE1askZ040uppVLXBYGjwfDJC5ImmFQAj/+1LEJgMOPLUmTeErSPsG40jzDVAZMorWmy2Za5EnNlERE0thv8q84XHJSqW/FSoV+rpu+rvWRR7zeRS/6RJKJsOUjRMyCEUOFEqhVEVAx6qkpZGHVDAlLCUOEQkBZHQFHhICliOSPBUBbP6WHR4yhLcYvs/b1+3rQkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==",
+}
+
+export { fingersScuttleSound }

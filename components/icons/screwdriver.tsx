@@ -1,4 +1,4 @@
-import { Icon, jiggle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, act, jiggle, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "shaft", as: "line", d: "M8.51 7.49l3.26-3.26M12.29 2.34l1.37 1.37l-1.44 .96l-.89-.89Z" },
@@ -6,11 +6,12 @@ const drawing: IconDrawing = [
   { part: "grip", as: "line", d: "M6.63 9.37l-2.06 2.06", cut: true },
 ]
 
-/* It is turned. */
+/* It is pushed in and turned, a bit at a time. */
+const turning = [nudge(1.3, -1.3), jiggle(11)]
 const motion: IconMotion = {
-  shaft: jiggle(6),
-  handle: jiggle(6),
-  grip: jiggle(6),
+  shaft: turning,
+  handle: turning,
+  grip: [...turning, act({ x: 0.9, y: 0.9 })],
 }
 
 function ScrewdriverIcon(props: IconProps) {
