@@ -62,5 +62,6 @@ Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner
 credit needed. The others were made for Plain with an AI image model. They show no real person,
 product or place.
 
-The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. They were made with an AI
-image model too.
+The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. `bottles`, `clay`, `dusk`, `jars`,
+`lake`, `leaves`, `mugs`, `pier` and `wheel` are stock photos under CC0 1.0 too. The others were made with an AI
+image model.

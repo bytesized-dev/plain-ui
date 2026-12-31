@@ -12,7 +12,7 @@ export type FormKind =
  * same functions what a browser sends.
  */
 
-export type FormOption = { id: string; label: string; /** Counted when it is picked. */ points?: number; /** The ending it speaks for, in a quiz that ends on what was picked most. */ leads?: string; /** An address, or "art:" and the name of a drawing. */ picture?: string }
+export type FormOption = { id: string; label: string; /** Counted when it is picked. */ points?: number; /** The ending it speaks for, in a quiz that ends on what was picked most. */ leads?: string; /** An address. */ picture?: string }
 
 /** One thing a rule looks at. `about` is the id of a question or of a variable, "score", or "hidden:" and the name of a value from the link. */
 export type FormTest = { about: string; is: FormTestKind; value: string }
@@ -114,7 +114,7 @@ export type FormTheme = {
   corners: "square" | "soft" | "round"
   align: "start" | "center"
   size: "small" | "medium" | "large"
-  /** A drawing or a picture beside the questions. */
+  /** The address of a picture beside the questions. */
   picture?: string
   /** Over the questions and in the emails. `alt` is what it says, for someone who can't see it. */
   logo?: FormLogo
@@ -795,7 +795,7 @@ const option = (label: string): FormOption => ({ id: makeId("o"), label })
 const STARTS: Partial<Record<FormKind, () => Partial<FormQuestion>>> = {
   choice: () => ({ options: [option("First choice"), option("Second choice")] }),
   dropdown: () => ({ options: [option("First choice"), option("Second choice")] }),
-  picture: () => ({ options: [{ ...option("First picture"), picture: "art:hills" }, { ...option("Second picture"), picture: "art:waves" }] }),
+  picture: () => ({ options: [option("First picture"), option("Second picture")] }),
   rank: () => ({ options: [option("First thing"), option("Second thing"), option("Third thing")] }),
   grid: () => ({ options: [option("Not at all"), option("A little"), option("A lot")], rows: [{ id: makeId("r"), label: "First line" }, { id: makeId("r"), label: "Second line" }] }),
   rating: () => ({ max: 5 }),
@@ -816,7 +816,7 @@ export const makeQuestion = (kind: FormKind, title = ""): FormQuestion => ({ id:
 export function changeKind(question: FormQuestion, kind: FormKind): FormQuestion {
   const { id, title, text, required, button, next, options, joined, right, explain, acts } = question
   const start = STARTS[kind]?.() ?? {}
-  const kept = hasOptions(kind) && options?.length ? { options: kind === "picture" ? options.map((one, n) => ({ ...one, picture: one.picture ?? (n % 2 ? "art:waves" : "art:hills") })) : options } : {}
+  const kept = hasOptions(kind) && options?.length ? { options } : {}
   const now: FormQuestion = { id, kind, title, text, button, next, joined, required: isSilent(kind) ? undefined : required, ...start, ...kept }
   /* The same choices have the same right one. */
   if (right && canBeRight(kind) && (kept.options ? kept.options === options || kind === "picture" : kind === question.kind)) Object.assign(now, { right, explain })

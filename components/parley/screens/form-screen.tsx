@@ -7,7 +7,7 @@ import { attempt, type SaveAnswer } from "@/lib/block-utils"
 import type { FormWords } from "@/lib/form-words"
 import type { FormContent, FormTheme } from "@/lib/form-model"
 import { ParleyPlayer } from "@/components/parley/blocks/player"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyLogo } from "@/components/parley/ui/logo"
 import { answerLine, themeStyle } from "@/components/parley/ui/theme"
 import { FieldError } from "@/components/ui/field"
@@ -28,7 +28,7 @@ function Before({ theme, lang, children }: { theme?: FormTheme; lang?: string; c
     <main lang={lang} style={theme && themeStyle(theme)} className="grid min-h-dvh place-content-center justify-items-center gap-3 bg-page p-6 text-center">
       {theme?.logo && <ParleyLogo logo={theme.logo} className="mb-3" />}
       {theme?.picture && (
-        <div aria-hidden className="mb-3 h-28 w-40 overflow-hidden rounded-(--corner)">
+        <div aria-hidden className={cn("mb-3 h-28 w-40 overflow-hidden rounded-(--corner)", lostBox)}>
           <ParleyArt src={theme.picture} />
         </div>
       )}

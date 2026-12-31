@@ -1457,6 +1457,27 @@ test("a blocked microphone says so, and a file works too", async ({ page }) => {
   await expect(page.getByText("memo.webm")).toBeVisible();
 });
 
+test("a picture of your own goes on a choice, and one that is missing leaves no hole", async ({ page }) => {
+  await page.route("**/samples/parley/**", (route) => route.fulfill({ contentType: "image/webp", body: "no photo" }));
+  await jo(page, PEOPLE.pointer(), "/parley/to/spring-class");
+  await title(page, "Save your place");
+  await expect(page.getByRole("main").locator("img")).toHaveCount(0);
+  await expect(page.locator("[data-lost]").locator("..")).toBeHidden();
+
+  await open(page, "/parley/f/spring/build");
+  await button(page, "Add a question").first().click();
+  await page.getByRole("dialog", { name: "Add a question" }).getByRole("button", { name: /^Pictures/ }).click();
+  await button(page, "Picture of choice 1").click();
+  const field = page.locator("input[type=file]");
+  await field.setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("no picture") });
+  await expect(page.getByText("Pick a picture, such as a JPEG or a PNG.")).toBeVisible();
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200"><rect width="2400" height="1200" fill="#aa2255"/></svg>';
+  await field.setInputFiles({ name: "wide.svg", mimeType: "image/svg+xml", buffer: Buffer.from(svg) });
+  const picture = button(page, "Picture of choice 1").locator("img");
+  await expect(picture).toHaveAttribute("src", /^data:image\/jpeg/);
+  await expect.poll(() => picture.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([1200, 600]);
+});
+
 test("a logo becomes a brand kit in its colours", async ({ page }) => {
   await jo(page, PEOPLE.pointer(), "/parley/brand/new");
   await page.getByRole("radio", { name: "Logo" }).click();

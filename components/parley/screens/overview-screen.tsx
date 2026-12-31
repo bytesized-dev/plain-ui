@@ -45,7 +45,7 @@ function ParleyOverviewScreen({ greeting, days, onDays, pulse, busy, notices, no
   return (
     <ParleyPage wide title={greeting} action={hasForms && start}>
       {!hasForms ? (
-        <ParleyEmpty title="Make your first form" art={<ParleyArt src="art:cup" />} action={start}>When answers come in, you see here how it goes.</ParleyEmpty>
+        <ParleyEmpty title="Make your first form" art={<ParleyArt src="art:tiles" />} action={start}>When answers come in, you see here how it goes.</ParleyEmpty>
       ) : (
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-9 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-9">

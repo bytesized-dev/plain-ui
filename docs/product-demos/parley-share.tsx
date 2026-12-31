@@ -62,9 +62,9 @@ export const SHARE_DEMOS: Demos = {
   "parley-share-link": () => <div className="w-full"><ParleyShareLink link={LINK} slug={SPRING.slug} name={SPRING.name} onSlug={soon} /></div>,
   "parley-sources": () => <Keeps start={SPRING.sources!}>{(sources, set) => <div className="w-full"><ParleySources sources={sources} link={LINK} onChange={set} /></div>}</Keeps>,
   "parley-embed": () => <div className="w-full"><ParleyEmbed link={LINK} name={SPRING.name} theme={SPRING.draft.theme} first={{ title: SPRING.draft.welcome?.title ?? SPRING.name, button: SPRING.draft.welcome?.button }} /></div>,
-  "parley-link-card": () => <Keeps<FormCard> start={{ picture: "art:vase", listed: true }}>{(card, set) => <ParleyLinkCard name={SPRING.name} content={SPRING.draft} link={LINK} card={card} onChange={set} className="w-full" />}</Keeps>,
+  "parley-link-card": () => <Keeps<FormCard> start={{ picture: "/samples/parley/clay.webp", listed: true }}>{(card, set) => <ParleyLinkCard name={SPRING.name} content={SPRING.draft} link={LINK} card={card} onChange={set} className="w-full" />}</Keeps>,
   "parley-pictures": () => (
-    <Keeps start="art:bowl">
+    <Keeps start="/samples/parley/jars.webp">
       {(picture, set) => (
         <div className="grid justify-items-center gap-3">
           <span className="block h-24 w-36 overflow-hidden rounded-xl"><ParleyArt src={picture} /></span>
