@@ -10,6 +10,7 @@ import { ParleyMap } from "@/components/parley/blocks/map"
 import { ParleyQuizSetup } from "@/components/parley/blocks/quiz-setup"
 import { ParleyRules } from "@/components/parley/blocks/rules"
 import { ParleyLinkValues, ParleyVariables } from "@/components/parley/blocks/variables"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleyViews } from "@/components/parley/ui/views"
@@ -64,7 +65,7 @@ function ParleyLogicScreen({ content, link, view, onViewChange, selected, onSele
           </div>
         </div>
       ) : !content.questions.length ? (
-        <ParleyEmpty title="Nothing on the map yet" className="m-auto" action={onQuestions && <ParleyButton onClick={onQuestions}>Write the questions</ParleyButton>}>
+        <ParleyEmpty title="Nothing on the map yet" art={<ParleyArt src="art:tiles" />} className="m-auto" action={onQuestions && <ParleyButton onClick={onQuestions}>Write the questions</ParleyButton>}>
           Your questions show up here, with a line for each way through them.
         </ParleyEmpty>
       ) : (

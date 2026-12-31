@@ -10,7 +10,7 @@ import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleyThemeCard } from "@/components/parley/ui/theme"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-type ParleyTemplateItem = { id: string; name: string; about: string; group: string; /** For the search. */ words?: string; minutes: number; questions: number; theme: FormTheme; /** The first words of the form, on its card. */ title?: string }
+type ParleyTemplateItem = { id: string; name: string; about: string; group: string; /** For the search. */ words?: string; minutes: number; questions: number; theme: FormTheme }
 
 /** Forms to start from, by what they are for, with a search. Pressing one hands over its id. */
 function ParleyTemplates({ templates, groups, onPick, className }: { templates: ParleyTemplateItem[]; groups: string[]; onPick: (id: string) => void; className?: string }) {
@@ -38,7 +38,7 @@ function ParleyTemplates({ templates, groups, onPick, className }: { templates: 
           {shown.map((one) => (
             <li key={one.id}>
               <button type="button" onClick={() => onPick(one.id)} className="group/card flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-(--card-radius) border border-line bg-surface text-start transition-colors hover:border-line-strong focus-ring">
-                <ParleyThemeCard theme={one.theme} title={one.title} className="w-full border-b border-line" />
+                <ParleyThemeCard theme={one.theme} className="w-full border-b border-line" />
                 <span className="grid flex-1 content-start gap-1 p-4">
                   <span className="text-[15px] font-medium">{one.name}</span>
                   <span className="text-ink-2">{one.about}</span>

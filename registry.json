@@ -12207,8 +12207,8 @@
     {
       "name": "parley-art",
       "type": "registry:component",
-      "title": "Parley picture",
-      "description": "A photo beside the questions, with no hole when it is missing.",
+      "title": "Parley drawings",
+      "description": "Drawings to stand beside the questions, made of plain shapes.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -14736,6 +14736,7 @@
         "utils",
         "@plain-ui/tokens",
         "@plain-ui/form-model",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-canvas",
         "@plain-ui/parley-empty",
@@ -14797,6 +14798,7 @@
         "@plain-ui/parley-answer-detail",
         "@plain-ui/parley-answer-filters",
         "@plain-ui/parley-answer-table",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-drop-off",
         "@plain-ui/parley-empty",
@@ -14857,6 +14859,7 @@
       "registryDependencies": [
         "@plain-ui/block-utils",
         "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-kit-list",
@@ -14940,6 +14943,7 @@
         "@plain-ui/form-model",
         "@plain-ui/icon-arrow-left",
         "@plain-ui/parley-acts",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-map",
@@ -15037,6 +15041,7 @@
         "@plain-ui/icon-trash",
         "@plain-ui/icon-upload",
         "@plain-ui/icon-user-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-dialog",
         "@plain-ui/parley-empty",
@@ -15238,6 +15243,7 @@
         "@plain-ui/icon-layers",
         "@plain-ui/icon-list",
         "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-field",
@@ -15271,6 +15277,7 @@
         "@plain-ui/block-utils",
         "@plain-ui/form-home",
         "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-latest",
@@ -15297,6 +15304,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@plain-ui/form-home",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-field",
@@ -15322,6 +15330,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@plain-ui/form-home",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-chips",
         "@plain-ui/parley-empty",
@@ -15350,6 +15359,7 @@
         "@plain-ui/block-utils",
         "@plain-ui/form-home",
         "@plain-ui/icon-arrow-left",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-bin",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
@@ -15451,7 +15461,7 @@
       "name": "parley-welcome-screen",
       "type": "registry:component",
       "title": "Parley welcome screen",
-      "description": "One question at a time, and the first form at the end.",
+      "description": "Three short steps, and the first form at the end.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -15460,17 +15470,15 @@
         "@plain-ui/block-utils",
         "@plain-ui/field",
         "@plain-ui/form-model",
+        "@plain-ui/icon-arrow-left",
+        "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-chips",
+        "@plain-ui/parley-field",
         "@plain-ui/parley-look",
         "@plain-ui/parley-mark",
-        "@plain-ui/parley-theme",
-        "@plain-ui/icon-arrow-right",
-        "@plain-ui/icon-check",
-        "@plain-ui/icon-chevron-down",
-        "@plain-ui/icon-chevron-up",
-        "@plain-ui/spinner",
-        "@plain-ui/parley-art"
+        "@plain-ui/parley-theme"
       ],
       "files": [
         {
@@ -15488,6 +15496,7 @@
       "dependencies": [],
       "registryDependencies": [
         "@plain-ui/block-utils",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-join",
@@ -15659,6 +15668,7 @@
       "registryDependencies": [
         "@plain-ui/block-utils",
         "@plain-ui/icon-plus",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/parley-empty",
         "@plain-ui/parley-landing-list",
@@ -15851,6 +15861,7 @@
       "registryDependencies": [
         "@plain-ui/block-utils",
         "@plain-ui/field",
+        "@plain-ui/parley-art",
         "@plain-ui/parley-button",
         "@plain-ui/tokens"
       ],
@@ -17063,7 +17074,7 @@
       "name": "parley-pictures",
       "type": "registry:component",
       "title": "Parley picture picker",
-      "description": "Upload a picture, pick a photo or paste an address.",
+      "description": "Ready drawings, or the address of your own picture.",
       "dependencies": [],
       "registryDependencies": [
         "@plain-ui/parley-art",

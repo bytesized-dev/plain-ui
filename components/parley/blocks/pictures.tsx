@@ -38,7 +38,7 @@ async function smaller(file: File) {
   }
 }
 
-/** What a button in a Popover opens to pick a picture: a file of your own, one of the photos that are there, or an address. */
+/** What a button in a Popover opens to pick a picture: a file of your own, one of the pictures that are there, or an address. */
 function ParleyPictures({ value, onValueChange, onUpload }: { value?: string; onValueChange: (picture: string) => void; /** Keeps the picture, and answers its address. Without it there is no button for a file. */ onUpload?: ParleyUpload }) {
   const [pending, setPending] = React.useState(false)
   const [error, setError] = React.useState("")
@@ -87,7 +87,7 @@ function ParleyPictures({ value, onValueChange, onUpload }: { value?: string; on
         </span>
       )}
       <FieldError id={`${id}-error`}>{error}</FieldError>
-      <div role="group" aria-label="Photos" className="grid grid-cols-4 gap-2 not-has-[img]:hidden">
+      <div role="group" aria-label="Pictures" className="grid grid-cols-4 gap-2">
         {PARLEY_ART.map(({ id: photo, label }) => (
           <button key={photo} type="button" aria-label={label} aria-pressed={value === photo} onClick={() => onValueChange(photo)} className={cn("aspect-square cursor-pointer overflow-hidden rounded-[10px] focus-ring aria-pressed:shadow-[0_0_0_2px_var(--surface),0_0_0_4px_var(--brand)]", lostBox)}>
             <ParleyArt src={photo} />

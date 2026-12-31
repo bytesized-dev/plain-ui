@@ -24,6 +24,7 @@ import { ParleyQuizResults } from "@/components/parley/blocks/quiz-results"
 import { ParleyResults } from "@/components/parley/blocks/results"
 import { ParleySavedViews } from "@/components/parley/blocks/saved-views"
 import { ParleyTopics } from "@/components/parley/blocks/topics"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleySegment } from "@/components/parley/ui/segment"
@@ -133,7 +134,7 @@ function ParleyAnswersScreen({
   if (!every.length)
     return (
       <ParleyPage title="Answers" wide>
-        <ParleyEmpty title="No answers yet" action={empty}>
+        <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:tiles" />} action={empty}>
           They show up here as soon as someone starts the form.
         </ParleyEmpty>
       </ParleyPage>

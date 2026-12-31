@@ -58,14 +58,14 @@ function ParleyOutline({ content, selected, onSelect, onMove, onAdd, onWelcome, 
         </div>
         {content.welcome ? (
           <button type="button" aria-current={selected === "welcome"} onClick={() => onSelect("welcome")} className={row}>
-            <span aria-hidden className="grid h-7 w-12 shrink-0 place-items-center rounded-[8px] bg-fill text-ink-2"><HandIcon play="none" className="size-4" /></span>
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-fill text-ink-2"><HandIcon play="none" className="size-4" /></span>
             <span className="min-w-0 flex-1 truncate"><span className="sr-only">Welcome: </span>{content.welcome.title || "Welcome"}</span>
             <Notes count={notes.welcome} />
           </button>
         ) : (
           onWelcome && (
             <button type="button" onClick={onWelcome} className={cn(row, "text-ink-2")}>
-              <span aria-hidden className="grid h-7 w-12 shrink-0 place-items-center rounded-[8px] border border-dashed border-line-strong"><PlusIcon play="none" className="size-3.5" /></span>
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[8px] border border-dashed border-line-strong"><PlusIcon play="none" className="size-3.5" /></span>
               Add a welcome
             </button>
           )
@@ -89,10 +89,10 @@ function ParleyOutline({ content, selected, onSelect, onMove, onAdd, onWelcome, 
                   }}
                   className={cn(row, "pe-8")}
                 >
-                  <ParleyKind kind={question.kind} number={n + 1} />
+                  <ParleyKind kind={question.kind} className={cn(selected === question.id && "bg-brand text-brand-ink")} />
                   <span className="min-w-0 flex-1 leading-snug">
                     <span className={cn("line-clamp-2 wrap-anywhere", !question.title && "text-ink-2")}>
-                      <span className="sr-only">{n + 1} </span>
+                      <span className="me-1.5 text-ink-2 tabular-nums">{n + 1}</span>
                       {nameIn(question.title, content) || kindInfo(question.kind).label}
                     </span>
                     {targets.length > 0 && <span className="block truncate text-[12.5px] text-(--tint-ink)">{targets.length === 1 ? `Goes to ${sayPlace(content, targets[0])}` : `Goes ${targets.length} ways`}</span>}
@@ -142,7 +142,7 @@ function ParleyOutline({ content, selected, onSelect, onMove, onAdd, onWelcome, 
         </div>
         {endings.map((ending) => (
           <button key={ending.id} type="button" aria-current={selected === ending.id} onClick={() => onSelect(ending.id)} className={row}>
-            <span aria-hidden className="grid h-7 w-12 shrink-0 place-items-center rounded-[8px] bg-fill text-ink-2"><FlagIcon play="none" className="size-4" /></span>
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-fill text-ink-2"><FlagIcon play="none" className="size-4" /></span>
             <span className="min-w-0 flex-1 truncate">{nameIn(ending.title, content) || "Ending"}</span>
             <Notes count={notes[ending.id]} />
             {issues.includes(ending.id) && <CircleAlertIcon aria-label="Needs a look" play="none" className="size-4 text-danger-ink" />}

@@ -59,15 +59,15 @@ const answerBox =
   "group/pick relative flex min-h-12 cursor-pointer items-center gap-3 rounded-(--corner) border border-line-field bg-fill px-3 py-2.5 text-[calc(16px*var(--scale))] leading-snug text-brand transition-colors hover:bg-hover has-checked:border-brand has-checked:bg-(--tint) has-checked:shadow-[inset_0_0_0_1px_var(--brand)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--focus)"
 const answerInput = "absolute inset-0 size-full cursor-pointer appearance-none opacity-0"
 
-/** A theme at a glance: a small question in its colours, with a line to answer on and its button. */
-function ParleyThemeCard({ theme, title, className }: { theme: FormTheme; /** The question on it, such as the title of a form. */ title?: string; className?: string }) {
-  const center = theme.align === "center"
+/** A theme at a glance: its letters on its page, over a band of its three colours. */
+function ParleyThemeCard({ theme, title, className }: { theme: FormTheme; /** Words to show in place of two letters, such as the title of a form. */ title?: string; className?: string }) {
   return (
-    <span aria-hidden style={{ ...themeStyle(theme), backgroundClip: "padding-box" }} className={cn("flex h-24 flex-col justify-center gap-2.5 overflow-hidden px-4", center && "items-center text-center", className)}>
-      <span className="line-clamp-2 text-[15px] leading-tight font-medium text-ink">{title || "Your question"}</span>
-      <span className={cn("flex w-full items-end gap-3", center && "justify-center")}>
-        <span className="w-full max-w-24 border-b border-line-field pb-0.5 text-[11px] leading-none text-brand">Answer</span>
-        <span className="h-4 w-7 shrink-0 rounded-[calc(var(--corner)/3)] bg-(--button)" />
+    <span aria-hidden style={{ ...themeStyle(theme), backgroundClip: "padding-box" }} className={cn("relative flex h-24 flex-col justify-center overflow-hidden px-4 pb-3", theme.align === "center" ? "items-center" : "items-start", className)}>
+      <span className={cn("font-medium text-ink", title ? "line-clamp-2 text-[16px] leading-tight" : "text-[32px] leading-none tracking-[-0.02em]", theme.align === "center" && "text-center")}>{title || "Aa"}</span>
+      <span className="absolute inset-x-0 bottom-0 flex h-3">
+        <span className="flex-1 bg-ink" />
+        <span className="flex-1 bg-brand" />
+        <span className="flex-1 bg-(--button)" />
       </span>
     </span>
   )

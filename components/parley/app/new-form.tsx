@@ -42,7 +42,7 @@ function StartPage() {
   )
 }
 
-const SHOWN = TEMPLATES.map((one) => ({ ...one, questions: one.content.questions.length, theme: one.content.theme, title: one.content.welcome?.title || one.content.questions[0]?.title }))
+const SHOWN = TEMPLATES.map((one) => ({ ...one, questions: one.content.questions.length, theme: one.content.theme }))
 
 function TemplatesPage() {
   const router = useRouter()

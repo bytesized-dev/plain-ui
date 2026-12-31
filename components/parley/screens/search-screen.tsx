@@ -5,6 +5,7 @@ import * as React from "react"
 import type { FormFound } from "@/lib/form-home"
 import { ParleyFound } from "@/components/parley/blocks/found"
 import { ParleyPage } from "@/components/parley/blocks/page"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyChoice } from "@/components/parley/ui/chips"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
@@ -35,7 +36,7 @@ function ParleySearchScreen({ text, onText, found, waiting, failed, onRetry, ico
         ) : words ? (
           !waiting && <ParleyEmpty title={`Nothing has “${words}”`}>Try fewer letters, or another word.</ParleyEmpty>
         ) : (
-          <ParleyEmpty title="What are you looking for?">A form, a question, a person, or something someone said.</ParleyEmpty>
+          <ParleyEmpty title="What are you looking for?" art={<ParleyArt src="art:tiles" />}>A form, a question, a person, or something someone said.</ParleyEmpty>
         )}
       </div>
     </ParleyPage>

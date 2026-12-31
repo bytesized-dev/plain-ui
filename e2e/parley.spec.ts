@@ -63,20 +63,18 @@ walk({
     await press(button(page, "About this sample"));
     await press(button(page, "Open the link from the email"));
 
-    await title(page, "What is your name?");
-    await expect(box(page, "What is your name?")).not.toHaveValue("");
-    await type(box(page, "What is your name?"), " ");
+    await title(page, "Nice to meet you");
+    await expect(box(page, "Your name")).not.toHaveValue("");
+    await type(box(page, "Your name"), " ");
     await press(button(page, "Go on"));
     await expect(page.getByText("Write your name.")).toBeVisible();
-    await type(box(page, "What is your name?"), "Ada Park");
-    await press(button(page, "Go on"));
-    await title(page, "Where do you work?");
-    await type(box(page, "Where do you work?"), "Park Ceramics");
+    await type(box(page, "Your name"), "Ada Park");
+    await type(box(page, "Where you work"), "Park Ceramics");
     await press(button(page, "Go on"));
     await title(page, "What will you use forms for?");
-    await press(page.getByRole("checkbox", { name: "Hearing from customers" }), "Space");
+    await press(button(page, "Hearing from customers"));
     await press(button(page, "Go on"));
-    await title(page, "Which form do you want to start with?");
+    await title(page, "Start with one of these");
     await press(page.getByRole("main").getByRole("listitem").getByRole("button").first());
     await expect(button(page, "Publish")).toBeVisible();
   },

@@ -101,7 +101,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         }
         note={
           <div className="grid gap-3">
-            <ParleyMeter label="Answers this month" className="grid-cols-1 *:col-span-1 [&>span]:text-start" used={answers.used} limit={answers.limit} />
+            <ParleyMeter label="This month" unit="answers" used={answers.used} limit={answers.limit} />
             {data.billing.plan === "free" && (
               <ParleyButton asChild kind="tint" size="sm">
                 <a href={paths.plans} onClick={(event) => (event.preventDefault(), go(paths.plans))}>See the plans</a>

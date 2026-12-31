@@ -6,6 +6,7 @@ import { followLink } from "@/lib/block-utils"
 import { PlusIcon } from "@/components/icons/plus"
 import { ParleyLandings } from "@/components/parley/blocks/landing-list"
 import { ParleyPage } from "@/components/parley/blocks/page"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 
@@ -18,7 +19,7 @@ function ParleyLandingsScreen({ newHref, ...list }: React.ComponentProps<typeof 
   )
   return (
     <ParleyPage wide title="Pages" description="A page around a form: what it is about first, then the form." action={list.pages.length > 0 && start}>
-      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title="No pages yet" action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}
+      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title="No pages yet" art={<ParleyArt src="art:tiles" />} action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}
     </ParleyPage>
   )
 }

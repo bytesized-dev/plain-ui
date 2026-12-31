@@ -5,6 +5,7 @@ import * as React from "react"
 import type { FormLatestFilter } from "@/lib/form-home"
 import { ParleyLatest, type ParleyLatestAnswer } from "@/components/parley/blocks/latest"
 import { ParleyPage } from "@/components/parley/blocks/page"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleySearch } from "@/components/parley/ui/field"
@@ -58,7 +59,7 @@ function ParleyLatestScreen({ answers, more, loadingMore, forms, filter, onFilte
         ) : narrowed ? (
           <ParleyEmpty title="No answer fits" action={<ParleyButton kind="outline" onClick={() => (setText(""), onFilter({}))}>Show all answers</ParleyButton>}>Try other words, or look at all of them.</ParleyEmpty>
         ) : (
-          <ParleyEmpty title="No answers yet">Share a form, and they show up here.</ParleyEmpty>
+          <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:tiles" />}>Share a form, and they show up here.</ParleyEmpty>
         )}
       </div>
     </ParleyPage>

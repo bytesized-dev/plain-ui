@@ -16,6 +16,7 @@ import { ParleyPage } from "@/components/parley/blocks/page"
 import { ParleyPeopleTable } from "@/components/parley/blocks/people-table"
 import { ParleyPersonDialog, type ParleyPerson } from "@/components/parley/blocks/person-dialog"
 import { ParleySendForm } from "@/components/parley/blocks/send-form"
+import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton, ParleyIconButton } from "@/components/parley/ui/button"
 import { ParleyConfirm, ParleyFormDialog } from "@/components/parley/ui/dialog"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
@@ -133,6 +134,7 @@ function ParleyContactsScreen({ contacts, groups, fields, forms = [], group: gro
       {here.length === 0 ? (
         <ParleyEmpty
           title={group ? "Nobody is in this group yet" : "No contacts yet"}
+          art={<ParleyArt src="art:tiles" />}
           action={
             group && contacts.length > 0 ? (
               <ParleyButton asChild kind="outline">

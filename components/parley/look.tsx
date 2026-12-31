@@ -23,14 +23,12 @@ const parleyLook = [
   "[--brand:#8a3fa8] [--brand-ink:#ffffff] [--focus:#9a4dba] [--tint:#f5ebf9] [--tint-ink:#74318f]",
   "[--ok:#2f8a4d] [--ok-ink:#226b3a] [--warn:#b3780f] [--warn-ink:#7c5200] [--danger:#ce5d55] [--danger-ink:#a03228] [--danger-fill:#b23a30]",
   "[--elev-card:none] [--elev-raised:0_0_0_1px_#ddd8df,0_1px_2px_rgb(42_34_43/0.08)] [--elev-pop:0_14px_36px_-8px_rgb(42_34_43/0.24),0_1px_4px_rgb(42_34_43/0.08)] [--overlay:rgb(42_34_43/0.45)]",
-  "[--kind-write:#dbe8fe] [--kind-write-ink:#1e4a87] [--kind-pick:#eadcf7] [--kind-pick-ink:#69308d] [--kind-rate:#d3eedb] [--kind-rate-ink:#1d5f33] [--kind-reach:#fbe6c1] [--kind-reach-ink:#744700] [--kind-show:#fbdce3] [--kind-show-ink:#8c2644] [--kind-pay:#cdedeb] [--kind-pay-ink:#125a57]",
   /* dark */
   "dark:[--canvas:#1c161d] dark:[--page:#141015] dark:[--surface:#211a22] dark:[--field:#19141a] dark:[--fill:#2b232c] dark:[--hover:#362d37] dark:[--raised:#443a46] dark:[--stage:#211a22]",
   "dark:[--ink:#f4f1f5] dark:[--ink-2:#c0b8c3] dark:[--ink-3:#a29aa5] dark:[--line:#352c37] dark:[--line-soft:#292129] dark:[--line-strong:#483d4a] dark:[--line-field:#857b88] dark:[--edge:#857b88]",
   "dark:[--brand:#dba3f0] dark:[--brand-ink:#24162a] dark:[--focus:#dba3f0] dark:[--tint:#3b2943] dark:[--tint-ink:#e8c6f6]",
   "dark:[--ok:#6cc487] dark:[--ok-ink:#8fd6a4] dark:[--warn:#e0ae4b] dark:[--warn-ink:#ebc274] dark:[--danger:#ee8c80] dark:[--danger-ink:#f5aba1] dark:[--danger-fill:#b23a30]",
   "dark:[--elev-raised:0_0_#0000] dark:[--elev-pop:0_18px_44px_-8px_rgb(0_0_0/0.75)] dark:[--overlay:rgb(0_0_0/0.62)]",
-  "dark:[--kind-write:#1f3350] dark:[--kind-write-ink:#a9cdfb] dark:[--kind-pick:#402b4b] dark:[--kind-pick-ink:#e8c6f6] dark:[--kind-rate:#1f3a29] dark:[--kind-rate-ink:#9adcae] dark:[--kind-reach:#42320f] dark:[--kind-reach-ink:#f0cb80] dark:[--kind-show:#482430] dark:[--kind-show-ink:#f7b3c4] dark:[--kind-pay:#17393a] dark:[--kind-pay-ink:#8edad6]",
   /* sizes, the same in both */
   "[--radius:10px] [--card-radius:16px] [--control:38px] [--fs-ui:14px]",
   /* the names a few parts of the kit read their colours from */
