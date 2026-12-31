@@ -23,7 +23,6 @@ import { GitBranchIcon } from "@/components/icons/git-branch"
 import { GlobeIcon } from "@/components/icons/globe"
 import { GraduationCapIcon } from "@/components/icons/graduation-cap"
 import { HashIcon } from "@/components/icons/hash"
-import { Icon, type IconMotion, type IconProps } from "@/components/icons/icon"
 import { ImageIcon } from "@/components/icons/image"
 import { ListChecksIcon } from "@/components/icons/list-checks"
 import { MessageIcon } from "@/components/icons/message"
@@ -41,6 +40,7 @@ import { TerminalIcon } from "@/components/icons/terminal"
 import { UserIcon } from "@/components/icons/user"
 import { UsersIcon } from "@/components/icons/users"
 import { XIcon } from "@/components/icons/x"
+import { Icon, type IconMotion, type IconProps } from "@/components/icons/icon"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -79,7 +79,7 @@ const look = [
 
 /*
  * The moves of this screen. A step comes in from the side it lies on. A part of
- * a drawing goes to its --x, --y and --turn while its tile is pointed at or
+ * a picture goes to its --x, --y and --turn while its tile is pointed at or
  * chosen. The still frame for people who ask for less motion is at the end.
  */
 const MOTION = `
@@ -133,7 +133,7 @@ type TilesOnboardingStep =
   | "agent"
   | "done"
 
-/** One tile. `art` is a drawing of 144 by 100 above the label, `icon` stands beside or over it. */
+/** One tile. `art` is a picture of 144 by 100 above the label, `icon` stands beside or over it. */
 type TilesOnboardingOption = { value: string; label: string; icon?: React.ReactNode; art?: React.ReactNode }
 
 /** A gradient square: a base colour with soft spots on it. A spot is a colour, its middle and its size, in percent. */
@@ -229,206 +229,53 @@ function Glyph({ d, ...props }: Omit<IconProps, "variant"> & { d: string }) {
   )
 }
 
-/* The drawings. Each one fills the top 100px of a tile that is 144 wide. */
+/* The photos the screen was given, and one of them by its place in the list. */
+const PicturesContext = React.createContext<string[]>([])
+function usePicture(of: number) {
+  const pictures = React.use(PicturesContext)
+  return pictures.length ? pictures[of % pictures.length] : undefined
+}
 
 /** Moves by x and y, and turns, while its tile is pointed at or chosen. */
-function Part({ x = 0, y = 0, turn = 0, children }: { x?: number; y?: number; turn?: number; children: React.ReactNode }) {
-  return (
-    <g className="tiles-part" style={{ "--x": `${x}px`, "--y": `${y}px`, "--turn": `${turn}deg` } as React.CSSProperties}>
-      {children}
-    </g>
-  )
-}
+const part = (x: number, y: number, turn: number) => ({ "--x": `${x}px`, "--y": `${y}px`, "--turn": `${turn}deg` }) as React.CSSProperties
 
 /** The bars of a sound. They beat while the tile is pointed at. */
-function Bars({ x, y, step, width, heights, fill }: { x: number; y: number; step: number; width: number; heights: number[]; fill: string }) {
-  return heights.map((h, n) => (
-    <rect key={n} className="tiles-bar" style={{ "--n": n, fill } as React.CSSProperties} x={x + n * step} y={y - h / 2} width={width} height={h} rx={width / 2} />
-  ))
-}
+const SOUND = [6, 14, 9, 20, 12, 24, 16, 8, 18, 11, 6]
 
-function Drawing({ children }: { children: React.ReactNode }) {
+/**
+ * The picture on a tile: a piece of the app, one of your photos beside it and
+ * the icon in a coloured circle. `of` says which photo. Leave it out for a tile
+ * that is about words.
+ */
+function Piece({ of, colour, sound = false, icon }: { of?: number; colour: string; sound?: boolean; icon: React.ReactNode }) {
+  const photo = usePicture(of ?? 0)
+  const hasPhoto = of !== undefined && !!photo
   return (
-    <svg viewBox="0 0 144 100" width={144} height={100} aria-hidden className="overflow-visible">
-      {children}
-    </svg>
+    <span aria-hidden className="relative block h-[100px] w-36">
+      <span className={cn("tiles-part absolute top-[27px] flex h-[46px] items-center rounded-[7px] border border-line bg-surface px-2.5 shadow-[0_2px_6px_rgb(0_0_0/0.05)]", hasPhoto ? "start-[26px] w-[62px]" : "start-[36px] w-[76px]")} style={part(-3, 0, -3)}>
+        {sound ? (
+          <span className="flex w-full items-center justify-between">
+            {SOUND.slice(0, hasPhoto ? 7 : 11).map((height, n) => (
+              <i key={n} className="tiles-bar w-[2.5px] rounded-full" style={{ "--n": n, height, background: colour } as React.CSSProperties} />
+            ))}
+          </span>
+        ) : (
+          <span className="grid w-full gap-[5px]" style={{ color: colour }}>
+            {["w-full", "w-4/5", "w-3/5"].map((width) => (
+              <i key={width} className={cn("h-[3px] rounded-full bg-current opacity-40", width)} />
+            ))}
+          </span>
+        )}
+      </span>
+      {hasPhoto && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img src={photo} alt="" className="tiles-part absolute start-[76px] top-[24px] h-[54px] w-[42px] rotate-6 rounded-[6px] object-cover shadow-[0_0_0_2px_var(--surface),0_3px_10px_rgb(0_0_0/0.16)]" style={part(4, -3, 11)} />
+      )}
+      <span className={cn("tiles-part absolute top-[53px] grid size-[30px] place-items-center rounded-full text-white shadow-[0_0_0_2px_var(--surface)] [&_svg]:size-4", hasPhoto ? "start-[20px]" : "start-[94px]")} style={{ ...part(0, 3, 0), background: colour }}>
+        {icon}
+      </span>
+    </span>
   )
-}
-
-/** Two shades of a drawing's colour, for the parts in shadow and in light. */
-const deep = (colour: string) => `color-mix(in srgb, ${colour} 68%, #101018)`
-const pale = (colour: string) => `color-mix(in srgb, ${colour} 45%, #fff)`
-
-const ART = {
-  readAloud: (
-    <Drawing>
-      <Part x={-3} turn={-4}>
-        <path d="M46 80v4M66 80v4" className="stroke-ink" strokeWidth={3} strokeLinecap="round" />
-        <rect x={38} y={29} width={36} height={52} rx={9} style={{ fill: "var(--purple)" }} />
-        <circle cx={56} cy={41} r={4.5} style={{ fill: deep("var(--purple)") }} />
-        <circle cx={56} cy={62} r={12.5} style={{ fill: deep("var(--purple)") }} />
-        <circle cx={56} cy={62} r={5} style={{ fill: pale("var(--purple)") }} />
-      </Part>
-      <g style={{ fill: "var(--purple)" }}>
-        <Part x={7}>
-          <rect x={82} y={43} width={17} height={6} rx={3} />
-        </Part>
-        <Part x={4}>
-          <rect x={82} y={55} width={9} height={6} rx={3} opacity={0.65} />
-          <rect x={94} y={55} width={14} height={6} rx={3} opacity={0.65} />
-        </Part>
-        <Part x={9}>
-          <rect x={82} y={67} width={13} height={6} rx={3} opacity={0.35} />
-        </Part>
-      </g>
-    </Drawing>
-  ),
-  audiobooks: (
-    <Drawing>
-      <Part y={2}>
-        <rect x={53} y={39} width={40} height={45} rx={4} style={{ fill: deep("var(--blue)") }} />
-        <path d="M58 79h34v3H58a1.5 1.5 0 0 1 0-3Z" fill="#fff" />
-        <path d="M57 39h32a4 4 0 0 1 4 4v36H57a4 4 0 0 0-4 3V43a4 4 0 0 1 4-4Z" style={{ fill: "var(--blue)" }} />
-        <path d="M67 52h13M70 58h7" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
-      </Part>
-      <Part y={-4}>
-        <path d="M47 60v-8a26 26 0 0 1 52 0v8" fill="none" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
-        <rect x={41} y={54} width={11} height={21} rx={5.5} fill="#f6b73c" />
-        <rect x={94} y={54} width={11} height={21} rx={5.5} fill="#f6b73c" />
-      </Part>
-    </Drawing>
-  ),
-  music: (
-    <Drawing>
-      <rect x={35} y={46} width={74} height={38} rx={7} style={{ fill: "var(--pink)" }} />
-      {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-        <Part key={n} y={n % 3 === 1 ? 3 : 0}>
-          <rect x={40.9 + n * 9} y={51} width={8.2} height={27} rx={2} fill="#fff" />
-        </Part>
-      ))}
-      <path d="M49.5 51v13M58.5 51v13M76.5 51v13M85.5 51v13M94.5 51v13" stroke="#1d1d24" strokeWidth={5} />
-      <Part x={-3} y={-5} turn={-14}>
-        <path d={NOTES} transform="translate(47 21) scale(1.15)" fill="none" style={{ stroke: "var(--pink)" }} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-      </Part>
-      <Part x={3} y={-4} turn={12}>
-        <path d="M92 38V25.5c1 3 5.5 3.5 5.5 7.5" fill="none" style={{ stroke: "var(--pink)" }} strokeWidth={2} strokeLinecap="round" />
-        <circle cx={89.3} cy={38} r={2.7} style={{ fill: "var(--pink)" }} />
-      </Part>
-    </Drawing>
-  ),
-  soundEffects: (
-    <Drawing>
-      <Part x={2} y={5}>
-        <path d="M52 68l-2.5 6M62 74l-2.5 6M93 68l-2.5 6M88 78l-2.5 6" style={{ stroke: "var(--blue)" }} strokeWidth={3} strokeLinecap="round" />
-      </Part>
-      <Part y={3} turn={-6}>
-        <path d="M73 54 62 72h8l-3 14 15-19h-8.5l5-13Z" fill="#ffc53d" />
-      </Part>
-      <Part x={-3} y={-2}>
-        <path d="M49 63a11.5 11.5 0 0 1-1-23 17 17 0 0 1 32-6 13.5 13.5 0 0 1 18 12 8.7 8.7 0 0 1-1 17Z" fill="#6b7a9c" />
-        <path d="M54 39a11 11 0 0 1 9-8" fill="none" stroke="#fff" strokeOpacity={0.55} strokeWidth={2.6} strokeLinecap="round" />
-      </Part>
-    </Drawing>
-  ),
-  dubbing: (
-    <Drawing>
-      <Part y={2}>
-        <rect x={41} y={44} width={62} height={41} rx={6} style={{ fill: "var(--red)" }} />
-        <path d="M57 56q8-6 15-2 7-4 15 2-4 14-15 14T57 56Z" fill="#fff" />
-        <path d="M61.5 57.5q10.5 3 21 0-3 8.5-10.5 8.5t-10.5-8.5Z" style={{ fill: deep("var(--red)") }} />
-        <path d="M60 77h9M73 77h11" stroke="#fff" strokeOpacity={0.75} strokeWidth={2.6} strokeLinecap="round" />
-      </Part>
-      <Part x={1} y={-5} turn={-9}>
-        <g transform="rotate(-9 43 43)">
-          <rect x={41} y={32} width={62} height={11} rx={3} style={{ fill: deep("var(--red)") }} />
-          <path d="M49 43l6-11h8l-6 11ZM65 43l6-11h8l-6 11ZM81 43l6-11h8l-6 11Z" fill="#fff" />
-        </g>
-      </Part>
-    </Drawing>
-  ),
-  narration: (
-    <Drawing>
-      <path d="M72 70v13M60 84h24M52 49v1a20 20 0 0 0 40 0v-1" fill="none" className="stroke-ink" strokeWidth={3.2} strokeLinecap="round" />
-      <Part y={-4}>
-        <rect x={59} y={24} width={26} height={39} rx={13} style={{ fill: "var(--orange)" }} />
-        <path d="M65 33h14M65 38.5h14" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
-        <path d="M59 45h26v4H59Z" style={{ fill: deep("var(--orange)") }} />
-      </Part>
-      <Bars x={32} y={50} step={5} width={2.6} heights={[7, 15, 10]} fill="var(--orange)" />
-      <Bars x={99.5} y={50} step={5} width={2.6} heights={[10, 15, 7]} fill="var(--orange)" />
-    </Drawing>
-  ),
-  voiceCopy: (
-    <Drawing>
-      <g opacity={0.35}>
-        <Bars x={29} y={43} step={4.5} width={2.4} heights={[5, 11, 7, 13]} fill="var(--ink)" />
-      </g>
-      <Bars x={105} y={43} step={4.5} width={2.4} heights={[5, 11, 7, 13]} fill="var(--red)" />
-      <Part y={-2} turn={5}>
-        <path d="M57 68 48 89l8 1.5L68 74Z" style={{ fill: "var(--blue)" }} />
-        <path d="M64 80c-13-8-15-25-9-38 4-9 13-14.5 22-12.5 8 2 12.5 8 12.5 15 0 8-3 11-4 18-1 8.5-8.5 16-21.5 17.5Z" style={{ fill: "var(--red)" }} />
-        <path d="M87.5 37.5c8-.5 11.5 5.5 9 13.5-2.5-3.5-5.5-5-10-5Z" fill="#f6b73c" />
-        <circle cx={80} cy={41.5} r={6.5} fill="#fff" />
-        <circle cx={81.5} cy={41} r={2.3} fill="#1d1d24" />
-        <Part x={-3} turn={14}>
-          <path d="M57 50c9-2 17 4 17 14 0 7-4 11.5-9.5 13.5C57 71 54.5 61 57 50Z" style={{ fill: "var(--blue)" }} />
-          <path d="M59 56c5 0 9 3 10 8" fill="none" stroke="#f6b73c" strokeWidth={2.6} strokeLinecap="round" />
-        </Part>
-      </Part>
-      <path d="M48 81h50" stroke="#a87444" strokeWidth={4.5} strokeLinecap="round" />
-      <path d="M66 79v4M73 78.5v4" stroke="#f6b73c" strokeWidth={3} strokeLinecap="round" />
-    </Drawing>
-  ),
-  transcripts: (
-    <Drawing>
-      <Part x={-4} y={-5}>
-        <rect x={53} y={25} width={38} height={36} rx={3} className="fill-surface stroke-[color-mix(in_srgb,var(--ink)_24%,var(--surface))]" />
-        <path d="M59 33h22M59 39.5h26M59 46h14" fill="none" style={{ stroke: "var(--blue)" }} strokeOpacity={0.6} strokeWidth={2.6} strokeLinecap="round" />
-      </Part>
-      <Part x={-4}>
-        <path d="M38 57.5h68" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
-        <rect x={43} y={52.5} width={58} height={10} rx={5} style={{ fill: deep("var(--blue)") }} />
-      </Part>
-      <path d="M47 61h50l7 20a3.5 3.5 0 0 1-3.3 4.7H43.3A3.5 3.5 0 0 1 40 81Z" style={{ fill: "var(--blue)" }} />
-      <path d="M54 69h.1M63 69h.1M72 69h.1M81 69h.1M90 69h.1M51.5 77h.1M60.5 77h.1M83.5 77h.1M92.5 77h.1M69 77h6" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" />
-    </Drawing>
-  ),
-  pictures: (
-    <Drawing>
-      {[51, 75].map((x) => (
-        <Part key={x} turn={120}>
-          <circle cx={x} cy={37} r={11.5} style={{ fill: pale("var(--purple)") }} />
-          <path d={`M${x} 30.5h.1M${x - 5.6} 40.2h.1M${x + 5.6} 40.2h.1`} style={{ stroke: deep("var(--purple)") }} strokeWidth={5} strokeLinecap="round" />
-        </Part>
-      ))}
-      <Part x={4}>
-        <path d="m88 61.5 14.5-7.3A2.4 2.4 0 0 1 106 56.4v21.2a2.4 2.4 0 0 1-3.5 2.2L88 72.5Z" style={{ fill: deep("var(--purple)") }} />
-      </Part>
-      <rect x={38} y={49} width={51} height={36} rx={7} style={{ fill: "var(--purple)" }} />
-      <rect x={45} y={56} width={29} height={22} rx={3} fill="#ffe9c7" />
-      <circle cx={66} cy={62.5} r={3} fill="#f6853c" />
-      <path d="m45 75 8-9 6 6.5 4-3.5 11 8.2a3 3 0 0 1-2 .8H48a3 3 0 0 1-3-3Z" fill="#3f8f73" />
-      <circle cx={81.5} cy={58.5} r={2.4} fill="#ff7b74" />
-    </Drawing>
-  ),
-  podcasts: (
-    <Drawing>
-      <Part x={3} y={-2} turn={10}>
-        <path d="M89 46 103 24" className="stroke-ink" strokeWidth={2.2} strokeLinecap="round" />
-        <circle cx={103} cy={24} r={3} className="fill-ink" />
-      </Part>
-      <path d="M47 84v3M97 84v3" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
-      <rect x={36} y={43} width={72} height={42} rx={9} style={{ fill: "var(--green)" }} />
-      <circle cx={57} cy={64} r={14} style={{ fill: deep("var(--green)") }} />
-      <path d="M51 58h.1M57 58h.1M63 58h.1M51 64h.1M57 64h.1M63 64h.1M51 70h.1M57 70h.1M63 70h.1" stroke="#fff" strokeOpacity={0.8} strokeWidth={2.8} strokeLinecap="round" />
-      <rect x={77} y={51} width={24} height={10} rx={3} fill="#fff3da" />
-      <Part x={10}>
-        <path d="M83 52.5v7" stroke="#e4463f" strokeWidth={2} strokeLinecap="round" />
-      </Part>
-      <circle cx={83} cy={72} r={4.5} fill="#fff3da" />
-      <circle cx={95.5} cy={72} r={4.5} fill="#fff3da" />
-    </Drawing>
-  ),
 }
 
 /* What the questions offer. Pass your own through the props of the same name. */
@@ -514,16 +361,16 @@ const ROLES: TilesOnboardingOption[] = [
 ]
 
 const USES: TilesOnboardingOption[] = [
-  { value: "read-aloud", label: "Read aloud", art: ART.readAloud, icon: <Glyph d={VOLUME} /> },
-  { value: "audiobooks", label: "Audiobooks", art: ART.audiobooks, icon: <BookOpenIcon /> },
-  { value: "music", label: "Music", art: ART.music, icon: <Glyph d={NOTES} /> },
-  { value: "sound-effects", label: "Sound effects", art: ART.soundEffects, icon: <Glyph d={BURST} /> },
-  { value: "dubbing", label: "Other languages", art: ART.dubbing, icon: <MessageTextIcon /> },
-  { value: "narration", label: "Narration", art: ART.narration, icon: <Glyph d={MIC} /> },
-  { value: "my-voice", label: "My own voice", art: ART.voiceCopy, icon: <Glyph d={SPEAK} /> },
-  { value: "transcripts", label: "Transcripts", art: ART.transcripts, icon: <ListChecksIcon /> },
-  { value: "images-film", label: "Images and film", art: ART.pictures, icon: <ImageIcon /> },
-  { value: "podcasts", label: "Podcasts", art: ART.podcasts, icon: <Glyph d={HEADPHONES} /> },
+  { value: "read-aloud", label: "Read aloud", art: <Piece colour="var(--blue)" icon={<Glyph d={VOLUME} />} />, icon: <Glyph d={VOLUME} /> },
+  { value: "audiobooks", label: "Audiobooks", art: <Piece of={5} colour="var(--red)" icon={<BookOpenIcon />} />, icon: <BookOpenIcon /> },
+  { value: "music", label: "Music", art: <Piece colour="var(--orange)" sound icon={<Glyph d={NOTES} />} />, icon: <Glyph d={NOTES} /> },
+  { value: "sound-effects", label: "Sound effects", art: <Piece of={3} colour="var(--blue)" sound icon={<Glyph d={BURST} />} />, icon: <Glyph d={BURST} /> },
+  { value: "dubbing", label: "Other languages", art: <Piece of={4} colour="var(--green)" icon={<MessageTextIcon />} />, icon: <MessageTextIcon /> },
+  { value: "narration", label: "Narration", art: <Piece of={1} colour="var(--purple)" sound icon={<Glyph d={MIC} />} />, icon: <Glyph d={MIC} /> },
+  { value: "my-voice", label: "My own voice", art: <Piece colour="var(--green)" sound icon={<Glyph d={SPEAK} />} />, icon: <Glyph d={SPEAK} /> },
+  { value: "transcripts", label: "Transcripts", art: <Piece colour="var(--pink)" icon={<ListChecksIcon />} />, icon: <ListChecksIcon /> },
+  { value: "images-film", label: "Images and film", art: <Piece of={0} colour="var(--purple)" icon={<ImageIcon />} />, icon: <ImageIcon /> },
+  { value: "podcasts", label: "Podcasts", art: <Piece of={2} colour="var(--orange)" icon={<Glyph d={HEADPHONES} />} />, icon: <Glyph d={HEADPHONES} /> },
 ]
 
 /* Sample prices. Put your own here. */
@@ -602,6 +449,8 @@ const tile =
   "tiles-tile group/tile relative cursor-pointer border border-line bg-surface text-ink transition-[background-color,border-color,scale] duration-(--motion-fast) ease-plain hover:border-edge hover:bg-hover active:scale-[0.985] motion-reduce:active:scale-100 after:pointer-events-none after:absolute after:border-2 after:border-ink after:opacity-0 after:transition-[opacity,scale] after:duration-(--motion-base) after:ease-plain has-[:checked]:after:scale-100 has-[:checked]:after:opacity-100 has-[:focus-visible]:focus-outline-inset"
 const ringed = "after:-inset-[5px] after:scale-[0.97]"
 
+const NO_PICTURES: string[] = []
+
 function TilesOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -617,6 +466,7 @@ function TilesOnboardingScreen({
   points = POINTS,
   agentTypes = AGENT_TYPES,
   agentUses = AGENT_USES,
+  pictures = NO_PICTURES,
   defaultStep = "platform",
   defaultAnswers,
   onStepChange,
@@ -650,6 +500,8 @@ function TilesOnboardingScreen({
   points?: { text: string; icon: React.ReactNode }[]
   agentTypes?: TilesOnboardingAgentType[]
   agentUses?: TilesOnboardingOption[]
+  /** The addresses of about eight photos somebody could have made with your app. They lie on the tiles, on the card of the tour and in the app behind it. */
+  pictures?: string[]
   defaultStep?: TilesOnboardingStep
   /** Answers you have already, to go on from a later step. */
   defaultAnswers?: Partial<TilesOnboardingAnswers>
@@ -1041,104 +893,106 @@ function TilesOnboardingScreen({
   const inApp = step === "tour" || step === "sharing" || step === "done"
 
   return (
-    <div ref={root} data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col overflow-x-clip bg-page text-[14px] text-ink antialiased", className)}>
-      <style href="tiles-onboarding" precedence="default">
-        {MOTION}
-      </style>
-      {inApp && <AppBehind appName={appName} logo={logo} name={answers.name} platform={platform} picks={picked} uses={uses} agent={makesAgent && answers.agent} title={subject} arrive={moved && step !== "sharing" && step !== "done"} />}
-      {(step === "agent-type" || step === "agent-use" || step === "agent") && (
-        <Button type="button" variant="ghost" size="icon" aria-label="Do this later" className="absolute start-4 top-4 z-10 size-9 border-line bg-surface text-ink-2 sm:start-auto sm:end-6 sm:top-6" onClick={() => void hold("close", async () => go("done"))}>
-          <XIcon />
-        </Button>
-      )}
-      <main className={cn("flex w-full flex-1 flex-col items-center justify-center", inApp ? "px-4 py-16 sm:py-10" : "px-6 py-20")}>
-        {inApp ? (
-          <Card arrive={moved}>
-            <Media agent={makesAgent && (answers.agent ?? { name: "Your agent", goal: "Give it a name and a job when you are ready" })} subject={picked[0]} />
-            <div key={drawn} className={cn(leaving ? "tiles-out" : moved && "tiles-fade")}>
-              {step === "tour" && (
-                <div className="px-4 pt-[26px] pb-4">
-                  <Title {...head} small>
-                    Say hello to {subject}
-                  </Title>
-                  <ul className="mt-[26px] grid gap-4 px-3">
-                    {points.map((point) => (
-                      <li key={point.text} className={cn(label, "flex gap-3.5 [&_svg]:mt-px [&_svg]:size-[18px] [&_svg]:shrink-0")}>
-                        {point.icon}
-                        {point.text}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => void hold("next", async () => go("sharing"))}>
-                    Get started
-                  </Button>
-                </div>
-              )}
-              {step === "sharing" && (
-                <div className="px-4 pt-7 pb-4">
-                  <Title {...head} small>
-                    Share what you make?
-                  </Title>
-                  <div className="mt-3.5 grid gap-2.5 px-3 leading-5 text-ink-2">
-                    <p>
-                      If you say yes, the things you make in {platform?.label ?? appName} can show up in the public gallery. Anyone can look at them there, search for them and start something new from them. Your name is next to your work. Your drafts, files and settings are never part of it. How long things stay up and who looks after them is in the{" "}
-                      <a href={termsHref} className="rounded-[3px] font-medium underline underline-offset-2 hover:text-ink focus-ring">
-                        sharing terms
-                      </a>
-                      .
-                    </p>
-                    <p>If you keep your work private, only you and the people you invite can open it. You can change your mind in Settings at any time. Turning it off stops new work from going public, and what you shared before stays up until you take it down.</p>
-                  </div>
-                  <div className="px-3">{alert}</div>
-                  <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                    <Button type="button" variant="outline" className={cn(outline, "h-10 rounded-[12px]!")} aria-busy={busy === "private"} onClick={() => save({ share: false }, "done", "private")}>
-                      <Busy on={busy === "private"}>Keep it private</Busy>
-                    </Button>
-                    <Button type="button" className={cn(main, "h-10 rounded-[12px]!")} aria-busy={busy === "share"} onClick={() => save({ share: true }, "done", "share")}>
-                      <Busy on={busy === "share"}>Yes, share my work</Busy>
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {step === "done" && (
-                <div className="px-4 pt-7 pb-4">
-                  <Title {...head} small>
-                    {madeAgent ? `${madeAgent.name} is ready` : answers.name.trim() ? `You're all set, ${answers.name.trim().split(/\s+/)[0]}` : "You're all set"}
-                  </Title>
-                  <p className="mt-3.5 px-3 leading-5 text-ink-2">
-                    {madeAgent
-                      ? "Try it out first. You can change what it knows and what it says at any time."
-                      : picked.length
-                        ? "These are pinned in your sidebar, so you can go straight to them."
-                        : makesAgent
-                          ? "There is no agent yet. You can make the first one whenever you like."
-                          : `Everything in ${platform?.label ?? appName} is ready for you.`}
-                  </p>
-                  {!madeAgent && picked.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5 px-3">
-                      {picked.map((pick, n) => (
-                        <li key={pick.value} style={{ animationDelay: `${n * 45}ms` }} className="tiles-rise flex items-center gap-1.5 rounded-full bg-fill py-1 ps-2 pe-2.5 text-[12px] leading-5 font-medium [&_svg]:size-3.5">
-                          {pick.icon}
-                          {pick.label}
+    <PicturesContext value={pictures}>
+      <div ref={root} data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col overflow-x-clip bg-page text-[14px] text-ink antialiased", className)}>
+        <style href="tiles-onboarding" precedence="default">
+          {MOTION}
+        </style>
+        {inApp && <AppBehind appName={appName} logo={logo} name={answers.name} platform={platform} picks={picked} uses={uses} agent={makesAgent && answers.agent} title={subject} arrive={moved && step !== "sharing" && step !== "done"} />}
+        {(step === "agent-type" || step === "agent-use" || step === "agent") && (
+          <Button type="button" variant="ghost" size="icon" aria-label="Do this later" className="absolute start-4 top-4 z-10 size-9 border-line bg-surface text-ink-2 sm:start-auto sm:end-6 sm:top-6" onClick={() => void hold("close", async () => go("done"))}>
+            <XIcon />
+          </Button>
+        )}
+        <main className={cn("flex w-full flex-1 flex-col items-center justify-center", inApp ? "px-4 py-16 sm:py-10" : "px-6 py-20")}>
+          {inApp ? (
+            <Card arrive={moved}>
+              <Media agent={makesAgent && (answers.agent ?? { name: "Your agent", goal: "Give it a name and a job when you are ready" })} subject={picked[0]} />
+              <div key={drawn} className={cn(leaving ? "tiles-out" : moved && "tiles-fade")}>
+                {step === "tour" && (
+                  <div className="px-4 pt-[26px] pb-4">
+                    <Title {...head} small>
+                      Say hello to {subject}
+                    </Title>
+                    <ul className="mt-[26px] grid gap-4 px-3">
+                      {points.map((point) => (
+                        <li key={point.text} className={cn(label, "flex gap-3.5 [&_svg]:mt-px [&_svg]:size-[18px] [&_svg]:shrink-0")}>
+                          {point.icon}
+                          {point.text}
                         </li>
                       ))}
                     </ul>
-                  )}
-                  <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => handOver(() => actions.onDone?.(given(answers)))}>
-                    Open {appName}
-                  </Button>
-                </div>
-              )}
+                    <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => void hold("next", async () => go("sharing"))}>
+                      Get started
+                    </Button>
+                  </div>
+                )}
+                {step === "sharing" && (
+                  <div className="px-4 pt-7 pb-4">
+                    <Title {...head} small>
+                      Share what you make?
+                    </Title>
+                    <div className="mt-3.5 grid gap-2.5 px-3 leading-5 text-ink-2">
+                      <p>
+                        If you say yes, the things you make in {platform?.label ?? appName} can show up in the public gallery. Anyone can look at them there, search for them and start something new from them. Your name is next to your work. Your drafts, files and settings are never part of it. How long things stay up and who looks after them is in the{" "}
+                        <a href={termsHref} className="rounded-[3px] font-medium underline underline-offset-2 hover:text-ink focus-ring">
+                          sharing terms
+                        </a>
+                        .
+                      </p>
+                      <p>If you keep your work private, only you and the people you invite can open it. You can change your mind in Settings at any time. Turning it off stops new work from going public, and what you shared before stays up until you take it down.</p>
+                    </div>
+                    <div className="px-3">{alert}</div>
+                    <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                      <Button type="button" variant="outline" className={cn(outline, "h-10 rounded-[12px]!")} aria-busy={busy === "private"} onClick={() => save({ share: false }, "done", "private")}>
+                        <Busy on={busy === "private"}>Keep it private</Busy>
+                      </Button>
+                      <Button type="button" className={cn(main, "h-10 rounded-[12px]!")} aria-busy={busy === "share"} onClick={() => save({ share: true }, "done", "share")}>
+                        <Busy on={busy === "share"}>Yes, share my work</Busy>
+                      </Button>
+                    </div>
+                  </div>
+                )}
+                {step === "done" && (
+                  <div className="px-4 pt-7 pb-4">
+                    <Title {...head} small>
+                      {madeAgent ? `${madeAgent.name} is ready` : answers.name.trim() ? `You're all set, ${answers.name.trim().split(/\s+/)[0]}` : "You're all set"}
+                    </Title>
+                    <p className="mt-3.5 px-3 leading-5 text-ink-2">
+                      {madeAgent
+                        ? "Try it out first. You can change what it knows and what it says at any time."
+                        : picked.length
+                          ? "These are pinned in your sidebar, so you can go straight to them."
+                          : makesAgent
+                            ? "There is no agent yet. You can make the first one whenever you like."
+                            : `Everything in ${platform?.label ?? appName} is ready for you.`}
+                    </p>
+                    {!madeAgent && picked.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-1.5 px-3">
+                        {picked.map((pick, n) => (
+                          <li key={pick.value} style={{ animationDelay: `${n * 45}ms` }} className="tiles-rise flex items-center gap-1.5 rounded-full bg-fill py-1 ps-2 pe-2.5 text-[12px] leading-5 font-medium [&_svg]:size-3.5">
+                            {pick.icon}
+                            {pick.label}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => handOver(() => actions.onDone?.(given(answers)))}>
+                      Open {appName}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </Card>
+          ) : (
+            <div key={drawn} style={{ "--from": back ? "-10%" : "10%" } as React.CSSProperties} className={cn("flex w-full flex-col items-center", leaving ? "tiles-out" : moved && "tiles-step")}>
+              {pages[step]?.()}
             </div>
-          </Card>
-        ) : (
-          <div key={drawn} style={{ "--from": back ? "-10%" : "10%" } as React.CSSProperties} className={cn("flex w-full flex-col items-center", leaving ? "tiles-out" : moved && "tiles-step")}>
-            {pages[step]?.()}
-          </div>
-        )}
-      </main>
-      {progress && <Dots count={counted.length} at={counted.indexOf(step)} label={progress} className={AGENT_STEPS.includes(step) ? "bottom-5" : "bottom-[46px]"} />}
-    </div>
+          )}
+        </main>
+        {progress && <Dots count={counted.length} at={counted.indexOf(step)} label={progress} className={AGENT_STEPS.includes(step) ? "bottom-5" : "bottom-[46px]"} />}
+      </div>
+    </PicturesContext>
   )
 }
 
@@ -1812,25 +1666,13 @@ function Card({ arrive, children }: { arrive: boolean; children: React.ReactNode
   )
 }
 
-/* Eight pictures, drawn. Each is a sky and a few flat shapes on a field of 120 by 80. */
-const SCENES: { sky: string; shapes: React.ReactNode }[] = [
-  { sky: "linear-gradient(#f7c08a,#e8795a)", shapes: <><circle cx={82} cy={36} r={13} fill="#fff1cf" /><path d="M0 52c24-16 44-8 66 2s36 4 54-6v32H0Z" fill="#b4493f" /><path d="M0 66c30-14 52-6 76 0s32 2 44-2v16H0Z" fill="#6d2836" /></> },
-  { sky: "linear-gradient(135deg,#2a1d57,#123a63)", shapes: <><path d="M-6 44C20 12 44 60 72 26s40-14 56-24v26C100 42 92 34 74 52S20 40-6 66Z" fill="#46e0b0" opacity={0.55} /><path d="M-6 30C26 4 46 44 78 16s34-10 48-16v12C104 22 96 20 80 34S24 26-6 46Z" fill="#b48cf5" opacity={0.6} /><path d="m0 80 18-22 12 12 20-26 18 24 14-14 20 20 18-16v22Z" fill="#0a1626" /></> },
-  { sky: "linear-gradient(#8a2f2b,#5e1c22)", shapes: <><path d="M34 80V40a26 26 0 0 1 52 0v40Z" fill="#cfe6e3" /><path d="M34 62c16-8 34-4 52 2v16H34Z" fill="#5a9b62" /><path d="M44 34c0-8 8-12 14-8 4-8 18-5 18 4 6 0 6 10-2 10H48c-6 0-8-6-4-6Z" fill="#f2a7a5" /><path d="M28 72h64v8H28Z" fill="#3d1015" /></> },
-  { sky: "linear-gradient(#cfe3ea,#f4ead5)", shapes: <><path d="M0 42c30-12 60-2 120-10v48H0Z" fill="#9dbb7a" /><path d="M58 38c-10 8 26 12 10 22S30 66 36 80h22c-8-12 34-10 34-24S62 46 72 37Z" fill="#7db4cc" /><path d="M0 58c18-8 24 2 34 4S20 74 26 80H0Z" fill="#5f8a4c" /><path d="M96 50c10-4 18-4 24-4v34H88c10-8 18-14 8-30Z" fill="#6f9a55" /></> },
-  { sky: "linear-gradient(#10131c,#263047)", shapes: <><circle cx={92} cy={18} r={8} fill="#f5edc9" /><path d="M8 80V36h16v44ZM28 80V22h14v58ZM46 80V46h20v34ZM70 80V30h12v50ZM86 80V50h22v30Z" fill="#05070d" /><path d="M13 44h2M18 50h2M13 58h2M33 32h2M36 42h2M33 54h2M52 54h2M58 62h2M75 40h2M75 54h2M94 58h2M100 66h2" stroke="#ffcf6d" strokeWidth={2.4} /></> },
-  { sky: "linear-gradient(#f0a8c4,#c7dcf5)", shapes: <><path d="M-4 66c0-14 16-20 26-12 4-14 28-14 32 0 10-6 24 0 24 12Z" fill="#fff" opacity={0.85} /><path d="M56 80c0-12 14-18 24-10 4-12 24-12 28 0 8-4 20 0 20 10Z" fill="#f8c3d6" /><circle cx={30} cy={22} r={7} fill="#ffe9a8" /></> },
-  { sky: "linear-gradient(90deg,#1d1d20,#3a3a40)", shapes: <><path d="M10 0v80M24 0v80M40 0v80M82 0v80M98 0v80M110 0v80" stroke="#55555d" strokeWidth={3} /><rect x={48} y={14} width={26} height={38} rx={13} fill="#c9c9cf" /><path d="M48 28h26M48 34h26M48 40h26" stroke="#8b8b94" strokeWidth={1.6} /><path d="M42 40a19 19 0 0 0 38 0M61 59v21" fill="none" stroke="#e6e6ea" strokeWidth={3} /></> },
-  { sky: "linear-gradient(160deg,#f3d34a,#e99a1f)", shapes: <><path d="M0 80C30 60 30 30 62 22s40-20 58-24v82Z" fill="#c4650f" /><path d="M22 80c22-14 24-34 50-40s34-14 48-16v56Z" fill="#8d3d0c" /><path d="M66 80c10-10 26-20 54-24v24Z" fill="#4e1f0a" /></> },
-]
-
+/** One of your photos. Without any it is a plain field. */
 function Scene({ of, className }: { of: number; className?: string }) {
-  const scene = SCENES[of % SCENES.length]
+  const photo = usePicture(of)
   return (
-    <span className={cn("block overflow-hidden", className)} style={{ background: scene.sky }}>
-      <svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" className="block size-full">
-        {scene.shapes}
-      </svg>
+    <span className={cn("block overflow-hidden bg-hover", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {photo && <img src={photo} alt="" className="block size-full object-cover" />}
     </span>
   )
 }

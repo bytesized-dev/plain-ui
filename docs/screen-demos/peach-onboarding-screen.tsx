@@ -3,6 +3,7 @@
 import { PlainMark } from "@/components/blocks/plain-mark";
 import { PeachOnboardingScreen, type PeachOnboardingAnswers, type PeachOnboardingStep } from "@/components/screens/peach-onboarding-screen";
 
+import { personAt } from "../samples/free-photo";
 import { later, useSteps } from "./shared";
 
 const STEPS: { value: PeachOnboardingStep; label: string }[] = [
@@ -35,6 +36,7 @@ export default function PeachOnboardingScreenPreview() {
     <>
       <PeachOnboardingScreen
         key={picked}
+        people={["theo", "ana", "femi", "lena", "priya", "sam"].map(personAt)}
         logo={<PlainMark mono />}
         email="jo@plainui.dev"
         defaultStep={from}

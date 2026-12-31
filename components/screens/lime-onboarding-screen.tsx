@@ -18,9 +18,14 @@ import { ChevronDownIcon } from "@/components/icons/chevron-down"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { CreditCardIcon } from "@/components/icons/credit-card"
 import { HeadphonesIcon } from "@/components/icons/headphones"
+import { KeyIcon } from "@/components/icons/key"
+import { LockIcon } from "@/components/icons/lock"
+import { LockOpenIcon } from "@/components/icons/lock-open"
 import { MailIcon } from "@/components/icons/mail"
 import { MessageTextIcon } from "@/components/icons/message-text"
 import { PlusIcon } from "@/components/icons/plus"
+import { StoreIcon } from "@/components/icons/store"
+import { UserIcon } from "@/components/icons/user"
 import { XIcon } from "@/components/icons/x"
 import { Autocomplete, AutocompleteContent, AutocompleteInput, AutocompleteItem, AutocompleteList } from "@/components/ui/autocomplete"
 import { Button } from "@/components/ui/button"
@@ -74,7 +79,7 @@ const forest = [
 const MOTION = `
 @keyframes lime-in{from{opacity:0;translate:var(--from) 0}}
 @keyframes lime-up{from{opacity:0;translate:0 12px}}
-@keyframes lime-fan{from{translate:var(--x) var(--y)}}
+@keyframes lime-pop{from{opacity:0;scale:0.7}}
 @keyframes lime-float{50%{translate:0 -8px;rotate:1.5deg}}
 @media (prefers-reduced-motion:reduce){@keyframes lime-in{from{opacity:0}}@keyframes lime-up{from{opacity:0}}}
 `
@@ -95,7 +100,7 @@ const box = cn(
   "aria-invalid:shadow-[inset_0_0_0_2px_var(--danger)] aria-invalid:ring-0 aria-invalid:focus-visible:shadow-[inset_0_0_0_3px_var(--danger)]",
   "disabled:bg-field disabled:opacity-50"
 )
-const fan = "motion-safe:[&_path]:animate-[lime-fan_700ms_cubic-bezier(0.22,1,0.36,1)]"
+const fan = "motion-safe:animate-[lime-pop_500ms_cubic-bezier(0.22,1,0.36,1)]"
 const panel = "rounded-[10px] border-0 p-2 shadow-(--elev-pop)"
 const row =
   "h-auto min-h-12 gap-2 rounded-[10px] py-2 ps-4 pe-4 text-[16px] leading-6 tracking-[-0.011em] text-ink"
@@ -224,6 +229,8 @@ const FILLED: Partial<Record<LimeOnboardingStep, number>> = {
 const ORDER: LimeOnboardingStep[] = ["confirmed", "account-type", "country", "features", "phone", "code", "method", "about", "address", "address-form", "occupation", "opening", "done"]
 const COUNTED: LimeOnboardingStep[] = ["account-type", "country", "features", "phone", "code", "about", "address", "occupation"]
 
+const NO_PICTURES = {}
+
 function LimeOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -248,6 +255,7 @@ function LimeOnboardingScreen({
   termsHref = "/terms",
   privacyHref = "/privacy",
   helpHref = "/help",
+  pictures = NO_PICTURES,
   className,
   ...actions
 }: LimeOnboardingActions & {
@@ -285,6 +293,8 @@ function LimeOnboardingScreen({
   termsHref?: string
   privacyHref?: string
   helpHref?: string
+  /** Your pictures for the key, the lock, the open lock and the chat. An icon stands in for each one you leave out. */
+  pictures?: Partial<Record<LimePicture, React.ReactNode>>
   className?: string
 }) {
   const [answers, setAnswers] = React.useState<LimeOnboardingAnswers>({ ...EMPTY, ...defaultAnswers })
@@ -347,7 +357,7 @@ function LimeOnboardingScreen({
 
   const steps: Record<LimeOnboardingStep, () => React.ReactNode> = {
     confirmed: () => (
-      <Milestone focus={moved} art={<KeyArt />} title="Your email works" text="Next, a few questions, and then the account is yours." className="justify-center pt-[122px]">
+      <Milestone focus={moved} art={<Art of="key" />} title="Your email works" text="Next, a few questions, and then the account is yours." className="justify-center pt-[122px]">
         <Button type="button" className={cn(primary, "mt-[17px] sm:w-[392px]")} onClick={() => go("account-type")}>
           Continue
         </Button>
@@ -530,7 +540,7 @@ function LimeOnboardingScreen({
       return (
         <Milestone
           focus={moved}
-          art={<LockArt open />}
+          art={<Art of="open-lock" />}
           title="Ready to go"
           wide
           className="pt-[99px]"
@@ -566,36 +576,38 @@ function LimeOnboardingScreen({
   }
 
   return (
-    <div
-      ref={root}
-      data-density="comfortable"
-      className={cn(look, isForest && forest, "flex min-h-dvh flex-col overflow-x-clip bg-page text-[16px] text-ink antialiased transition-colors duration-[350ms] ease-linear", className)}
-    >
-      <style href="lime-onboarding" precedence="default">
-        {MOTION}
-      </style>
-      {step !== "confirmed" && (
-        <Header
-          appName={appName}
-          logo={logo}
-          homeHref={homeHref}
-          step={step}
-          onStage={go}
-          onClose={actions.onClose && (() => actions.onClose?.(answers))}
-        />
-      )}
-      {/* Keyed by the visit, so each step starts clean and comes in from its own side. */}
-      <main
-        key={flow.visit}
-        className={cn(
-          "flex w-full flex-1 flex-col",
-          moved && !isForest && (back ? "[--from:-24px]" : "[--from:24px]"),
-          moved && !isForest && "animate-[lime-in_300ms_ease-out]"
-        )}
+    <PicturesContext value={pictures}>
+      <div
+        ref={root}
+        data-density="comfortable"
+        className={cn(look, isForest && forest, "flex min-h-dvh flex-col overflow-x-clip bg-page text-[16px] text-ink antialiased transition-colors duration-[350ms] ease-linear", className)}
       >
-        <Typed value={{ typed, type }}>{steps[step]()}</Typed>
-      </main>
-    </div>
+        <style href="lime-onboarding" precedence="default">
+          {MOTION}
+        </style>
+        {step !== "confirmed" && (
+          <Header
+            appName={appName}
+            logo={logo}
+            homeHref={homeHref}
+            step={step}
+            onStage={go}
+            onClose={actions.onClose && (() => actions.onClose?.(answers))}
+          />
+        )}
+        {/* Keyed by the visit, so each step starts clean and comes in from its own side. */}
+        <main
+          key={flow.visit}
+          className={cn(
+            "flex w-full flex-1 flex-col",
+            moved && !isForest && (back ? "[--from:-24px]" : "[--from:24px]"),
+            moved && !isForest && "animate-[lime-in_300ms_ease-out]"
+          )}
+        >
+          <Typed value={{ typed, type }}>{steps[step]()}</Typed>
+        </main>
+      </div>
+    </PicturesContext>
   )
 }
 
@@ -940,7 +952,7 @@ function CodeStep({
   return (
     <Column onBack={onBack}>
       <div aria-hidden className={cn("mx-auto mt-[52px] w-[140px]", fan)}>
-        <BubbleArt />
+        <Art of="chat" />
       </div>
       <Title small className="mt-[51px]" text={
           <span className="flex flex-wrap items-baseline justify-center gap-x-2 pt-0.5">
@@ -1528,8 +1540,8 @@ function OpeningStep({
 
   return (
     <div className="mx-auto flex w-full max-w-[574px] flex-1 flex-col items-center px-6 pt-20 pb-24 text-center">
-      <div aria-hidden className={cn("w-[196px] pt-4 max-sm:w-40", fan, !error && "motion-safe:animate-[lime-float_3s_ease-in-out_infinite]")}>
-        <LockArt />
+      <div aria-hidden className={cn("w-[196px] pt-4 max-sm:w-40", error && fan, !error && "motion-safe:animate-[lime-float_3s_ease-in-out_infinite]")}>
+        <Art of="lock" />
       </div>
       {/* A new one for each state, as the button that had the focus goes away. */}
       <Heading key={error ? "failed" : "waiting"} focus={focus || again} className={cn(heavy, "mt-[104px] text-[51px] leading-[42px] text-balance max-sm:mt-16 max-sm:text-[40px] max-sm:leading-9")}>
@@ -1991,133 +2003,32 @@ function Picker({
   )
 }
 
-/* ---- The drawings ---- */
+/* ---- The pictures ---- */
 
-/* From the sheet in front to the one at the back. */
-const EMBER = ["#ffe69a", "#ffc02e", "#ff7a3a", "#d63a78", "#7a2a8c"]
-const SKY = ["#c9efff", "#74c2ff", "#4a78f5", "#4a35b8"]
-const ROSE = ["#ffc7dc", "#ff8fb8", "#ec4a92", "#8a2a9c"]
-const LEAF = ["#dcfa86", "#b2e83c", "#35bb6e", "#12708c"]
+type LimePicture = "key" | "lock" | "open-lock" | "chat"
 
-/** A colour of the row, at a place from 0 to 1. */
-function tone(row: string[], at: number) {
-  const place = at * (row.length - 1)
-  const n = Math.min(Math.floor(place), row.length - 2)
-  return `color-mix(in oklab, ${row[n + 1]} ${Math.round((place - n) * 100)}%, ${row[n]})`
-}
+const PicturesContext = React.createContext<Partial<Record<LimePicture, React.ReactNode>>>({})
 
-/**
- * One shape cut out of many sheets of coloured paper, each a little further
- * back than the one before. `to` is how far the last one lies from the first,
- * and `turn` how far it is turned. --x and --y bring a sheet back to the front,
- * where it starts from when the picture opens.
- */
-function Sheets({
-  shape,
-  colours,
-  at,
-  tilt = 0,
-  to: [x, y],
-  turn = 0,
-  count,
-  line = 0.7,
-}: {
-  shape: string
-  colours: string[]
-  /** Where the front sheet goes in the drawing. */
-  at: string
-  tilt?: number
-  to: [number, number]
-  turn?: number
-  count: number
-  line?: number
-}) {
+const STAND_IN: Record<LimePicture, typeof KeyIcon> = { key: KeyIcon, lock: LockIcon, "open-lock": LockOpenIcon, chat: MessageTextIcon }
+
+/** Your picture, or an icon on a lime round while there is none. */
+function Art({ of }: { of: LimePicture }) {
+  const picture = React.useContext(PicturesContext)[of]
+  const Icon = STAND_IN[of]
   return (
-    <g transform={`translate(${at}) rotate(${tilt})`}>
-      {Array.from({ length: count }, (_, n) => {
-        const back = 1 - n / (count - 1)
-        return (
-          <g key={n} transform={`translate(${(x * back).toFixed(2)} ${(y * back).toFixed(2)}) rotate(${(turn * back).toFixed(2)})`}>
-            <path
-              d={shape}
-              fillRule="evenodd"
-              stroke="#1a0b2e"
-              strokeOpacity={0.28}
-              strokeWidth={line}
-              strokeLinejoin="round"
-              style={{ fill: tone(colours, back), "--x": `${(-x * back).toFixed(2)}px`, "--y": `${(-y * back).toFixed(2)}px` } as React.CSSProperties}
-            />
-          </g>
-        )
-      })}
-    </g>
+    picture ?? (
+      <span className={cn("mx-auto grid place-items-center rounded-full bg-brand text-brand-ink", of === "chat" ? "size-[98px]" : "size-[152px] max-sm:size-32")}>
+        <Icon play="none" size={of === "chat" ? 44 : 64} />
+      </span>
+    )
   )
 }
 
-function KeyArt() {
-  return (
-    <svg viewBox="0 0 208 172" className="block w-full">
-      <Sheets
-        shape="M-86 0a35 35 0 0 1 66.6-15H68a8 8 0 0 1 5.7 2.3L86 0 74 12a8 8 0 0 1-5.7 2.4H66V24a5 5 0 0 1-5 5H54a5 5 0 0 1-5-5V15H37V31a5 5 0 0 1-5 5H25a5 5 0 0 1-5-5V15H-19.4A35 35 0 0 1-86 0ZM-73 0a11 11 0 1 0 22 0 11 11 0 1 0-22 0Z"
-        colours={EMBER}
-        at="110 64"
-        tilt={-24}
-        to={[-14, 40]}
-        turn={-9}
-        count={22}
-      />
-    </svg>
-  )
-}
-
-/** Shut while they wait, open on the last page. */
-function LockArt({ open = false }: { open?: boolean }) {
-  const place = { at: "91 86", to: [26, 24] as [number, number], count: 20 }
-  return (
-    <svg viewBox="0 0 208 180" className="block w-full">
-      <Sheets shape={open ? "M-38 0V-46a38 38 0 0 1 76 0V-26H20V-46a20 20 0 0 0-40 0V0Z" : "M-38 0V-30a38 38 0 0 1 76 0V0H20V-30a20 20 0 0 0-40 0V0Z"} colours={SKY} {...place} />
-      <Sheets
-        shape="M-46-8h92a10 10 0 0 1 10 10V58a10 10 0 0 1-10 10H-46a10 10 0 0 1-10-10V2a10 10 0 0 1 10-10ZM-9 26a9 9 0 0 0 4.5 7.8L-7.5 48H7.5L4.5 33.8A9 9 0 1 0-9 26Z"
-        colours={EMBER}
-        {...place}
-      />
-    </svg>
-  )
-}
-
-function BubbleArt() {
-  return (
-    <svg viewBox="0 0 140 98" className="block w-full">
-      <Sheets
-        shape="M12 0H84a12 12 0 0 1 12 12V42a12 12 0 0 1-12 12H34L14 70V54H12a12 12 0 0 1-12-12V12A12 12 0 0 1 12 0ZM18.5 27a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0ZM41.5 27a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0ZM64.5 27a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0Z"
-        colours={SKY}
-        at="9 4"
-        to={[26, 20]}
-        count={18}
-      />
-    </svg>
-  )
-}
-
-function PersonArt() {
-  const place = { at: "7 4", to: [22, 14] as [number, number], count: 12, line: 0.5 }
-  return (
-    <svg viewBox="0 0 96 84">
-      <Sheets shape="M4 58C4 42 16 34 31 34S58 42 58 58V62H4Z" colours={ROSE} {...place} />
-      <Sheets shape="M16 15a15 15 0 1 0 30 0 15 15 0 1 0-30 0Z" colours={EMBER} {...place} />
-    </svg>
-  )
-}
-
-function ShopArt() {
-  const place = { at: "4 5", to: [22, 14] as [number, number], count: 12, line: 0.5 }
-  return (
-    <svg viewBox="0 0 96 84">
-      <Sheets shape="M4 20H62V62H4ZM11 32H27V62H11ZM35 32H55V48H35Z" colours={SKY} {...place} />
-      <Sheets shape="M8 0H58L66 20a7.3 7.3 0 0 1-13.2 0 7.3 7.3 0 0 1-13.2 0 7.3 7.3 0 0 1-13.2 0 7.3 7.3 0 0 1-13.2 0 7.3 7.3 0 0 1-13.2 0Z" colours={LEAF} {...place} />
-    </svg>
-  )
-}
+const typeIcon = (Icon: typeof KeyIcon) => (
+  <span className="grid size-14 place-items-center rounded-full bg-brand text-brand-ink">
+    <Icon play="none" size={26} />
+  </span>
+)
 
 /* ---- The flags, on a square of 24 that is cut to a circle ---- */
 
@@ -2160,8 +2071,8 @@ function Flag({ country, className }: { country?: LimeCountry; className?: strin
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 const ACCOUNT_TYPES: AccountType[] = [
-  { id: "personal", title: "Personal account", text: "For your own money: send it, spend it and get paid in other countries.", art: <PersonArt /> },
-  { id: "business", title: "Business account", text: "For a company, or for the work you do on your own.", art: <ShopArt /> },
+  { id: "personal", title: "Personal account", text: "For your own money: send it, spend it and get paid in other countries.", art: typeIcon(UserIcon) },
+  { id: "business", title: "Business account", text: "For a company, or for the work you do on your own.", art: typeIcon(StoreIcon) },
 ]
 
 const FEATURES: LimeFeature[] = [

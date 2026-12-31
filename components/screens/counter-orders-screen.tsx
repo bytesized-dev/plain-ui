@@ -24,6 +24,7 @@ import { ChevronUpIcon } from "@/components/icons/chevron-up"
 import { ChevronsUpDownIcon } from "@/components/icons/chevrons-up-down"
 import { CircleAlertIcon } from "@/components/icons/circle-alert"
 import { CircleXIcon } from "@/components/icons/circle-x"
+import { CloudAlertIcon } from "@/components/icons/cloud-alert"
 import { ColumnsIcon } from "@/components/icons/columns"
 import { CopyIcon } from "@/components/icons/copy"
 import { DownloadIcon } from "@/components/icons/download"
@@ -38,6 +39,7 @@ import { MailIcon } from "@/components/icons/mail"
 import { MenuIcon } from "@/components/icons/menu"
 import { MessageTextIcon } from "@/components/icons/message-text"
 import { MoreIcon } from "@/components/icons/more"
+import { PackageIcon } from "@/components/icons/package"
 import { PackageCheckIcon } from "@/components/icons/package-check"
 import { PencilIcon } from "@/components/icons/pencil"
 import { PlusIcon } from "@/components/icons/plus"
@@ -1128,7 +1130,7 @@ function OrdersPage({
         <ListSkeleton />
       ) : bare !== undefined ? (
         <Blank
-          art={<BrokenArt />}
+          icon={<CloudAlertIcon size={28} play="none" />}
           title="Orders could not be loaded"
           note={bare || "The server had a problem."}
           action={
@@ -1141,7 +1143,7 @@ function OrdersPage({
         />
       ) : first ? (
         <Blank
-          art={<ParcelArt />}
+          icon={<PackageIcon size={28} play="none" />}
           title="No orders yet"
           note="Fulfill what people buy, collect what they owe, and follow every parcel until it arrives."
           action={
@@ -2141,43 +2143,14 @@ function measure(orders: Order[], days: number, now: number) {
 
 /* ------------------------------------------------- empty, loading, windows -- */
 
-function Blank({ art, title, note, action }: { art: React.ReactNode; title: string; note: string; action?: React.ReactNode }) {
+function Blank({ icon, title, note, action }: { icon: React.ReactNode; title: string; note: string; action?: React.ReactNode }) {
   return (
     <section className="mt-[11px] flex flex-col items-center rounded-[12px] bg-surface px-4 py-16 text-center shadow-(--elev-card) max-md:mt-2 max-md:rounded-none">
-      {art}
-      <h2 className="mt-4 text-[14px] font-[650]">{title}</h2>
+      <span aria-hidden className="text-ink-2">{icon}</span>
+      <h2 className="mt-3 text-[14px] font-[650]">{title}</h2>
       <p className="mt-1 max-w-[400px] text-ink-2">{note}</p>
       {action && <div className="mt-4">{action}</div>}
     </section>
-  )
-}
-
-const art = { "aria-hidden": true, viewBox: "0 0 160 120", fill: "none", className: "h-[120px] w-40", strokeLinejoin: "round", strokeLinecap: "round" } as const
-
-function ParcelArt() {
-  return (
-    <svg {...art}>
-      <ellipse cx="80" cy="106" rx="62" ry="6" className="fill-(--grey)" />
-      <path d="M38 52 80 38l42 14v42l-42 12-42-12z" className="fill-(--owed)" />
-      <path d="M80 66v40l42-12V52z" className="fill-(--owed-ink)" opacity=".16" />
-      <path d="M38 52 80 38l42 14-42 14z" className="fill-surface" />
-      <path d="m56 46 42 14v14l8-2V58L64 43.5z" className="fill-(--spark)" />
-      <path d="M38 52 80 38l42 14v42l-42 12-42-12zm0 0 42 14 42-14M80 66v40" className="stroke-ink" strokeWidth="1.5" />
-      <path d="M48 84v7l12 3.5v-7z" className="fill-surface stroke-ink" strokeWidth="1.2" />
-      <path d="M80 26V12m-18 16-7-11m43 11 7-11" className="stroke-ink-3" strokeWidth="1.5" />
-    </svg>
-  )
-}
-
-function BrokenArt() {
-  return (
-    <svg {...art}>
-      <ellipse cx="80" cy="106" rx="54" ry="6" className="fill-(--grey)" />
-      <path d="M50 20h44l18 18v64H50z" className="fill-surface stroke-ink" strokeWidth="1.5" />
-      <path d="M94 20v18h18" className="fill-(--grey) stroke-ink" strokeWidth="1.5" />
-      <path d="M50 64 64 56l12 12 14-13 10 11 12-8v44H50z" className="fill-(--new) stroke-ink" strokeWidth="1.5" />
-      <path d="M62 32h20M62 42h32" className="stroke-ink-3" strokeWidth="2" />
-    </svg>
   )
 }
 
@@ -2670,7 +2643,7 @@ function DraftsPage({ drafts, onDelete }: { drafts: Order[]; onDelete?: (order: 
         Drafts
       </PageTitle>
       {!drafts.length ? (
-        <Blank art={<ParcelArt />} title="Orders you make yourself start here" note="Save an order as a draft and finish it later, or send an invoice for something you sold by phone or mail." action={add} />
+        <Blank icon={<PackageIcon size={28} play="none" />} title="Orders you make yourself start here" note="Save an order as a draft and finish it later, or send an invoice for something you sold by phone or mail." action={add} />
       ) : (
         <section aria-label="Drafts" className="mt-[11px] overflow-hidden rounded-[12px] bg-surface shadow-(--elev-card) max-md:mt-2 max-md:rounded-none">
           <h2 className="flex h-11 items-center px-4 font-[550]">{plural(drafts.length, "draft")}</h2>

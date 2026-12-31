@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useBusy, useDrawn, useFileUrl, useFlow, useOnce, useVisit } from "@/lib/block-hooks"
 import { attempt, type SaveAnswer } from "@/lib/block-utils"
+import type { IconProps } from "@/components/icons/icon"
 import { AppWindowIcon } from "@/components/icons/app-window"
 import { ArrowRightIcon } from "@/components/icons/arrow-right"
 import { BellIcon } from "@/components/icons/bell"
@@ -22,6 +23,7 @@ import { HeadphonesIcon } from "@/components/icons/headphones"
 import { HomeIcon } from "@/components/icons/home"
 import { ImageIcon } from "@/components/icons/image"
 import { KanbanIcon } from "@/components/icons/kanban"
+import { LaptopIcon } from "@/components/icons/laptop"
 import { LinkIcon } from "@/components/icons/link"
 import { ListIcon } from "@/components/icons/list"
 import { MonitorIcon } from "@/components/icons/monitor"
@@ -34,22 +36,22 @@ import { SmartphoneIcon } from "@/components/icons/smartphone"
 import { SquarePenIcon } from "@/components/icons/square-pen"
 import { StarIcon } from "@/components/icons/star"
 import { SunIcon } from "@/components/icons/sun"
+import { UserIcon } from "@/components/icons/user"
+import { UsersIcon } from "@/components/icons/users"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Spinner } from "@/components/ui/spinner"
 
 /*
- * The first run of a workspace app on a warm paper page, with people drawn in
- * black line. Someone in the corner shows the way. What they pick on the
+ * The first run of a workspace app on a warm paper page, with room for your own
+ * pictures. What they pick on the
  * second step decides which steps come after it.
  *
  * The look is this screen's own. It sets Plain's tokens again on its outer
  * element, so nothing outside it changes. Change the colours here.
  * --press is the main button under the pointer, --pale the same button before
  * it can be used, --link blue text, --plate the square behind a letter.
- * The drawings have their own: --draw is the line, --hair what is filled,
- * --chalk a line on that, --skin what is left open, then --red, --sun, --sky.
  */
 const look = [
   "[font-family:-apple-system,system-ui,'Segoe_UI',Roboto,'Helvetica_Neue',Arial,sans-serif]",
@@ -57,30 +59,21 @@ const look = [
   "[--ink:#302f2b] [--ink-2:#65635f] [--ink-3:#706e69] [--line:#d9d7d2] [--line-field:#8c8a84] [--edge:#8a8882] [--track:#e5e3de]",
   "[--brand:#1b73d9] [--brand-ink:#ffffff] [--press:#0b62c4] [--pale:#a9c7ed] [--pale-ink:#1c4577] [--link:#1465c0] [--focus:#1b73d9]",
   "[--danger:#c4352b] [--danger-ink:#b32a21] [--ok:#2f7d54] [--overlay:rgb(15_15_15/0.65)]",
-  "[--draw:#0f0f0e] [--hair:#0f0f0e] [--skin:#fefefd] [--chalk:#fefefd] [--red:#ee4b36] [--sun:#f6ab1c] [--sky:#2f86ee]",
   "dark:[--page:#191918] dark:[--canvas:#191918] dark:[--surface:#262624] dark:[--field:#20201f] dark:[--well:#1e1e1d] dark:[--tile:#20201f] dark:[--hover:#2d2d2b] dark:[--fill:#30302d] dark:[--plate:#3a3936]",
   "dark:[--ink:#eceae5] dark:[--ink-2:#aeaba4] dark:[--ink-3:#98958e] dark:[--line:#3a3936] dark:[--line-field:#75736d] dark:[--edge:#7d7b75] dark:[--track:#2f2e2c]",
   "dark:[--press:#1767c6] dark:[--pale:#24426a] dark:[--pale-ink:#a9c9ef] dark:[--link:#6fb0f7] dark:[--focus:#5aa2f2]",
   "dark:[--danger:#ec6a5e] dark:[--danger-ink:#f58d82] dark:[--ok:#6fc297] dark:[--overlay:rgb(0_0_0/0.7)]",
-  "dark:[--draw:#eceae5] dark:[--hair:#4a4843] dark:[--skin:#262624] dark:[--chalk:#eceae5] dark:[--red:#ee6452] dark:[--sun:#eeb13c] dark:[--sky:#4b97ef]",
   "[--elev-card:none] [--motion-press:0.99]",
 ]
 
-/* A step slides in from the side it comes from. The rest belongs to the drawings. */
+/* A step slides in from the side it comes from.  */
 const MOTION = `
 @keyframes paper-in{from{opacity:0;translate:var(--from) 0}to{opacity:1;translate:0 0}}
 @keyframes paper-out{to{opacity:0;translate:var(--to) 0}}
 @keyframes paper-fade{from{opacity:0}to{opacity:1}}
 @keyframes paper-rise{from{opacity:0;translate:0 8px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 @keyframes paper-row{from{opacity:0;height:0;margin-top:0}}
-@keyframes paper-wave{0%,100%{rotate:0deg}20%{rotate:-15deg}45%{rotate:5deg}70%{rotate:-8deg}}
-@keyframes paper-blink{0%,94%,100%{scale:1 1}97%{scale:1 .08}}
-@keyframes paper-hop{0%,100%{translate:0 0}40%{translate:0 -9px}70%{translate:0 2px}}
-@keyframes paper-place{0%{translate:16px -13px;rotate:9deg}60%{translate:-2px 1px;rotate:-2deg}100%{translate:0 0;rotate:0deg}}
 @keyframes paper-nod{0%,100%{rotate:0deg}35%{rotate:4deg}70%{rotate:-2deg}}
-@keyframes paper-turn{to{rotate:360deg}}
-@keyframes paper-bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:3deg}}
-@keyframes paper-pop{0%{scale:1}35%{scale:1.22;rotate:-9deg}70%{scale:.95;rotate:4deg}100%{scale:1}}
 `
 
 /* ---- What it asks. Pass your own through the props. ---- */
@@ -135,15 +128,17 @@ export type PaperPayment = {
   invoiceEmail?: string
 }
 
+const large = (Icon: React.ComponentType<IconProps>) => <Icon play="none" size={44} />
+
 const USES: PaperUse[] = [
-  { value: "team", title: "With my team", text: "Share pages, plans and what everybody knows.", art: <TeamDrawing />, steps: ["workspace", "invite", "plan", "app"] },
-  { value: "personal", title: "For myself", text: "Write things down, plan the week, find it again.", art: <CalendarDrawing />, steps: ["company", "interests", "app"] },
-  { value: "school", title: "For my studies", text: "Keep notes, reading and deadlines together.", art: <BooksDrawing />, steps: ["interests", "app"] },
+  { value: "team", title: "With my team", text: "Share pages, plans and what everybody knows.", art: large(UsersIcon), steps: ["workspace", "invite", "plan", "app"] },
+  { value: "personal", title: "For myself", text: "Write things down, plan the week, find it again.", art: large(CalendarIcon), steps: ["company", "interests", "app"] },
+  { value: "school", title: "For my studies", text: "Keep notes, reading and deadlines together.", art: large(BookOpenIcon), steps: ["interests", "app"] },
 ]
 
 const COMPANIES: PaperCompany[] = [
-  { value: "others", title: "With other people", text: "Plan a trip, share the chores or run a club", art: <FriendsDrawing />, invite: true },
-  { value: "alone", title: "Just me", text: "Track money, keep a diary and stay on top of things", art: <AloneDrawing /> },
+  { value: "others", title: "With other people", text: "Plan a trip, share the chores or run a club", art: large(UsersIcon), invite: true },
+  { value: "alone", title: "Just me", text: "Track money, keep a diary and stay on top of things", art: large(UserIcon) },
 ]
 
 const INTERESTS: PaperInterest[] = [
@@ -200,409 +195,10 @@ const ROWS = 3
 /** How long the old step takes to leave, in milliseconds. */
 const LEAVE = 130
 
-/* ---- The drawings ---- */
+/* ---- The pictures ---- */
 
-/*
- * One hand for all of them: a round line of one width, hair and some clothes
- * filled in, a face of two dots, two brows, a nose and a mouth. Limbs are a
- * thick line with a thinner one on it. Drawn at twice the size they show at.
- */
-function Drawing({ box, line = 3, className, children }: { box: [number, number]; line?: number; className?: string; children: React.ReactNode }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox={`0 0 ${box[0]} ${box[1]}`}
-      fill="none"
-      stroke="var(--draw)"
-      strokeWidth={line}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={cn("overflow-visible motion-reduce:[&_*]:animate-none!", className)}
-    >
-      {children}
-    </svg>
-  )
-}
-
-const skin = { fill: "var(--skin)" }
-const solid = { fill: "var(--hair)" }
-
-function Limb({ d, width = 18, line = 3, dark = false }: { d: string; width?: number; line?: number; dark?: boolean }) {
-  return (
-    <>
-      <path d={d} strokeWidth={width} />
-      <path d={d} strokeWidth={width - line * 2} stroke={dark ? "var(--hair)" : "var(--skin)"} />
-    </>
-  )
-}
-
-/** `look` is where the nose points: 1 to the right, -1 to the left. */
-function Face({ x, y, size = 1, look: to = 1, shut = false, late = 0 }: { x: number; y: number; size?: number; look?: number; shut?: boolean; late?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size * to} ${size})`} strokeWidth={2.4 / size}>
-      <path d="M-9.5 -7.5c1.6-2 4-2.4 6-1.4M4.5 -8.9c2-1 4.4-.4 5.8 1.5" />
-      {shut ? (
-        <path d="M-9 0c1.4 2.2 4 2.2 5.2 0M4.5 0c1.4 2.2 4 2.2 5.2 0" />
-      ) : (
-        <g className="[transform-box:fill-box] origin-center animate-[paper-blink_5s_infinite]" style={{ animationDelay: `${late}s` }}>
-          <circle cx={-6} r={1.9} fill="var(--draw)" stroke="none" />
-          <circle cx={6.8} r={1.9} fill="var(--draw)" stroke="none" />
-        </g>
-      )}
-      <path d="M1.5 -3c.6 3.6 2 6.6 3.8 9.2-1 1.4-2.6 1.7-4.2 1.2" />
-      <path d="M-3.5 13c2.4 2.2 5.6 2.2 7.6-.4" />
-    </g>
-  )
-}
-
-/** The one in the corner who shows the way. */
-function Host({ wave, className }: { wave: string; className?: string }) {
-  return (
-    <Drawing box={[200, 340]} line={4} className={className}>
-      {/* shoes, trousers */}
-      <path d="M58 314h34v18H36c0-9 9-13 22-18ZM106 314h30c10 5 22 8 23 18h-53Z" style={skin} />
-      <path d="M50 220h84l4 98h-36l-8-66-6 66H48Z" style={solid} />
-      {/* coat */}
-      <path d="M58 112c-11 4-15 18-17 44l-9 86h114l-9-88c-3-26-7-38-20-42Z" style={skin} />
-      <g fill="var(--draw)" stroke="none">
-        {[[78, 190], [68, 210], [84, 214], [66, 230], [112, 146], [126, 166], [108, 184], [130, 200], [114, 216], [134, 230]].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={3} />
-        ))}
-      </g>
-      <path d="M92 128v114" />
-      {/* the arm that hangs */}
-      <path d="M36 214c-3 8-3 20 3 24 7 4 15 0 16-8l1-16Z" style={skin} />
-      <Limb d="M57 134c-10 26-14 50-13 78" width={27} line={4} />
-      <path d="m31 208 26 3" />
-      {/* the arm with the flag of a tour guide */}
-      <g key={wave} className="origin-[122px_136px] animate-[paper-wave_1400ms_var(--motion-in-out)_300ms_both]">
-        <path d="M184 198 164-8" strokeWidth={8} />
-        <path d="m165-4 62 14-56 30Z" className="fill-(--sun)" />
-        <Limb d="M122 132c10 28 34 24 49-20" width={27} line={4} />
-        <path d="m160 106 23 8" />
-        <path d="M159 90c0-10 7-14 16-14s16 5 16 14v9c0 8-6 12-15 12s-17-4-17-12Z" style={skin} />
-        <path d="M161 88h20M161 98h20" strokeWidth={3} />
-      </g>
-      {/* scarf */}
-      <path d="M72 88v22h32V88" style={skin} />
-      <path d="m70 116-10 54h22l10-50Z" style={solid} />
-      <path d="M62 100c8 9 44 10 54 0 5 5 5 14 1 20-12 11-44 11-56 0-4-6-4-14 1-20Z" style={solid} />
-      <path d="M68 108c12 7 32 7 44 0M66 156l18 4" stroke="var(--chalk)" />
-      {/* head */}
-      <circle cx={63} cy={68} r={7} style={skin} />
-      <path d="M66 48c0-18 46-20 47 0 2 12 1 26-4 36-6 11-30 13-38 0-5-10-6-24-5-36Z" style={skin} />
-      <path d="M64 62c-11 0-20-9-17-19-9-9-2-23 9-22 2-13 20-19 28-9 8-10 26-6 28 6 12-1 18 12 11 20 5 9-1 19-10 19 1-7-2-12-8-14-8 5-18 4-23-2-6 6-12 6-15 5-2 5-3 10-3 16Z" style={solid} />
-      <Face x={90} y={65} size={1.15} />
-    </Drawing>
-  )
-}
-
-/** Two people hold up one big page. The block on it turns blue when the choice is made. */
-function TeamDrawing() {
-  return (
-    <Drawing box={[236, 162]} className="h-[81px] w-[118px]">
-      <path d="M34 126c0-28 14-34 46-34s46 6 46 34Z" style={solid} />
-      <path d="M108 126c0-28 14-34 45-34s46 6 46 34Z" style={skin} />
-      <path d="M112 108h84M110 118h88" />
-      <g transform="translate(-123 -2)">
-        <g className="origin-[200px_96px] group-has-checked:animate-[paper-nod_900ms_var(--motion-in-out)_120ms]">
-          <path d="M191 88v13c6 6 14 6 20 0V86" style={skin} />
-          <circle cx={222} cy={60} r={6} style={skin} />
-          <path d="M184 42c0-14 37-14 37 2 1 14 1 26-4 36-6 9-22 9-28 0-5-9-6-24-5-38Z" style={skin} />
-          <path d="M221 58c0 16-1 26-8 32-8 6-18 4-23-3-4-6-5-12-6-20 6 4 10 4 14 3 8-2 14 1 18-1 3-3 3-7 5-11Z" style={solid} />
-          <path d="M196 78c3 2 7 2 9-1" stroke="var(--chalk)" />
-          <path d="M182 46c-6-14 0-28 14-30 4-8 20-6 24 2 12 2 12 20 4 30-4-6-8-9-16-9-10 1-20-1-26 7Z" style={solid} />
-          <g transform="translate(199 56) scale(-.95 .95)" strokeWidth={2.6}>
-            <path d="M-9-7c1.6-2 4-2.4 6-1.4M4.5-8.5c2-1 4.4-.4 5.8 1.5M1.5-3c.6 3.6 2 6 3.6 8-1 1.4-2.4 1.6-4 1.2" />
-            <circle cx={-6} r={1.9} fill="var(--draw)" stroke="none" />
-            <circle cx={6.5} r={1.9} fill="var(--draw)" stroke="none" />
-          </g>
-        </g>
-      </g>
-      <g transform="translate(110 -2)">
-        <g className="origin-[36px_96px] group-has-checked:animate-[paper-nod_900ms_var(--motion-in-out)]">
-          <path d="M18 66C6 58 10 22 38 20c24-2 32 20 26 34-2 8 2 14-2 22-4 12 2 18-6 24-10 8-36 6-42-4-6-8 0-18 4-30Z" style={solid} />
-          <path d="M30 92v10c5 5 13 5 18 0V88" style={skin} />
-          <path d="M24 56c10-2 20-8 24-16 3 6 8 10 14 12 2 14 1 24-5 33-6 7-20 7-26-1-6-8-8-18-7-28Z" style={skin} />
-          <Face x={44} y={62} size={0.95} late={1.3} />
-        </g>
-      </g>
-      <rect x={16} y={98} width={204} height={62} rx={5} style={skin} />
-      <rect x={28} y={109} width={44} height={11} rx={2} style={solid} />
-      <path d="M28 132h52M28 146h38M168 113h38M168 125h24" />
-      <g className="origin-[124px_128px] group-has-checked:animate-[paper-place_700ms_var(--motion-out)]">
-        <rect x={98} y={109} width={52} height={40} rx={3} className="fill-(--skin) transition-[fill] duration-300 group-has-checked:fill-(--sky)" />
-      </g>
-      <path d="m168 142 6 6 11-13" className="stroke-(--red)" strokeWidth={4} />
-      <path d="M34 106v-9c0-8 20-8 20 0v9Z" style={skin} />
-      <path d="M182 106v-9c0-8 20-8 20 0v9Z" style={skin} />
-      <path d="M44 98v7M192 98v7" strokeWidth={2.4} />
-    </Drawing>
-  )
-}
-
-/** Someone with the week in their hands. A tick lands on it. */
-function CalendarDrawing() {
-  return (
-    <Drawing box={[152, 166]} className="h-[83px] w-[76px]">
-      <path d="M24 162c0-34 14-58 48-62 34 2 50 24 50 62" style={solid} />
-      <path d="M62 84v16c5 9 17 9 22 0V84" style={skin} />
-      <path d="M56 100c8 12 26 12 34 0l5 5c-10 17-34 17-44 0Z" style={skin} />
-      <g className="origin-[74px_96px] group-has-checked:animate-[paper-nod_900ms_var(--motion-in-out)]">
-        <path d="M60 16c-3-14 24-18 26-4 3 10-24 16-26 4Z" style={solid} />
-        <circle cx={48} cy={63} r={6.5} style={skin} />
-        <circle cx={98} cy={63} r={6.5} style={skin} />
-        <path d="M52 46c2-20 42-20 43 0 2 14 0 26-5 34-7 11-25 11-32 0-5-9-7-22-6-34Z" style={skin} />
-        <path d="M49 58c-10-22 4-38 24-38 22 0 34 16 25 38-2-9-6-14-13-17-6 5-22 6-26 0-6 4-9 9-10 17Z" style={solid} />
-        <g strokeWidth={2.4}>
-          <circle cx={64} cy={62} r={8} />
-          <circle cx={84} cy={62} r={8} />
-          <path d="M72 61c1-1.5 3-1.5 4 0M56 60l-5-2M92 60l5-2" />
-        </g>
-        <g className="[transform-box:fill-box] origin-center animate-[paper-blink_5s_infinite_.7s]" fill="var(--draw)" stroke="none">
-          <circle cx={64} cy={64} r={2} />
-          <circle cx={84} cy={64} r={2} />
-        </g>
-        <path d="M74 66c1 3 2 5 4 7-1 1.3-2.5 1.5-4 1M70 81c2.4 1.8 5.6 1.8 7.6-.2" strokeWidth={2.4} />
-      </g>
-      <rect x={42} y={114} width={64} height={48} rx={5} style={skin} />
-      <path d="M47 114h54c3 0 5 2 5 5v7H42v-7c0-3 2-5 5-5Z" className="fill-(--sun)" />
-      <path d="M58 109v9M90 109v9" />
-      <g fill="var(--draw)" stroke="none">
-        {[[55, 137], [68, 137], [81, 137], [94, 137], [55, 150], [68, 150], [81, 150], [94, 150]].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r={2.4} />
-        ))}
-      </g>
-      <path
-        d="m62 143 10 10 22-24"
-        strokeWidth={5}
-        className="stroke-(--red) transition-[stroke-dashoffset] duration-500 [stroke-dasharray:48] [stroke-dashoffset:48] group-has-checked:[stroke-dashoffset:0] motion-reduce:transition-none"
-        strokeLinecap="butt"
-      />
-      <Limb d="M29 124c-8 16-6 26 6 27" width={17} dark />
-      <Limb d="M119 124c8 16 6 26-6 27" width={17} dark />
-      <Limb d="M37 150c3 0 5-1 8-2" width={12} />
-      <Limb d="M111 150c-3 0-5-1-8-2" width={12} />
-    </Drawing>
-  )
-}
-
-/** Someone with an armful of books. The apple on top hops. */
-function BooksDrawing() {
-  return (
-    <Drawing box={[160, 166]} className="h-[83px] w-20">
-      <path d="M24 164c0-38 14-62 54-66 42 2 58 28 58 66" style={skin} />
-      <path d="M50 104v20M108 104v20" strokeWidth={9} />
-      <path d="M50 106v18M108 106v18" stroke="var(--sun)" strokeWidth={4} />
-      <path d="M67 82v18c6 7 18 7 24 0V82" style={skin} />
-      <path d="M62 98c8 10 26 10 34 0" />
-      <g className="origin-[80px_92px] group-has-checked:animate-[paper-nod_900ms_var(--motion-in-out)]">
-        <circle cx={54} cy={60} r={7} style={skin} />
-        <circle cx={104} cy={60} r={7} style={skin} />
-        <path d="M58 40c4-16 40-16 43 0 2 14 1 28-4 38-7 11-26 11-34 0-6-10-7-24-5-38Z" style={skin} />
-        <path d="M55 54C45 48 48 30 57 28 56 14 72 8 81 14c7-10 24-4 24 7 10 4 10 20 0 32-1-8-3-12-6-15-6 3-11 1-14-2-5 5-12 5-16 2-6 3-12 6-14 16Z" style={solid} />
-        <Face x={79} y={59} size={1.05} late={2.4} />
-      </g>
-      <path d="M38 118h78v15H38ZM46 133h74v15H46ZM34 148h80v15H34Z" style={skin} />
-      <path d="M46 133h16v15H46Z" style={solid} />
-      <path d="M50 118v15M56 118v15M102 148v15" />
-      <path d="M78 141h30M46 155.5h36" strokeWidth={2.4} />
-      <g className="group-has-checked:animate-[paper-hop_620ms_var(--motion-out)]">
-        <path d="M83 100c6-4 14 0 13 7-1 6-5 10-8 10-2 0-3-1-5-1s-3 1-5 1c-4 0-8-5-8-11 0-7 7-10 13-6Z" className="fill-(--red)" />
-        <path d="M83 100c0-4 1-7 4-9" />
-      </g>
-      <Limb d="M37 160c4 1 8 0 11-3" width={12} />
-      <Limb d="M30 128c-9 20-7 30 7 32" width={17} />
-      <Limb d="M120 160c-4 1-8 0-11-3" width={12} />
-      <Limb d="M129 128c8 20 6 30-9 32" width={17} />
-    </Drawing>
-  )
-}
-
-/** Three friends, arm in arm. */
-function FriendsDrawing() {
-  return (
-    <Drawing box={[178, 116]} line={2.8} className="h-[58px] w-[89px]">
-      <path d="M4 114c1-26 10-40 30-42 20 1 28 14 30 42" style={skin} />
-      <path d="M8 104h52M10 94h48M16 84h36" strokeWidth={2.4} />
-      <path d="M116 114c1-24 8-38 28-40 20 1 30 14 30 40" style={skin} />
-      <path d="M56 114c-1-30 8-46 32-48 24 1 34 18 33 48" style={solid} />
-      <path d="M80 56v12c4 5 12 5 16 0V56" style={skin} />
-      <path d="M28 66v9c3 4 9 4 12 0v-9M138 66v10c4 4 9 4 12 0V66" style={skin} />
-      <path d="M20 62C4 66 4 38 16 24c12-13 34-6 36 9 2 12 6 20 0 27-6 4-26 6-32 2Z" style={solid} />
-      <path d="M24 40c8-1 14-5 17-11 2 5 5 7 9 9 1 9 0 17-4 23-5 6-14 6-18-1-3-6-4-12-4-20Z" style={skin} />
-      <Face x={38} y={45} size={0.72} late={0.6} />
-      <circle cx={71} cy={36} r={4.5} style={skin} />
-      <circle cx={105} cy={36} r={4.5} style={skin} />
-      <path d="M74 22c2-13 28-13 29 0 1 11 0 20-3 27-5 8-18 8-23 0-3-8-4-17-3-27Z" style={skin} />
-      <path d="M73 30C68 14 74 4 84 6c4-6 18-3 18 3 6 4 5 14 1 21-1-6-3-9-6-11-6 2-14 2-19 0-3 2-4 6-5 11Z" style={solid} />
-      <Face x={88} y={35} size={0.74} late={1.9} />
-      <path d="M126 56c-8-2-10-14-3-19-3-9 5-17 13-15 5-8 19-6 22 2 9 0 13 10 8 17 5 8 0 17-8 16Z" style={solid} />
-      <path d="M131 42c6 1 10-1 12-5 3 4 9 6 14 5 1 9 0 15-4 20-5 6-14 5-18-1-3-6-4-12-4-19Z" style={skin} />
-      <Face x={144} y={47} size={0.7} look={-1} late={3.1} />
-      <Limb d="M60 82c-9-8-20-9-30-2" width={12} line={2.6} dark />
-      <Limb d="M27 82c-3 1-4 4-4 6" width={9} line={2.6} />
-      <Limb d="M117 82c9-8 20-8 30 0" width={12} line={2.6} dark />
-      <Limb d="M150 84c3 1 4 4 4 6" width={9} line={2.6} />
-    </Drawing>
-  )
-}
-
-/** One person with music on and a cup. */
-function AloneDrawing() {
-  return (
-    <Drawing box={[128, 120]} line={2.8} className="h-[60px] w-16">
-      <path d="M14 118c0-30 14-46 46-48 34 2 48 18 48 48" style={skin} />
-      <path d="M50 60v12c5 6 15 6 20 0V60" style={skin} />
-      <path d="M44 74c8 11 24 11 32 0" />
-      <path d="M28 52c-8-26 8-44 32-44s42 18 32 44c-2 10-2 16 2 22-10 4-18-2-20-12H46c-2 10-10 16-20 12 5-6 4-12 2-22Z" style={solid} />
-      <path d="M38 34c12 1 24-4 30-12 4 7 9 11 15 12 1 14 0 24-6 31-8 9-25 8-32-1-6-8-8-18-7-30Z" style={skin} />
-      <Face x={60} y={43} size={0.95} shut />
-      <path d="M30 44C28 6 92 6 90 44" stroke="var(--skin)" strokeWidth={8} />
-      <path d="M31 42C30 8 90 8 89 42" strokeWidth={4} />
-      <rect x={24} y={36} width={12} height={22} rx={6} fill="var(--sky)" />
-      <rect x={84} y={36} width={12} height={22} rx={6} fill="var(--sky)" />
-      <path d="M36 118c0-10 2-18 6-24M86 118c0-10-2-18-4-22" />
-      <path d="M50 92h22v16c0 5-3 8-7 8h-8c-4 0-7-3-7-8Z" style={skin} />
-      <Limb d="M46 106c2-3 5-5 9-5" width={10} line={2.6} />
-      <Limb d="M76 106c-2-3-5-5-9-5" width={10} line={2.6} />
-      <path d="M57 86c-3-4 2-5 0-9M65 86c-3-4 2-5 0-9" strokeWidth={2.2} />
-    </Drawing>
-  )
-}
-
-/** A laptop with a page on it, and a cat that sleeps on the warm edge. */
-function LaptopDrawing({ className }: { className?: string }) {
-  return (
-    <Drawing box={[226, 154]} className={className}>
-      <path d="M128 40c14-2 18 10 12 26" strokeWidth={9} />
-      <rect x={44} y={42} width={124} height={82} rx={7} style={skin} />
-      <rect x={56} y={54} width={46} height={12} rx={2} style={solid} />
-      <path d="M56 78h40M56 90h46M56 102h30" />
-      <rect x={114} y={54} width={42} height={26} rx={3} className="fill-(--sky)" />
-      <rect x={114} y={88} width={42} height={22} rx={3} className="fill-(--sun)" />
-      <path d="M44 124h124l16 27H28Z" style={skin} />
-      <path d="M52 133h108M92 143h28" />
-      <g transform="translate(72 -141) scale(1.2)">
-        <path d="M4 152c0-14 8-20 18-19 26-6 32 6 32 19Z" style={solid} />
-        <path d="M2 151c0-11 7-17 16-17s16 6 16 17ZM6 138l-2-11 9 6M22 133l6-9 3 12" style={skin} />
-        <path d="M9 144c1.5 1.6 3.5 1.6 5 0M21 144c1.5 1.6 3.5 1.6 5 0" strokeWidth={2.2} />
-      </g>
-      <path d="M206 130c-2-18-10-26-18-28-2 14 4 24 18 28 0-24 2-36 8-44 8 14 4 30-8 44 6-14 12-18 20-18-2 12-8 18-20 18Z" style={solid} />
-      <path d="M194 130h24l-3 20h-18Z" style={skin} />
-      <path d="M2 151.5h222" />
-    </Drawing>
-  )
-}
-
-/** The big one: someone who keeps many things in the air. One of them jumps each time an interest is picked. */
-function JugglerDrawing({ picks, className }: { picks: number; className?: string }) {
-  /* A new key starts the jump again. The rest keep drifting. */
-  const thing = (at: number, drift: string) => {
-    const jumps = picks > 0 && picks % 6 === at
-    return { key: jumps ? `jump-${picks}` : "drift", className: cn("[transform-box:fill-box] origin-center", jumps ? "animate-[paper-pop_560ms_var(--motion-out)]" : drift) }
-  }
-  const things = [
-    /* a flower */
-    <>
-      <path d="M0-50a19 19 0 0 1 16 28A19 19 0 0 1 47-15 19 19 0 0 1 28 14 19 19 0 0 1 29 40 19 19 0 0 1 0 31 19 19 0 0 1-29 40 19 19 0 0 1-28 14 19 19 0 0 1-47-15 19 19 0 0 1-16-22 19 19 0 0 1 0-50Z" className="fill-(--sun)" />
-      <circle r={14} style={skin} />
-    </>,
-    /* a letter */
-    <>
-      <path d="M-52-34H52V34H-52Z" style={skin} />
-      <path d="m-52-34 44 38c5 4 11 4 16 0l44-38" className="fill-(--red)" />
-    </>,
-    /* a clock */
-    <>
-      <circle r={44} className="fill-(--sky)" />
-      <circle r={29} style={skin} />
-      <path d="M0-16V0l11 8" />
-    </>,
-    /* a paper plane */
-    <>
-      <path d="M-46 4 48-38 22 42-6 20Z" style={skin} />
-      <path d="M48-38-6 20l-4 26 16-17" style={skin} />
-    </>,
-    /* a page */
-    <>
-      <path d="M-34-46h46l24 24v68h-70Z" style={skin} />
-      <path d="M12-46v24h24M-18-14h16M-18 6h36M-18 26h28" />
-    </>,
-    /* a planet */
-    <>
-      <circle r={32} className="fill-(--red)" />
-      <path d="M-29-13c-20 10-32 20-29 27 6 12 40 6 72-10s50-32 44-42c-4-7-16-7-32-2" />
-    </>,
-  ]
-  const places = ["translate(92 322) scale(1.15)", "translate(166 164) scale(1.2) rotate(-14)", "translate(332 76) scale(1.25)", "translate(490 158) scale(1.25)", "translate(560 322) scale(1.1) rotate(10)", "translate(332 226) scale(1.1)"]
-  const drifts = [
-    "animate-[paper-turn_24s_linear_infinite]",
-    "animate-[paper-bob_7s_ease-in-out_infinite]",
-    "animate-[paper-bob_9s_ease-in-out_infinite_-3s]",
-    "animate-[paper-bob_6s_ease-in-out_infinite_-2s]",
-    "animate-[paper-bob_8s_ease-in-out_infinite_-5s]",
-    "animate-[paper-bob_10s_ease-in-out_infinite_-1s]",
-  ]
-  return (
-    <Drawing box={[612, 657]} line={7} className={className}>
-      {/* arms, the second one mirrored */}
-      {["", "translate(664 0) scale(-1 1)"].map((side) => (
-        <g key={side} transform={side}>
-          <path d="M84 492c-12-22-14-46-5-55 9-6 15 5 17 19 0-19 2-32 11-34 11 0 11 15 11 32 2-15 6-25 15-23 9 4 7 21 2 36 6-9 15-13 21-6 4 9-8 27-23 37Z" style={skin} />
-          <path d="M228 588C152 648 104 600 112 506" strokeWidth={74} />
-          <path d="M228 588C152 648 104 600 112 506" strokeWidth={60} className="stroke-(--red)" />
-          <path d="M80 526l66 4" />
-        </g>
-      ))}
-      {/* sweater and neck */}
-      <path d="M190 662c0-74 20-114 64-128h156c44 14 64 54 64 128Z" className="fill-(--red)" />
-      <path d="M300 500v40c14 20 50 20 64 0v-40" style={skin} />
-      <path d="M286 532c18 34 74 34 92 0" />
-      <path d="M212 636h240M206 652h252" strokeWidth={5} />
-      {/* head, hair and hat */}
-      <path d="M262 424c-14 34-12 62 4 78 14-18 16-46 14-78ZM402 424c14 34 12 62-4 78-14-18-16-46-14-78Z" style={solid} />
-      <path d="M272 412h120c2 38 0 62-13 84-21 30-73 30-94 0-13-22-15-46-13-84Z" style={skin} />
-      <path d="M292 438c7-8 17-10 26-5M346 433c9-5 19-3 26 5" />
-      <g className="[transform-box:fill-box] origin-center animate-[paper-blink_5s_infinite]" fill="var(--draw)" stroke="none">
-        <circle cx={307} cy={455} r={6} />
-        <circle cx={359} cy={455} r={6} />
-      </g>
-      <path d="M334 452c2 11 6 18 12 24-4 5-10 6-15 4M312 494c11 10 29 10 40 0" />
-      <circle cx={332} cy={328} r={17} style={skin} />
-      <path d="M266 408c-4-86 136-86 132 0Z" className="fill-(--sun)" />
-      <rect x={252} y={396} width={160} height={30} rx={15} style={skin} />
-      <path d="M286 403v16M318 403v16M350 403v16M382 403v16" strokeWidth={5} />
-      {/* the way the things go */}
-      <path d="M62 232c5-14 11-25 19-35M236 88c8-6 16-10 25-14M404 76c9 4 17 9 25 15M572 214c7 10 12 20 16 32" strokeWidth={5} />
-      {things.map((drawing, at) => {
-        const { key, className } = thing(at, drifts[at])
-        return (
-          <g key={at} transform={places[at]}>
-            <g key={key} className={className}>
-              {drawing}
-            </g>
-          </g>
-        )
-      })}
-    </Drawing>
-  )
-}
-
-/** The face in the circle before there is a photo. */
-function FaceDrawing({ className }: { className?: string }) {
-  return (
-    <Drawing box={[96, 96]} line={3} className={className}>
-      <path d="M12 96c2-14 14-20 36-20s34 6 36 20Z" style={solid} />
-      <path d="M40 66v14c4 6 12 6 16 0V66" style={skin} />
-      <path d="M31 32c2-16 34-16 36 0 2 14 0 24-4 31-6 9-22 9-28 0-4-7-6-17-4-31Z" style={skin} />
-      <path d="M29 44C18 26 30 8 46 10c12-6 30 6 24 34-3-8-6-12-12-16-10 6-20 4-22 2-4 4-6 8-7 14Z" style={solid} />
-      <Face x={49} y={46} size={0.9} />
-    </Drawing>
-  )
-}
-
-/* ---- The flow ---- */
+/** Where a picture can go: the one in the corner who shows the way, the large one beside the interests, and the one on the page about the app. */
+export type PaperPicture = "host" | "interests" | "app"
 
 type PaperOnboardingActions = {
   onProfile?: (profile: { name: string; photo: File | null; news: boolean }) => SaveAnswer
@@ -650,6 +246,8 @@ export type PaperOnboardingScreenProps = PaperOnboardingActions & {
   /** Draws "Cancel" at the top. */
   onCancel?: () => void
   onDone?: (answers: PaperOnboardingAnswers) => void
+  /** Your own pictures. A place you leave out stays empty, or shows an icon. */
+  pictures?: Partial<Record<PaperPicture, React.ReactNode>>
   className?: string
 }
 
@@ -692,6 +290,8 @@ function pathFor(answers: PaperOnboardingAnswers, uses: PaperUse[], companies: P
   return (["profile", "use", ...after] as PaperOnboardingStep[]).filter((step) => (step !== "plan" || has.plan) && (step !== "app" || has.app))
 }
 
+const NO_PICTURES: Partial<Record<PaperPicture, React.ReactNode>> = {}
+
 export function PaperOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -725,6 +325,7 @@ export function PaperOnboardingScreen({
   onPlan,
   onGetApp,
   onFinish,
+  pictures = NO_PICTURES,
   className,
 }: PaperOnboardingScreenProps) {
   const [saving, setSaving] = React.useState(false)
@@ -734,7 +335,6 @@ export function PaperOnboardingScreen({
   const busy = saving || opening !== null
   const cover = opening ? "ready" : covered
   const pressed = React.useRef<Element | null>(null)
-  const [picks, setPicks] = React.useState(0)
   const [answers, setAnswers] = React.useState<PaperOnboardingAnswers>(() => {
     const start = { ...EMPTY, ...defaultAnswers }
     /* Started in the middle, it takes the first use that has this step. */
@@ -825,11 +425,11 @@ export function PaperOnboardingScreen({
     profile: () => <ProfileStep {...props} appName={appName} photo={photo} termsHref={termsHref} privacyHref={privacyHref} onProfile={onProfile} />,
     use: () => <UseStep {...props} appName={appName} uses={uses} onUse={onUse} />,
     company: () => <CompanyStep {...props} companies={companies} onCompany={onCompany} />,
-    interests: () => <InterestsStep {...props} interests={interests} onPick={() => setPicks(picks + 1)} onInterests={onInterests} />,
+    interests: () => <InterestsStep {...props} aside={Boolean(pictures.interests)} interests={interests} onInterests={onInterests} />,
     workspace: () => <WorkspaceStep {...props} icons={workspaceIcons} onWorkspace={onWorkspace && ((details) => once("workspace", JSON.stringify(details), () => onWorkspace(details)))} />,
     invite: () => <InviteStep {...props} domain={answers.company ? undefined : domain} onInvite={onInvite && ((invite) => once("invite", JSON.stringify(invite), () => onInvite(invite)))} onInviteLink={onInviteLink} />,
     plan: () => trial && <PlanStep {...props} trial={trial} billing={billing} onBilling={(patch) => setBilling({ ...billing, ...patch })} cardFields={cardFields} countries={countries} onPlan={onPlan && ((plan, payment) => once("plan", plan, () => onPlan(plan, payment)))} />,
-    app: () => <AppStep {...props} appName={appName} logo={logo} points={appPoints} onGetApp={onGetApp} />,
+    app: () => <AppStep picture={pictures.app} {...props} appName={appName} logo={logo} points={appPoints} onGetApp={onGetApp} />,
   }
   const juggles = step === "interests"
   const shift = path.indexOf(flow.step) < path.indexOf(leaving ? step : (from ?? step))
@@ -883,6 +483,7 @@ export function PaperOnboardingScreen({
       </main>
 
       {/* The one in the corner has room from 1024px up, on a window tall enough. */}
+      {pictures.host && (
       <div
         aria-hidden
         className={cn(
@@ -890,16 +491,19 @@ export function PaperOnboardingScreen({
           juggles && "translate-y-6 opacity-0"
         )}
       >
-        <Host wave={step} className="size-full" />
+        {pictures.host}
       </div>
-      {juggles && (
-        <JugglerDrawing
-          picks={picks}
+      )}
+      {juggles && pictures.interests && (
+        <div
+          aria-hidden
           className={cn(
-            "pointer-events-none absolute end-0 bottom-0 hidden h-auto max-h-[calc(100dvh-72px)] w-[42.5vw] motion-reduce:animate-none lg:block",
+            "pointer-events-none absolute end-0 bottom-0 hidden h-[calc(100dvh-72px)] w-[42.5vw] motion-reduce:animate-none lg:block",
             leaving ? "animate-[paper-fade_130ms_ease-in_reverse_both]" : "animate-[paper-rise_420ms_var(--motion-out)_both] origin-bottom"
           )}
-        />
+        >
+          {pictures.interests}
+        </div>
       )}
 
       {cover && (
@@ -985,9 +589,9 @@ function ProfileStep({
         Tell us who you are
       </SmallTitle>
       <input ref={file} type="file" accept="image/*" tabIndex={-1} aria-hidden className="hidden" onChange={(event) => { pick(event.target.files?.[0]); event.target.value = "" }} />
-      <div className="mt-[65px] grid size-[60px] place-items-end justify-center overflow-hidden rounded-full bg-(--plate) max-sm:mt-10">
+      <div className="mt-[65px] grid size-[60px] place-items-center overflow-hidden rounded-full bg-(--plate) max-sm:mt-10">
         {/* The photo is a file from their own disk, so an image service has nothing to do. */}
-        {photo ? <span role="img" aria-label="Your photo" className="size-full bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} /> : <FaceDrawing className="size-[48px]" />}
+        {photo ? <span role="img" aria-label="Your photo" className="size-full bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} /> : <UserIcon play="none" size={28} className="text-ink-2" />}
       </div>
       <div className="mt-[11px] flex items-center gap-1">
         <button ref={add} type="button" aria-describedby={wrong.photo ? `${id}-photo` : undefined} className={cn(quiet, "gap-1.5")} onClick={() => file.current?.click()}>
@@ -1122,7 +726,7 @@ function CompanyStep({ answers, save, busy, focus, companies, onCompany }: StepP
   )
 }
 
-function InterestsStep({ answers, change, save, busy, focus, interests, onPick, onInterests }: StepProps & { interests: PaperInterest[]; onPick: () => void } & Pick<PaperOnboardingActions, "onInterests">) {
+function InterestsStep({ answers, change, save, busy, focus, interests, aside, onInterests }: StepProps & { interests: PaperInterest[]; /** A picture stands beside it. */ aside: boolean } & Pick<PaperOnboardingActions, "onInterests">) {
   const [problem, setProblem] = React.useState("")
   const first = React.useRef<HTMLInputElement>(null)
   const id = React.useId()
@@ -1136,7 +740,7 @@ function InterestsStep({ answers, change, save, busy, focus, interests, onPick, 
   return (
     <form
       noValidate
-      className="mx-auto w-full max-w-[387px] sm:pb-[4vh] lg:ms-[calc(13.68vw-20px)] lg:me-0"
+      className={cn("mx-auto w-full max-w-[387px] sm:pb-[4vh]", aside && "lg:ms-[calc(13.68vw-20px)] lg:me-0")}
       onSubmit={(event) => {
         event.preventDefault()
         if (on.length) return void send(on)
@@ -1163,7 +767,6 @@ function InterestsStep({ answers, change, save, busy, focus, interests, onPick, 
               checked={on.includes(one.value)}
               onChange={(event) => {
                 change({ interests: event.target.checked ? [...on, one.value] : on.filter((other) => other !== one.value) })
-                if (event.target.checked) onPick()
                 setProblem("")
               }}
             />
@@ -1548,7 +1151,7 @@ function PlanStep({
   )
 }
 
-function AppStep({ save, busy, focus, appName, logo, points, onGetApp }: StepProps & { appName: string; logo?: React.ReactNode; points: { text: string; icon?: React.ReactNode }[] } & Pick<PaperOnboardingActions, "onGetApp">) {
+function AppStep({ save, busy, focus, appName, logo, points, picture, onGetApp }: StepProps & { appName: string; picture?: React.ReactNode; logo?: React.ReactNode; points: { text: string; icon?: React.ReactNode }[] } & Pick<PaperOnboardingActions, "onGetApp">) {
   const [problem, setProblem] = React.useState("")
   return (
     <div className="mx-auto w-full max-w-[457px]">
@@ -1570,7 +1173,7 @@ function AppStep({ save, busy, focus, appName, logo, points, onGetApp }: StepPro
             </li>
           ))}
         </ul>
-        <LaptopDrawing className="h-[77px] w-[113px] shrink-0 max-[340px]:hidden" />
+        <span aria-hidden className="grid h-[77px] w-[113px] shrink-0 place-items-center text-ink-2 max-[340px]:hidden">{picture ?? <LaptopIcon play="none" size={56} />}</span>
       </div>
       <Go
         type="button"

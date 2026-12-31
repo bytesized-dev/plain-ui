@@ -2903,15 +2903,7 @@ function NoMatch({ text, hint, actions }: { text: string; hint: string; actions?
 function DropHere({ over, upload, onFolder, onLink }: { over: boolean; upload?: Upload; onFolder?: () => void; onLink?: () => void }) {
   return (
     <section aria-label="Empty folder" className={cn(press, "mt-[13px] flex min-h-[min(631px,calc(100svh-320px))] flex-col items-center justify-center rounded-[4px] border border-dashed border-line-field px-6 py-10 text-center max-md:min-h-[380px]", over && "border-solid border-(--pick-line) bg-pick shadow-[inset_0_0_0_1px_var(--pick-line)]")}>
-      <svg viewBox="0 0 132 112" width="132" height="112" aria-hidden className="mb-8" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.6" strokeLinejoin="round">
-        <path d="M14 18 66 12l8 84-52 6Z" fill="var(--fill)" />
-        <path d="m62 14 50 10-16 82-50-10Z" fill="var(--fill)" />
-        <path d="M34 8h58v88H34Z" />
-        <path d="m50 26 10 17H40Z" fill="var(--folder)" />
-        <circle cx="68" cy="54" r="10" fill="var(--folder-mark)" />
-        <path d="M52 68h15v15H52Z" fill="var(--folder)" />
-        <path d="M34 8h58v88H34Z" fill="none" />
-      </svg>
+      <FolderOpenIcon size={32} play="none" aria-hidden className="mb-5 text-ink-2" />
       {upload ? (
         <p>
           Drop anything here to{" "}

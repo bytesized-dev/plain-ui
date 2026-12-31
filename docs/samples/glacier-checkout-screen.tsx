@@ -1,29 +1,14 @@
 import type { GlacierChoice, GlacierCustomer, GlacierField, GlacierProduct, GlacierQuote, GlacierThing } from "@/components/screens/glacier-checkout-screen";
 
+import { FreePhoto } from "./free-photo";
+
 /* A made up app that plays the sound of places. Every name, price and key is invented. */
 
-function Ice() {
-  const bars = [10, 18, 28, 16, 34, 46, 30, 52, 38, 24, 42, 58, 44, 30, 20, 36, 26, 14, 22, 12];
-  return (
-    <svg viewBox="0 0 400 220" aria-hidden className="block w-full text-brand">
-      <rect width="400" height="220" fill="var(--ice)" />
-      <circle cx="306" cy="58" r="22" className="fill-surface dark:fill-ink" />
-      <g fill="currentColor">
-        <path d="M0 132 54 84l34 26 52-58 46 52 30-22 58 60 44-30 82 46v62H0Z" opacity=".22" />
-        <path d="m140 52-22 24 18-4 10 12 12-14 12 4Z" className="fill-surface dark:fill-ink" />
-        <path d="M0 160 70 122l50 30 62-34 66 38 58-24 94 40v48H0Z" opacity=".45" />
-        <path d="M0 186c60-14 110 8 176-4s130-10 224 6v32H0Z" />
-      </g>
-      <g className="fill-surface dark:fill-ink">
-        {bars.map((height, n) => (
-          <rect key={n} x={112 + n * 9} y={128 - height / 2} width="4" height={height} rx="2" />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
-const picture = <Ice />;
+const picture = (
+  <div className="aspect-[400/220]">
+    <FreePhoto name="pin-mountains-2" at="50% 60%" />
+  </div>
+);
 export const PRODUCTS: Record<string, GlacierProduct> = {
   once: {
     id: "faraway",

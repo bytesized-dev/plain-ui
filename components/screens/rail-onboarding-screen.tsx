@@ -14,13 +14,20 @@ import { AtSignIcon } from "@/components/icons/at-sign"
 import { BookOpenIcon } from "@/components/icons/book-open"
 import { BoxIcon } from "@/components/icons/box"
 import { CalendarIcon } from "@/components/icons/calendar"
+import { CameraIcon } from "@/components/icons/camera"
 import { CheckIcon } from "@/components/icons/check"
+import { ChefHatIcon } from "@/components/icons/chef-hat"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { ClipboardIcon } from "@/components/icons/clipboard"
 import { ClockIcon } from "@/components/icons/clock"
+import { DogIcon } from "@/components/icons/dog"
+import { DumbbellIcon } from "@/components/icons/dumbbell"
+import { FlowerIcon } from "@/components/icons/flower"
 import { GlobeIcon } from "@/components/icons/globe"
 import { GraduationCapIcon } from "@/components/icons/graduation-cap"
 import { GridIcon } from "@/components/icons/grid"
+import { GuitarIcon } from "@/components/icons/guitar"
+import { HandIcon } from "@/components/icons/hand"
 import { HeadphonesIcon } from "@/components/icons/headphones"
 import { HomeIcon } from "@/components/icons/home"
 import { ImageIcon } from "@/components/icons/image"
@@ -42,6 +49,7 @@ import { StarIcon } from "@/components/icons/star"
 import { SunIcon } from "@/components/icons/sun"
 import { SwatchBookIcon } from "@/components/icons/swatch-book"
 import { TagIcon } from "@/components/icons/tag"
+import { ToolboxIcon } from "@/components/icons/toolbox"
 import { TrashIcon } from "@/components/icons/trash"
 import { TriangleAlertIcon } from "@/components/icons/triangle-alert"
 import { TrophyIcon } from "@/components/icons/trophy"
@@ -66,7 +74,7 @@ import { Slider } from "@/components/ui/slider"
  * --stage is the black behind the sheet, --tile an empty chapter, --off the
  * words of a button that waits for an answer, --big the hint in a very large
  * field, --card-line the edge of a card, --rim the edge of a round button, --go
- * the one coloured button. The --art names colour the drawings.
+ * the one coloured button.
  */
 const look = [
   "[font-family:'Wix_Madefor_Display_Variable',-apple-system,system-ui,'Segoe_UI',Roboto,sans-serif]",
@@ -86,9 +94,7 @@ const look = [
   "[--motion-press:0.96] [--motion-base:250ms] [--motion-spring:cubic-bezier(0.2,0,0,1)]",
   "[--spring:linear(0,0.16,0.42,0.63,0.78,0.875,0.93,0.965,0.985,1)] [--bounce:linear(0,0.18,0.49,0.76,0.93,1.01,1.036,1.032,1.02,1.008,1)]",
   "[--shift:48px] motion-reduce:[--shift:0px]",
-  "[--art-red:#d5493f] [--art-pink:#e79bab] [--art-blue:#4d82b4] [--art-green:#5a9a57] [--art-gold:#e8b23f] [--art-wood:#c98f56]",
-  "[--art-dark:#2f3338] [--art-steel:#c3c9ce] [--art-cream:#f6efe2] [--art-clay:#cf7350]",
-  "[--map-land:#f3f1ec] [--map-road:#ffffff] [--map-park:#d5e9cd] [--map-water:#c9dfee] [--map-bare:#e4ebf1] [--art-mat:#f0f0f0]",
+  "[--map-land:#f3f1ec] [--map-road:#ffffff] [--map-park:#d5e9cd] [--map-water:#c9dfee] [--map-bare:#e4ebf1] [--mat:#f0f0f0] [--wait:#e8b23f]",
 ]
 
 /* The pages that are black from edge to edge, in light and in dark. */
@@ -318,6 +324,7 @@ function RailOnboardingScreen({
   minOfferings = 1,
   maxPhotoSize = 10_000_000,
   samplePhotos,
+  pictures = {},
   termsHref = "/terms",
   rulesHref = "/rules",
   cancellationHref = "/cancellation",
@@ -355,6 +362,8 @@ function RailOnboardingScreen({
   maxPhotoSize?: number
   /** Offered beside the file button, for a demo. */
   samplePhotos?: RailPhoto[]
+  /** A picture of each service, by its id, on a clear or white ground. It fills a square. Without one the service shows its `art`. */
+  pictures?: Record<string, React.ReactNode>
   termsHref?: string
   rulesHref?: string
   cancellationHref?: string
@@ -598,15 +607,20 @@ function RailOnboardingScreen({
   const count = answers.photos.length
 
   /** What a chapter shows once it holds something. */
+  const art = service && (pictures[service.id] ?? service.art)
   const media: Record<Chapter, React.ReactNode> = {
     about: qualifications.every((one) => one.optional || answers.qualifications[one.id]) && (
       <span className="grid size-full place-items-center rounded-full bg-(--chip) text-[14px] font-semibold text-(--stage-ink) shadow-[inset_0_0_0_1px_var(--chip-line)]">{initials(first || appName)}</span>
     ),
     location: (answers.area || answers.address) && <MapArt pin={!answers.area} className="size-full" />,
     photos: count >= minPhotos && step !== "photos" && <Picture photo={answers.photos[0]} />,
-    service: answers.title && answers.expertise && chapter !== "service" && <span className="grid size-full place-items-center bg-(--art-mat) p-1">{service?.art}</span>,
+    service: answers.title && answers.expertise && chapter !== "service" && <span className="grid size-full place-items-center bg-(--mat) p-1">{art}</span>,
     offerings: answers.offerings.length > 0 && !MAKE.includes(step) && <Picture photo={photoOf(answers.offerings[0].photo)} />,
-    details: (answers.agreed || step === "requirements") && <Signed />,
+    details: (answers.agreed || step === "requirements") && (
+      <span className="grid size-full place-items-center bg-(--map-bare) text-(--paper-ink)">
+        <ClipboardIcon size={20} />
+      </span>
+    ),
   }
   const said: Record<Chapter, string> = {
     about: Object.values(answers.qualifications).some(Boolean) ? `${answers.years} ${answers.years === 1 ? "year" : "years"} of work` : "",
@@ -675,7 +689,7 @@ function RailOnboardingScreen({
                     className={cn(card, "group flex h-[176px] w-full flex-col items-center px-3 pt-4 text-center active:scale-[0.98] md:h-[240px] md:pt-[30px]", one.id === answers.service && chosen)}
                     onClick={(event) => choose(one.id, event.currentTarget.getBoundingClientRect())}
                   >
-                    <span className="size-[92px] transition-[scale,translate] duration-[574ms] ease-(--bounce) group-hover:-translate-y-1 group-hover:scale-[1.06] motion-reduce:transform-none md:size-[126px]">{one.art}</span>
+                    <span className="size-[92px] transition-[scale,translate] duration-[574ms] ease-(--bounce) group-hover:-translate-y-1 group-hover:scale-[1.06] motion-reduce:transform-none md:size-[126px]">{pictures[one.id] ?? one.art}</span>
                     <span className="grid flex-1 place-items-center pb-2 text-[15px] leading-5 font-medium text-balance md:pb-[22px] md:text-[16px]">{one.label}</span>
                   </button>
                 </li>
@@ -692,7 +706,7 @@ function RailOnboardingScreen({
                 <p className="mt-3 max-w-[460px] text-[18px] leading-6 text-ink-2 max-lg:text-balance max-lg:mx-auto lg:mt-[27px] lg:mb-1">Six short chapters, and you can stop at any point. Nothing is public until we have read it.</p>
               </div>
               <Chosen key={service?.id} from={picked} label={service?.label ?? ""}>
-                {service?.art}
+                {art}
               </Chosen>
             </main>
             <footer className="sticky bottom-0 flex h-20 shrink-0 items-center justify-end border-t border-line bg-page px-5 md:h-[97px] md:px-[22px]">
@@ -892,7 +906,7 @@ function RailOnboardingScreen({
         <p className={cn(lead, "mt-[15px] text-center")}>{count < minPhotos && count > 0 ? `${count} of ${minPhotos} photos added.` : `It takes ${minPhotos} photos or more.`}</p>
         {count === 0 ? (
           <>
-            <PhotoRow />
+            <PhotoRow photos={samplePhotos} />
             <Button type="button" data-ask aria-haspopup="dialog" className={cn(dark, "mx-auto mt-10 h-10 w-[96px] px-4 text-[14px] md:mt-[94px]")} onClick={() => setOpen("photos")}>
               Add
             </Button>
@@ -946,7 +960,7 @@ function RailOnboardingScreen({
     ),
     "offerings-intro": () => (
       <Body className="md:pt-6 md:pb-9">
-        <Menu service={service} say={(amount) => money.format(amount)} unit={units[0]} />
+        <Menu service={service} art={art} say={(amount) => money.format(amount)} unit={units[0]} />
         <h1 tabIndex={-1} className="mt-6 text-center text-[36px] leading-10 font-semibold tracking-[-0.036em] text-balance outline-none md:mt-[53px] md:text-[59px] md:leading-[64px]">
           Make your price list
         </h1>
@@ -1296,7 +1310,6 @@ function Frame({ ref, className, children }: { ref: React.Ref<HTMLDivElement>; c
       <style href="rail-onboarding" precedence="default">
         {KEYFRAMES}
       </style>
-      <Paints />
       {children}
     </div>
   )
@@ -2187,15 +2200,15 @@ function Chosen({ from, label, children }: { from: DOMRect | null; label: string
 }
 
 /** A price list that opens like a menu: their service on the left, the first lines of it on the right. */
-function Menu({ service, say, unit }: { service?: RailService; say: (amount: number) => string; unit?: string }) {
+function Menu({ service, art, say, unit }: { service?: RailService; art: React.ReactNode; say: (amount: number) => string; unit?: string }) {
   const leaf = "absolute top-5 h-[296px] bg-surface shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_10px_28px_rgb(0_0_0/0.12)] motion-safe:animate-[rail-open_900ms_var(--spring)_backwards] dark:shadow-[0_0_0_1px_var(--line),0_10px_28px_rgb(0_0_0/0.4)]"
   return (
     <div aria-hidden className="relative mx-auto h-[202px] w-[258px] md:h-[336px] md:w-[428px]">
       <div className="absolute start-0 top-0 h-[336px] w-[428px] origin-top-left max-md:scale-[0.6] rtl:origin-top-right">
         <div className={cn(leaf, "start-1 flex w-[196px] origin-right skew-y-4 flex-col items-center justify-center rounded-s-[20px] px-5 text-center [--lean:4deg] [--shut:-80deg] rtl:origin-left rtl:-skew-y-4 rtl:[--lean:-4deg] rtl:[--shut:80deg]")}>
-          <span className="size-[124px]">{service?.art}</span>
+          <span className="size-[124px]">{art}</span>
           <span className="mt-4 text-[20px] leading-6 font-semibold tracking-[-0.02em] text-balance">{service?.label}</span>
-          <span className="mt-3 h-[3px] w-8 rounded-full bg-(--art-red)" />
+          <span className="mt-3 h-[3px] w-8 rounded-full bg-brand" />
         </div>
         <ul className={cn(leaf, "end-1 flex w-[224px] origin-left -skew-y-4 flex-col justify-center gap-5 rounded-e-[20px] bg-[linear-gradient(90deg,rgb(0_0_0/0.07),transparent_16%)] px-6 [--lean:-4deg] [--shut:80deg] rtl:origin-right rtl:skew-y-4 rtl:[--lean:4deg] rtl:[--shut:-80deg]")}>
           {service?.kinds.slice(0, 4).map((one) => (
@@ -2226,22 +2239,18 @@ function ProfilePage() {
             <span className="h-1.5 w-24 rounded-full bg-(--card-line)" />
           </span>
           <span className="mt-3 grid h-[112px] grid-cols-[2fr_1fr_1fr] grid-rows-2 gap-2 [&>span]:rounded-[8px]">
-            <span className="row-span-2 grid place-items-center overflow-hidden bg-(--art-blue)">
-              <svg viewBox="0 0 140 112" preserveAspectRatio="xMidYMax slice" className="size-full">
-                <circle cx="100" cy="34" r="14" fill="var(--art-gold)" />
-                <path d="M0 112V80l36-34 30 32 22-18 52 38v14Z" fill="var(--art-green)" />
-                <path d="M0 112V96c40-14 90-8 140 6v10Z" fill="var(--art-dark)" fillOpacity="0.5" />
-              </svg>
+            <span className="row-span-2 grid place-items-center bg-fill text-ink-3">
+              <ImageIcon size={32} />
             </span>
-            <span className="bg-(--art-pink)" />
-            <span className="bg-(--art-gold)" />
-            <span className="col-span-2 bg-(--art-cream) dark:bg-(--art-clay)" />
+            <span className="bg-fill" />
+            <span className="bg-fill" />
+            <span className="col-span-2 bg-fill" />
           </span>
         </div>
-        <span className={cn(disc, "start-[22px] top-[78px] size-[76px] bg-(--art-red) [animation-delay:200ms]")}>
+        <span className={cn(disc, "start-[22px] top-[78px] size-[76px] bg-(--go-from) [animation-delay:200ms]")}>
           <AtSignIcon size={36} />
         </span>
-        <span className={cn(disc, "end-[30px] top-[20px] size-[60px] bg-(--art-dark) [animation-delay:290ms]")}>
+        <span className={cn(disc, "end-[30px] top-[20px] size-[60px] bg-(--paper-ink) [animation-delay:290ms]")}>
           <LinkIcon size={26} />
         </span>
       </div>
@@ -2249,38 +2258,16 @@ function ProfilePage() {
   )
 }
 
-/** Three drawn pictures in a row, where their own will be. The middle one stands in front. */
-function PhotoRow() {
-  const side = "absolute top-8 size-[136px] overflow-hidden rounded-[18px] motion-safe:animate-[rail-fan_798ms_var(--bounce)_90ms_backwards]"
+/** Three photos in a row, where their own will be. The middle one stands in front. Without samples each is an empty frame. */
+function PhotoRow({ photos = [] }: { photos?: RailPhoto[] }) {
+  const side = "absolute top-8 size-[136px] rounded-[18px] motion-safe:animate-[rail-fan_798ms_var(--bounce)_90ms_backwards]"
   return (
     <div aria-hidden className="relative mx-auto mt-10 h-[200px] w-[318px] max-w-full md:mt-[86px]">
-      <span className={cn(side, "start-0")}>
-        <svg viewBox="0 0 136 136" className="size-full">
-          <path d="M0 0h136v136H0Z" fill="var(--art-green)" fillOpacity="0.45" />
-          <path d="M0 100h136v36H0Z" fill="var(--art-green)" />
-          <path d="M18 100V58h40v42Z" fill="var(--art-cream)" />
-          <path d="M12 60 38 36l26 24Z" fill="var(--art-red)" />
-          <path d="M32 100V78h12v22Z" fill="var(--art-wood)" />
-        </svg>
-      </span>
-      <span className={cn(side, "end-0")}>
-        <svg viewBox="0 0 136 136" className="size-full">
-          <path d="M0 0h136v136H0Z" fill="var(--art-gold)" fillOpacity="0.55" />
-          <path d="M0 98h136v38H0Z" fill="var(--art-wood)" />
-          <path d="M72 62h36v26a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14Z" fill="var(--art-blue)" />
-          <path d="M108 68h5a8 8 0 0 1 0 16h-5" fill="none" stroke="var(--art-blue)" strokeWidth="5" />
-          <path d="M83 52c-4-6 4-8 0-15M97 52c-4-6 4-8 0-15" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="absolute inset-x-0 top-0 mx-auto size-[200px] overflow-hidden rounded-[24px] shadow-[0_0_0_5px_var(--page),0_10px_28px_rgb(0_0_0/0.22)] motion-safe:animate-[rail-fan_798ms_var(--bounce)_backwards]">
-        <svg viewBox="0 0 166 166" className="size-full">
-          <path d="M0 0h166v166H0Z" fill="var(--art-pink)" />
-          <circle cx="112" cy="62" r="22" fill="var(--art-gold)" />
-          <path d="M0 98c28-22 48-24 76-6s54 10 90-14v88H0Z" fill="var(--art-blue)" fillOpacity="0.55" />
-          <path d="M0 122c40-20 70-10 98 2s46 8 68-4v46H0Z" fill="var(--art-blue)" />
-          <path d="M0 146c50-12 100 6 166-8v28H0Z" fill="var(--art-dark)" fillOpacity="0.6" />
-        </svg>
-      </span>
+      {[cn(side, "start-0"), cn(side, "end-0"), "absolute inset-x-0 top-0 mx-auto size-[200px] rounded-[24px] shadow-[0_0_0_5px_var(--page),0_10px_28px_rgb(0_0_0/0.22)] motion-safe:animate-[rail-fan_798ms_var(--bounce)_backwards]"].map((place, n) => (
+        <span key={place} className={cn("grid place-items-center overflow-hidden bg-(--mat) text-(--paper-ink-2)", place)}>
+          {photos[n] ? <Picture photo={photos[n]} /> : <ImageIcon size={n === 2 ? 44 : 30} />}
+        </span>
+      ))}
     </div>
   )
 }
@@ -2299,7 +2286,7 @@ function Listing({ photo, letter, title, person, status, className }: { photo?: 
       <span className="mt-1 text-[16px] leading-6 text-(--paper-ink-2) lg:text-[18px]">{person}</span>
       {status && (
         <span className="absolute start-5 top-5 flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[14px] leading-4 font-medium motion-safe:animate-[rail-fill_574ms_var(--bounce)_900ms_backwards]">
-          <span className="size-2 rounded-full bg-(--art-gold)" />
+          <span className="size-2 rounded-full bg-(--wait)" />
           {status}
         </span>
       )}
@@ -2338,284 +2325,13 @@ function MapArt({ radius, pin = false, className }: { radius?: number; pin?: boo
   )
 }
 
-/** A signed page with a seal on it. */
-function Signed() {
-  return (
-    <span className="grid size-full place-items-center bg-(--map-bare)">
-      <svg viewBox="0 0 48 48" aria-hidden className="size-full">
-        <path d="M14 8h14l7 7v23a2.5 2.5 0 0 1-2.5 2.500h-18.500A2.5 2.5 0 0 1 11.5 38V10.500A2.5 2.5 0 0 1 14 8Z" fill="#ffffff" />
-        <path d="M28 8l7 7h-5a2 2 0 0 1-2-2Z" fill="var(--art-steel)" />
-        <path d="M16 19h13M16 23.500h9" stroke="var(--art-steel)" strokeWidth="1.75" strokeLinecap="round" />
-        <path d="M15.5 33.500c2-5 4-5 3.5-1.500s2 1 3-1 2 2 4 .5" fill="none" stroke="var(--art-blue)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="m31 35-2 8 4-2 4 2-2-8Z" fill="var(--art-clay)" />
-        <circle cx="33" cy="32" r="6" fill="var(--art-red)" />
-        <circle cx="33" cy="32" r="3.2" fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.2" />
-      </svg>
-    </span>
-  )
-}
-
-/* ---- The ten drawings ---- */
-
-/** Light and shade for every drawing, once per screen. */
-function Paints() {
-  return (
-    <svg aria-hidden width="0" height="0" className="absolute">
-      <defs>
-        <linearGradient id="rail-shine" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
-          <stop offset="0.55" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.22" />
-        </linearGradient>
-        <linearGradient id="rail-shade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.3" />
-          <stop offset="0.45" stopColor="#000000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.35" />
-        </linearGradient>
-        <linearGradient id="rail-tube" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#000000" stopOpacity="0.25" />
-          <stop offset="0.3" stopColor="#ffffff" stopOpacity="0.45" />
-          <stop offset="0.6" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.35" />
-        </linearGradient>
-        <radialGradient id="rail-ball" cx="0.35" cy="0.3" r="0.75">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.6" />
-          <stop offset="0.45" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0.4" />
-        </radialGradient>
-        <radialGradient id="rail-floor">
-          <stop offset="0" stopColor="#000000" stopOpacity="0.3" />
-          <stop offset="1" stopColor="#000000" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-    </svg>
-  )
-}
-
-type Paint = "shine" | "shade" | "tube" | "ball"
-
-/** A flat shape with light over it. `c` is one of the --art colours. */
-function Solid({ d, c, p = "shine" }: { d: string; c: string; p?: Paint }) {
-  return (
-    <>
-      <path d={d} fill={`var(--art-${c})`} />
-      <path d={d} fill={`url(#rail-${p})`} />
-    </>
-  )
-}
-
-/** A circle or an ellipse as a path. */
-const oval = (x: number, y: number, a: number, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${a * 2} 0a${a} ${b} 0 1 0 ${-a * 2} 0Z`
-
-function Art({ floor = [60, 100, 46], children }: { floor?: [number, number, number]; children: React.ReactNode }) {
-  return (
-    <svg viewBox="0 0 120 120" aria-hidden className="block size-full">
-      <ellipse cx={floor[0]} cy={floor[1]} rx={floor[2]} ry={floor[2] * 0.2} fill="url(#rail-floor)" />
-      {children}
-    </svg>
-  )
-}
-
-const CameraArt = (
-  <Art floor={[62, 97, 50]}>
-    {/* Two prints behind it. */}
-    <g transform="rotate(-16 36 34)">
-      <Solid c="cream" d="M18 10h34a2.5 2.5 0 0 1 2.5 2.500v44H15.500v-44A2.5 2.5 0 0 1 18 10Z" />
-      <path d="M20 15h30v28H20Z" fill="var(--art-blue)" />
-      <path d="M20 43V33l9-8 8 9 5-4 8 8v5Z" fill="var(--art-green)" />
-    </g>
-    <g transform="rotate(13 78 30)">
-      <Solid c="cream" d="M62 5h34a2.5 2.5 0 0 1 2.5 2.500v44h-39v-44A2.5 2.5 0 0 1 62 5Z" />
-      <path d="M64 10h30v28H64Z" fill="var(--art-pink)" />
-      <circle cx="79" cy="24" r="7.5" fill="var(--art-gold)" />
-    </g>
-    <g transform="rotate(-7 60 68)">
-      <Solid c="dark" d="M43 44l5-9a5 5 0 0 1 4.4-2.600h15.200A5 5 0 0 1 72 35l5 9Z" />
-      <Solid c="steel" d="M80 38h11a2 2 0 0 1 2 2v5H78v-5a2 2 0 0 1 2-2Z" p="tube" />
-      <Solid c="steel" d="M24 43h72a9 9 0 0 1 9 9v34a9 9 0 0 1-9 9H24a9 9 0 0 1-9-9V52a9 9 0 0 1 9-9Z" p="shade" />
-      <Solid c="dark" d="M15 57h90v24H15Z" p="shade" />
-      <Solid c="steel" d={oval(60, 70, 24)} />
-      <Solid c="dark" d={oval(60, 70, 20.5)} p="ball" />
-      <Solid c="blue" d={oval(60, 70, 13)} p="ball" />
-      <path d={oval(60, 70, 6)} fill="#0d1b2a" fillOpacity="0.65" />
-      <ellipse cx="54" cy="63" rx="4" ry="2.8" fill="#ffffff" fillOpacity="0.85" transform="rotate(-35 54 63)" />
-      <Solid c="cream" d="M22 47h12v6H22Z" />
-      <circle cx="95" cy="50.5" r="2.5" fill="var(--art-red)" />
-    </g>
-  </Art>
-)
-
-const CleaningArt = (
-  <Art floor={[62, 102, 44]}>
-    <Solid c="gold" d="M66 78l32-8a4 4 0 0 1 5 3l4 15a4 4 0 0 1-3 5l-32 8a4 4 0 0 1-5-3l-4-15a4 4 0 0 1 3-5Z" />
-    <Solid c="green" d="M66 78l32-8a4 4 0 0 1 5 3l1.5 6-39.5 10-1.5-6a4 4 0 0 1 2.5-5Z" />
-    <circle cx="78" cy="92" r="1.8" fill="#000000" fillOpacity="0.18" />
-    <circle cx="88" cy="94" r="1.3" fill="#000000" fillOpacity="0.18" />
-    <circle cx="97" cy="87" r="1.8" fill="#000000" fillOpacity="0.18" />
-    <Solid c="blue" d="M40 42h18c0 9 14 11 14 27v29a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6V69c0-16 14-18 14-27Z" p="tube" />
-    <Solid c="cream" d="M26 72h46v20H26Z" p="tube" />
-    <path d="M34 82c5-6 9 5 14 0s9 5 15 0" fill="none" stroke="var(--art-blue)" strokeWidth="3" strokeLinecap="round" />
-    <Solid c="dark" d="M40 34h18v9H40Z" p="tube" />
-    <Solid c="red" d="M37 18h30a6 6 0 0 1 6 6v3h-9l-4 9H40l-7-9a6 6 0 0 1 4-9Z" p="shade" />
-    <Solid c="dark" d="M73 20h7v6h-7Z" />
-    <path d="M63 29c0 6 1 10 6 14" fill="none" stroke="var(--art-dark)" strokeWidth="4" strokeLinecap="round" />
-    <g stroke="var(--art-blue)" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round">
-      <path d="M86 23h7M86 18l6-4M86 28l6 4" />
-    </g>
-  </Art>
-)
-
-const HairArt = (
-  <Art floor={[60, 100, 42]}>
-    <g transform="rotate(24 74 62)">
-      <Solid c="dark" d="M66 16h13a4 4 0 0 1 4 4v84a4 4 0 0 1-4 4H66Z" p="tube" />
-      <path d={Array.from({ length: 21 }, (_, n) => `M66 ${19 + n * 4.2}h-13`).join("")} stroke="var(--art-dark)" strokeWidth="2.2" strokeLinecap="round" />
-    </g>
-    <Solid c="steel" d="M30 12c10 14 24 38 28 50l-7 4C42 52 32 30 30 12Z" />
-    <Solid c="steel" d="M70 10C64 28 52 48 41 62l7 5C60 54 70 32 70 10Z" />
-    <circle cx="50" cy="55" r="3.2" fill="var(--art-dark)" />
-    <g fill="none" stroke="var(--art-red)" strokeWidth="6.5">
-      <ellipse cx="66" cy="80" rx="10" ry="14" transform="rotate(-28 66 80)" />
-      <ellipse cx="33" cy="80" rx="10" ry="14" transform="rotate(32 33 80)" />
-    </g>
-    <g fill="none" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.8" strokeLinecap="round">
-      <path d="M57 74c-1 6 2 13 7 17M40 72c-3-3-8 0-12 7" />
-    </g>
-  </Art>
-)
-
-const DogArt = (
-  <Art floor={[58, 98, 50]}>
-    <Solid c="red" d="M18 58h76l9 32a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8Z" p="tube" />
-    <Solid c="steel" d={oval(56, 58, 39, 13)} />
-    <path d={oval(56, 59, 33, 10)} fill="#000000" fillOpacity="0.45" />
-    {[
-      [36, 56],
-      [46, 52],
-      [57, 50],
-      [68, 52],
-      [77, 56],
-      [42, 60],
-      [53, 58],
-      [64, 59],
-      [72, 61],
-      [50, 64],
-      [61, 65],
-    ].map(([x, y]) => (
-      <Solid key={`${x}-${y}`} c="wood" d={oval(x, y, 6.5, 5)} p="ball" />
-    ))}
-    <path d="M44 82c3-4 8-2 8 2 3-3 8 0 6 4M66 84h.1" stroke="#ffffff" strokeOpacity="0" />
-    <g transform="rotate(-16 86 92)">
-      <Solid c="cream" d="M70 87a6 6 0 1 1 6-8 6 6 0 0 1 3 5h16a6 6 0 1 1 9 5 6 6 0 1 1-9 6H79a6 6 0 1 1-9-8Z" />
-    </g>
-    <Solid c="green" d={oval(24, 30, 13)} p="ball" />
-    <path d="M12 27c8 3 14 0 17-9M20 42c0-8 6-13 16-12" fill="none" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="2" />
-  </Art>
-)
-
-const CookingArt = (
-  <Art floor={[52, 96, 48]}>
-    <g transform="rotate(-24 80 56)">
-      <Solid c="wood" d="M78 51h34a5 5 0 0 1 0 11H78Z" p="shade" />
-      <Solid c="steel" d="M72 52h10v9H72Z" />
-      <circle cx="110" cy="56.5" r="1.8" fill="#000000" fillOpacity="0.35" />
-    </g>
-    <Solid c="dark" d="M8 66h84c0 20-16 30-42 30S8 86 8 66Z" p="tube" />
-    <Solid c="steel" d={oval(50, 66, 42, 20)} />
-    <path d={oval(50, 67, 38, 17)} fill="var(--art-dark)" />
-    <path d={oval(50, 67, 38, 17)} fill="url(#rail-ball)" />
-    <path d="M28 62c4-9 14-6 20-8s16 0 16 8-2 6-1 11-12 6-20 5-19-6-15-16Z" fill="#ffffff" />
-    <Solid c="gold" d={oval(45, 64, 8.5, 6.5)} p="ball" />
-    <Solid c="red" d={oval(74, 62, 7, 5.5)} p="ball" />
-    <Solid c="red" d={oval(72, 73, 6, 4.8)} p="ball" />
-    <path d="M60 78c4-5 9-5 12-3-3 4-8 5-12 3Zm-30-1c-5-1-8-4-8-7 5 0 8 3 8 7Z" fill="var(--art-green)" />
-    <g fill="none" stroke="var(--art-steel)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.8">
-      <path d="M38 40c-5-6 5-9 0-16M52 36c-5-6 5-9 0-16M66 40c-5-6 5-9 0-16" />
-    </g>
-  </Art>
-)
-
-const FitnessArt = (
-  <Art floor={[58, 101, 50]}>
-    <Solid c="blue" d="M72 32h22a5 5 0 0 1 5 5v52a7 7 0 0 1-7 7H74a7 7 0 0 1-7-7V37a5 5 0 0 1 5-5Z" p="tube" />
-    <Solid c="dark" d="M71 20h24v12H71Z" p="tube" />
-    <Solid c="dark" d="M78 12h10v8H78Z" p="tube" />
-    <path d="M67 52h32v18H67Z" fill="#ffffff" fillOpacity="0.55" />
-    <g transform="rotate(-18 48 80)">
-      <Solid c="steel" d="M22 76h54v9H22Z" p="shade" />
-      <Solid c="dark" d="M12 62h12a3 3 0 0 1 3 3v31a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V65a3 3 0 0 1 3-3Z" p="shade" />
-      <Solid c="red" d="M27 67h7a2 2 0 0 1 2 2v23a2 2 0 0 1-2 2h-7Z" p="shade" />
-      <Solid c="red" d="M64 67h7v27h-7a2 2 0 0 1-2-2V69a2 2 0 0 1 2-2Z" p="shade" />
-      <Solid c="dark" d="M74 62h12a3 3 0 0 1 3 3v31a3 3 0 0 1-3 3H74a3 3 0 0 1-3-3V65a3 3 0 0 1 3-3Z" p="shade" />
-    </g>
-  </Art>
-)
-
-const roll = (x: number, y: number, c: string) => (
-  <g key={`${x}-${y}`}>
-    <Solid c={c} d={`M${x} ${y - 15}h34a15 15 0 0 1 0 30H${x}Z`} p="shade" />
-    <Solid c={c} d={oval(x, y, 12, 15)} />
-    <path d={`M${x} ${y}c-3-3 3-6 5-1s-3 9-7 6-4-12 2-13 10 6 8 13`} fill="none" stroke="#000000" strokeOpacity="0.25" strokeWidth="1.6" strokeLinecap="round" />
-  </g>
-)
-
-const MassageArt = (
-  <Art floor={[60, 102, 50]}>
-    <Solid c="gold" d="M80 34h16c0 5 8 6 8 14v40a5 5 0 0 1-5 5H77a5 5 0 0 1-5-5V48c0-8 8-9 8-14Z" p="tube" />
-    <Solid c="dark" d="M80 22h16v12H80Z" p="tube" />
-    <path d="M72 58h32v18H72Z" fill="#ffffff" fillOpacity="0.85" />
-    {[roll(22, 88, "blue"), roll(54, 90, "cream"), roll(36, 62, "pink")]}
-  </Art>
-)
-
-const GardenArt = (
-  <Art floor={[56, 104, 44]}>
-    <Solid c="green" d="M50 66C44 48 26 46 14 50c4 14 20 22 36 16Zm2 0C44 44 46 24 58 12c12 14 12 38-2 54Zm4 0c4-20 20-26 36-24-2 18-18 30-36 24Z" />
-    <path d="M20 52c12 2 24 7 32 16M57 20c-1 18-3 32-3 46M88 45C74 50 62 56 55 67" fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
-    <Solid c="clay" d="M30 72h48l-6 28a6 6 0 0 1-6 5H42a6 6 0 0 1-6-5Z" p="tube" />
-    <Solid c="clay" d="M26 63h56a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3Z" p="tube" />
-    <g transform="rotate(22 94 80)">
-      <Solid c="wood" d="M90 38h8a3 3 0 0 1 3 3v22H87V41a3 3 0 0 1 3-3Z" p="tube" />
-      <Solid c="dark" d="M91.5 63h5v10h-5Z" p="tube" />
-      <Solid c="steel" d="M84 73h20v14c0 9-6 15-10 19-4-4-10-10-10-19Z" p="tube" />
-    </g>
-  </Art>
-)
-
-const MusicArt = (
-  <Art floor={[52, 104, 40]}>
-    <g transform="rotate(38 60 60)">
-      <Solid c="dark" d="M56 4h8v58h-8Z" p="tube" />
-      <Solid c="wood" d="M54-12h12a2 2 0 0 1 2 2l-2 16H54l-2-16a2 2 0 0 1 2-2Z" p="shade" />
-      <path d="M51-7h-3M51-1h-3M69-7h3M69-1h3" stroke="var(--art-steel)" strokeWidth="3" strokeLinecap="round" />
-      <Solid c="wood" d="M60 48c12 0 19 6 19 15 0 6-3 8-3 13 0 6 9 9 9 21 0 14-12 21-25 21s-25-7-25-21c0-12 9-15 9-21 0-5-3-7-3-13 0-9 7-15 19-15Z" />
-      <path d="M60 51.500c10 0 15.5 5 15.5 12 0 5-3 7.5-3 13 0 7 9 9.5 9 20.5 0 11.5-10 17.5-21.5 17.500S38.5 108.5 38.5 97c0-11 9-13.5 9-20.5 0-5.5-3-8-3-13 0-7 5.5-12 15.5-12Z" fill="#ffffff" fillOpacity="0.28" />
-      <circle cx="60" cy="78" r="8.5" fill="var(--art-dark)" />
-      <Solid c="dark" d="M50 99h20v5H50Z" p="shade" />
-      <path d="M57.5-6v107M60-6v107M62.5-6v107" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="0.7" />
-    </g>
-  </Art>
-)
-
-const RepairArt = (
-  <Art floor={[60, 101, 52]}>
-    <g transform="rotate(-14 38 40)">
-      <Solid c="wood" d="M35 26h7v44h-7Z" p="tube" />
-      <Solid c="steel" d="M22 14h26c5 0 8 3 9 7-5-1-7 1-9 5H22Z" p="shade" />
-    </g>
-    <g transform="rotate(20 84 40)">
-      <Solid c="steel" d="M80 30v40h8V30c5-2 7-7 6-13l-6 4-4-1v-1l-4 2-6-4c-1 6 1 11 6 13Z" p="tube" />
-    </g>
-    <path d="M42 56V46a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v10" fill="none" stroke="var(--art-dark)" strokeWidth="5.5" />
-    <Solid c="red" d="M18 54h84a6 6 0 0 1 6 6v14H12V60a6 6 0 0 1 6-6Z" p="shade" />
-    <Solid c="red" d="M12 74h96v22a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" p="shade" />
-    <path d="M12 74h96" stroke="#000000" strokeOpacity="0.35" strokeWidth="2" />
-    <Solid c="steel" d="M28 68h12v14H28Z" p="shade" />
-    <Solid c="steel" d="M80 68h12v14H80Z" p="shade" />
-  </Art>
-)
-
 const icon = (Icon: React.ComponentType<{ size?: number }>) => <Icon size={24} />
+/** An icon where a picture of the service goes. It is as large as its place allows. */
+const large = (Icon: React.ComponentType<{ className?: string }>) => (
+  <span className="grid aspect-square size-full place-items-center">
+    <Icon className="size-[44%]" />
+  </span>
+)
 
 /** What people can sell here. Put your own list in `services`. */
 const SERVICES: RailService[] = [
@@ -2625,7 +2341,7 @@ const SERVICES: RailService[] = [
     role: "a photographer",
     field: "photo session",
     example: "Portraits",
-    art: CameraArt,
+    art: large(CameraIcon),
     kinds: [
       { id: "portrait", label: "Portrait session", icon: icon(UserIcon), price: 90 },
       { id: "family", label: "Family session", icon: icon(UsersIcon), price: 140 },
@@ -2639,7 +2355,7 @@ const SERVICES: RailService[] = [
     role: "a cleaner",
     field: "cleaning",
     example: "Bright homes",
-    art: CleaningArt,
+    art: large(SparklesIcon),
     kinds: [
       { id: "regular", label: "Regular clean", icon: icon(HomeIcon), price: 60 },
       { id: "deep", label: "Deep clean", icon: icon(SparklesIcon), price: 120 },
@@ -2653,7 +2369,7 @@ const SERVICES: RailService[] = [
     role: "a hairdresser",
     field: "appointment",
     example: "Cuts at home",
-    art: HairArt,
+    art: large(SwatchBookIcon),
     kinds: [
       { id: "cut", label: "Cut", icon: icon(UserIcon), price: 45 },
       { id: "colour", label: "Colour", icon: icon(SwatchBookIcon), price: 90 },
@@ -2667,7 +2383,7 @@ const SERVICES: RailService[] = [
     role: "a dog walker",
     field: "walk",
     example: "Long walks",
-    art: DogArt,
+    art: large(DogIcon),
     kinds: [
       { id: "short", label: "Short walk", icon: icon(ClockIcon), price: 15 },
       { id: "long", label: "Long walk", icon: icon(SunIcon), price: 25 },
@@ -2681,7 +2397,7 @@ const SERVICES: RailService[] = [
     role: "a cook",
     field: "meal",
     example: "Sunday dinners",
-    art: CookingArt,
+    art: large(ChefHatIcon),
     kinds: [
       { id: "dinner", label: "Dinner at home", icon: icon(HomeIcon), price: 80 },
       { id: "week", label: "Meals for the week", icon: icon(CalendarIcon), price: 150 },
@@ -2695,7 +2411,7 @@ const SERVICES: RailService[] = [
     role: "a trainer",
     field: "training",
     example: "Stronger in spring",
-    art: FitnessArt,
+    art: large(DumbbellIcon),
     kinds: [
       { id: "one", label: "One to one", icon: icon(UserIcon), price: 55 },
       { id: "group", label: "Small group", icon: icon(UsersIcon), price: 25 },
@@ -2709,7 +2425,7 @@ const SERVICES: RailService[] = [
     role: "a massage therapist",
     field: "massage",
     example: "Calm hour",
-    art: MassageArt,
+    art: large(HandIcon),
     kinds: [
       { id: "calm", label: "Relaxing massage", icon: icon(MoonIcon), price: 70 },
       { id: "sports", label: "Sports massage", icon: icon(StarIcon), price: 85 },
@@ -2723,7 +2439,7 @@ const SERVICES: RailService[] = [
     role: "a gardener",
     field: "garden work",
     example: "Small gardens",
-    art: GardenArt,
+    art: large(FlowerIcon),
     kinds: [
       { id: "care", label: "Regular care", icon: icon(CalendarIcon), price: 45 },
       { id: "plant", label: "Planting", icon: icon(SunIcon), price: 90 },
@@ -2737,7 +2453,7 @@ const SERVICES: RailService[] = [
     role: "a music teacher",
     field: "lesson",
     example: "First chords",
-    art: MusicArt,
+    art: large(GuitarIcon),
     kinds: [
       { id: "first", label: "First lesson", icon: icon(StarIcon), price: 25 },
       { id: "one", label: "One to one", icon: icon(UserIcon), price: 40 },
@@ -2751,7 +2467,7 @@ const SERVICES: RailService[] = [
     role: "a handyperson",
     field: "job",
     example: "Fixed by Friday",
-    art: RepairArt,
+    art: large(ToolboxIcon),
     kinds: [
       { id: "small", label: "Small repairs", icon: icon(SettingsIcon), price: 40 },
       { id: "furniture", label: "Furniture assembly", icon: icon(BoxIcon), price: 55 },

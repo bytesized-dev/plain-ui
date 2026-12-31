@@ -8,16 +8,22 @@ import { attempt, minorUnits, money, newId, type ActionError, type SaveAnswer } 
 import { cn } from "@/lib/utils"
 import { ArrowLeftIcon } from "@/components/icons/arrow-left"
 import { BellIcon } from "@/components/icons/bell"
+import { CarIcon } from "@/components/icons/car"
 import { CheckIcon } from "@/components/icons/check"
 import { CreditCardIcon } from "@/components/icons/credit-card"
 import { GripVerticalIcon } from "@/components/icons/grip-vertical"
+import { HomeIcon } from "@/components/icons/home"
 import { LandmarkIcon } from "@/components/icons/landmark"
 import { LinkIcon } from "@/components/icons/link"
+import { PlaneIcon } from "@/components/icons/plane"
 import { PlusIcon } from "@/components/icons/plus"
 import { SearchIcon } from "@/components/icons/search"
+import { SunIcon } from "@/components/icons/sun"
+import { TargetIcon } from "@/components/icons/target"
 import { ThumbsDownIcon } from "@/components/icons/thumbs-down"
 import { ThumbsUpIcon } from "@/components/icons/thumbs-up"
 import { TriangleAlertIcon } from "@/components/icons/triangle-alert"
+import { UmbrellaIcon } from "@/components/icons/umbrella"
 import { XIcon } from "@/components/icons/x"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -41,7 +47,7 @@ import { Spinner } from "@/components/ui/spinner"
  * --coral is the line under the header, --brand the darker coral of the
  * buttons and ticks, --coral-ink the coral of words, --tint a chosen row. The
  * --warm pair fills a chosen pill, --dusk the band over the trial, --bank the
- * marks of the sample banks and --art the small pictures.
+ * marks of the sample banks and --paper the bits of paper at the end.
  */
 const look = [
   "[font-family:'DM_Sans_Variable','DM_Sans',system-ui,sans-serif] tracking-[0.006em] [--font-weight-medium:580]",
@@ -52,7 +58,7 @@ const look = [
   "[--ok:#1f8a60] [--ok-ink:#0f7a50] [--danger:#b3213f] [--danger-ink:#b3213f] [--danger-tint:#fdeef1]",
   "[--warm-1:#c63a66] [--warm-2:#cc4839] [--dusk-1:#cc4839] [--dusk-2:#96456f] [--dusk-3:#554579]",
   "[--bank-1:#1f5fbf] [--bank-2:#0f7a50] [--bank-3:#8a3ea8] [--bank-4:#b5402f] [--bank-5:#0b7285] [--bank-6:#8f5a00]",
-  "[--art-sky:#fde3dc] [--art-sun:#f6a63c] [--art-far:#e58a92] [--art-near:#7a4a80] [--art-deep:#0b2360] [--art-calm:#9fd3c7] [--art-pale:#ffffff]",
+  "[--paper-1:#f6a63c] [--paper-2:#7a4a80] [--paper-3:#9fd3c7]",
   "dark:[--page:#0a1230] dark:[--surface:#111b40] dark:[--field:#0a1230] dark:[--popover:#16214a] dark:[--fill:#16214a] dark:[--hover:#1e2b5a]",
   "dark:[--ink:#eef2ff] dark:[--ink-2:#c6d0ea] dark:[--ink-3:#9aa7c9] dark:[--line:#243056] dark:[--line-field:#6f7ca5] dark:[--edge:#7583ac]",
   "dark:[--brand:#f28a7e] dark:[--brand-ink:#2a0d0a] dark:[--brand-hover:#ffa79c] dark:[--focus:#eef2ff]",
@@ -69,9 +75,6 @@ const look = [
 const MOTION = `
 @keyframes coral-in{from{opacity:0;translate:var(--from) 0}}
 @keyframes coral-up{from{opacity:0;translate:0 8px}}
-@keyframes coral-sun{from{translate:0 var(--sun-from)}}
-@keyframes coral-rise{from{translate:0 64px}}
-@keyframes coral-drift{from{translate:-36px 0}}
 @keyframes coral-dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
 @keyframes coral-pop{from{opacity:0;scale:.6}}
 @keyframes coral-fall{0%{opacity:1;translate:0 -8vh;rotate:0deg}80%{opacity:1}100%{opacity:0;translate:var(--sway) 78vh;rotate:var(--turn)}}
@@ -167,7 +170,7 @@ type CoralOnboardingAnswers = {
 }
 
 type CoralOption = { id: string; label: string }
-/** `goal` makes it one to save for, and is its name in the list of goals. `art` fills a square of 40. */
+/** `goal` makes it one to save for, and is its name in the list of goals. `art` fills a square of 40 beside that goal, and is an icon until you pass a photo. */
 type CoralPriority = CoralOption & { goal?: string; art?: React.ReactNode }
 type CoralPlan = {
   id: string
@@ -228,15 +231,14 @@ const UNSURE = {
 
 const FLOW: CoralOnboardingStep[] = ["reasons", "you", "trial", "plan", "connect", "hello", "priorities", "order", "connected", "debt", "insurance", "goals", "monthly"]
 const ORDER: CoralOnboardingStep[] = [...FLOW, "building", "done"]
-/* The ones with the round picture. Its sun climbs a little with each. */
-const PICTURED: CoralOnboardingStep[] = ["hello", "priorities", "order", "connected", "debt", "insurance"]
 
 /* What the parts deep inside a step need. */
-const FlowContext = React.createContext<{ moved: boolean; count: string; cash: (amount: number, isFull?: boolean) => string; read: (text: string) => number | null }>({
+const FlowContext = React.createContext<{ moved: boolean; count: string; cash: (amount: number, isFull?: boolean) => string; read: (text: string) => number | null; pictures: Record<string, React.ReactNode> }>({
   moved: false,
   count: "",
   cash: String,
   read: () => null,
+  pictures: {},
 })
 
 function CoralOnboardingScreen({
@@ -249,6 +251,7 @@ function CoralOnboardingScreen({
   banks = BANKS,
   accountTypes = ACCOUNT_TYPES,
   priorities = PRIORITIES,
+  pictures = {},
   debts = DEBTS,
   insurance = INSURANCE,
   buildLines = BUILD_LINES,
@@ -276,6 +279,8 @@ function CoralOnboardingScreen({
   banks?: CoralBank[]
   accountTypes?: CoralAccountType[]
   priorities?: CoralPriority[]
+  /** A photo for each goal, by the id of its priority. It fills a square of 40. Without one the goal shows its `art`. */
+  pictures?: Record<string, React.ReactNode>
   /** The one with the id "none" clears the others, in `insurance` too. */
   debts?: CoralOption[]
   insurance?: CoralOption[]
@@ -386,8 +391,6 @@ function CoralOnboardingScreen({
   /* Whole amounts have no cents, unless the price has to be exact. */
   const cash = (amount: number, isFull = false) => money(amount, currency, { locale, ...(!isFull && amount % minorUnits(currency) === 0 && { minimumFractionDigits: 0 }) })
   const read = (text: string) => readAmount(text, currency, locale)
-  const picture = <Picture at={PICTURED.indexOf(step)} from={PICTURED.indexOf(from)} />
-
   const steps: Record<Exclude<CoralOnboardingStep, "building">, () => React.ReactNode> = {
     reasons: () => <ReasonsStep appName={appName} options={reasons} answers={answers} onChange={set} onNext={next} />,
     you: () => <YouStep countries={countries} answers={answers} onChange={set} onNext={next} />,
@@ -445,8 +448,7 @@ function CoralOnboardingScreen({
     ),
     hello: () => (
       <div className="mx-auto w-full max-w-[518px] px-6 pt-[103px] pb-24 max-sm:pt-12">
-        {picture}
-        <Heading className="mt-[43px] text-[28px] leading-10 font-medium max-sm:mt-8">{answers.name ? `Hello ${answers.name.trim().split(/\s+/)[0]},` : "Hello,"}</Heading>
+        <Heading className="text-[28px] leading-10 font-medium">{answers.name ? `Hello ${answers.name.trim().split(/\s+/)[0]},` : "Hello,"}</Heading>
         <div className={cn(body, "mt-[26px] grid gap-6 text-pretty")}>
           <p>The next few questions are about what you want your money to do. They take about three minutes.</p>
           <p>Your answers decide what {appName} shows you first, and in which order. There are no wrong ones, and you can say that you don&apos;t know.</p>
@@ -458,7 +460,6 @@ function CoralOnboardingScreen({
     priorities: () => (
       <PickStep
         key="priorities"
-        art={picture}
         title="What matters most to you right now?"
         text="Tick the ones you have begun and the ones you would like to begin."
         options={priorities}
@@ -470,7 +471,6 @@ function CoralOnboardingScreen({
     ),
     order: () => (
       <OrderStep
-        art={picture}
         items={answers.priorities.map((id) => ({ id, label: priorities.find((p) => p.id === id)?.label ?? id }))}
         onChange={setPriorities}
         onNext={next}
@@ -479,7 +479,6 @@ function CoralOnboardingScreen({
     ),
     connected: () => (
       <YesNoStep
-        art={picture}
         title="Is every account you use in here?"
         text="Your advice gets better when it can see all of your money, with your cards and loans too. You can add the rest at any time."
         value={answers.allConnected}
@@ -491,7 +490,6 @@ function CoralOnboardingScreen({
     debt: () => (
       <PickStep
         key="debt"
-        art={picture}
         title="Which of these do you owe money on?"
         text={`${appName} can work out which one to pay off first, and how to make the most of what you have left each month.`}
         options={debts}
@@ -504,7 +502,6 @@ function CoralOnboardingScreen({
     insurance: () => (
       <PickStep
         key="insurance"
-        art={picture}
         title="What are you insured for?"
         text="They cover you and the people who live with you when something goes wrong."
         options={insurance}
@@ -522,7 +519,7 @@ function CoralOnboardingScreen({
   const page = step === "building" ? (pages[pages.length - 1] as Exclude<CoralOnboardingStep, "building">) : step
 
   return (
-    <FlowContext value={{ moved, count, cash, read }}>
+    <FlowContext value={{ moved, count, cash, read, pictures }}>
       <div ref={root} data-density="comfortable" className={cn("flex min-h-svh flex-col bg-page text-ink", look, className)}>
         <style href="coral-onboarding-screen" precedence="default">
           {MOTION}
@@ -781,7 +778,6 @@ function TrialStep({ days, onNext }: { days: number; onNext: Go }) {
   return (
     <>
       <div className="relative isolate h-36 shrink-0 overflow-hidden bg-linear-to-r from-(--dusk-1) via-(--dusk-2) to-(--dusk-3)">
-        <Morning />
         <div className="flex h-full flex-col items-center justify-center px-6 text-center text-white">
           <p className="text-[24px] leading-8 font-semibold">{plural(days, "day")} free</p>
           <p className="mt-1 text-[16px] leading-6">You pay nothing today</p>
@@ -1355,7 +1351,6 @@ function ManualAccount({ types, onBack, onAdd }: { types: CoralAccountType[]; on
 
 /** A question with rows to tick. "None of these" and the others clear each other. */
 function PickStep({
-  art,
   title,
   text,
   options,
@@ -1364,7 +1359,6 @@ function PickStep({
   onNext,
   onUnsure,
 }: {
-  art: React.ReactNode
   title: string
   text: string
   options: CoralOption[]
@@ -1378,7 +1372,6 @@ function PickStep({
 
   return (
     <Question
-      art={art}
       title={title}
       text={text}
       wrong={wrong}
@@ -1414,13 +1407,12 @@ function PickStep({
   )
 }
 
-function YesNoStep({ art, title, text, value, onChange, onNext, onUnsure }: { art: React.ReactNode; title: string; text: string; value: YesNo; onChange: (value: YesNo) => void; onNext: Go; onUnsure: Go }) {
+function YesNoStep({ title, text, value, onChange, onNext, onUnsure }: { title: string; text: string; value: YesNo; onChange: (value: YesNo) => void; onNext: Go; onUnsure: Go }) {
   const [wrong, setWrong] = React.useState("")
   const id = React.useId()
 
   return (
     <Question
-      art={art}
       title={title}
       text={text}
       wrong={wrong}
@@ -1463,7 +1455,7 @@ function YesNoStep({ art, title, text, value, onChange, onNext, onUnsure }: { ar
 }
 
 /** The priorities in their own order. Drag a row, or move it with the arrow keys on its handle. */
-function OrderStep({ art, items, onChange, onNext, onUnsure }: { art: React.ReactNode; items: CoralOption[]; onChange: (ids: string[]) => void; onNext: Go; onUnsure: Go }) {
+function OrderStep({ items, onChange, onNext, onUnsure }: { items: CoralOption[]; onChange: (ids: string[]) => void; onNext: Go; onUnsure: Go }) {
   const list = React.useRef<HTMLOListElement>(null)
   const rows = React.useRef(new Map<string, HTMLDivElement>())
   /* Where each row stood before the order changed, so it can glide from there. */
@@ -1526,7 +1518,7 @@ function OrderStep({ art, items, onChange, onNext, onUnsure }: { art: React.Reac
   }
 
   return (
-    <Question art={art} title="Which comes first?" text="Put the most important one at the top. We work on them in this order." gap="mt-11" onNext={onNext} onUnsure={onUnsure} check={() => true}>
+    <Question title="Which comes first?" text="Put the most important one at the top. We work on them in this order." gap="mt-11" onNext={onNext} onUnsure={onUnsure} check={() => true}>
       <p id={`${id}-how`} hidden>
         Use the up and down arrow keys to move it
       </p>
@@ -1840,8 +1832,7 @@ function DoneStep({ appName, answers, onDone }: { appName: string; answers: Cora
   return (
     <div className="relative isolate flex flex-1 flex-col items-center justify-center overflow-hidden bg-fill px-6 pt-16 pb-28 text-center">
       <Paper />
-      <Picture at={PICTURED.length} from={PICTURED.length - 1} />
-      <Heading className="mt-8 text-[32px] leading-10 font-medium text-balance max-sm:text-[28px] max-sm:leading-9">{answers.name ? `Everything is ready, ${answers.name.trim().split(/\s+/)[0]}` : "Everything is ready"}</Heading>
+      <Heading className="text-[32px] leading-10 font-medium text-balance max-sm:text-[28px] max-sm:leading-9">{answers.name ? `Everything is ready, ${answers.name.trim().split(/\s+/)[0]}` : "Everything is ready"}</Heading>
       <p className={cn(body, "mt-3 max-w-[440px] text-balance text-ink-2")}>Your overview has what matters most to you at the top.</p>
       {facts.length > 0 && (
         <ul className="mt-8 flex flex-wrap justify-center gap-3">
@@ -1905,7 +1896,6 @@ function Form({ className, onSubmit, children }: { className?: string; onSubmit:
 }
 
 function Question({
-  art,
   title,
   text,
   gap = "mt-9",
@@ -1917,7 +1907,6 @@ function Question({
   onUnsure,
   children,
 }: {
-  art: React.ReactNode
   title: string
   text: string
   gap?: string
@@ -1942,8 +1931,7 @@ function Question({
         call(onNext)
       }}
     >
-      {art}
-      <Heading className="mt-[25px] text-center text-[24px] leading-9 font-medium text-balance max-sm:mt-5 max-sm:text-[22px] max-sm:leading-8">{title}</Heading>
+      <Heading className="text-center text-[24px] leading-9 font-medium text-balance max-sm:text-[22px] max-sm:leading-8">{title}</Heading>
       <p className={cn(body, "mt-[7px] w-full text-center text-pretty")}>{text}</p>
       <div className={cn("w-full max-w-[440px]", gap, "max-sm:mt-7")}>
         {children}
@@ -2200,47 +2188,9 @@ function Lines({ lines, isReady = false, tall = false, className }: { lines: str
 
 /* --------------------------------------------------------------- pictures */
 
-/** A round window on some hills. The sun is a little higher on each question. */
-function Picture({ at, from }: { at: number; from: number }) {
-  /* 0 is just over the hills and 1 is the top of the day. */
-  const low = (n: number) => 34 - (Math.max(0, n) / PICTURED.length) * 34
-  return (
-    <div aria-hidden className="relative size-[100px] shrink-0 overflow-hidden rounded-full bg-(--art-sky)">
-      <svg viewBox="0 0 100 100" className="size-full">
-        <g style={{ translate: `0 ${low(at)}px`, "--sun-from": `${low(from < 0 ? at - 1 : from)}px` } as React.CSSProperties} className="motion-safe:animate-[coral-sun_900ms_cubic-bezier(0.22,1,0.36,1)]">
-          <circle cx="50" cy="30" r="21" fill="var(--art-sun)" opacity="0.28" />
-          <circle cx="50" cy="30" r="14" fill="var(--art-sun)" />
-        </g>
-        <path d="M0 66c14-10 26-12 40-4s30 6 60-8v46H0Z" fill="var(--art-far)" />
-        <path d="M0 80c20-12 38-8 54-2s30 4 46-6v28H0Z" fill="var(--art-near)" />
-        <path d="M56 100c-3-6 6-9 1-14s2-6 0-8" fill="none" stroke="var(--art-sky)" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-    </div>
-  )
-}
-
-/** Hills along the foot of the band, and a sun that comes up behind them once. The hills are darker than the band, so the words on it stay easy to read. */
-function Morning() {
-  return (
-    <div aria-hidden className="absolute inset-0 -z-10">
-      <svg viewBox="0 0 1440 144" preserveAspectRatio="xMidYMax slice" className="size-full">
-        <g className="motion-safe:animate-[coral-rise_1600ms_cubic-bezier(0.22,1,0.36,1)]">
-          <circle cx="1160" cy="78" r="44" fill="var(--art-sun)" opacity="0.22" />
-          <circle cx="1160" cy="78" r="27" fill="var(--art-sun)" />
-        </g>
-        <g fill="none" stroke="var(--art-pale)" strokeWidth="7" strokeLinecap="round" opacity="0.28" className="motion-safe:animate-[coral-drift_4s_cubic-bezier(0.22,1,0.36,1)]">
-          <path d="M1262 40h58M1244 54h46M150 46h52M176 60h64" />
-        </g>
-        <path d="M0 112c120-34 210-40 330-12s220 26 350 4 230-14 340 2 190-34 290-26 90 22 130 26v38H0Z" fill="var(--art-deep)" opacity="0.2" />
-        <path d="M0 132c160-26 280-10 420 0s260-22 410-14 250 22 370 6 170-22 240-12v32H0Z" fill="var(--art-deep)" opacity="0.32" />
-      </svg>
-    </div>
-  )
-}
-
 /** Bits of paper that fall once. Where each one starts comes from its number, so it is the same on the server. */
 function Paper() {
-  const colors = ["--coral", "--art-sun", "--art-near", "--art-calm", "--bank-1"]
+  const colors = ["--coral", "--paper-1", "--paper-2", "--paper-3", "--bank-1"]
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden motion-reduce:hidden">
       {Array.from({ length: 54 }, (_, n) => (
@@ -2264,65 +2214,13 @@ function Paper() {
 }
 
 function Thumb({ goal, priorities }: { goal: CoralGoal; priorities: CoralPriority[] }) {
+  const { pictures } = React.use(FlowContext)
   return (
-    <span aria-hidden className="size-10 shrink-0 overflow-hidden rounded-[4px] bg-(--art-sky) [&>svg]:size-full">
-      {priorities.find((p) => p.id === goal.id)?.art ?? <SavingsArt />}
+    <span aria-hidden className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[4px] bg-fill text-ink-2">
+      {pictures[goal.id] ?? (priorities.find((p) => p.id === goal.id)?.art ?? <TargetIcon size={20} />)}
     </span>
   )
 }
-
-const sun = <circle cx="29" cy="12" r="5" fill="var(--art-sun)" />
-
-const SavingsArt = () => (
-  <svg viewBox="0 0 40 40">
-    <path d="M12 14h16v15a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4Z" fill="var(--art-calm)" />
-    <path d="M12 23h16v6a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4Z" fill="var(--art-sun)" />
-    <path d="M11 9.5h18V14H11Z" fill="var(--art-near)" />
-  </svg>
-)
-const HomeArt = () => (
-  <svg viewBox="0 0 40 40">
-    {sun}
-    <path d="M0 31c12-5 26-5 40 0v9H0Z" fill="var(--art-calm)" />
-    <path d="M10 21h16v12H10Z" fill="var(--art-pale)" />
-    <path d="M7 22 18 12l11 10Z" fill="var(--art-near)" />
-    <path d="M16 26h4.5v7H16Z" fill="var(--coral)" />
-  </svg>
-)
-const CarArt = () => (
-  <svg viewBox="0 0 40 40">
-    {sun}
-    <path d="M0 30h40v10H0Z" fill="var(--art-near)" />
-    <path d="M11 24l3-6h10l5 6Z" fill="var(--art-pale)" />
-    <path d="M6 26a3 3 0 0 1 3-3h20a4 4 0 0 1 4 4v3H6Z" fill="var(--coral)" />
-    <circle cx="13" cy="30.5" r="3" fill="var(--art-deep)" />
-    <circle cx="26" cy="30.5" r="3" fill="var(--art-deep)" />
-  </svg>
-)
-const RainArt = () => (
-  <svg viewBox="0 0 40 40">
-    <path d="M9 5v4M17 3v4M25 4v4M33 7v4" stroke="var(--bank-1)" strokeWidth="1.75" strokeLinecap="round" />
-    <path d="M7 23a13 13 0 0 1 26 0Z" fill="var(--coral)" />
-    <path d="M15.5 23c0-6 2-11 4.5-13 2.5 2 4.5 7 4.5 13Z" fill="var(--art-pale)" opacity="0.6" />
-    <path d="M20 23v9a2.5 2.5 0 0 0 5 0" fill="none" stroke="var(--art-near)" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-)
-const HolidayArt = () => (
-  <svg viewBox="0 0 40 40">
-    {sun}
-    <path d="M0 25h40v15H0Z" fill="var(--art-calm)" />
-    <path d="M18 8v16H7c1-7 5-13 11-16Z" fill="var(--art-pale)" />
-    <path d="M20 12c5 3 8 7 9 12h-9Z" fill="var(--coral)" />
-    <path d="M6 26h26c-2 4-5 6-8 6H13c-3 0-6-2-7-6Z" fill="var(--art-near)" />
-  </svg>
-)
-const LaterArt = () => (
-  <svg viewBox="0 0 40 40">
-    <circle cx="20" cy="22" r="9" fill="var(--art-sun)" />
-    <path d="M0 24c10-6 20-4 40 1v15H0Z" fill="var(--art-far)" />
-    <path d="M0 31c14-5 24-3 40-1v10H0Z" fill="var(--art-near)" />
-  </svg>
-)
 
 /* ---------------------------------------------------------------- helpers */
 
@@ -2404,16 +2302,16 @@ const ACCOUNT_TYPES: CoralAccountType[] = [
   { id: "cash", label: "Cash" },
 ]
 const PRIORITIES: CoralPriority[] = [
-  { id: "home", label: "Buy a home", goal: "A home", art: <HomeArt /> },
-  { id: "car", label: "Buy a car", goal: "A car", art: <CarArt /> },
+  { id: "home", label: "Buy a home", goal: "A home", art: <HomeIcon size={20} /> },
+  { id: "car", label: "Buy a car", goal: "A car", art: <CarIcon size={20} /> },
   { id: "family", label: "Get ready for a child" },
-  { id: "emergency", label: "Have money for bad days", goal: "Money for bad days", art: <RainArt /> },
-  { id: "holiday", label: "Go on a holiday", goal: "A holiday", art: <HolidayArt /> },
+  { id: "emergency", label: "Have money for bad days", goal: "Money for bad days", art: <UmbrellaIcon size={20} /> },
+  { id: "holiday", label: "Go on a holiday", goal: "A holiday", art: <PlaneIcon size={20} /> },
   { id: "budget", label: "Keep to a budget" },
   { id: "credit", label: "Get a better credit score" },
   { id: "cards", label: "Pay off my credit cards" },
   { id: "student", label: "Pay off my student loans" },
-  { id: "retirement", label: "Save for retirement", goal: "Retirement", art: <LaterArt /> },
+  { id: "retirement", label: "Save for retirement", goal: "Retirement", art: <SunIcon size={20} /> },
   { id: "invest", label: "Start to invest" },
   { id: "cover", label: "Get the right insurance" },
 ]

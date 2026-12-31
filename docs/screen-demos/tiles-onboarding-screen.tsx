@@ -3,6 +3,7 @@
 import { PlainMark } from "@/components/blocks/plain-mark";
 import { TilesOnboardingScreen, type TilesOnboardingAnswers, type TilesOnboardingStep } from "@/components/screens/tiles-onboarding-screen";
 
+import { photoAt } from "../samples/free-photo";
 import { later, useSteps } from "./shared";
 
 const STEPS: { value: TilesOnboardingStep; label: string }[] = [
@@ -33,6 +34,9 @@ function answered(from: TilesOnboardingStep): Partial<TilesOnboardingAnswers> {
   };
 }
 
+/* Free photos. They are listed in THIRD_PARTY_NOTICES.md. */
+const PICTURES = ["gallery-dunes", "pin-forests-1", "pin-records-1", "gallery-shore", "pin-cities-1", "pin-balloons-1", "gallery-lamp", "pin-fruit-1"].map(photoAt);
+
 export default function TilesOnboardingScreenPreview() {
   const { from, picked, setAt, finish, picker } = useSteps(STEPS, false, "Setup is finished");
   return (
@@ -40,6 +44,7 @@ export default function TilesOnboardingScreenPreview() {
       <TilesOnboardingScreen
         key={picked}
         logo={<PlainMark />}
+        pictures={PICTURES}
         defaultStep={from}
         defaultAnswers={answered(from)}
         onStepChange={setAt}

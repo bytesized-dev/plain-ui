@@ -1763,7 +1763,7 @@ export function Labels() {
 export function Owner() {
   return (
     <Avatar>
-      <AvatarImage src="/people/jr.svg" alt="Jo Rivera" />
+      <AvatarImage src="/people/sam.webp" alt="Jo Rivera" />
       <AvatarFallback>JR</AvatarFallback>
       <AvatarBadge className="bg-ok" />
     </Avatar>

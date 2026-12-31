@@ -7,11 +7,30 @@ import * as React from "react"
 import { useDrawn, useFlow, useHandOver, useLatest, useVisit } from "@/lib/block-hooks"
 import { attempt, type SaveAnswer } from "@/lib/block-utils"
 import { cn } from "@/lib/utils"
+import type { IconProps } from "@/components/icons/icon"
 import { ArrowLeftIcon } from "@/components/icons/arrow-left"
+import { BalloonIcon } from "@/components/icons/balloon"
 import { BellIcon } from "@/components/icons/bell"
+import { BookOpenIcon } from "@/components/icons/book-open"
+import { BriefcaseIcon } from "@/components/icons/briefcase"
+import { CalendarCheckIcon } from "@/components/icons/calendar-check"
 import { CheckIcon } from "@/components/icons/check"
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
+import { ClockIcon } from "@/components/icons/clock"
+import { FileTextIcon } from "@/components/icons/file-text"
+import { FlagIcon } from "@/components/icons/flag"
+import { GaugeIcon } from "@/components/icons/gauge"
+import { GiftIcon } from "@/components/icons/gift"
+import { HeadphonesIcon } from "@/components/icons/headphones"
+import { MegaphoneIcon } from "@/components/icons/megaphone"
+import { MonitorIcon } from "@/components/icons/monitor"
+import { PlaneIcon } from "@/components/icons/plane"
+import { SchoolIcon } from "@/components/icons/school"
+import { SearchIcon } from "@/components/icons/search"
+import { SmartphoneIcon } from "@/components/icons/smartphone"
 import { TriangleAlertIcon } from "@/components/icons/triangle-alert"
+import { UsersIcon } from "@/components/icons/users"
+import { VideoIcon } from "@/components/icons/video"
 
 /*
  * The first minutes of a learning app. A guide asks one thing at a time from a
@@ -21,8 +40,8 @@ import { TriangleAlertIcon } from "@/components/icons/triangle-alert"
  * element, so nothing outside it changes. Change the colours here. The
  * data-density on that element makes the tokens built from these follow.
  * --face and --lip are the front and the bottom edge of the big button, --pick
- * the chosen answer, --off a button that waits. The --c- ones are the paint of
- * the drawings, and --skin, --gill and --belly are the guide.
+ * the chosen answer, --off a button that waits. The --c- ones are the colours of
+ * the flags and the icons.
  */
 const look = [
   "[font-family:'Baloo_2_Variable',ui-rounded,system-ui,sans-serif]",
@@ -36,9 +55,9 @@ const look = [
   "dark:[--face:#ff85b4] dark:[--lip:#c04a78] dark:[--off:#3d3546] dark:[--off-ink:#aca2b5] dark:[--mark:#c9a2ff]",
   "dark:[--pick:#1d3042] dark:[--pick-edge:#4ba3dd] dark:[--pick-ink:#86cbf7]",
   "dark:[--brand:#ff85b4] dark:[--brand-ink:#3d0a20]",
-  "[--on-face:#3d0a20] [--skin:#ff9cc2] [--skin-2:#fb84b2] [--gill:#ee4d8a] [--belly:#ffd6e5] [--eye:#3b2140] [--ground:var(--line)]",
-  "[--c-red:#ff5d62] [--c-amber:#ffbe3b] [--c-orange:#e78a14] [--c-blue:#38b3f7] [--c-deep:#1a78bd] [--c-sky:#a9ddfb]",
-  "[--c-green:#2fc38a] [--c-violet:#b98bff] [--c-lilac:#dcc7ff] [--c-brown:#a8653a] [--c-peach:#f5b993] [--c-dark:#4a4450] [--c-soft:#eceaef] [--c-white:#ffffff]",
+  "[--on-face:#3d0a20]",
+  "[--c-red:#ff5d62] [--c-amber:#ffbe3b] [--c-orange:#e78a14] [--c-blue:#38b3f7] [--c-deep:#1a78bd]",
+  "[--c-green:#2fc38a] [--c-violet:#b98bff] [--c-brown:#a8653a] [--c-dark:#4a4450] [--c-soft:#eceaef] [--c-white:#ffffff]",
 ]
 
 /*
@@ -59,20 +78,8 @@ const MOTION = `
 @keyframes chunky-pop{from{transform:scale(0)}to{transform:none}}
 @keyframes chunky-dot{0%,100%{opacity:1;transform:none}33%{opacity:.3;transform:scale(.8)}66%{opacity:.5;transform:scale(.8)}}
 @keyframes chunky-point{0%,100%{transform:none}50%{transform:translateY(-5px)}}
-@keyframes chunky-blink{0%,40%,44%,86%,90%,92%,96%,100%{transform:none}42%,88%,94%{transform:scaleY(.08)}}
-@keyframes chunky-gaze{0%,22%,58%,100%{transform:none}28%,50%{transform:translate(3px,2px)}68%,84%{transform:translate(-3px,1px)}}
-@keyframes chunky-breathe{from{transform:none}to{transform:scale(1.012,.98)}}
-@keyframes chunky-sway{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
-@keyframes chunky-wave{0%,60%,100%{transform:none}10%,30%,50%{transform:rotate(-16deg)}20%,40%{transform:rotate(12deg)}}
 @keyframes chunky-hop{0%,44%,100%{transform:none}8%{transform:scale(1.05,.93)}20%{transform:translateY(-15px) scale(.97,1.04)}34%{transform:scale(1.03,.96)}}
 @keyframes chunky-nod{0%{transform:none}18%{transform:scale(1.06,.92)}45%{transform:translateY(-12px) scale(.97,1.05)}72%{transform:scale(1.03,.97)}100%{transform:none}}
-@keyframes chunky-glad{0%,80%{opacity:1}81%,100%{opacity:0}}
-@keyframes chunky-open{0%,80%{opacity:0}81%,100%{opacity:1}}
-@keyframes chunky-ask{0%,100%{transform:none}50%{transform:translate(4px,-5px) rotate(9deg)}}
-@keyframes chunky-stack{0%{opacity:0;transform:translateY(-34px) rotate(-6deg)}9%{opacity:1}14%{transform:translateY(2px)}18%,86%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
-@keyframes chunky-spark{0%{opacity:0;transform:scale(0)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.5) rotate(40deg)}}
-@keyframes chunky-burst{0%{opacity:0;transform:translate(0,40px) scale(.3)}12%{opacity:1}55%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}100%{opacity:0;transform:translate(calc(var(--x)*1.12),calc(var(--y) + 46px)) rotate(calc(var(--r)*2))}}
-.chunky-spark,.chunky-burst{opacity:0}
 @media (prefers-reduced-motion:no-preference){
 .chunky-in{animation:chunky-in .4s ease-in-out .45s both}
 .chunky-out{animation:chunky-out .4s ease-in-out both}
@@ -82,23 +89,24 @@ const MOTION = `
 .chunky-dots>i{animation:chunky-dot 1.2s ease-in-out infinite}
 .chunky-point{animation:chunky-point 1s ease-in-out infinite}
 .chunky-guide{transition:inset-inline-start .4s ease-in-out,top .4s ease-in-out,width .4s ease-in-out}
-.chunky-guide g{transition:rotate .35s var(--motion-spring)}
-.chunky-eyes{transform-origin:75px 60px;animation:chunky-blink 6s linear infinite}
-.chunky-gaze{animation:chunky-gaze 7s ease-in-out infinite}
-.chunky-breathe{transform-origin:75px 146px;animation:chunky-breathe 1.5s ease-in-out infinite alternate}
-.chunky-sway{animation:chunky-sway 1.7s ease-in-out infinite alternate}
-[data-pose=wave] .chunky-hand{animation:chunky-wave 2.4s ease-in-out infinite}
-[data-pose=cheer] .chunky-body{transform-origin:75px 146px;animation:chunky-hop 1.8s ease-in-out infinite}
-[data-pose=pack] .chunky-book{animation:chunky-stack 3s ease-in infinite both;animation-delay:calc(var(--n)*320ms)}
-.chunky-nod{transform-origin:75px 146px;animation:chunky-nod .5s ease-out}
-[data-pose=ask] .chunky-nod .chunky-glad{animation:chunky-glad 1.1s linear both}
-[data-pose=ask] .chunky-nod .chunky-open{animation:chunky-open 1.1s linear both}
-[data-pose=ask] .chunky-nod .chunky-mic{animation:chunky-ask .55s ease-in-out 2}
-.chunky-spark{animation:chunky-spark .7s ease-out both;animation-delay:calc(var(--n)*90ms)}
-.chunky-burst{animation:chunky-burst 1.3s cubic-bezier(.2,.7,.4,1) .1s both}
+[data-pose=cheer] .chunky-body{transform-origin:50% 90%;animation:chunky-hop 1.8s ease-in-out infinite}
+.chunky-nod{transform-origin:50% 90%;animation:chunky-nod .5s ease-out}
 .chunky-still *{animation-play-state:paused!important}
 }
 `
+
+/* The icons of the answers, in the --c- colours above. */
+const COLOUR = {
+  red: "text-(--c-red)",
+  orange: "text-(--c-orange)",
+  blue: "text-(--c-blue)",
+  deep: "text-(--c-deep)",
+  green: "text-(--c-green)",
+  violet: "text-(--c-violet)",
+  brown: "text-(--c-brown)",
+}
+const small = (Icon: React.ComponentType<IconProps>, colour: keyof typeof COLOUR) => <Icon play="none" variant="solid" size={32} className={COLOUR[colour]} />
+const big = (Icon: React.ComponentType<IconProps>, colour: keyof typeof COLOUR) => <Icon play="none" variant="solid" size={48} className={COLOUR[colour]} />
 
 type ChunkyOnboardingStep =
   | "subject"
@@ -151,24 +159,24 @@ const SUBJECTS: ChunkySubject[] = [
 ]
 
 const SOURCES: ChunkyChoice[] = [
-  { value: "friends", label: "Friends or family", reply: "Say thank you to them from me!", art: <Art name="people" /> },
-  { value: "search", label: "Online search", reply: "Good find!", art: <Art name="search" /> },
-  { value: "video", label: "A video", reply: "I hope I looked good in it!", art: <Art name="video" /> },
-  { value: "social", label: "Social media", reply: "Scrolling pays off sometimes!", art: <Art name="phone" /> },
-  { value: "article", label: "News or a blog", reply: "Reading is a good habit!", art: <Art name="news" /> },
-  { value: "tv", label: "TV", reply: "So that is where the camera was!", art: <Art name="tv" /> },
-  { value: "podcast", label: "A podcast", reply: "You are a good listener. That helps!", art: <Art name="headphones" /> },
-  { value: "other", label: "Somewhere else", reply: "However you got here, welcome!", art: <Art name="gift" /> },
+  { value: "friends", label: "Friends or family", reply: "Say thank you to them from me!", art: small(UsersIcon, "red") },
+  { value: "search", label: "Online search", reply: "Good find!", art: small(SearchIcon, "blue") },
+  { value: "video", label: "A video", reply: "I hope I looked good in it!", art: small(VideoIcon, "red") },
+  { value: "social", label: "Social media", reply: "Scrolling pays off sometimes!", art: small(SmartphoneIcon, "violet") },
+  { value: "article", label: "News or a blog", reply: "Reading is a good habit!", art: small(FileTextIcon, "deep") },
+  { value: "tv", label: "TV", reply: "So that is where the camera was!", art: small(MonitorIcon, "orange") },
+  { value: "podcast", label: "A podcast", reply: "You are a good listener. That helps!", art: small(HeadphonesIcon, "violet") },
+  { value: "other", label: "Somewhere else", reply: "However you got here, welcome!", art: small(GiftIcon, "green") },
 ]
 
 const REASONS: ChunkyChoice[] = [
-  { value: "people", label: "Talk to people", reply: "I will get you talking early.", art: <Art name="people" /> },
-  { value: "school", label: "Help with school", reply: "We will make homework easier.", art: <Art name="backpack" /> },
-  { value: "time", label: "Use my time well", reply: "A few good minutes a day go far.", art: <Art name="bulb" /> },
-  { value: "fun", label: "For the fun of it", reply: "The best reason there is!", art: <Art name="balloon" /> },
-  { value: "travel", label: "Get ready to travel", reply: "You will order lunch like a local.", art: <Art name="map" /> },
-  { value: "work", label: "Get ahead at work", reply: "Good plan. Let's get you ready.", art: <Art name="laptop" /> },
-  { value: "other", label: "Something else", reply: "Your reason is a good one too.", art: <Art name="gift" /> },
+  { value: "people", label: "Talk to people", reply: "I will get you talking early.", art: small(UsersIcon, "red") },
+  { value: "school", label: "Help with school", reply: "We will make homework easier.", art: small(SchoolIcon, "red") },
+  { value: "time", label: "Use my time well", reply: "A few good minutes a day go far.", art: small(ClockIcon, "orange") },
+  { value: "fun", label: "For the fun of it", reply: "The best reason there is!", art: small(BalloonIcon, "blue") },
+  { value: "travel", label: "Get ready to travel", reply: "You will order lunch like a local.", art: small(PlaneIcon, "green") },
+  { value: "work", label: "Get ahead at work", reply: "Good plan. Let's get you ready.", art: small(BriefcaseIcon, "brown") },
+  { value: "other", label: "Something else", reply: "Your reason is a good one too.", art: small(GiftIcon, "green") },
 ]
 
 const LEVELS: ChunkyChoice[] = [
@@ -180,9 +188,9 @@ const LEVELS: ChunkyChoice[] = [
 ]
 
 const PROMISES: ChunkyPromise[] = [
-  { title: "Speak up without the nerves", text: "Short exercises to listen and answer", art: <Art name="megaphone" /> },
-  { title: "Know the words that matter", text: "The ones you use every day come first", art: <Art name="books" /> },
-  { title: "Keep it going", text: "A daily goal, and a nudge if you want one", art: <Art name="calendar" /> },
+  { title: "Speak up without the nerves", text: "Short exercises to listen and answer", art: small(MegaphoneIcon, "red") },
+  { title: "Know the words that matter", text: "The ones you use every day come first", art: small(BookOpenIcon, "deep") },
+  { title: "Keep it going", text: "A daily goal, and a nudge if you want one", art: small(CalendarCheckIcon, "violet") },
 ]
 
 const GOALS: ChunkyGoal[] = [
@@ -193,8 +201,8 @@ const GOALS: ChunkyGoal[] = [
 ]
 
 const STARTS: ChunkyChoice[] = [
-  { value: "first", label: "Start at the beginning", detail: "Lesson one, no {subject} needed yet", reply: "One step at a time. I like it!", art: <Art name="stairs" /> },
-  { value: "check", label: "See where I stand", detail: "A short test, and {guide} picks the lesson that fits you", reply: "Good idea. Show me what you know!", art: <Art name="gauge" /> },
+  { value: "first", label: "Start at the beginning", detail: "Lesson one, no {subject} needed yet", reply: "One step at a time. I like it!", art: big(FlagIcon, "red") },
+  { value: "check", label: "See where I stand", detail: "A short test, and {guide} picks the lesson that fits you", reply: "Good idea. Show me what you know!", art: big(GaugeIcon, "violet") },
 ]
 
 /** What the guide says on each step. */
@@ -229,8 +237,10 @@ type ChunkyOnboardingScreenProps = {
   /** Your mark, before the name on the first page. */
   logo?: React.ReactNode
   homeHref?: string
-  /** What the guide calls itself. */
+  /** What the guide calls itself. It is your app until you pass a guide. */
   guideName?: string
+  /** Your mascot, for each thing it does. It fills a box of 150 by 163. Your mark speaks while you have none. */
+  guide?: (pose: ChunkyPose) => React.ReactNode
   subjects?: ChunkySubject[]
   sources?: ChunkyChoice[]
   reasons?: ChunkyChoice[]
@@ -266,7 +276,8 @@ function ChunkyOnboardingScreen({
   appName = "Plain UI",
   logo,
   homeHref = "/",
-  guideName = "Pip",
+  guide,
+  guideName = guide ? "Pip" : appName,
   subjects = SUBJECTS,
   sources = SOURCES,
   reasons = REASONS,
@@ -340,7 +351,7 @@ function ChunkyOnboardingScreen({
     setProblem("")
     /* The browser has no way back once the course is being saved. */
     const leave = () => flow.go(next, next === "saving" || next === "done" ? "close" : undefined)
-    if (step !== "ready" || next !== "source" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return leave()
+    if (!guide || step !== "ready" || next !== "source" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return leave()
     setShowOff(true)
     timer.current = setTimeout(leave, SHOW_OFF)
   }
@@ -433,7 +444,7 @@ function ChunkyOnboardingScreen({
         <Choices
           label={line}
           name="level"
-          choices={levels.map((level, n) => ({ ...level, art: level.art ?? <Petals of={levels.length - 1} on={n} /> }))}
+          choices={levels.map((level, n) => ({ ...level, art: level.art ?? <Bars of={levels.length - 1} on={n} /> }))}
           value={answers.level}
           say={say}
           onPick={(level) => pick({ level })}
@@ -593,7 +604,7 @@ function ChunkyOnboardingScreen({
   }
 
   const onStage = !question
-  const guide = (
+  const stage = (
     <div
       aria-hidden
       className={cn(
@@ -603,7 +614,7 @@ function ChunkyOnboardingScreen({
           : "start-[calc(50%-75px)] top-[calc(50%-35px)] w-[150px] min-[700px]:top-[calc(50%-8px)]"
       )}
     >
-      <Guide pose={pose} nods={picks} />
+      <Guide pose={pose} nods={picks} guide={guide} logo={logo} />
     </div>
   )
   const backTo: ChunkyOnboardingStep | null = step === "saving" ? (problem ? "start" : null) : step === "done" ? null : ORDER[ORDER.indexOf(step) - 1]
@@ -625,7 +636,7 @@ function ChunkyOnboardingScreen({
         }}
       >
         <main className="relative flex min-h-0 flex-1 flex-col">
-          {guide}
+          {stage}
           <div className={cn("relative z-10 shrink-0", !onStage && "border-b-2", scrolled ? "border-line" : "border-transparent")}>
             <div className={cn(area, "flex h-[35px] items-end gap-4 min-[700px]:h-[59px]")}>
               {backTo && (
@@ -860,170 +871,36 @@ function Reminder({ appName, label, value, onPick }: { appName: string; label: s
   )
 }
 
-/** How much they know, as a flower with a petal for each level. */
-function Petals({ of, on }: { of: number; on: number }) {
+/** How much they know, as bars that fill up. */
+function Bars({ of, on }: { of: number; on: number }) {
   return (
-    <svg viewBox="-20 -20 40 40" aria-hidden className="size-9">
+    <span aria-hidden className="flex h-7 w-9 items-end justify-center gap-[3px]">
       {Array.from({ length: of }, (_, n) => (
-        <ellipse key={n} cy="-11" rx={Math.min(8, 28 / of)} ry="8" transform={`rotate(${(n * 360) / of + 180 / of})`} className={n < on ? "fill-(--c-violet)" : "fill-(--c-lilac)/50 dark:fill-(--c-lilac)/20"} />
+        <i key={n} className={cn("flex-1 rounded-[3px]", n < on ? "bg-(--c-blue)" : "bg-line")} style={{ height: `${Math.round(((n + 1) / of) * 100)}%` }} />
       ))}
-      <circle r="4.5" className="fill-(--c-amber)" />
-    </svg>
+    </span>
   )
 }
 
-/* ---- The guide, a small axolotl. Drawn on 150 by 163. ---- */
+/* ---- The guide: your mascot, or your mark while you have none ---- */
 
-type Pose = "wave" | "cheer" | "tada" | "ask" | "pack"
+/** What the guide is doing: it says hello, it is glad, it shows itself off, it asks, or it packs while your app saves. */
+type ChunkyPose = "wave" | "cheer" | "tada" | "ask" | "pack"
 
-/** How far each arm turns, in degrees, from hanging down. */
-const ARMS: Record<Pose, [number, number]> = { wave: [4, -92], cheer: [88, -88], tada: [70, -70], ask: [8, -34], pack: [-34, 34] }
-
-/** The pile it carries while your app saves: where each book starts, its width and its colour. */
-const BOOKS: [number, number, string][] = [
-  [42, 66, "fill-(--c-deep)"],
-  [47, 58, "fill-(--c-amber)"],
-  [44, 60, "fill-(--c-green)"],
-]
-
-const SPARKS = [
-  [6, 26],
-  [142, 18],
-  [-6, 88],
-  [156, 74],
-  [132, 112],
-]
-
-/** Where each piece of paper flies, and its colour. */
-const BURST: [number, number, number, string][] = [
-  [-86, -34, 120, "fill-(--c-violet)"],
-  [-72, -66, -90, "fill-(--c-amber)"],
-  [-52, -88, 160, "fill-(--c-blue)"],
-  [-30, -104, -140, "fill-(--c-violet)"],
-  [-8, -92, 80, "fill-(--c-amber)"],
-  [12, -106, -60, "fill-(--gill)"],
-  [36, -96, 150, "fill-(--c-amber)"],
-  [58, -78, -120, "fill-(--c-blue)"],
-  [78, -58, 90, "fill-(--gill)"],
-  [90, -26, -150, "fill-(--c-violet)"],
-  [-60, -40, 60, "fill-(--gill)"],
-  [-34, -66, -70, "fill-(--c-blue)"],
-  [30, -68, 110, "fill-(--c-blue)"],
-  [62, -36, -100, "fill-(--c-amber)"],
-]
-
-function Guide({ pose, nods }: { pose: Pose; nods: number }) {
-  const [left, right] = ARMS[pose]
-  const glad = pose === "cheer" || pose === "tada"
-  const holds = pose === "ask" || pose === "tada"
-  const turn = (degrees: number, origin: string) => ({ rotate: `${degrees}deg`, transformOrigin: origin }) as React.CSSProperties
-  /* The arms are the same drawing, mirrored. */
-  const arm = "M42 101 25 123"
-  const gills = (
-    <>
-      <path d="M31 40C18 38 6 30 1 19C-1 13 6 9 11 13C18 21 28 27 38 29Z" />
-      <path d="M25 54C12 56 -1 53 -9 46C-14 41-9 34-3 36C6 41 17 43 27 42Z" />
-      <path d="M28 66C18 74 7 77-3 74C-9 71-6 63 0 63C9 64 19 60 26 54Z" />
-    </>
-  )
+function Guide({ pose, nods, guide, logo }: { pose: ChunkyPose; nods: number; guide?: (pose: ChunkyPose) => React.ReactNode; logo?: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 150 163" className="block w-full overflow-visible rtl:-scale-x-100" data-pose={pose}>
-      <ellipse cx="78" cy="153" rx="54" ry="8" className="fill-(--ground)" />
+    <div data-pose={pose}>
       {/* A new key on each pick starts the nod again. */}
-      <g key={nods} className={nods > 0 ? "chunky-nod" : undefined}>
-        <g className="chunky-body">
-          <g className="chunky-breathe">
-            <path d="M104 140C126 147 146 136 146 118C146 105 131 103 130 114C129 122 118 122 108 114Z" className="fill-(--gill)" />
-            <path d="M104 138C122 143 138 134 138 119C138 112 131 112 131 118C129 126 118 126 106 118Z" className="fill-(--skin-2)" />
-            <g className="fill-(--gill)">
-              <g className="chunky-sway" style={{ transformOrigin: "30px 48px" }}>
-                {gills}
-              </g>
-              <g transform="translate(150 0) scale(-1 1)">
-                <g className="chunky-sway" style={{ transformOrigin: "30px 48px" }}>
-                  {gills}
-                </g>
-              </g>
-            </g>
-            <ellipse cx="55" cy="146" rx="13" ry="8.5" className="fill-(--skin-2)" />
-            <ellipse cx="95" cy="146" rx="13" ry="8.5" className="fill-(--skin-2)" />
-            <path
-              d="M75 9C113 9 134 28 134 55C134 73 125 85 114 91C118 100 120 111 118 122C115 139 97 147 75 147C53 147 35 139 32 122C30 111 32 100 36 91C25 85 16 73 16 55C16 28 37 9 75 9Z"
-              className="fill-(--skin)"
-            />
-            <path d="M75 101C93 101 102 112 102 124C102 138 90 144 75 144C60 144 48 138 48 124C48 112 57 101 75 101Z" className="fill-(--belly)" />
-            <g className="fill-(--gill) opacity-55">
-              <circle cx="62" cy="22" r="3" />
-              <circle cx="75" cy="17.5" r="2.4" />
-              <circle cx="87" cy="23" r="3.2" />
-            </g>
-            <ellipse cx="35" cy="73" rx="8" ry="5.5" className="fill-(--gill) opacity-45" />
-            <ellipse cx="115" cy="73" rx="8" ry="5.5" className="fill-(--gill) opacity-45" />
-            <g className={cn("chunky-open", glad && "opacity-0")}>
-              <g className="chunky-gaze">
-                <g className="chunky-eyes">
-                  <ellipse cx="48" cy="55" rx="10" ry="13" className="fill-(--eye)" />
-                  <ellipse cx="102" cy="55" rx="10" ry="13" className="fill-(--eye)" />
-                  <g className="fill-(--c-white)">
-                    <circle cx="51.5" cy="49.5" r="4" />
-                    <circle cx="105.5" cy="49.5" r="4" />
-                    <circle cx="45" cy="61" r="2" />
-                    <circle cx="99" cy="61" r="2" />
-                  </g>
-                </g>
-              </g>
-              <path d="M65 69C68.5 75 81.5 75 85 69" className="fill-none stroke-(--eye)" strokeWidth="3.5" strokeLinecap="round" />
-            </g>
-            <g className={cn("chunky-glad", !glad && "opacity-0")}>
-              <path d="M38 59C41 47 55 47 58 59M92 59C95 47 109 47 112 59" className="fill-none stroke-(--eye)" strokeWidth="5" strokeLinecap="round" />
-              <path d="M62 66H88C89 66 90 67 89.7 68.5C88 77 82 81.5 75 81.5C68 81.5 62 77 60.3 68.5C60 67 61 66 62 66Z" className="fill-(--eye)" />
-              <path d="M67 77C69 73.5 81 73.5 83 77C80.5 80 78 81.5 75 81.5C72 81.5 69.5 80 67 77Z" className="fill-(--c-red)" />
-            </g>
-            {pose === "pack" && (
-              <g>
-                {BOOKS.map(([x, width, colour], n) => (
-                  <g key={n} className="chunky-book" style={{ "--n": n, transformOrigin: "75px 130px" } as React.CSSProperties}>
-                    <rect x={x} y={129 - n * 12} width={width} height="11.5" rx="2.5" className={colour} />
-                    <path d={`M${x + 7} ${129 - n * 12}v11.5M${x + width - 7} ${129 - n * 12}v11.5`} className="stroke-(--c-white)/70" strokeWidth="2.5" />
-                  </g>
-                ))}
-              </g>
-            )}
-            <g style={turn(left, "42px 101px")}>
-              <path d={arm} className="stroke-(--skin-2)" strokeWidth="17" strokeLinecap="round" />
-            </g>
-            <g style={turn(right, "108px 101px")}>
-              <g className={holds ? undefined : "opacity-0"} style={turn(-right + (pose === "ask" ? 38 : 16), "125px 123px")}>
-                <g className="chunky-mic" style={{ transformOrigin: "125px 123px" }}>
-                  <path d="M120.5 106H129.5L127.5 139C127.4 141 122.6 141 122.5 139Z" className="fill-(--c-violet)" />
-                  <circle cx="125" cy="97" r="11" className="fill-(--c-dark)" />
-                  <path d="M116 92C121 95 129 95 134 92M114.3 98.5C121 102 129 102 135.7 98.5" className="fill-none stroke-(--c-soft)/45" strokeWidth="1.8" />
-                  <rect x="117" y="104.5" width="16" height="5" rx="2.5" className="fill-(--c-amber)" />
-                </g>
-              </g>
-              <g className="chunky-hand" style={{ transformOrigin: "108px 101px" }}>
-                <path d={arm} transform="translate(150 0) scale(-1 1)" className="stroke-(--skin-2)" strokeWidth="17" strokeLinecap="round" />
-              </g>
-            </g>
-          </g>
-        </g>
-      </g>
-      {(pose === "tada" || (pose === "ask" && nods > 0)) && (
-        <g key={`${pose}-${nods}`} className="fill-(--c-amber)">
-          {SPARKS.map(([x, y], n) => (
-            <path key={n} d="M0-8C1-2 2-1 8 0C2 1 1 2 0 8C-1 2-2 1-8 0C-2-1-1-2 0-8Z" className="chunky-spark" style={{ "--n": n, translate: `${x}px ${y}px` } as React.CSSProperties} />
-          ))}
-        </g>
-      )}
-      {pose === "cheer" &&
-        BURST.map(([x, y, turned, colour], n) => (
-          <rect key={n} x="71" y="42" width="9" height="9" rx="1.5" className={cn("chunky-burst", colour)} style={{ "--x": `${x}px`, "--y": `${y}px`, "--r": `${turned}deg`, transformOrigin: "75px 46px" } as React.CSSProperties} />
-        ))}
-    </svg>
+      <div key={nods} className={nods > 0 ? "chunky-nod" : undefined}>
+        <div className="chunky-body">
+          {guide?.(pose) ?? <div className="grid aspect-square w-full place-items-center rounded-full bg-(--face) leading-none text-(--on-face) [&_svg]:size-[48%]!">{logo}</div>}
+        </div>
+      </div>
+    </div>
   )
 }
 
-/* ---- Small drawings, in the --c- colours above ---- */
+/* ---- The flags, in the --c- colours above ---- */
 
 const FILL = {
   red: "fill-(--c-red)",
@@ -1056,174 +933,6 @@ function Flag({ stripes, down = false, sign }: { stripes: (keyof typeof FILL)[];
   )
 }
 
-const DRAWINGS = {
-  people: (
-    <>
-      <path d="M1 38C1 28 6 24 13 24C20 24 24 28 24 38Z" className="fill-(--c-red)" />
-      <circle cx="13" cy="11" r="10" className="fill-(--c-dark)" />
-      <circle cx="13" cy="15" r="7" className="fill-(--c-brown)" />
-      <path d="M17 38C17 31 21 28 28 28C35 28 39 31 39 38Z" className="fill-(--c-blue)" />
-      <path d="M18.5 28V19C18.5 13 22 9.5 28 9.5C34 9.5 37.5 13 37.5 19V28Z" className="fill-(--c-orange)" />
-      <circle cx="28" cy="21.5" r="7" className="fill-(--c-peach)" />
-      <path d="M20.5 20C24 19.5 27 17.5 28.5 15C30 17.5 32.5 19.5 35.5 20C35.5 15 32.5 12.5 28 12.5C23.5 12.5 20.5 15 20.5 20Z" className="fill-(--c-orange)" />
-    </>
-  ),
-  search: (
-    <>
-      <path d="M26 26 35 35" className="stroke-(--c-dark)" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="17" cy="17" r="12" className="fill-(--c-sky) stroke-(--c-blue)" strokeWidth="5" />
-      <path d="M11.5 16C12 13 14 11.5 17 11" className="fill-none stroke-(--c-white)" strokeWidth="2.5" strokeLinecap="round" />
-    </>
-  ),
-  video: (
-    <>
-      <rect x="2" y="12" width="36" height="24" rx="5" className="fill-(--c-dark)" />
-      <path d="M3 5.5 36 2.5C37 2.5 37.5 3 37.5 4L38 9 3.5 12 3 7Z" className="fill-(--c-red)" />
-      <path d="M11 5 15 11M20 4 24 10M29 3.3 33 9.3" className="stroke-(--c-white)" strokeWidth="3" />
-      <path d="M17 18.5V29.5L26.5 24Z" className="fill-(--c-amber) stroke-(--c-amber)" strokeWidth="2" strokeLinejoin="round" />
-    </>
-  ),
-  phone: (
-    <>
-      <rect x="9" y="2" width="22" height="36" rx="5" className="fill-(--c-dark)" />
-      <rect x="12" y="6" width="16" height="26" rx="2" className="fill-(--c-sky)" />
-      <path d="M20 26C14 22 14 15.5 17.5 15.5C19 15.5 20 17 20 17C20 17 21 15.5 22.5 15.5C26 15.5 26 22 20 26Z" className="fill-(--c-red)" />
-      <circle cx="20" cy="35" r="1.5" className="fill-(--c-white)" />
-    </>
-  ),
-  news: (
-    <>
-      <path d="M30 12H36C37 12 38 13 38 14V32C38 35 36 36 34 36H28Z" className="fill-(--ink-3)" />
-      <path d="M5 5H29C30.5 5 31 6 31 7V32C31 34.5 32 36 34 36H7C4 36 3 34 3 32V7C3 6 3.5 5 5 5Z" className="fill-(--c-soft) stroke-(--ink-3)" strokeWidth="2" />
-      <rect x="7.5" y="10" width="19" height="6" rx="1" className="fill-(--c-red)" />
-      <path d="M8 21H16M8 26H16M8 31H16" className="stroke-(--ink-3)" strokeWidth="2.2" strokeLinecap="round" />
-      <rect x="19.5" y="20" width="7" height="12" rx="1" className="fill-(--c-blue)" />
-    </>
-  ),
-  tv: (
-    <>
-      <path d="M13 3 20 10 28 2" className="fill-none stroke-(--ink-3)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 33 7 38M30 33 33 38" className="stroke-(--c-orange)" strokeWidth="3" strokeLinecap="round" />
-      <rect x="2" y="10" width="36" height="25" rx="6" className="fill-(--c-orange)" />
-      <rect x="6" y="14" width="22" height="17" rx="4" className="fill-(--c-dark)" />
-      <path d="M10 21C11 18.5 12.5 17.5 15 17.5" className="fill-none stroke-(--c-sky)" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="33" cy="18.5" r="2" className="fill-(--c-white)" />
-      <circle cx="33" cy="25" r="2" className="fill-(--c-white)" />
-    </>
-  ),
-  headphones: (
-    <>
-      <path d="M6 25V20C6 11 12 5 20 5C28 5 34 11 34 20V25" className="fill-none stroke-(--c-violet)" strokeWidth="5" />
-      <rect x="2" y="21" width="11" height="16" rx="5" className="fill-(--c-red)" />
-      <rect x="27" y="21" width="11" height="16" rx="5" className="fill-(--c-red)" />
-    </>
-  ),
-  gift: (
-    <>
-      <path d="M20 11C13 11 9 3 14 3C18 3 20 11 20 11C20 11 22 3 26 3C31 3 27 11 20 11Z" className="fill-none stroke-(--c-red)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M6 17H34V33C34 35.5 32.5 37 30 37H10C7.5 37 6 35.5 6 33Z" className="fill-(--c-green)" />
-      <rect x="3" y="11" width="34" height="9" rx="3" className="fill-(--c-blue)" />
-      <path d="M17 11H23V37H17Z" className="fill-(--c-red)" />
-    </>
-  ),
-  backpack: (
-    <>
-      <path d="M15 7V6C15 1.5 25 1.5 25 6V7" className="fill-none stroke-(--c-dark)" strokeWidth="3" />
-      <rect x="3" y="20" width="34" height="13" rx="4" className="fill-(--c-orange)" />
-      <path d="M7 18C7 10 12 6 20 6C28 6 33 10 33 18V33C33 35.5 31.5 37 29 37H11C8.5 37 7 35.5 7 33Z" className="fill-(--c-red)" />
-      <path d="M13 15H27" className="stroke-(--c-white)" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="12" y="21" width="16" height="11" rx="3" className="fill-(--c-amber)" />
-      <path d="M20 21V25.5" className="stroke-(--c-dark)" strokeWidth="2.5" strokeLinecap="round" />
-    </>
-  ),
-  bulb: (
-    <>
-      <path d="M20 2C11.5 2 6 8 6 15.5C6 21 9 24 11.5 27C12.5 28.2 13 29 13 30H27C27 29 27.5 28.2 28.5 27C31 24 34 21 34 15.5C34 8 28.5 2 20 2Z" className="fill-(--c-amber)" />
-      <path d="M11.5 15C11.5 11 14 8 18 7.5" className="fill-none stroke-(--c-white)" strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M16 30V21L20 24 24 21V30" className="fill-none stroke-(--c-orange)" strokeWidth="2.2" strokeLinejoin="round" />
-      <path d="M13 30H27V34C27 37 24 38.5 20 38.5C16 38.5 13 37 13 34Z" className="fill-(--c-dark)" />
-    </>
-  ),
-  balloon: (
-    <>
-      <path d="M14 26C14 31 20 31 20 38M27 21C27 28 21 30 20 38" className="fill-none stroke-(--ink-3)" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M27 1.5C33 1.5 37 6 37 11.5C37 17 32 21.5 27 21.5C22 21.5 18 17 18 11.5C18 6 21 1.5 27 1.5Z" className="fill-(--c-blue)" />
-      <path d="M14 5.5C20 5.5 24.5 10 24.5 15.5C24.5 21.5 19 26.5 14 26.5C9 26.5 3.5 21.5 3.5 15.5C3.5 10 8 5.5 14 5.5Z" className="fill-(--c-red)" />
-      <path d="M8 15C8 12 10 10 12.5 9.8" className="fill-none stroke-(--c-white)" strokeWidth="2.5" strokeLinecap="round" />
-    </>
-  ),
-  map: (
-    <>
-      <path d="M2 13 14 9V34L2 38Z" className="fill-(--c-green)" />
-      <path d="M14 9 26 13V38L14 34Z" className="fill-(--c-sky)" />
-      <path d="M26 13 38 9V34L26 38Z" className="fill-(--c-green)" />
-      <path d="M6 30C10 24 16 31 21 26" className="fill-none stroke-(--c-white)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 4.5" />
-      <path d="M27 1C32 1 35.5 4.6 35.5 9.3C35.5 15 30 18 27 24C24 18 18.5 15 18.5 9.3C18.5 4.6 22 1 27 1Z" className="fill-(--c-red)" />
-      <circle cx="27" cy="9.5" r="3.2" className="fill-(--c-white)" />
-    </>
-  ),
-  laptop: (
-    <>
-      <rect x="6" y="6" width="28" height="22" rx="3.5" className="fill-(--c-dark)" />
-      <rect x="9" y="9" width="22" height="16" rx="1.5" className="fill-(--c-white)" />
-      <path d="M12.5 21.5 17.5 16.5 21.5 19 27.5 12.5" className="fill-none stroke-(--c-green)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M2 29H38C38 32.5 36 34 33.5 34H6.5C4 34 2 32.5 2 29Z" className="fill-(--c-violet)" />
-    </>
-  ),
-  megaphone: (
-    <>
-      <path d="M10 23H18L20 33.5C20.4 36.5 13.2 36.5 12.6 33.5Z" className="fill-(--c-dark)" />
-      <path d="M7 13H15L28 5V33L15 25H7C4 25 2 22.5 2 19C2 15.5 4 13 7 13Z" className="fill-(--c-red)" />
-      <path d="M15 13V25H7C4 25 2 22.5 2 19C2 15.5 4 13 7 13Z" className="fill-(--c-white) stroke-(--c-red)" strokeWidth="2" />
-      <rect x="26" y="3.5" width="5" height="31" rx="2.5" className="fill-(--c-orange)" />
-      <path d="M35 13.5C37.5 17 37.5 21 35 24.5" className="fill-none stroke-(--c-amber)" strokeWidth="3" strokeLinecap="round" />
-    </>
-  ),
-  books: (
-    <>
-      <rect x="4" y="27" width="32" height="10" rx="2.5" className="fill-(--c-green)" />
-      <rect x="7" y="16.5" width="27" height="10" rx="2.5" className="fill-(--c-amber)" />
-      <path d="M9 5.5 32 2.5C33.5 2.3 34.4 3 34.6 4.4L35.3 9.8C35.5 11.2 34.8 12.2 33.4 12.4L10.4 15.4C9 15.6 8 14.8 7.8 13.4L7.1 8C6.9 6.6 7.6 5.7 9 5.5Z" className="fill-(--c-deep)" />
-      <path d="M10 27V37M30 27V37M13 16.5V26.5M28 16.5V26.5M12.6 5 13.9 15M29.2 2.9 30.5 12.8" className="stroke-(--c-white)" strokeWidth="2.4" />
-    </>
-  ),
-  calendar: (
-    <>
-      <rect x="3" y="6" width="34" height="31" rx="6" className="fill-(--c-soft)" />
-      <path d="M9 6H31C35 6 37 8 37 12V15H3V12C3 8 5 6 9 6Z" className="fill-(--c-violet)" />
-      <path d="M12 3V9M28 3V9" className="stroke-(--c-dark)" strokeWidth="3" strokeLinecap="round" />
-      <path d="M13 26 18 31 27.5 20.5" className="fill-none stroke-(--c-green)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-    </>
-  ),
-  stairs: (
-    <>
-      <path d="M2 38V31C2 30 3 29 4 29H12V22C12 21 13 20 14 20H23V13C23 12 24 11 25 11H36C37 11 38 12 38 13V38Z" className="fill-(--c-amber)" />
-      <path d="M2 31C2 30 3 29 4 29H12V32H2ZM12 22C12 21 13 20 14 20H23V23H12ZM23 13C23 12 24 11 25 11H36C37 11 38 12 38 13V14H23Z" className="fill-(--c-orange)" />
-      <path d="M7 29V12" className="stroke-(--c-dark)" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M7 11.5 18 14.5 7 19.5Z" className="fill-(--c-red) stroke-(--c-red)" strokeWidth="1.2" strokeLinejoin="round" />
-    </>
-  ),
-  gauge: (
-    <>
-      <path d="M2 28A18 18 0 0 1 38 28Z" className="fill-(--c-lilac)" />
-      <path d="M7.5 28A12.5 12.5 0 0 1 13.75 17.2" className="fill-none stroke-(--c-green)" strokeWidth="5" />
-      <path d="M13.75 17.2A12.5 12.5 0 0 1 26.25 17.2" className="fill-none stroke-(--c-amber)" strokeWidth="5" />
-      <path d="M26.25 17.2A12.5 12.5 0 0 1 32.5 28" className="fill-none stroke-(--c-red)" strokeWidth="5" />
-      <path d="M18 27 27.5 16.5 22 29Z" className="fill-(--c-dark) stroke-(--c-dark)" strokeWidth="1.5" strokeLinejoin="round" />
-      <rect x="1" y="27" width="38" height="8" rx="4" className="fill-(--c-violet)" />
-    </>
-  ),
-}
-
-/** One of the drawings, on a grid of 40. It fills the start cards and is 40px anywhere else. */
-function Art({ name }: { name: keyof typeof DRAWINGS }) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden className={name === "stairs" || name === "gauge" ? "w-full max-w-[68px]" : "size-10"}>
-      {DRAWINGS[name]}
-    </svg>
-  )
-}
-
 export {
   ChunkyOnboardingScreen,
   type ChunkyAnswers,
@@ -1231,6 +940,7 @@ export {
   type ChunkyGoal,
   type ChunkyOnboardingScreenProps,
   type ChunkyOnboardingStep,
+  type ChunkyPose,
   type ChunkyPromise,
   type ChunkySubject,
 }
