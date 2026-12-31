@@ -208,7 +208,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
                   const tall = kind === "animated";
                   return (
                     <li key={card.href} data-item={nameOf(card)} className="group relative min-w-0">
-                      {card.pictures ? <ProPreview name={card.name} title={card.title} pictures={card.pictures} tall={tall} ground={!!from} /> : <ComponentPreview name={card.name} now={n === 0 && at < 3} tall={tall} />}
+                      {card.pictures ? <ProPreview name={card.name} title={card.title} pictures={card.pictures} tall={tall} /> : <ComponentPreview name={card.name} now={n === 0 && at < 3} tall={tall} />}
                       <CardName href={card.href} title={card.title} pro={card.pro} logo={from?.logo} meta={asked ? from?.short : undefined}>
                         {/* Parts of two products can have the same name. */}
                         {from && <span className="sr-only"> of the {from.label}</span>}

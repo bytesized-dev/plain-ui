@@ -8,11 +8,12 @@ import { CardStage, NearDemo } from "@/components/docs/near";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { later } from "@/lib/later";
+import { partWidth } from "@/lib/page-size";
 import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
 import { LivePart } from "./live-part";
-import { PictureGround, ProPicture } from "./pro-picture";
+import { PartGround, ProPicture } from "./pro-picture";
 
 /** The surface every component stands on in the list. All in one group are one shape, so names line up and nothing moves as they load. */
 export const PREVIEW = "relative aspect-[4/3] w-full overflow-hidden rounded-card bg-canvas dark:bg-surface";
@@ -119,18 +120,17 @@ export function ComponentPreview({ name, now, tall }: { name: string; /** Drawn 
 }
 
 /** One of Pro or of a product: its picture at its own shape, which runs while someone is on the card. */
-export function ProPreview({ name, title, pictures, tall, ground }: { name: string; title: string; pictures: Pictures; tall?: boolean; /** It fills its card with the colour its product stands on. */ ground?: boolean }) {
+export function ProPreview({ name, title, pictures, tall }: { name: string; title: string; pictures: Pictures; tall?: boolean }) {
   const size = pictures.light;
   return (
     <div data-item-box className={boxOf(tall)}>
       <div data-item-thing className="absolute inset-0">
-        {ground && size && <PictureGround pictures={pictures} />}
         {size && (
-          <LivePart live={`/view/${name}`} size={size} title={title} className={cn("absolute inset-0 [container-type:size]", ground && "bg-transparent dark:bg-transparent")}>
+          <LivePart live={`/view/${name}`} size={size} title={title} ground={!size.room && <PartGround pictures={pictures} sizes="420px" />} className="absolute inset-0 [container-type:size]">
             <span className="absolute inset-0 grid place-items-center">
               {/* As large as it will be when it runs, with the same room around it (live-part.tsx). */}
-              <span className="relative block" style={{ aspectRatio: `${size.width} / ${size.height}`, width: `min(${size.width}px, ${(100 * size.width) / (size.width + 48)}cqw, ${(100 * size.width) / (size.height + 48)}cqh)` }}>
-                <ProPicture pictures={pictures} sizes="420px" alt="" className={cn("absolute inset-0 size-full rounded-card object-contain", /* The box a part was cut out of can leave a thin line on the edge of its picture. */ ground && "[clip-path:inset(2px)]")} />
+              <span className="relative block" style={{ aspectRatio: `${size.width} / ${size.height}`, width: partWidth(size) }}>
+                <ProPicture pictures={pictures} sizes="420px" alt="" className={cn("absolute inset-0 size-full object-contain", /* The box it was cut out of can leave a thin line on the edge. */ !size.room && "[clip-path:inset(3px_round_14px)]")} />
               </span>
             </span>
           </LivePart>
@@ -144,7 +144,7 @@ export function ProPreview({ name, title, pictures, tall, ground }: { name: stri
 export function ProductSample({ sample }: { sample: Pictures[] }) {
   return (
     <span className={cn(BOX, "grid content-center justify-items-center [container-type:size]")}>
-      {sample[0] && <PictureGround pictures={sample[0]} />}
+      {sample[0] && <PartGround pictures={sample[0]} sizes="420px" />}
       {sample.map((pictures, n) => (
         /* It goes a little over the next one, by most of the empty room a picture has around its part. */
         // eslint-disable-next-line shadcn/no-inline-styles -- how far depends on the width of the picture

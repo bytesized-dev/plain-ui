@@ -60,9 +60,7 @@ walk({
     await press(page.getByRole("checkbox").first(), "Space");
     await press(button(page, "Create my account"));
     await title(page, "Check your email");
-    await press(button(page, "About this sample"));
-    await press(button(page, "Open the link from the email"));
-
+    /* The sample opens the link in the email by itself. */
     await title(page, "Nice to meet you");
     await expect(box(page, "Your name")).not.toHaveValue("");
     await type(box(page, "Your name"), " ");
@@ -1273,7 +1271,7 @@ walk({
     await open(page, "/parley");
     await signIn();
     await title(page, "Write the code");
-    await type(box(page, "Code from the app"), "111111");
+    await type(box(page, "Code from the app"), "404404");
     await press(button(page, "Log in"));
     await expect(page.getByText(/^That code is not right/)).toBeVisible();
     await open(page, "/parley");

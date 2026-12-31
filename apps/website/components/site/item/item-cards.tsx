@@ -387,7 +387,7 @@ export function ItemCards({ kind, items, onReach, visited: shared, className, ch
       /* Where one in the live demos runs comes with what is known about it. */
       if (one.pro || one.of)
         void ask(kind, name).then(
-          ({ views }) => views && warm({ live: views[0].live, pro: true, mode: one.mode ?? mode }),
+          ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!one.size, mode: one.mode ?? mode }),
           () => {},
         );
       else if (kind === "screen") warm({ live: `/view/${name}`, mode: one.mode ?? mode });
