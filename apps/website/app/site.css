@@ -51,11 +51,24 @@ html.dark .ld-loop {
 /*
  * The menu on a small screen grows out of the button that opens it, and goes back
  * into it. It is cut to the shape of the button and uncut, so nothing in it is
- * stretched. The numbers are the button's: 36px, 6px from the edges.
+ * stretched. The numbers are the button's: 36px, 6px from the top, and --in from
+ * the right. --from is how far the button is from the right of the window.
  */
+.phone-menu {
+  --in: 6px;
+  right: calc(var(--from) - var(--in));
+}
+/* On a phone it is as far from both sides, which leaves the logo of the bar, over it, the room the button has. */
+@media (width < 40rem) {
+  .phone-menu {
+    --in: calc(var(--from) - 4px);
+    right: 4px;
+    left: 4px;
+  }
+}
 @keyframes phone-menu-in {
   from {
-    clip-path: inset(6px 6px calc(100% - 42px) calc(100% - 42px) round 18px);
+    clip-path: inset(6px var(--in) calc(100% - 42px) calc(100% - var(--in) - 36px) round 18px);
   }
   to {
     clip-path: inset(0 round 24px);
@@ -66,7 +79,7 @@ html.dark .ld-loop {
     clip-path: inset(0 round 24px);
   }
   to {
-    clip-path: inset(6px 6px calc(100% - 42px) calc(100% - 42px) round 18px);
+    clip-path: inset(6px var(--in) calc(100% - 42px) calc(100% - var(--in) - 36px) round 18px);
   }
 }
 .phone-menu[data-state="open"] {
@@ -74,6 +87,16 @@ html.dark .ld-loop {
 }
 .phone-menu[data-state="closed"] {
   animation: phone-menu-out var(--motion-base) var(--motion-out) forwards;
+}
+/* The dialog around the menu has nothing of its own to move. This keeps it, and so the logo, while the menu closes. */
+@keyframes phone-menu-hold {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+.phone-menu-layer[data-state="closed"] {
+  animation: phone-menu-hold var(--motion-base);
 }
 @keyframes phone-menu-show {
   from {
