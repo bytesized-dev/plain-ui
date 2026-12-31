@@ -169,7 +169,8 @@ function begin(film: Film, size: Size) {
   film.goal = at > 0 ? { at, tries: 3 } : undefined;
   film.size = size;
   const video = make(film, size, (el) => {
-    if (film.video !== el || el.dataset.shows === "") return;
+    if (film.video !== el) return;
+    if (el.dataset.shows === "") return void (film.sharp && film.size === "small" && !film.next && update(film));
     if (film.goal && (el.currentTime < film.goal.at - 0.3 || el.currentTime > film.goal.at + 2) && film.goal.tries-- > 0) {
       el.currentTime = film.goal.at;
       return;
@@ -198,7 +199,8 @@ function begin(film: Film, size: Size) {
     if (film.goal && film.goal.at < video.duration - 0.5) video.currentTime = film.goal.at;
     else {
       film.goal = undefined;
-      appears();
+      /* Its second picture. Safari's engine can stand still for good on a video that went nowhere before it is drawn and starts. */
+      video.currentTime = 0.05;
     }
   });
   film.video = video;
@@ -221,6 +223,17 @@ function sharpen(film: Film) {
   let lead = 0;
   let tries = 0;
   let since = 0;
+  /** Where the small one was, and since when. */
+  let stood = { at: -1, since: 0 };
+  const over = () => {
+    film.next = undefined;
+    film.video = el;
+    film.size = "large";
+    el.hidden = false;
+    el.dataset.shows = "";
+    /* The large one is over it from the next picture on. */
+    setTimeout(() => end(from), 100);
+  };
   const waits = () => {
     step = "waits";
     el.pause();
@@ -234,6 +247,12 @@ function sharpen(film: Film) {
     }
     requestAnimationFrame(look);
     if (el.readyState < 3 || el.seeking || from.seeking || from.paused || film.held) return;
+    if (from.currentTime !== stood.at) stood = { at: from.currentTime, since: now };
+    /* The small one stands still, so nobody sees where it would be. */
+    else if (now - stood.since > 1500) {
+      play(el);
+      return over();
+    }
     const late = from.currentTime - el.currentTime;
     if (step === "loads") return waits();
     if (step === "waits") {
@@ -256,13 +275,7 @@ function sharpen(film: Film) {
       film.next = undefined;
       return end(el);
     }
-    film.next = undefined;
-    film.video = el;
-    film.size = "large";
-    el.hidden = false;
-    el.dataset.shows = "";
-    /* The large one is over it from the next picture on. */
-    setTimeout(() => end(from), 100);
+    over();
   };
   film.place!.append(el);
   play(el);
@@ -277,7 +290,8 @@ const stands = (video: HTMLVideoElement) => video.paused && !!video.src && !vide
 
 /** Which file it needs, when it has to play. */
 const wanted = (film: Film) => (film.place && film.seen && filmsNow() === "play" && document.readyState === "complete" ? sizeFor(film) : undefined);
-const sharpens = (film: Film, size: Size) => size === "large" && film.size === "small" && film.video?.dataset.shows === "" && !film.next;
+/* Not before the small one goes: in Safari's engine it can stand still for good when the large one loads just then. */
+const sharpens = (film: Film, size: Size) => size === "large" && film.size === "small" && film.video?.dataset.shows === "" && film.video.currentTime > 0.1 && !film.next;
 
 /*
  * To start a film is work for the browser, and six at once can hold up the page. So they start one after the other,

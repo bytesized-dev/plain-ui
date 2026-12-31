@@ -2279,7 +2279,8 @@ test("the video of a product goes on from where it was after a reload", { tag: "
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
-test("someone can leave the page of a product just as its video starts", { tag: "@films" }, async ({ page }) => {
+/* No @films. Safari's engine on Linux now and then has an "internal error" of its own when pages are left this quickly, also between two pages without a film. */
+test("someone can leave the page of a product just as its video starts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   /* Firefox never finished the next page when a video had just begun to load, which takes about a tenth of a second. */
   for (let wait = 70; wait <= 130; wait += 6) {
