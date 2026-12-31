@@ -1,6 +1,10 @@
+import { SCORES, type IconCue } from "@/components/icons/icon-scores"
+
 type IconSound = {
   /** When something is heard first, in milliseconds after the press. */
   at: number
+  /** When its hit is heard. Only a recording that a score plays has one. */
+  hit?: number
   /** The MP3 as text, in base64. */
   mp3: string
 }
@@ -11,6 +15,25 @@ type IconSound = {
  * when nothing has played for a while. icon-sounds.tsx loads this file after
  * the page, so nothing here is in the first load of an app.
  */
+
+/** The recordings that the scores play. Icons of a family share them. */
+const RECORDINGS: Readonly<Record<string, () => Promise<IconSound>>> = {
+  tick: () => import("./sounds/tick").then((file) => file.tickSound),
+  air: () => import("./sounds/air").then((file) => file.airSound),
+  spin: () => import("./sounds/spin").then((file) => file.spinSound),
+  ding: () => import("./sounds/ding").then((file) => file.dingSound),
+  lub: () => import("./sounds/lub").then((file) => file.lubSound),
+  dub: () => import("./sounds/dub").then((file) => file.dubSound),
+  paper: () => import("./sounds/paper").then((file) => file.paperSound),
+  lid: () => import("./sounds/lid").then((file) => file.lidSound),
+  latch: () => import("./sounds/latch").then((file) => file.latchSound),
+  bolt: () => import("./sounds/bolt").then((file) => file.boltSound),
+  rattle: () => import("./sounds/rattle").then((file) => file.rattleSound),
+  press: () => import("./sounds/press").then((file) => file.pressSound),
+  release: () => import("./sounds/release").then((file) => file.releaseSound),
+  wood: () => import("./sounds/wood").then((file) => file.woodSound),
+  page: () => import("./sounds/page").then((file) => file.pageSound),
+}
 
 /** Every sound, by the name an icon asks for with data-sound. Each is a file of its own, so a page gets only the ones it uses. */
 const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
@@ -327,9 +350,11 @@ const IDLE = 15_000
 /* The files are soft, so that three of them fit. This is what full volume does to them. */
 const FULL = 2.4
 
-type Voice = { name: string; source: AudioBufferSourceNode; gain: GainNode }
+type Voice = { name: string; sources: AudioBufferSourceNode[]; gain: GainNode }
 /** `first` is when something is heard first, and `skip` how much silence the browser added in front of it, both in seconds. */
-type Ready = { buffer: AudioBuffer; first: number; skip: number }
+type Ready = { buffer: AudioBuffer; first: number; skip: number; hit: number }
+/** One recording at its moment. Without a cue it is a whole sound by itself. */
+type Note = Ready & { cue?: IconCue }
 
 const made = new Map<string, Promise<Ready>>()
 const lastPlayed = new Map<string, number>()
@@ -381,37 +406,44 @@ async function read(name: string, file: string | undefined): Promise<Ready> {
     const answer = await fetch(file)
     if (!answer.ok) throw new Error(`No sound at ${file}`)
     const buffer = await reader.decodeAudioData(await answer.arrayBuffer())
-    return { buffer, first: firstIn(buffer), skip: 0 }
+    return { buffer, first: firstIn(buffer), skip: 0, hit: 0 }
   }
-  const { at, mp3 } = await SOUNDS[name]()
+  const { at, hit = at, mp3 } = await (RECORDINGS[name] ?? SOUNDS[name])()
   const buffer = await reader.decodeAudioData(Uint8Array.from(atob(mp3), (letter) => letter.charCodeAt(0)).buffer)
   const first = firstIn(buffer)
   /* Safari leaves the empty start of an MP3 in, which is 25 milliseconds. */
-  return { buffer, first, skip: first - at / 1000 }
+  return { buffer, first, skip: first - at / 1000, hit: first + (hit - at) / 1000 }
 }
 
 /** Gets a sound ready, so a press plays it at once. `file` is the address of one of your own. */
-function prepare(name: string, file?: string) {
-  if (!canPlay() || (!file && !Object.hasOwn(SOUNDS, name))) return
+function prepare(name: string, file?: string): Promise<Note[]> | undefined {
+  if (!canPlay()) return
+  if (file || !Object.hasOwn(SCORES, name)) return one(name, file)?.then((ready) => [ready])
+  return Promise.all(SCORES[name].map(async (cue) => ({ ...(await one(cue.sound)!), cue })))
+}
+
+/** Reads one recording, once. */
+function one(name: string, file?: string) {
+  if (!file && !Object.hasOwn(RECORDINGS, name) && !Object.hasOwn(SOUNDS, name)) return
   const key = file ?? name
-  let one = made.get(key)
-  if (!one) {
-    one = read(name, file)
+  let ready = made.get(key)
+  if (!ready) {
+    ready = read(name, file)
     /* A long visit to the icon gallery must not keep every decoded MP3 in memory. */
     if (made.size >= 32) made.delete(made.keys().next().value!)
-    made.set(key, one)
+    made.set(key, ready)
     /* A sound that can't be read is tried again the next time. */
-    one.catch(() => {
-      if (made.get(key) === one) made.delete(key)
+    ready.catch(() => {
+      if (made.get(key) === ready) made.delete(key)
     })
   }
-  return one
+  return ready
 }
 
 function stop(voice: Voice) {
   if (!context) return
   voice.gain.gain.setTargetAtTime(0, context.currentTime, 0.008)
-  voice.source.stop(context.currentTime + 0.06)
+  for (const source of voice.sources) source.stop(context.currentTime + 0.06)
   voices = voices.filter((one) => one !== voice)
 }
 
@@ -428,6 +460,37 @@ function rest() {
   }, IDLE)
 }
 
+/** When a recording begins, how far in and how fast, in seconds after the press. */
+function place({ first, skip, hit, cue }: Note) {
+  if (!cue) return { at: -skip, rate: 1, first }
+  const rate = cue.rate ?? 1
+  return { at: cue.at / 1000 - hit / rate, rate, first }
+}
+
+/** Puts one recording in a voice. `shift` is how much of the time after the press is gone. */
+function sound(now: AudioContext, note: Note, shift: number, into: GainNode) {
+  const { cue, buffer } = note
+  const { at, rate, first } = place(note)
+  const source = new AudioBufferSourceNode(now, { buffer, playbackRate: rate })
+  const wait = at - shift
+  const start = now.currentTime + Math.max(0, wait)
+  source.start(start, Math.min(Math.max(0, -wait * rate), first))
+  if (!cue) {
+    source.connect(into)
+    return source
+  }
+  const { gain: level = 1, pan = 0 } = cue
+  /* A sound at the side is as loud as the same one in the middle. */
+  const gain = new GainNode(now, { gain: level * (1 - 0.35 * Math.abs(pan)) })
+  source.connect(gain).connect(new StereoPannerNode(now, { pan })).connect(into)
+  if (cue.hold) {
+    const held = start + note.hit / rate + cue.hold / 1000
+    gain.gain.setTargetAtTime(0, held, 0.03)
+    source.stop(held + 0.25)
+  }
+  return source
+}
+
 /** Call it from a press. With `still` nothing moves, so the sound starts at once. True when it plays. */
 async function play(name: string, { file, still = false }: { file?: string; still?: boolean } = {}) {
   const asked = performance.now()
@@ -441,7 +504,7 @@ async function play(name: string, { file, still = false }: { file?: string; stil
     clearTimeout(idle)
     /* Asked for before anything is awaited, or Safari does not see it as part of the press. */
     const awake = now.state === "running" ? undefined : now.resume()
-    const [{ buffer, first, skip }] = await Promise.all([ready, awake])
+    const [notes] = await Promise.all([ready, awake])
     if (round !== quiet || performance.now() - asked > LATE) {
       rest()
       return false
@@ -449,20 +512,24 @@ async function play(name: string, { file, still = false }: { file?: string; stil
     voices.filter((voice) => voice.name === name).forEach(stop)
     while (voices.length >= VOICES) stop(voices[0])
 
-    const source = new AudioBufferSourceNode(now, { buffer })
     const gain = new GainNode(now)
-    source.connect(gain).connect(master!)
+    gain.connect(master!)
     /* Waking up and the way to the ear take a moment. It starts that much further on, so it meets the motion. */
     const late = (performance.now() - asked) / 1000 + (now.outputLatency || now.baseLatency || 0)
-    const from = still ? first : late + skip
-    source.start(now.currentTime + Math.max(0, -from), Math.min(Math.max(0, from), first))
-    const voice = { name, source, gain }
+    /* With nothing to wait for, the first thing that is heard comes at once. */
+    const soonest = Math.min(...notes.map((note) => place(note)).map(({ at, first, rate }) => at + first / rate))
+    const sources = notes.map((note) => sound(now, note, still ? soonest : late, gain))
+    const voice: Voice = { name, sources, gain }
     voices.push(voice)
-    source.onended = () => {
-      source.disconnect()
-      gain.disconnect()
-      voices = voices.filter((other) => other !== voice)
-      if (!voices.length) rest()
+    let playing = sources.length
+    for (const source of sources) {
+      source.onended = () => {
+        source.disconnect()
+        if (--playing) return
+        gain.disconnect()
+        voices = voices.filter((other) => other !== voice)
+        if (!voices.length) rest()
+      }
     }
     return true
   } catch {
@@ -472,5 +539,5 @@ async function play(name: string, { file, still = false }: { file?: string; stil
   }
 }
 
-export { SOUNDS, hush, play, prepare, setVolume }
+export { RECORDINGS, SOUNDS, hush, play, prepare, setVolume }
 export type { IconSound }

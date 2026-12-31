@@ -5,10 +5,10 @@ const drawing: IconDrawing = [
   { part: "second", as: "line", d: "M8 11.25l.5.5 6-7.25", stone: true },
 ]
 
-/* Both ticks are drawn again, the second a beat after the first. */
+/* The tick of the check icon, twice: the second is drawn when the first is there. */
 const motion: IconMotion = {
   first: draw(),
-  second: draw({ delay: 90 }),
+  second: draw({ delay: 240 }),
 }
 
 function CheckCheckIcon(props: IconProps) {

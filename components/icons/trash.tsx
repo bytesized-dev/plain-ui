@@ -6,10 +6,10 @@ const drawing: IconDrawing = [
   { part: "lid", as: "line", d: "M1.75 4.5h12.5M5.5 4.5l.3-1.3c.25-1.1 1-1.7 2.2-1.7s1.95.6 2.2 1.7l.3 1.3", stone: true },
 ]
 
-/* The lid tips open on its right corner, hangs, and drops shut. The bin takes the knock. */
+/* The lid flies open on its right corner, hangs, and drops shut. The bin gets flat under the knock. */
 const motion: IconMotion = {
-  lid: tip(16, "13.4px 4.1px"),
-  bin: settle(0.5, { delay: 430 }),
+  lid: tip(28, "13.4px 4.1px"),
+  bin: settle(0.9, { delay: 590, duration: 480 }),
 }
 
 function TrashIcon(props: IconProps) {
