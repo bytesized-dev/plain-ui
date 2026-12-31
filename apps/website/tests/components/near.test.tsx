@@ -157,7 +157,7 @@ test("what a phone loads ahead waits until the page has loaded and has nothing l
 /** Parts of the site that must not load ahead, and why. */
 const NEVER = {
   account: "only for who is signed in, and its address answers differently to others",
-  signin: "the page to sign in",
+  signin: "the library with the window to sign in, for emails and Google",
   welcome: "the page after paying",
   view: "a frame, which is never opened as a page from a link",
 };

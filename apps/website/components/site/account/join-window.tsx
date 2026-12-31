@@ -7,15 +7,26 @@ import { SignIn } from "./sign-in";
 import type { Join } from "./who";
 import { WindowContent } from "./window-content";
 
-/** Joining without leaving the page. The page /signin is the same, for the links in emails. */
-export function JoinWindow({ open, onOpenChange, what }: { open: boolean; onOpenChange: (open: boolean) => void; what: Join }) {
+type Props = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Someone closes it themselves, and doesn't leave the page. Without it that is `onOpenChange` too. */
+  onDismiss?: () => void;
+  closeButton?: boolean;
+  what?: Join;
+  /** In place of the form to join. */
+  children?: React.ReactNode;
+};
+
+/** Joining and signing in, over the page someone is on. There is no page for it: /signin shows the library with this over it (sign-in-arrival.tsx). */
+export function JoinWindow({ open, onOpenChange, onDismiss, closeButton, what = {}, children }: Props) {
   useCloseOnLeave(open, onOpenChange);
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <WindowContent className="p-7 sm:max-w-[420px] sm:p-9">
+    <Dialog open={open} onOpenChange={(to) => (!to && onDismiss ? onDismiss() : onOpenChange(to))}>
+      <WindowContent showCloseButton={closeButton} className="p-7 sm:max-w-[420px] sm:p-9">
         <DialogTitle className="sr-only">Join or sign in</DialogTitle>
         <DialogDescription className="sr-only">With Google, or with a code in an email.</DialogDescription>
-        <SignIn title={what.title} text={what.text} wish={what.wish} />
+        {children ?? <SignIn title={what.title} text={what.text} wish={what.wish} />}
       </WindowContent>
     </Dialog>
   );

@@ -77,6 +77,9 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       const person = PEOPLE.keyboard(page);
       await page.goto("/account");
       await page.waitForURL("**/signin?next=/account");
+      /* It is a window over the library, and not a page. */
+      await expect(page.getByRole("dialog", { name: "Join or sign in" }).getByRole("heading", { name: "Sign in to Plain UI" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Library", includeHidden: true })).toBeVisible();
       const email = page.getByRole("textbox", { name: "Email" });
       await email.focus();
       await page.keyboard.type("mara@");
@@ -159,6 +162,71 @@ test("the link in the email waits for a press, and works", async ({ page }) => {
   expect(now.asked).toEqual([]);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL("**/account");
+});
+
+const signIn = (page: Page) => page.getByRole("dialog", { name: "Join or sign in" });
+
+test("closing the window to sign in leaves the library, and it does not come back", async ({ page }) => {
+  await server(page);
+  for (const path of ["/account#billing", "/signin", "/signin?google=failed", `/signin#email=mara%40example.com&code=${CODE}`]) {
+    await open(page, "/pricing");
+    await page.goto(path);
+    await expect(signIn(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.waitForURL("**/library");
+    await expect(signIn(page)).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Library", exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Join free" })).toBeVisible();
+    await expect(signIn(page)).toHaveCount(0);
+    await page.goBack();
+    await page.waitForURL("**/pricing");
+  }
+});
+
+test("the part of the account someone asked for opens after signing in", async ({ page }) => {
+  await server(page);
+  await page.goto("/account#billing");
+  await page.getByRole("textbox", { name: "Email" }).fill("mara@example.com");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("textbox", { name: "6 digit code" })).toBeFocused();
+  await page.keyboard.type(CODE);
+  await page.waitForURL("**/account#billing");
+  await expect(page.getByRole("tab", { name: "Billing" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("a link in the window to sign in leads there, and Back opens it again", async ({ page }) => {
+  await server(page);
+  await open(page, "/signin?next=/account");
+  await signIn(page).getByRole("link", { name: "What we keep about you" }).click();
+  await page.waitForURL("**/privacy");
+  await expect(signIn(page)).toHaveCount(0);
+  await page.goBack();
+  await page.waitForURL("**/signin?next=/account");
+  await expect(signIn(page)).toBeVisible();
+});
+
+test("a second email opened in the same tab takes the place of the first", async ({ page }) => {
+  await server(page);
+  await open(page, "/signin#email=mara%40example.com&code=000000");
+  await expect(signIn(page).getByText("mara@example.com")).toBeVisible();
+  await page.evaluate((code) => (window.location.hash = `email=joe%40example.com&code=${code}`), CODE);
+  await expect(signIn(page).getByText("joe@example.com")).toBeVisible();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL("**/account");
+});
+
+test("signing in from the page after paying is a window over it", async ({ page }) => {
+  const now = await server(page);
+  now.bought = [{ state: "elsewhere" }];
+  await open(page, "/welcome?checkout=1");
+  const link = page.getByRole("link", { name: "Sign in" });
+  await link.click();
+  await expect(signIn(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(signIn(page)).toHaveCount(0);
+  await expect(link).toBeFocused();
+  await expect(page).toHaveURL(/\/welcome\?checkout=1$/);
 });
 
 test("an old link says so and sends a new one", async ({ page }) => {
@@ -663,8 +731,12 @@ test("coming back from Google never shows Join free, and brings the picture alon
   const asked = page.waitForRequest(/\/api\/account$/);
   await page.goto("/signin?done");
   await asked;
-  await expect(me(page)).toBeVisible();
-  await expect(forVisitors(page)).toBeHidden();
+  /* The window that says someone is being signed in is over the header, so it is asked for as it looks and not as it is read out. */
+  await expect(signIn(page).getByRole("status", { name: "Signing in" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(signIn(page)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Your account", includeHidden: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Join free", includeHidden: true })).toBeHidden();
   answer();
   await page.waitForURL("**/account");
   await expect(me(page)).toBeVisible();
@@ -678,6 +750,8 @@ test("coming back from Google never shows Join free, and brings the picture alon
   await context.clearCookies();
   await page.goto("/signin?done");
   await page.waitForURL("**/signin?next=/account");
+  await expect(signIn(page).getByRole("textbox", { name: "Email" })).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(forVisitors(page)).toBeVisible();
   await expect(me(page)).toBeHidden();
 });

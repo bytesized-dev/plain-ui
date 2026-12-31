@@ -200,7 +200,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `app/(site)/page.tsx`: the landing page. Someone who is signed in has the library for a home page, at `/library` in the app
   shell. `MEMBER_SCRIPT` in `lib/member-script.ts` sets `data-member` on `<html>` before the first paint and sends them there,
   `cloudflare-worker.ts` does it before the page is sent, and `components/site/member-home.tsx` for a link inside the site. The sidebar and the phone menu have a row for the landing page itself then, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
-- `app/(app)/library/`, `components/site/library-grid.tsx`, `member-library.tsx` and `library-home.tsx`: that library, with its tabs and
+- `app/(app)/library/`, `components/site/library-page.tsx` (also behind the window at `/signin`), `library-grid.tsx`, `member-library.tsx` and `library-home.tsx`: that library, with its tabs and
   pictures. The last one has the columns of names that the window on the landing page shows. `lib/latest.ts` has the order
   of "Latest" and what the other tabs show. Add a new set of
   screens there. The page carries the first

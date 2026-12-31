@@ -68,7 +68,7 @@ let kept: { tab: Tab; price: Price; count?: number } = { tab: "latest", price: "
  * The pictures of the library home. The page carries the first ones, and the rest come in small
  * files when someone scrolls (lib/cards.ts).
  */
-export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { first: LibraryCard[]; /** How many Latest has. */ total: number; /** How many of those open in place. */ opens?: number; /** What opens them. The window on the landing page has none. */ Cards?: typeof ItemCards; /** The menu for Free and Pro. The window on the landing page has none, and shows only its button. */ Menu?: typeof FilterMenu<string>; /** For the window on the landing page: what is saved there. Only the choices can be used then, and nothing is kept. */ sample?: LibraryCard[] }) {
+export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample, home: at = "/library" }: { /** The address this list stands at. */ home?: string; first: LibraryCard[]; /** How many Latest has. */ total: number; /** How many of those open in place. */ opens?: number; /** What opens them. The window on the landing page has none. */ Cards?: typeof ItemCards; /** The menu for Free and Pro. The window on the landing page has none, and shows only its button. */ Menu?: typeof FilterMenu<string>; /** For the window on the landing page: what is saved there. Only the choices can be used then, and nothing is kept. */ sample?: LibraryCard[] }) {
   const [view, show] = useState<typeof kept>(() => (sample ? { tab: "latest", price: "all" } : kept));
   const { tab: picked, price, count = first.length } = view;
   useEffect(() => {
@@ -83,7 +83,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
   const library = useLibrary();
   const saved = useSaved(tab === "saved" && !sample);
   const now = useMemo(() => (sample ?? (library.entries && saved ? savedCards(library.entries, saved) : undefined))?.filter((card) => price === "all" || card.pro === (price === "pro")), [library.entries, saved, price, sample]);
-  const held = useHeld(now, "/library");
+  const held = useHeld(now, at);
   const mine = sample ? now : held;
 
   /* The first cards are here before a file is, and they stay while it loads. */
@@ -162,7 +162,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
 
       <div inert={sample ? true : undefined} className={sample ? "pt-6" : cn(GUTTER, "pt-4")}>
       {Cards ? (
-        <Cards items={items} home="/library" busy={empty} total={tab === "saved" ? undefined : list.files > 0 ? list.opens : opens} onMore={want} onReach={(name) => show({ tab, price, count: upTo(came!.findIndex((card) => itemOf(card)?.name === name), STEP) })}>
+        <Cards items={items} home={at} busy={empty} total={tab === "saved" ? undefined : list.files > 0 ? list.opens : opens} onMore={want} onReach={(name) => show({ tab, price, count: upTo(came!.findIndex((card) => itemOf(card)?.name === name), STEP) })}>
           {shown}
         </Cards>
       ) : (
