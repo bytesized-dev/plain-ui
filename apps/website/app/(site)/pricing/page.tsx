@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: `Plain UI is free. Plain Pro is $${PRICE.full} once, or $${PRICE.early} for the first ${PRICE.earlyBuyers} buyers, or $${PRICE.yearly} a year.${ON_SALE ? "" : " It is not on sale yet."}`,
+  description: `Plain UI is free. Plain Pro is $${PRICE.full} once or $${PRICE.yearly} a year.${ON_SALE ? "" : " It is not on sale yet."}`,
 };
 
 const more = (href: string, words: string) => (

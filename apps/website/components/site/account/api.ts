@@ -1,4 +1,5 @@
 import { onPartAddress } from "@/lib/addresses";
+import { showsSale } from "@/lib/sale-shown";
 import { note } from "@/lib/note";
 import { SITE_URL } from "@/lib/site";
 
@@ -45,7 +46,7 @@ export const moneyOf = (cents: number, currency: string) => new Intl.NumberForma
  * tab, so it waits in the browser and not in the address.
  */
 export type Plan = "once" | "yearly";
-export type Wish = { next?: string; news?: boolean; save?: string; buy?: Plan };
+export type Wish = { next?: string; news?: boolean; save?: string; buy?: Plan; /** They saw the price of the sale. */ sale?: boolean };
 const WISH = "plain-joining";
 
 export function keepWish(wish: Wish) {
@@ -73,10 +74,10 @@ function takeWish(): Wish {
 }
 
 /** The checkout opens for a form of ours, so this sends one. */
-function goPay(plan: Plan) {
+function goPay(plan: Plan, sale = showsSale()) {
   note("checkout started", { plan });
   const form = Object.assign(document.createElement("form"), { method: "post", action: "/api/buy", hidden: true });
-  for (const [name, value] of [["plan", plan], ["needs", "account"]]) form.append(Object.assign(document.createElement("input"), { type: "hidden", name, value }));
+  for (const [name, value] of [["plan", plan], ["needs", "account"], ["sale", sale ? "on" : "over"]]) form.append(Object.assign(document.createElement("input"), { type: "hidden", name, value }));
   document.body.append(form);
   form.submit();
 }
@@ -95,7 +96,7 @@ export function ownPage(path: string | null | undefined, origin = window.locatio
 /** Signed in: does what was wanted, and opens the page someone came from. */
 export async function arrive() {
   arriving(true);
-  const { next, news, save, buy } = takeWish();
+  const { next, news, save, buy, sale } = takeWish();
   await Promise.all([news && call("account/news", "PUT", { on: true }), save && call(`account/saved/${save}`, "PUT")]);
   /* The answer also leaves the cookie the header reads. */
   const account = await call<Account>("account");
@@ -107,7 +108,7 @@ export async function arrive() {
   }
   if (account.status === 401) arriving(false);
   /* Someone who has Pro already sees it, and doesn't pay twice. */
-  if (buy) return account.ok && account.data.pro ? window.location.replace("/account") : goPay(buy);
+  if (buy) return account.ok && account.data.pro ? window.location.replace("/account") : goPay(buy, sale);
   const to = ownPage(next) ?? "/account";
   /* Joining in a window: the page someone is on already only has to load again. */
   if (new URL(to, window.location.href).href === window.location.href) window.location.reload();

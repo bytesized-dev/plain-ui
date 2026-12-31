@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 
 import { Apps, type App } from "@/components/site/sales/apps";
-import { PRICE } from "@/lib/pricing";
+import { PRICE, SALE } from "@/lib/pricing";
 
 test("the prices show every sum, and the paid ones lead to the checkout where accounts are on", async () => {
   vi.stubEnv("NEXT_PUBLIC_ACCOUNTS", "1");
@@ -14,10 +14,11 @@ test("the prices show every sum, and the paid ones lead to the checkout where ac
   vi.unstubAllEnvs();
   const { container } = render(<Price />);
   const cards = screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.closest("li")!.textContent);
-  for (const [n, sum] of [0, PRICE.early, PRICE.yearly].entries()) expect(cards[n]).toContain(`$${sum}`);
-  /* Said in words only where it is so. */
-  const years = ["one year", "two years", "three years"].findIndex((_, n) => PRICE.yearly * (n + 1) > PRICE.early);
-  screen.getByText(`Paying once costs less than ${["one year", "two years", "three years"][years]} of yearly.`);
+  for (const [n, sum] of [0, SALE.price, PRICE.yearly].entries()) expect(cards[n]).toContain(`$${sum}`);
+  /* Said in words only where it is so, with the sale and after it. */
+  const years = (once: number) => ["one year", "two years", "three years"][[1, 2, 3].findIndex((n) => PRICE.yearly * n > once)];
+  const said = screen.getAllByText(/^Paying once costs less/).map((line) => line.textContent);
+  expect(said).toEqual([SALE.price, PRICE.full].map((once) => `Paying once costs less than ${years(once)} of yearly.`));
   expect([...container.querySelectorAll("form")].map((form) => [form.getAttribute("action"), form.method, new FormData(form).get("plan")])).toEqual([
     ["/api/buy", "post", "once"],
     ["/api/buy", "post", "yearly"],

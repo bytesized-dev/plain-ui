@@ -9,6 +9,7 @@ import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { Finale } from "@/components/site/landing/finale";
 import { GLASS, PILL, SOLID, TEXT, TITLE } from "@/components/site/landing/look";
 import { ProductIcon } from "@/components/site/product-icon";
+import { BySale } from "@/components/site/sale";
 import { Also } from "@/components/site/sales/also";
 import { Apps, type App } from "@/components/site/sales/apps";
 import { Head, Hello, Part } from "@/components/site/sales/part";
@@ -16,7 +17,7 @@ import { Shelf, type ShelfSet } from "@/components/site/sales/shelf";
 import { Backend } from "@/components/site/sales/backend";
 import { WhatIf, type Case } from "@/components/site/sales/what-if";
 import { NOTIFY } from "@/lib/accounts";
-import { ON_SALE, PRICE } from "@/lib/pricing";
+import { ON_SALE, PRICE, SALE } from "@/lib/pricing";
 import { PAID_PRODUCTS, PRO_SCREENS, PRO_SETS, closeUp, findProScreen, findProduct, partsOfKind, pictureName, picturesOf, viewPictures, type ProProduct } from "@/lib/pro";
 import { inApp } from "@/lib/pro-live";
 import { PRODUCT_CARDS } from "@/lib/showcase";
@@ -74,7 +75,8 @@ const SETS: ShelfSet[] = SHELF.map(([id, names]) => {
   return { id, label: set.label, count: set.screens.length, screens: names.map((name) => ({ name: `${name}-screen`, title: findProScreen(`${name}-screen`)!.screen.title, phone: picturesOf(`${name}-screen`).phone! })) };
 });
 
-const GET = ON_SALE ? `Unlock Pro for $${PRICE.early}` : NOTIFY ? "Get notified" : "See pricing";
+const NOW = <BySale sale={SALE.price} normal={PRICE.full} />;
+const GET = ON_SALE ? <span>Unlock Pro for ${NOW}</span> : NOTIFY ? "Get notified" : "See pricing";
 const GET_HREF = !ON_SALE && NOTIFY ? "/notify" : "/pricing";
 
 export default function ProPage() {
@@ -114,10 +116,10 @@ export default function ProPage() {
           ))}
         </div>
         <h2 className={cn(TITLE, "mt-7")}>
-          All of it for ${ON_SALE ? PRICE.early : PRICE.full}
+          All of it for ${NOW}
         </h2>
         <p className={cn(TEXT, "mx-auto mt-3 max-w-[34em] text-balance")}>
-          {ON_SALE ? `Paid once, for the first ${PRICE.earlyBuyers} buyers. Then $${PRICE.full}.` : "Paid once. Not on sale yet."}
+          {ON_SALE ? <BySale sale={`Paid once, until ${SALE.day}. Then $${PRICE.full}.`} normal="Paid once. Nothing renews." /> : "Paid once. Not on sale yet."}
         </p>
         <Link href={GET_HREF} className={cn(PILL, SOLID, "mt-6")}>
           {GET} <ArrowRightIcon className="size-4" />

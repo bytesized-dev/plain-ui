@@ -11,6 +11,7 @@ import { RAIL_SCRIPT } from "@/lib/rail";
 import { LOOK_SCRIPT } from "@/lib/site-look";
 import { MEMBER_SCRIPT } from "@/lib/member-script";
 import { MOVED_SCRIPT } from "@/lib/moved-script";
+import { SALE_SCRIPT } from "@/lib/sale";
 import { MEASURE_KEY } from "@/lib/note";
 import { IS_PREVIEW, SITE_URL } from "@/lib/site";
 import { STILL_SCRIPT } from "@/lib/still-script";
@@ -40,8 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Leaves the old address of the test site. Then it puts the saved look, and who is signed in, on <html> before the first paint, and keeps the page where it was after a reload. */}
-        <script dangerouslySetInnerHTML={{ __html: `${MOVED_SCRIPT}${addressScript()};${LOOK_SCRIPT};${FOLD_SCRIPT};${RAIL_SCRIPT};${MEMBER_SCRIPT};${KEYS_SCRIPT};${STILL_SCRIPT}` }} />
+        {/* Leaves the old address of the test site. Then it puts the saved look, who is signed in, and whether the sale is over, on <html> before the first paint, and keeps the page where it was after a reload. */}
+        <script dangerouslySetInnerHTML={{ __html: `${MOVED_SCRIPT}${addressScript()};${LOOK_SCRIPT};${FOLD_SCRIPT};${RAIL_SCRIPT};${MEMBER_SCRIPT};${SALE_SCRIPT};${KEYS_SCRIPT};${STILL_SCRIPT}` }} />
         {/* Sections fade in with script. Without it they are simply there. */}
         <noscript>
           {/* eslint-disable-next-line shadcn/no-inline-styles -- without scripts, what waits to be revealed is shown */}

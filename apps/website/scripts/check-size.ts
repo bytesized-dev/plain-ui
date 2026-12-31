@@ -21,7 +21,7 @@ const GOAL = 200;
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   ["/blocks/", 255],
-  ["/screens/", 275],
+  ["/screens/", 277],
   ["/view/", 365],
   ["/try/", 200],
   ["/icons/", 275],

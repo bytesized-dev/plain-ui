@@ -170,6 +170,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `lib/showcase.ts`: the line and the cover of each product. Its first lines
   say how to add a product. `ORDER` in it has the order and the pictures of the products page, and
   "More products" on the page of a product. A product that is not there comes last.
+- `lib/sale.ts`: takes the sale of `SALE` in `lib/pricing.ts` off by itself when it ends, before the first paint and on an
+  open page. `lib/sale-shown.ts` is what the browser asks. `components/site/sale.tsx` shows one thing during a sale and another after it. Never write the price of a sale without it.
 - `lib/pricing.ts`: what Pro costs, once and yearly, and whether it is on sale. The maintainer
   decides both. `components/site/landing/price.tsx` has the price cards, on the landing page and on `/pricing`, with the
   buttons (`Get`) of `components/site/pricing.tsx`.
@@ -186,8 +188,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   of "Latest" and what the other tabs show. Add a new set of
   screens there. The page carries the first
   cards, and `lib/cards.ts` cuts the rest into small files that `lib/use-cards.ts` asks for.
-- `components/site/offer-banner.tsx`: the offer for the first buyers of Pro, above the header of the landing page, Pro and Pricing. In the app shell it is
-  a card in the sidebar and in the menu of a small window (`offer-card.tsx`). What both call it and where they lead is in `lib/offer.ts` and follows `ON_SALE`.
+- `components/site/offer-banner.tsx`: the sale of Pro, above the header of the landing page, Pro and Pricing. In the app shell it is
+  a card in the sidebar and in the menu of a small window (`offer-card.tsx`). What both call it and where they lead is in `lib/offer.ts`.
   `offer-close.tsx` closes both at once and the browser remembers that.
 - `components/site/more-on-scroll.tsx`: the end of a list that grows while someone scrolls. Use it for every such list.
 - `components/site/landing/`: the landing page, from the top. `too-slow.ts` tells when no graphics card draws its lights, which then stand still, `when-near.ts` starts a light and `rest-away.tsx` rests what is out of the window. `hero.tsx` with the beam (`beam.ts`) that falls from Join free onto a

@@ -199,6 +199,8 @@ test("after signing in, only a page of this site opens", async ({ page }) => {
 });
 
 test("someone who wanted to buy goes on to the checkout after signing in, unless they have Pro", async ({ page }) => {
+  /* While the sale of lib/pricing.ts runs, which the form says. */
+  await page.clock.setFixedTime(new Date("2027-01-05T10:00:00Z"));
   const now = await server(page);
   const paid: (string | null)[] = [];
   await page.route("**/api/buy", (route) => {
@@ -217,7 +219,7 @@ test("someone who wanted to buy goes on to the checkout after signing in, unless
     await page.keyboard.type(CODE);
     await page.waitForURL("**" + lands);
   }
-  expect(paid).toEqual(["plan=once&needs=account"]);
+  expect(paid).toEqual(["plan=once&needs=account&sale=on"]);
 });
 
 test("a saved item can be removed and put back, and stays when the server fails", async ({ page }) => {

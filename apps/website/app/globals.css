@@ -33,6 +33,9 @@
 /* Who has Pro, and everyone else. Nobody who has it is asked to buy it. */
 @custom-variant pro (html[data-member="pro"] &);
 @custom-variant not-pro (html:not([data-member="pro"]) &);
+/* The sale is over, or there is none (lib/sale.ts). */
+@custom-variant sale-over (html[data-sale-over] &);
+@custom-variant not-sale-over (html:not([data-sale-over]) &);
 /* The header knows what to show of someone. */
 @custom-variant faced (html[data-face] &);
 
