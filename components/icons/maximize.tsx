@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The four corners push out. */
 const motion: IconMotion = {
-  rest: pop(1.14),
-  stone: pop(1.14, "8px 8px", { delay: 40 }),
+  rest: pop(1.3),
+  stone: pop(1.3, "8px 8px", { delay: 40 }),
 }
 
 function MaximizeIcon(props: IconProps) {

@@ -6,9 +6,10 @@ const drawing: IconDrawing = [
 ]
 
 /* It leans open with the plus on its front and springs shut. */
+const opening = lean(-13, "2px 13.5px")
 const motion: IconMotion = {
-  folder: lean(-7, "2px 13.5px"),
-  plus: turn(90, "8px 9.25px"),
+  folder: opening,
+  plus: [opening, turn(90, "8px 9.25px")],
 }
 
 function FolderPlusIcon(props: IconProps) {

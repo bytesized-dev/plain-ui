@@ -1,4 +1,4 @@
-import { Icon, nudge, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "top", as: "line", d: "M4.5 5.5V3.25C4.5 2 5 1.5 6.25 1.5h3.5c1.25 0 1.75.5 1.75 1.75V5.5", low: true },
@@ -7,9 +7,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The sheet is pulled in and feeds back out. */
+const feeding = settle(0.6)
 const motion: IconMotion = {
-  top: stretchY(0.8, "8px 5.5px"),
-  sheet: nudge(0, 1),
+  printer: feeding,
+  top: [feeding, stretchY(0.4, "8px 5.5px")],
+  sheet: nudge(0, 2),
 }
 
 function PrinterIcon(props: IconProps) {

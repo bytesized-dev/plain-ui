@@ -1,4 +1,4 @@
-import { Icon, pop, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, hop, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "handle", as: "line", d: "M5.5 4.25V3.5c0-1.15.6-1.75 1.75-1.75h1.5c1.15 0 1.75.6 1.75 1.75v.75" },
@@ -6,12 +6,12 @@ const drawing: IconDrawing = [
   { part: "cross", as: "line", d: "M8 7.1v4M6 9.1h4", cut: true, stone: true },
 ]
 
-/* The lid jumps and the cross pops up. */
-const resting = settle(0.5)
+/* It is picked up, dropped with a knock, and the cross lights up. */
+const jumping = hop(1.4, "8px 14px")
 const motion: IconMotion = {
-  handle: [resting, stretchY(1.25, "8px 4.25px")],
-  kit: resting,
-  cross: pop(1.2, "8px 9.1px", { delay: 60 }),
+  handle: jumping,
+  kit: jumping,
+  cross: [...jumping, pop(1.35, "8px 9.1px", { delay: 60 })],
 }
 
 function FirstAidKitIcon(props: IconProps) {

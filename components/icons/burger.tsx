@@ -9,10 +9,10 @@ const drawing: IconDrawing = [
 
 /* The bun is squeezed and springs back. */
 const motion: IconMotion = {
-  top: nudge(0, 0.8),
-  seeds: nudge(0, 0.8),
-  filling: stretch(1.08),
-  bottom: nudge(0, -0.5),
+  top: nudge(0, 1.25),
+  seeds: nudge(0, 1.25),
+  filling: stretch(1.14, "8px 9.8px", { delay: 40 }),
+  bottom: nudge(0, -1.2),
 }
 
 function BurgerIcon(props: IconProps) {

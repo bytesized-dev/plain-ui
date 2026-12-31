@@ -6,10 +6,12 @@ const drawing: IconDrawing = [
   { part: "chest", as: "body", d: "M14.5 7.25a1.75 1.75 0 1 1 -3.5 0a1.75 1.75 0 1 1 3.5 0Z", joined: true, stone: true },
 ]
 
-/* The chest piece is pressed down and listens. */
+/* It swings round your neck and the chest piece listens. */
+const listening = swing(11, "6.25px 1.5px")
 const motion: IconMotion = {
-  tubes: swing(-3, "6.25px 9.75px"),
-  chest: beat("12.75px 9px"),
+  tubes: listening,
+  hose: listening,
+  chest: [listening, beat("12.75px 9px")],
 }
 
 function StethoscopeIcon(props: IconProps) {

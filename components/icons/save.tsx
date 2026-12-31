@@ -7,11 +7,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The disk drops into place and its label follows. */
-const dropping = settle(1.1)
+const dropping = settle(1.7)
 const motion: IconMotion = {
   disk: dropping,
-  shutter: [dropping, stretchY(0.86, "8px 1.5px", { delay: 60 })],
-  label: [dropping, stretchY(0.9, "8px 14.5px", { delay: 120 })],
+  shutter: [dropping, stretchY(0.6, "8px 1.5px", { delay: 60 })],
+  label: [dropping, stretchY(0.8, "8px 14.5px", { delay: 120 })],
 }
 
 function SaveIcon(props: IconProps) {

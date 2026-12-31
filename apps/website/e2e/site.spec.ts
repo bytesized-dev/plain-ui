@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import type { Locator, Page } from "@playwright/test";
 
+import { SCORES } from "@/components/icons/icon-scores";
 import { ON_SALE } from "@/lib/pricing";
 
 import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
@@ -1711,7 +1712,8 @@ test("an icon sounds when it is picked, and stays quiet once someone turns the s
     await expect(cell.locator(`svg[data-sound=${name}]`)).toBeVisible();
     await cell.focus();
     await page.keyboard.press("Enter");
-    await expect.poll(played).toBe(before + 1);
+    /* An icon plays one recording for each of its movements, all of them at once. */
+    await expect.poll(played).toBe(before + SCORES[name].length);
   }
   /* A kind has an icon that can sound, and choosing it is no reason to. */
   const picked = await played();
@@ -2315,6 +2317,28 @@ for (const size of ["desktop", "phone"] as const)
     await tab.waitForURL("**/screens");
   });
 
+test("on a phone the menu of a screen comes without moving the buttons under it", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const name of ["pill-auth-screen", "stone-files-screen"]) {
+    /* The screen in the preview tells what is in its menu, so it is held back until the buttons are measured. */
+    let go = () => {};
+    const held = new Promise<void>((done) => (go = done));
+    await page.route(`**/view/${name}*`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(`/screens/${name}`);
+    const button = page.getByRole("link", { name: /^Open .+ in a new tab$/ });
+    await expect(button).toBeVisible();
+    const menu = page.getByRole("button", { name: /^(Step|State): / });
+    await expect(menu).toHaveCount(0);
+    const before = await button.boundingBox();
+    go();
+    await expect(menu).toBeVisible();
+    expect(await button.boundingBox()).toEqual(before);
+  }
+});
+
 test("the group of components is in the address, and a search finds one by another name", async ({ page }) => {
   await open(page, "/components#navigation");
   const main = page.getByRole("main");
@@ -2727,6 +2751,25 @@ for (const [size, viewport] of Object.entries(SIZES))
       await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
       await expect(card.locator("[data-item-link]")).toBeFocused();
     });
+
+for (const [size, viewport] of Object.entries(SIZES))
+  test(`the page of a Pro product has Install only for someone with Pro, on ${size}`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize(viewport);
+    await page.route("**/api/account", (route) => route.fulfill({ json: { email: "mara@example.com", name: "Mara Stone", saved: [], pro: true, bought: true } }));
+    const install = page.getByRole("heading", { name: "Install", exact: true });
+    const key = page.getByRole("link", { name: "Your key" });
+    const more = page.getByRole("heading", { name: "More products" });
+    for (const plan of [undefined, "free", "pro"]) {
+      await context.clearCookies();
+      if (plan) await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
+      await open(page, "/products/ai-assistant-app");
+      await expect(more).toBeVisible();
+      await expect(install).toBeVisible({ visible: plan === "pro" });
+      await expect(key).toBeVisible({ visible: plan === "pro" });
+      await open(page, "/products/forms-and-surveys-app");
+      await expect(install).toBeVisible();
+    }
+  });
 
 test("only someone with Pro sees that a Pro screen has a Code tab, and it has the command and no code", async ({ page }) => {
   await open(page, "/screens/till-checkout-screen");

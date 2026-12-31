@@ -26,7 +26,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   its card again, with the movement of the library (`item/grow.ts`). From product to product the next preview pushes the one before out. A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
   the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview, on the page and in the whole window,
   and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
-- `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview", the same for a free product and one of Pro.
+- `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview". A free product shows the command to everyone, one of Pro only to someone who has Pro.
 - `components/site/product-video.tsx`: the fallback video in the Preview tab of a product. When demos are open, the active tab uses ItemFrame. `video` in
   `lib/showcase.ts` turns it on and says which files it needs.
 - `components/site/film-place.tsx`: why a film that goes round carries on after a reload. Every such video uses it.
