@@ -266,7 +266,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         failedLabel="Not copied"
         onCopyError={() => toast.error("Could not reach the clipboard")}
         disabled={installPending}
-        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden", /* The files of a skill are copied by hand. */ kind === "skill" && "hidden")}
+        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden")}
       >
         Copy command
       </CopyButton>

@@ -161,6 +161,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   and reads typing mistakes, `lib/recent.ts` keeps what was opened and searched for last in the
   browser, and `lib/list-query.ts` lets the Screens and Blocks pages follow the words
   through `?q=`. The words, `/api/library` and the pictures load when it opens.
+- `public/skills-edition.json`: the date of the newest skills. The skills someone bought read it once a week, to say when there are newer ones. Copy it from
+  `skills/design-memory/edition.json` in Plain Pro when the skills change.
 - `public/thumbs/`: the small pictures in the search. After new pictures in
   `public/shots/` or `public/pro/`, or a new component, run `pnpm search:pictures`
   with the site running. A name takes that one again.

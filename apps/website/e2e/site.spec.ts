@@ -2788,6 +2788,10 @@ test("every skill comes with Pro, and the checkout example of one works", async 
   await expect(page.getByText(/Order placed/)).toBeVisible();
   await expect(page.getByText("npx skills add")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Unlock Pro" }).first()).toBeVisible();
+  await expect(button("Copy command")).toHaveCount(0);
+  await page.evaluate(() => (document.documentElement.dataset.member = "pro"));
+  await button("Copy command").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx shadcn@latest add @plain-pro/skills");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(SIZES.phone.width);
 });
 
