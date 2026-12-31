@@ -83,7 +83,7 @@ export function SubmitToSearch() {
 export function InToolbar() {
   return (
     <div className="flex w-full max-w-lg items-center gap-2">
-      <SearchField defaultValue="acme" placeholder="Search invoices" aria-label="Search invoices" className="flex-1" />
+      <SearchField defaultValue="harbor" placeholder="Search invoices" aria-label="Search invoices" className="flex-1" />
       <Button variant="outline" size="icon" aria-label="Filters">
         <SlidersIcon />
       </Button>

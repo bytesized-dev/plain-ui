@@ -13,11 +13,11 @@ export default function ResizableDemo() {
         <ResizablePanel>
           <ResizablePanelGroup orientation="vertical">
             <ResizablePanel defaultSize="62%" minSize="25%" className="grid place-items-center">
-              Editor
+              Preview
             </ResizablePanel>
-            <ResizableHandle aria-label="Resize terminal" />
+            <ResizableHandle aria-label="Resize code" />
             <ResizablePanel minSize="20%" className="grid place-items-center">
-              Terminal
+              Code
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>

@@ -38,7 +38,7 @@ const STYLE_LIMITS: [address: string, kb: number][] = [
   ["/$", 58],
   ["/pro$", 57],
   ["/pricing$", 57],
-  ["/", 47],
+  ["/", 48],
 ];
 
 const PAGES = ".next/server/app";

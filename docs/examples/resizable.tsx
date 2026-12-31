@@ -31,13 +31,13 @@ export function CollapsibleSidebar() {
             className="bg-canvas p-3"
           >
             <p className="font-medium text-ink">Projects</p>
-            <p className="mt-2">acme-web</p>
-            <p>acme-api</p>
+            <p className="mt-2">plain-web</p>
+            <p>plain-api</p>
             <p>docs</p>
           </ResizablePanel>
           <ResizableHandle aria-label="Resize sidebar" withHandle />
           <ResizablePanel className="p-3">
-            <p className="font-medium text-ink">acme-web</p>
+            <p className="font-medium text-ink">plain-web</p>
             <p className="mt-2">Drag the handle all the way left and the sidebar closes.</p>
           </ResizablePanel>
         </ResizablePanelGroup>
@@ -73,7 +73,7 @@ export function PixelLimits() {
 export function Inbox() {
   const messages = [
     { from: "Northwind", subject: "Invoice INV-2041 is overdue" },
-    { from: "Acme", subject: "Re: renewal terms" },
+    { from: "Harbor Books", subject: "Re: renewal terms" },
     { from: "Globex", subject: "Webhook retries" },
   ]
 

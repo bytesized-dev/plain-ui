@@ -24,7 +24,7 @@ export default function InputOtpDemo() {
           <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
-      <p className="text-[13px] text-ink-2">We sent it to sam@acme.co.</p>
+      <p className="text-[13px] text-ink-2">We sent it to jo@plainui.dev.</p>
     </div>
   );
 }

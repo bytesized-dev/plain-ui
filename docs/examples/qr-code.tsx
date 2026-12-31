@@ -26,7 +26,7 @@ export function SetupKey() {
 
   return (
     <div className="flex w-full max-w-md flex-wrap items-center gap-5">
-      <QrCode value={`otpauth://totp/Acme:jo@example.com?secret=${key}&issuer=Acme`} label="QR code for your sign in app" className="size-36" />
+      <QrCode value={`otpauth://totp/Plain%20UI:jo@example.com?secret=${key}&issuer=Plain%20UI`} label="QR code for your sign in app" className="size-36" />
       <div className="min-w-0 flex-1 basis-44 text-[length:var(--fs-ui)]">
         <p className="font-medium text-ink">Scan it with your sign in app</p>
         <p className="mt-1 text-ink-2">Or type this key in the app.</p>

@@ -9,13 +9,13 @@ export default function AlertDemo() {
     <div className="grid w-full max-w-[380px] gap-3">
       <Alert variant="warn">
         <TriangleAlertIcon />
-        <AlertTitle>Your trial ends in 3 days</AlertTitle>
-        <AlertDescription>Add a card to keep your projects.</AlertDescription>
+        <AlertTitle>This file has your changes</AlertTitle>
+        <AlertDescription>A new install would write over them.</AlertDescription>
       </Alert>
       <Alert variant="ok">
         <CircleCheckIcon />
-        <AlertTitle>Domain verified</AlertTitle>
-        <AlertDescription>Mail from acme.co now sends from your address.</AlertDescription>
+        <AlertTitle>Button is installed</AlertTitle>
+        <AlertDescription>It is in components/ui, and yours to change.</AlertDescription>
       </Alert>
     </div>
   );

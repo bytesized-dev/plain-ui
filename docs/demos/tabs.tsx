@@ -7,9 +7,9 @@ export default function TabsDemo() {
     <div className="flex flex-col items-center gap-6">
       <Tabs defaultValue="all">
         <TabsList>
-          <TabsTrigger value="all">All issues</TabsTrigger>
-          <TabsTrigger value="active">Active</TabsTrigger>
-          <TabsTrigger value="backlog">Backlog</TabsTrigger>
+          <TabsTrigger value="all">All</TabsTrigger>
+          <TabsTrigger value="free">Free</TabsTrigger>
+          <TabsTrigger value="pro">Pro</TabsTrigger>
         </TabsList>
       </Tabs>
       <Tabs defaultValue="7d">
@@ -20,11 +20,11 @@ export default function TabsDemo() {
           <TabsTrigger value="12m">12 months</TabsTrigger>
         </TabsList>
       </Tabs>
-      <Tabs defaultValue="general">
+      <Tabs defaultValue="preview">
         <TabsList variant="line">
-          <TabsTrigger value="general">General</TabsTrigger>
-          <TabsTrigger value="members">Members</TabsTrigger>
-          <TabsTrigger value="billing">Billing</TabsTrigger>
+          <TabsTrigger value="preview">Preview</TabsTrigger>
+          <TabsTrigger value="code">Code</TabsTrigger>
+          <TabsTrigger value="docs">Docs</TabsTrigger>
         </TabsList>
       </Tabs>
     </div>

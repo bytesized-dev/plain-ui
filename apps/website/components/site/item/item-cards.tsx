@@ -64,7 +64,7 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind: usual = "screen", items, home, busy, total, onMore, onReach, own, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** The address of the list, when its items can come after the page. */ home?: string; /** They are not all here yet. */ busy?: boolean; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; own?: OwnParts; className?: string; children: React.ReactNode }) {
+export function ItemCards({ kind: usual = "screen", items, home, busy, total, onMore, onReach, visited: shared, own, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** The address of the list, when its items can come after the page. */ home?: string; /** They are not all here yet. */ busy?: boolean; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; /** Addresses that were opened, where a page has more than one of these for the same things. */ visited?: Set<string>; own?: OwnParts; className?: string; children: React.ReactNode }) {
   const kindOf = useCallback((name: string) => items.find((one) => one.name === name)?.kind ?? usual, [items, usual]);
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kindOf(name)}s/${name}`), [kindOf]);
   const path = usePathname();
@@ -222,12 +222,14 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
         flushSync(() => setShown(undefined));
         motion.stop();
         moving.current = undefined;
-        /* What left the list while it was open has no card. The one in its place is next. */
-        const links = card ? [card] : [...cards.current!.querySelectorAll<HTMLElement>("[data-item]")].slice(0, was.current + 1);
-        links.at(-1)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
+        /* What left the list while it was open has no card, and in a window of another size its row can have fewer. Then the focus goes to the one before it. */
+        const still = items.findIndex((one) => one.name === name);
+        let at = still < 0 ? Math.min(was.current, items.length - 1) : still;
+        while (at > 0 && !cardOf(items[at].name)) at--;
+        cardOf(items[at]?.name)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
       });
     },
-    [cardOf, giveBack, fill, sizeOf, shrunk],
+    [cardOf, giveBack, fill, sizeOf, shrunk, items],
   );
 
   /* A link to a part of the page leads to an address with nothing from Next in it. A card opened from there writes over it, and Next then loads the whole page again on the way back. So it gets what the list came with. */
@@ -243,17 +245,18 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   }, []);
 
   /* What was opened from this list, by address. */
-  const visited = useRef(new Set<string>());
+  const [seen] = useState(() => new Set<string>());
+  const visited = shared ?? seen;
   useEffect(() => {
-    if (shown?.is === "open") visited.current.add(addressOf(shown.name));
-  }, [shown, addressOf]);
+    if (shown?.is === "open") visited.add(addressOf(shown.name));
+  }, [shown, addressOf, visited]);
 
   /* Back, Forward and the end of a close all come through the address. */
   const follow = useEffectEvent((path: string) => {
     /* The page of a group is under the same address, and is a list too. */
     const name = items.find((one) => path === addressOf(one.name))?.name;
     /* The list was narrowed since, and has no card for it now. Then its page comes. */
-    if (!name && visited.current.has(path)) return window.location.reload();
+    if (!name && visited.has(path)) return window.location.reload();
     if (name && !View) return need();
     if (name && shown?.is !== "open") {
       want(name);

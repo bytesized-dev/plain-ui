@@ -142,7 +142,7 @@ export function MobileMenu() {
       </SheetTrigger>
       <SheetContent side="left">
         <SheetHeader>
-          <SheetTitle>Acme</SheetTitle>
+          <SheetTitle>Plain UI</SheetTitle>
           <SheetDescription className="sr-only">Main navigation</SheetDescription>
         </SheetHeader>
         <nav aria-label="Main" className="grid gap-1">

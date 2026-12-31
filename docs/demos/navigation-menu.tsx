@@ -10,10 +10,10 @@ import {
   navigationMenuTriggerClasses,
 } from "@/components/ui/navigation-menu";
 
-const PRODUCT = [
-  ["Issues", "Track bugs and requests in one list."],
-  ["Projects", "Group issues under a goal and a date."],
-  ["Insights", "See what shipped and what is stuck."],
+const LIBRARY = [
+  ["Components", "Buttons, forms, tables and charts."],
+  ["Screens", "Whole pages, with their errors and waits."],
+  ["Icons", "Drawn as one set, and they move."],
 ];
 
 export default function NavigationMenuDemo() {
@@ -23,10 +23,10 @@ export default function NavigationMenuDemo() {
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Library</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[280px] gap-0.5">
-                {PRODUCT.map(([title, text]) => (
+                {LIBRARY.map(([title, text]) => (
                   <li key={title}>
                     <NavigationMenuLink href="#" onClick={stay}>
                       <span className="font-medium">{title}</span>
@@ -38,10 +38,10 @@ export default function NavigationMenuDemo() {
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Learn</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[200px] gap-0.5">
-                {["Docs", "Changelog", "Status"].map((title) => (
+                {["Docs", "Design system", "Changelog"].map((title) => (
                   <li key={title}>
                     <NavigationMenuLink href="#" onClick={stay}>
                       {title}
