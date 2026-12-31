@@ -4,12 +4,10 @@
  * The path is from Simple Icons (CC0). The layouts draw the icon on the server, so it adds no JavaScript to a page.
  */
 import { Button } from "@/components/ui/button";
+import { REPO_URL } from "@/lib/install";
 import { cn } from "@/lib/utils";
 
 import { BAR } from "./bar-look";
-
-/** The public code. */
-const CODE_URL = "https://github.com/cjjutba/plain-ui";
 
 function Mark({ className }: { className?: string }) {
   return (
@@ -23,7 +21,7 @@ function Mark({ className }: { className?: string }) {
 export function GitHubLink({ className }: { className?: string }) {
   return (
     <Button asChild variant="ghost" size="icon" className={cn(BAR, className)}>
-      <a href={CODE_URL} target="_blank" rel="noopener" aria-label="Plain UI on GitHub" data-tip="GitHub" data-bar-icon="">
+      <a href={REPO_URL} target="_blank" rel="noopener" aria-label="Plain UI on GitHub" data-tip="GitHub" data-bar-icon="">
         <Mark className="size-4" />
       </a>
     </Button>
@@ -33,7 +31,7 @@ export function GitHubLink({ className }: { className?: string }) {
 /** The row in the menu of a phone, where the bar has no room for the icon. */
 export function GitHubRow({ className }: { className?: string }) {
   return (
-    <a href={CODE_URL} target="_blank" rel="noopener" className={cn("flex h-12 items-center justify-between border-t border-line px-5 text-[15px] text-ink-2 transition-colors hover:bg-hover hover:text-ink focus-ring-inset", className)}>
+    <a href={REPO_URL} target="_blank" rel="noopener" className={cn("flex h-12 items-center justify-between border-t border-line px-5 text-[15px] text-ink-2 transition-colors hover:bg-hover hover:text-ink focus-ring-inset", className)}>
       GitHub
       <Mark className="size-4" />
     </a>

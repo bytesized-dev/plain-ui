@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 
 import { SCORES } from "@/components/icons/icon-scores";
+import { REPO_URL } from "@/lib/install";
 import { ON_SALE } from "@/lib/pricing";
 
 import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
@@ -270,12 +271,12 @@ test.describe("desktop", () => {
       await page.setViewportSize(SIZES.desktop);
       await open(page, path);
       const inBar = page.getByRole("banner").getByRole("link", { name: "Plain UI on GitHub" });
-      await expect(inBar).toHaveAttribute("href", "https://github.com/cjjutba/plain-ui");
+      await expect(inBar).toHaveAttribute("href", REPO_URL);
       await expect(inBar).toHaveAttribute("target", "_blank");
       await page.setViewportSize(SIZES.phone);
       await expect(inBar).toBeHidden();
       await page.getByRole("banner").getByRole("button", { name: "Menu" }).click();
-      await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/cjjutba/plain-ui");
+      await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", REPO_URL);
       await page.keyboard.press("Escape");
     }
   });
