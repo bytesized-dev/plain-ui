@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
@@ -14,21 +14,40 @@ import { showWho, type Who } from "./member";
 import { accountOnce, join, onJoin, useWho, whoNow, type Join } from "./who";
 
 const loadMenu = () => import("./me-menu").then((m) => m.MeMenu);
+const loadSheet = () => import("./me-sheet").then((m) => m.MeSheet);
 const loadWindow = () => import("./join-window").then((m) => m.JoinWindow);
 
 /** Safari does not focus a button that is pressed, and closing gives the focus back to it. */
 const focusOn = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.focus();
 
+/* Where the menu is a sheet from the bottom. A menu under the picture would cover most of so narrow a window. */
+const PHONE = "(max-width: 639px)";
+const onPhone = (tell: () => void) => {
+  const query = window.matchMedia?.(PHONE);
+  query?.addEventListener("change", tell);
+  return () => query?.removeEventListener("change", tell);
+};
+const usePhone = () => useSyncExternalStore(onPhone, () => window.matchMedia?.(PHONE).matches ?? false, () => false);
+
 /**
  * The picture, and beside it Unlock Pro with an arrow. The picture and the arrow open the same menu. Pointing at one
- * with a mouse opens it too, and leaving closes that again. Where Unlock Pro has no room (`className`), or nobody needs it, there is only the picture.
+ * with a mouse opens it too, and leaving closes that again. On a phone it is a sheet, which only a press opens. Where Unlock Pro has no room (`className`), or nobody needs it, there is only the picture.
  */
 function Me({ who, className }: { who: Who; className?: string }) {
   /* "over" closes when the mouse leaves. "press" stays until it is closed. */
   const [open, setOpen] = useState<false | "over" | "press">(false);
   const close = useCallback(() => setOpen(false), []);
-  const [Menu, want] = useOnDemand(loadMenu, close);
-  useCallOff(open !== false && !Menu, close);
+  const phone = usePhone();
+  const [Menu, wantMenu] = useOnDemand(loadMenu, close);
+  const [Sheet, wantSheet] = useOnDemand(loadSheet, close);
+  const want = phone ? wantSheet : wantMenu;
+  useCallOff(open !== false && !(phone ? Sheet : Menu), close);
+  /* A window that turns narrow or wide starts over: the other one may not be here yet. */
+  const [was, setWas] = useState(phone);
+  if (was !== phone) {
+    setWas(phone);
+    setOpen(false);
+  }
   const both = useRef<HTMLDivElement>(null);
   /* The one that opened it. It gets the focus back. */
   const button = useRef<HTMLButtonElement>(null);
@@ -57,12 +76,12 @@ function Me({ who, className }: { who: Who; className?: string }) {
   };
   const opens = {
     type: "button",
-    "aria-haspopup": "menu",
+    "aria-haspopup": phone ? "dialog" : "menu",
     "aria-expanded": open !== false,
     onFocus: want,
     onPointerEnter: (e: React.PointerEvent<HTMLButtonElement>) => {
       want();
-      if (e.pointerType !== "mouse") return;
+      if (phone || e.pointerType !== "mouse") return;
       const at = e.currentTarget;
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
@@ -72,7 +91,7 @@ function Me({ who, className }: { who: Who; className?: string }) {
     },
     onPointerLeave: leave,
     onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
+      if (phone || e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
       clearTimeout(timer.current);
       button.current = e.currentTarget;
       want();
@@ -105,7 +124,9 @@ function Me({ who, className }: { who: Who; className?: string }) {
         </div>
       )}
       {/* The menu goes with the person, so the next one never sees the name in it. */}
-      {Menu && who !== "visitor" && <Menu pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} buttons={both} labelledBy={id} onPointerEnter={stay} onPointerLeave={leave} />}
+      {phone
+        ? Sheet && who !== "visitor" && <Sheet pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} />
+        : Menu && who !== "visitor" && <Menu pro={who === "pro"} free={who === "free"} open={open} onClose={close} button={button} buttons={both} labelledBy={id} onPointerEnter={stay} onPointerLeave={leave} />}
     </div>
   );
 }

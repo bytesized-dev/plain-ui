@@ -81,7 +81,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   Of the ones of Pro it has only names, and `public/pro/gradients/` two pictures of each. `pnpm pro:gradients` writes both from Plain Pro, which has to run.
 - `app/(app)/`: every page but the home page, `/pro` and `/pricing`, in one app shell (`app-shell.tsx` in `components/site/`). It has the sidebar
   (`app-sidebar.tsx`, listing what `lib/app-nav.ts` says), the panel set beside it (`panel-frame.tsx`), and a bar with the toggle,
-  the search, and at its end the account (`account/nav-account.tsx`): Join free, or the picture with its menu. It is nowhere else, so it keeps one place. There is no footer: the legal pages are a line at the foot of the sidebar and of the phone menu
+  the search, and at its end the account (`account/nav-account.tsx`): Join free, or the picture with its menu. That is `me-menu.tsx`, and on a phone a sheet from the bottom, `me-sheet.tsx`. Both list `me-rows.tsx`, which has only what is about the account. It is nowhere else, so it keeps one place. There is no footer: the legal pages are a line at the foot of the sidebar and of the phone menu
   (`legal-line.tsx`). The sidebar only goes to addresses, so what is on comes from the address. `lib/address.ts` tells it when a page rewrites what is after ? or #. What
   narrows a list is in the row on its page. `sidebar-toggle.tsx` in the bar slides it out and back, and `app-menu.tsx` is the same list
   on a small window.
@@ -179,7 +179,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/use-home.ts`: the address of the home page, which is `/library` for someone who is signed in. The logo of every bar takes it.
 - `app/(site)/page.tsx`: the landing page. Someone who is signed in has the library for a home page, at `/library` in the app
   shell. `MEMBER_SCRIPT` in `lib/member-script.ts` sets `data-member` on `<html>` before the first paint and sends them there,
-  `cloudflare-worker.ts` does it before the page is sent, and `components/site/member-home.tsx` for a link inside the site. The menu of their picture opens the landing page itself, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
+  `cloudflare-worker.ts` does it before the page is sent, and `components/site/member-home.tsx` for a link inside the site. The sidebar and the phone menu have a row for the landing page itself then, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
 - `app/(app)/library/`, `components/site/library-grid.tsx`, `member-library.tsx` and `library-home.tsx`: that library, with its tabs and
   pictures. The last one has the columns of names that the window on the landing page shows. `lib/latest.ts` has the order
   of "Latest" and what the other tabs show. Add a new set of

@@ -15,6 +15,7 @@ import { BotIcon } from "@/components/icons/bot";
 import { ChevronRightIcon } from "@/components/icons/chevron-right";
 import { ComponentIcon } from "@/components/icons/component";
 import { HistoryIcon } from "@/components/icons/history";
+import { HomeIcon } from "@/components/icons/home";
 import { LayersIcon } from "@/components/icons/layers";
 import { PackageIcon } from "@/components/icons/package";
 import { PaletteIcon } from "@/components/icons/palette";
@@ -41,6 +42,7 @@ const ICONS: Record<NavIcon, typeof BotIcon> = {
   pro: SparklesIcon,
   pricing: TagIcon,
   changelog: HistoryIcon,
+  landing: HomeIcon,
   products: PackageIcon,
   screens: AppWindowIcon,
   blocks: BlocksIcon,
@@ -102,7 +104,7 @@ function Section({ section, here, path, asked, open, onToggle }: { section: NavS
   /* The section's own row is on, unless one under it is in sight and on. */
   const on = here && (!current || !open);
   return (
-    <li className={cn(section.sells && "pro:hidden")}>
+    <li className={cn(section.sells && "pro:hidden", section.member && "visitor:hidden")}>
       <div className="relative flex">
         <Link href={section.href} data-closes-menu prefetch={prefetch} onClick={stay} aria-current={on && path === section.href ? "page" : undefined} className={cn(ROW, "h-8 flex-1 gap-2.5 px-2.5", section.items && "pe-9", on && ON)}>
           <Drawn className="size-4.5 shrink-0" />

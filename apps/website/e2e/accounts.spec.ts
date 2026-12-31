@@ -304,10 +304,10 @@ test("every part of the account is as wide as the others, and switching moves no
   await server(page, { email: "mara@example.com" });
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
   await page.setViewportSize(SIZES.desktop);
-  await open(page, "/account#profile");
+  await open(page, "/account#news");
   const panel = page.getByRole("tabpanel");
   const places = new Set<string>();
-  for (const name of ["Profile", "What's new", "Saved", "Billing", "Downloads", "Settings"]) {
+  for (const name of ["What's new", "Saved", "Billing", "Downloads", "Settings"]) {
     await page.getByRole("tab", { name }).click();
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
     const { x, width } = (await panel.boundingBox())!;
@@ -663,8 +663,10 @@ test("the menu opens each part of the account, from the account itself, from ano
   await page.getByRole("tab", { name: "Saved" }).click();
   await button.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("menuitem", { name: "Profile" })).toBeFocused();
+  await expect(page.getByRole("menuitem", { name: "License key" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: "Saved" })).toBeFocused();
+  await page.keyboard.press("ArrowUp");
   await expect(page.getByRole("menuitem", { name: "License key" })).toBeFocused();
   await page.keyboard.press("Enter");
   await tab("License");
@@ -687,6 +689,123 @@ test("the menu opens each part of the account, from the account itself, from ano
     await page.reload();
     await tab(name);
   }
+});
+
+test.describe("the menu of the picture on a phone", () => {
+  test.use({ viewport: SIZES.phone, hasTouch: true });
+
+  const rows = (page: Page) => page.getByRole("dialog", { name: "Your account" }).locator("li").allTextContents();
+
+  for (const [plan, first] of [["free", /^(Unlock Pro|Get notified)$/], ["pro", /^License key$/]] as const)
+    test(`it is a sheet as wide as the screen with what someone with ${plan} needs, and closes by Escape, a press outside and a link`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
+      await server(page, { email: "mara@example.com", name: "Mara Stone", purchase: plan === "pro" ? YEARLY : undefined });
+      await open(page, "/components");
+      const sheet = page.getByRole("dialog", { name: "Your account" });
+      await expect(me(page)).toHaveAttribute("aria-haspopup", "dialog");
+      await me(page).tap();
+      await expect(sheet.getByText("mara@example.com")).toBeVisible();
+      await settled(page);
+      const box = (await sheet.boundingBox())!;
+      /* A desktop browser this narrow keeps room for its scrollbar, and a phone has none. */
+      const all = (await page.locator("[data-slot=drawer-overlay]").boundingBox())!;
+      expect([box.x, box.width, Math.round(box.y + box.height)]).toEqual([0, all.width, 844]);
+      const [one, ...rest] = await rows(page);
+      expect(one).toMatch(first);
+      /* Never on Sign out: a second Enter would do it. */
+      await expect(sheet.getByRole("link", { name: first })).toBeFocused();
+      expect(rest).toEqual(["Saved", "Downloads", "Billing", "Settings", "Sign out"]);
+
+      await page.keyboard.press("Escape");
+      await expect(sheet).toHaveCount(0);
+      await expect(me(page)).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(sheet).toBeVisible();
+      await settled(page);
+      await page.touchscreen.tap(195, 60);
+      await expect(sheet).toHaveCount(0);
+      await expect(me(page)).toBeFocused();
+
+      await me(page).tap();
+      await sheet.getByRole("link", { name: "Settings" }).tap();
+      await page.waitForURL("**/account#settings");
+      await expect(sheet).toHaveCount(0);
+      await expect(page.getByRole("tab", { name: "Settings" })).toHaveAttribute("aria-selected", "true");
+      /* From the account itself, where Next says nothing of a new part. */
+      await me(page).tap();
+      await sheet.getByRole("link", { name: "Downloads" }).tap();
+      await expect(page.getByRole("tab", { name: "Downloads" })).toHaveAttribute("aria-selected", "true");
+      await expect(sheet).toHaveCount(0);
+    });
+
+  test("it follows the pointer, comes back after a short pull and goes after a long one", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+    await server(page, { email: "mara@example.com" });
+    await open(page, "/components");
+    await wheel(page, 600);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+    await settled(page);
+    const at = await page.evaluate(() => scrollY);
+    const sheet = page.getByRole("dialog", { name: "Your account" });
+    /* By its place: asked by name, Playwright scrolls the page to where the bar began. */
+    const face = (await me(page).boundingBox())!;
+    await page.touchscreen.tap(face.x + face.width / 2, face.y + face.height / 2);
+    await expect(sheet.getByText("mara@example.com")).toBeVisible();
+    await settled(page);
+    const top = (await sheet.boundingBox())!.y;
+    const pull = async (by: number) => {
+      await page.mouse.move(195, top + 40);
+      await page.mouse.down();
+      /* In steps with a frame between them, as a finger does. A jump counts as a flick. */
+      for (let y = 0; y <= by; y += 5) {
+        await page.mouse.move(195, top + 40 + y);
+        await page.evaluate(() => new Promise((next) => requestAnimationFrame(() => requestAnimationFrame(next))));
+      }
+      const { y } = (await sheet.boundingBox())!;
+      await page.mouse.up();
+      return y - top;
+    };
+    /* The sheet takes no pull in its first half second, so that one that is still coming can be scrolled. */
+    await expect.poll(() => pull(40)).toBeGreaterThan(30);
+    await expect(sheet).toBeVisible();
+    await expect.poll(async () => Math.round((await sheet.boundingBox())!.y - top)).toBe(0);
+    await pull(250);
+    await expect(sheet).toHaveCount(0);
+    await expect(me(page)).toBeFocused();
+    expect(await page.evaluate(() => scrollY)).toBe(at);
+  });
+
+  test("signing out from it leaves a page that works", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+    await server(page, { email: "mara@example.com" });
+    await page.route("**/api/auth/sign-out", async (route) => {
+      await context.clearCookies();
+      await route.fallback();
+    });
+    await open(page, "/components");
+    await me(page).tap();
+    await page.getByRole("dialog", { name: "Your account" }).getByRole("button", { name: "Sign out" }).tap();
+    await expect(me(page)).toBeHidden();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.getByRole("button", { name: "Menu" }).tap();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await expect(menu.getByRole("link", { name: "Changelog" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Landing page" })).toHaveCount(0);
+  });
+
+  test("what left it is in the main menu", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+    await server(page, { email: "mara@example.com" });
+    await open(page, "/components");
+    await page.getByRole("button", { name: "Menu" }).tap();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await expect(menu.getByRole("link", { name: "Changelog" })).toHaveAttribute("href", "/docs/changelog");
+    await menu.getByRole("button", { name: "List Docs" }).tap();
+    await expect(menu.getByRole("link", { name: "MCP server" })).toHaveAttribute("href", "/docs/mcp");
+    await menu.getByRole("link", { name: "Landing page" }).tap();
+    await page.waitForURL("**/?landing");
+    await expect(page.getByRole("heading", { level: 1, name: /^Give/ })).toBeVisible();
+  });
 });
 
 test("without a picture, or with one that doesn't load, the header shows letters", async ({ page, context, baseURL }) => {
@@ -786,11 +905,13 @@ test("the way in and the picture keep one place at the top right, with the sideb
   await expect(page.getByRole("menu").getByText("Pro", { exact: true })).toBeVisible();
 });
 
-test("the logo leads someone who is signed in straight to the library, and the menu has the landing page", async ({ page, context, baseURL }) => {
+test("the logo leads someone who is signed in straight to the library, and the main menu has the landing page", async ({ page, context, baseURL }) => {
   await server(page, { email: "mara@example.com" });
   const logo = page.getByRole("link", { name: "Plain UI", exact: true }).first();
   await open(page, "/components");
   await expect(logo).toHaveAttribute("href", "/");
+  /* The logo leads a visitor there, so the row is only for who is signed in. */
+  await expect(page.locator("[data-sidebar]").getByRole("link", { name: "Landing page" })).toHaveCount(0);
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
   await open(page, "/components");
   /* Every address on the way. The landing page is none of them. */
@@ -802,8 +923,7 @@ test("the logo leads someone who is signed in straight to the library, and the m
   expect(seen).toEqual(["/library"]);
 
   const landing = page.getByRole("heading", { level: 1, name: /^Give/ });
-  await me(page).click();
-  await page.getByRole("menuitem", { name: "Landing page" }).click();
+  await page.locator("[data-sidebar]").getByRole("link", { name: "Landing page" }).click();
   await page.waitForURL("**/?landing");
   await expect(landing).toBeVisible();
   await page.reload();
