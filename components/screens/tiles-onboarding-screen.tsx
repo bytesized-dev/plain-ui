@@ -23,7 +23,6 @@ import { GitBranchIcon } from "@/components/icons/git-branch"
 import { GlobeIcon } from "@/components/icons/globe"
 import { GraduationCapIcon } from "@/components/icons/graduation-cap"
 import { HashIcon } from "@/components/icons/hash"
-import { Icon, type IconMotion, type IconProps } from "@/components/icons/icon"
 import { ImageIcon } from "@/components/icons/image"
 import { ListChecksIcon } from "@/components/icons/list-checks"
 import { MessageIcon } from "@/components/icons/message"
@@ -41,6 +40,7 @@ import { TerminalIcon } from "@/components/icons/terminal"
 import { UserIcon } from "@/components/icons/user"
 import { UsersIcon } from "@/components/icons/users"
 import { XIcon } from "@/components/icons/x"
+import { Icon, type IconMotion, type IconProps } from "@/components/icons/icon"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -227,6 +227,13 @@ function Glyph({ d, ...props }: Omit<IconProps, "variant"> & { d: string }) {
       <path data-part="all" d={d} />
     </Icon>
   )
+}
+
+/* The photos the screen was given, and one of them by its place in the list. */
+const PicturesContext = React.createContext<string[]>([])
+function usePicture(of: number) {
+  const pictures = React.use(PicturesContext)
+  return pictures.length ? pictures[of % pictures.length] : undefined
 }
 
 /* The drawings. Each one fills the top 100px of a tile that is 144 wide. */
@@ -602,6 +609,8 @@ const tile =
   "tiles-tile group/tile relative cursor-pointer border border-line bg-surface text-ink transition-[background-color,border-color,scale] duration-(--motion-fast) ease-plain hover:border-edge hover:bg-hover active:scale-[0.985] motion-reduce:active:scale-100 after:pointer-events-none after:absolute after:border-2 after:border-ink after:opacity-0 after:transition-[opacity,scale] after:duration-(--motion-base) after:ease-plain has-[:checked]:after:scale-100 has-[:checked]:after:opacity-100 has-[:focus-visible]:focus-outline-inset"
 const ringed = "after:-inset-[5px] after:scale-[0.97]"
 
+const NO_PICTURES: string[] = []
+
 function TilesOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -617,6 +626,7 @@ function TilesOnboardingScreen({
   points = POINTS,
   agentTypes = AGENT_TYPES,
   agentUses = AGENT_USES,
+  pictures = NO_PICTURES,
   defaultStep = "platform",
   defaultAnswers,
   onStepChange,
@@ -650,6 +660,8 @@ function TilesOnboardingScreen({
   points?: { text: string; icon: React.ReactNode }[]
   agentTypes?: TilesOnboardingAgentType[]
   agentUses?: TilesOnboardingOption[]
+  /** The addresses of about eight photos somebody could have made with your app. They lie on the card of the tour and in the app behind it. */
+  pictures?: string[]
   defaultStep?: TilesOnboardingStep
   /** Answers you have already, to go on from a later step. */
   defaultAnswers?: Partial<TilesOnboardingAnswers>
@@ -1041,104 +1053,106 @@ function TilesOnboardingScreen({
   const inApp = step === "tour" || step === "sharing" || step === "done"
 
   return (
-    <div ref={root} data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col overflow-x-clip bg-page text-[14px] text-ink antialiased", className)}>
-      <style href="tiles-onboarding" precedence="default">
-        {MOTION}
-      </style>
-      {inApp && <AppBehind appName={appName} logo={logo} name={answers.name} platform={platform} picks={picked} uses={uses} agent={makesAgent && answers.agent} title={subject} arrive={moved && step !== "sharing" && step !== "done"} />}
-      {(step === "agent-type" || step === "agent-use" || step === "agent") && (
-        <Button type="button" variant="ghost" size="icon" aria-label="Do this later" className="absolute start-4 top-4 z-10 size-9 border-line bg-surface text-ink-2 sm:start-auto sm:end-6 sm:top-6" onClick={() => void hold("close", async () => go("done"))}>
-          <XIcon />
-        </Button>
-      )}
-      <main className={cn("flex w-full flex-1 flex-col items-center justify-center", inApp ? "px-4 py-16 sm:py-10" : "px-6 py-20")}>
-        {inApp ? (
-          <Card arrive={moved}>
-            <Media agent={makesAgent && (answers.agent ?? { name: "Your agent", goal: "Give it a name and a job when you are ready" })} subject={picked[0]} />
-            <div key={drawn} className={cn(leaving ? "tiles-out" : moved && "tiles-fade")}>
-              {step === "tour" && (
-                <div className="px-4 pt-[26px] pb-4">
-                  <Title {...head} small>
-                    Say hello to {subject}
-                  </Title>
-                  <ul className="mt-[26px] grid gap-4 px-3">
-                    {points.map((point) => (
-                      <li key={point.text} className={cn(label, "flex gap-3.5 [&_svg]:mt-px [&_svg]:size-[18px] [&_svg]:shrink-0")}>
-                        {point.icon}
-                        {point.text}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => void hold("next", async () => go("sharing"))}>
-                    Get started
-                  </Button>
-                </div>
-              )}
-              {step === "sharing" && (
-                <div className="px-4 pt-7 pb-4">
-                  <Title {...head} small>
-                    Share what you make?
-                  </Title>
-                  <div className="mt-3.5 grid gap-2.5 px-3 leading-5 text-ink-2">
-                    <p>
-                      If you say yes, the things you make in {platform?.label ?? appName} can show up in the public gallery. Anyone can look at them there, search for them and start something new from them. Your name is next to your work. Your drafts, files and settings are never part of it. How long things stay up and who looks after them is in the{" "}
-                      <a href={termsHref} className="rounded-[3px] font-medium underline underline-offset-2 hover:text-ink focus-ring">
-                        sharing terms
-                      </a>
-                      .
-                    </p>
-                    <p>If you keep your work private, only you and the people you invite can open it. You can change your mind in Settings at any time. Turning it off stops new work from going public, and what you shared before stays up until you take it down.</p>
-                  </div>
-                  <div className="px-3">{alert}</div>
-                  <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                    <Button type="button" variant="outline" className={cn(outline, "h-10 rounded-[12px]!")} aria-busy={busy === "private"} onClick={() => save({ share: false }, "done", "private")}>
-                      <Busy on={busy === "private"}>Keep it private</Busy>
-                    </Button>
-                    <Button type="button" className={cn(main, "h-10 rounded-[12px]!")} aria-busy={busy === "share"} onClick={() => save({ share: true }, "done", "share")}>
-                      <Busy on={busy === "share"}>Yes, share my work</Busy>
-                    </Button>
-                  </div>
-                </div>
-              )}
-              {step === "done" && (
-                <div className="px-4 pt-7 pb-4">
-                  <Title {...head} small>
-                    {madeAgent ? `${madeAgent.name} is ready` : answers.name.trim() ? `You're all set, ${answers.name.trim().split(/\s+/)[0]}` : "You're all set"}
-                  </Title>
-                  <p className="mt-3.5 px-3 leading-5 text-ink-2">
-                    {madeAgent
-                      ? "Try it out first. You can change what it knows and what it says at any time."
-                      : picked.length
-                        ? "These are pinned in your sidebar, so you can go straight to them."
-                        : makesAgent
-                          ? "There is no agent yet. You can make the first one whenever you like."
-                          : `Everything in ${platform?.label ?? appName} is ready for you.`}
-                  </p>
-                  {!madeAgent && picked.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5 px-3">
-                      {picked.map((pick, n) => (
-                        <li key={pick.value} style={{ animationDelay: `${n * 45}ms` }} className="tiles-rise flex items-center gap-1.5 rounded-full bg-fill py-1 ps-2 pe-2.5 text-[12px] leading-5 font-medium [&_svg]:size-3.5">
-                          {pick.icon}
-                          {pick.label}
+    <PicturesContext value={pictures}>
+      <div ref={root} data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col overflow-x-clip bg-page text-[14px] text-ink antialiased", className)}>
+        <style href="tiles-onboarding" precedence="default">
+          {MOTION}
+        </style>
+        {inApp && <AppBehind appName={appName} logo={logo} name={answers.name} platform={platform} picks={picked} uses={uses} agent={makesAgent && answers.agent} title={subject} arrive={moved && step !== "sharing" && step !== "done"} />}
+        {(step === "agent-type" || step === "agent-use" || step === "agent") && (
+          <Button type="button" variant="ghost" size="icon" aria-label="Do this later" className="absolute start-4 top-4 z-10 size-9 border-line bg-surface text-ink-2 sm:start-auto sm:end-6 sm:top-6" onClick={() => void hold("close", async () => go("done"))}>
+            <XIcon />
+          </Button>
+        )}
+        <main className={cn("flex w-full flex-1 flex-col items-center justify-center", inApp ? "px-4 py-16 sm:py-10" : "px-6 py-20")}>
+          {inApp ? (
+            <Card arrive={moved}>
+              <Media agent={makesAgent && (answers.agent ?? { name: "Your agent", goal: "Give it a name and a job when you are ready" })} subject={picked[0]} />
+              <div key={drawn} className={cn(leaving ? "tiles-out" : moved && "tiles-fade")}>
+                {step === "tour" && (
+                  <div className="px-4 pt-[26px] pb-4">
+                    <Title {...head} small>
+                      Say hello to {subject}
+                    </Title>
+                    <ul className="mt-[26px] grid gap-4 px-3">
+                      {points.map((point) => (
+                        <li key={point.text} className={cn(label, "flex gap-3.5 [&_svg]:mt-px [&_svg]:size-[18px] [&_svg]:shrink-0")}>
+                          {point.icon}
+                          {point.text}
                         </li>
                       ))}
                     </ul>
-                  )}
-                  <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => handOver(() => actions.onDone?.(given(answers)))}>
-                    Open {appName}
-                  </Button>
-                </div>
-              )}
+                    <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => void hold("next", async () => go("sharing"))}>
+                      Get started
+                    </Button>
+                  </div>
+                )}
+                {step === "sharing" && (
+                  <div className="px-4 pt-7 pb-4">
+                    <Title {...head} small>
+                      Share what you make?
+                    </Title>
+                    <div className="mt-3.5 grid gap-2.5 px-3 leading-5 text-ink-2">
+                      <p>
+                        If you say yes, the things you make in {platform?.label ?? appName} can show up in the public gallery. Anyone can look at them there, search for them and start something new from them. Your name is next to your work. Your drafts, files and settings are never part of it. How long things stay up and who looks after them is in the{" "}
+                        <a href={termsHref} className="rounded-[3px] font-medium underline underline-offset-2 hover:text-ink focus-ring">
+                          sharing terms
+                        </a>
+                        .
+                      </p>
+                      <p>If you keep your work private, only you and the people you invite can open it. You can change your mind in Settings at any time. Turning it off stops new work from going public, and what you shared before stays up until you take it down.</p>
+                    </div>
+                    <div className="px-3">{alert}</div>
+                    <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                      <Button type="button" variant="outline" className={cn(outline, "h-10 rounded-[12px]!")} aria-busy={busy === "private"} onClick={() => save({ share: false }, "done", "private")}>
+                        <Busy on={busy === "private"}>Keep it private</Busy>
+                      </Button>
+                      <Button type="button" className={cn(main, "h-10 rounded-[12px]!")} aria-busy={busy === "share"} onClick={() => save({ share: true }, "done", "share")}>
+                        <Busy on={busy === "share"}>Yes, share my work</Busy>
+                      </Button>
+                    </div>
+                  </div>
+                )}
+                {step === "done" && (
+                  <div className="px-4 pt-7 pb-4">
+                    <Title {...head} small>
+                      {madeAgent ? `${madeAgent.name} is ready` : answers.name.trim() ? `You're all set, ${answers.name.trim().split(/\s+/)[0]}` : "You're all set"}
+                    </Title>
+                    <p className="mt-3.5 px-3 leading-5 text-ink-2">
+                      {madeAgent
+                        ? "Try it out first. You can change what it knows and what it says at any time."
+                        : picked.length
+                          ? "These are pinned in your sidebar, so you can go straight to them."
+                          : makesAgent
+                            ? "There is no agent yet. You can make the first one whenever you like."
+                            : `Everything in ${platform?.label ?? appName} is ready for you.`}
+                    </p>
+                    {!madeAgent && picked.length > 0 && (
+                      <ul className="mt-4 flex flex-wrap gap-1.5 px-3">
+                        {picked.map((pick, n) => (
+                          <li key={pick.value} style={{ animationDelay: `${n * 45}ms` }} className="tiles-rise flex items-center gap-1.5 rounded-full bg-fill py-1 ps-2 pe-2.5 text-[12px] leading-5 font-medium [&_svg]:size-3.5">
+                            {pick.icon}
+                            {pick.label}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Button type="button" className={cn(main, "mt-7 h-10 w-full rounded-[12px]!")} onClick={() => handOver(() => actions.onDone?.(given(answers)))}>
+                      Open {appName}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </Card>
+          ) : (
+            <div key={drawn} style={{ "--from": back ? "-10%" : "10%" } as React.CSSProperties} className={cn("flex w-full flex-col items-center", leaving ? "tiles-out" : moved && "tiles-step")}>
+              {pages[step]?.()}
             </div>
-          </Card>
-        ) : (
-          <div key={drawn} style={{ "--from": back ? "-10%" : "10%" } as React.CSSProperties} className={cn("flex w-full flex-col items-center", leaving ? "tiles-out" : moved && "tiles-step")}>
-            {pages[step]?.()}
-          </div>
-        )}
-      </main>
-      {progress && <Dots count={counted.length} at={counted.indexOf(step)} label={progress} className={AGENT_STEPS.includes(step) ? "bottom-5" : "bottom-[46px]"} />}
-    </div>
+          )}
+        </main>
+        {progress && <Dots count={counted.length} at={counted.indexOf(step)} label={progress} className={AGENT_STEPS.includes(step) ? "bottom-5" : "bottom-[46px]"} />}
+      </div>
+    </PicturesContext>
   )
 }
 
@@ -1812,25 +1826,13 @@ function Card({ arrive, children }: { arrive: boolean; children: React.ReactNode
   )
 }
 
-/* Eight pictures, drawn. Each is a sky and a few flat shapes on a field of 120 by 80. */
-const SCENES: { sky: string; shapes: React.ReactNode }[] = [
-  { sky: "linear-gradient(#f7c08a,#e8795a)", shapes: <><circle cx={82} cy={36} r={13} fill="#fff1cf" /><path d="M0 52c24-16 44-8 66 2s36 4 54-6v32H0Z" fill="#b4493f" /><path d="M0 66c30-14 52-6 76 0s32 2 44-2v16H0Z" fill="#6d2836" /></> },
-  { sky: "linear-gradient(135deg,#2a1d57,#123a63)", shapes: <><path d="M-6 44C20 12 44 60 72 26s40-14 56-24v26C100 42 92 34 74 52S20 40-6 66Z" fill="#46e0b0" opacity={0.55} /><path d="M-6 30C26 4 46 44 78 16s34-10 48-16v12C104 22 96 20 80 34S24 26-6 46Z" fill="#b48cf5" opacity={0.6} /><path d="m0 80 18-22 12 12 20-26 18 24 14-14 20 20 18-16v22Z" fill="#0a1626" /></> },
-  { sky: "linear-gradient(#8a2f2b,#5e1c22)", shapes: <><path d="M34 80V40a26 26 0 0 1 52 0v40Z" fill="#cfe6e3" /><path d="M34 62c16-8 34-4 52 2v16H34Z" fill="#5a9b62" /><path d="M44 34c0-8 8-12 14-8 4-8 18-5 18 4 6 0 6 10-2 10H48c-6 0-8-6-4-6Z" fill="#f2a7a5" /><path d="M28 72h64v8H28Z" fill="#3d1015" /></> },
-  { sky: "linear-gradient(#cfe3ea,#f4ead5)", shapes: <><path d="M0 42c30-12 60-2 120-10v48H0Z" fill="#9dbb7a" /><path d="M58 38c-10 8 26 12 10 22S30 66 36 80h22c-8-12 34-10 34-24S62 46 72 37Z" fill="#7db4cc" /><path d="M0 58c18-8 24 2 34 4S20 74 26 80H0Z" fill="#5f8a4c" /><path d="M96 50c10-4 18-4 24-4v34H88c10-8 18-14 8-30Z" fill="#6f9a55" /></> },
-  { sky: "linear-gradient(#10131c,#263047)", shapes: <><circle cx={92} cy={18} r={8} fill="#f5edc9" /><path d="M8 80V36h16v44ZM28 80V22h14v58ZM46 80V46h20v34ZM70 80V30h12v50ZM86 80V50h22v30Z" fill="#05070d" /><path d="M13 44h2M18 50h2M13 58h2M33 32h2M36 42h2M33 54h2M52 54h2M58 62h2M75 40h2M75 54h2M94 58h2M100 66h2" stroke="#ffcf6d" strokeWidth={2.4} /></> },
-  { sky: "linear-gradient(#f0a8c4,#c7dcf5)", shapes: <><path d="M-4 66c0-14 16-20 26-12 4-14 28-14 32 0 10-6 24 0 24 12Z" fill="#fff" opacity={0.85} /><path d="M56 80c0-12 14-18 24-10 4-12 24-12 28 0 8-4 20 0 20 10Z" fill="#f8c3d6" /><circle cx={30} cy={22} r={7} fill="#ffe9a8" /></> },
-  { sky: "linear-gradient(90deg,#1d1d20,#3a3a40)", shapes: <><path d="M10 0v80M24 0v80M40 0v80M82 0v80M98 0v80M110 0v80" stroke="#55555d" strokeWidth={3} /><rect x={48} y={14} width={26} height={38} rx={13} fill="#c9c9cf" /><path d="M48 28h26M48 34h26M48 40h26" stroke="#8b8b94" strokeWidth={1.6} /><path d="M42 40a19 19 0 0 0 38 0M61 59v21" fill="none" stroke="#e6e6ea" strokeWidth={3} /></> },
-  { sky: "linear-gradient(160deg,#f3d34a,#e99a1f)", shapes: <><path d="M0 80C30 60 30 30 62 22s40-20 58-24v82Z" fill="#c4650f" /><path d="M22 80c22-14 24-34 50-40s34-14 48-16v56Z" fill="#8d3d0c" /><path d="M66 80c10-10 26-20 54-24v24Z" fill="#4e1f0a" /></> },
-]
-
+/** One of your photos. Without any it is a plain field. */
 function Scene({ of, className }: { of: number; className?: string }) {
-  const scene = SCENES[of % SCENES.length]
+  const photo = usePicture(of)
   return (
-    <span className={cn("block overflow-hidden", className)} style={{ background: scene.sky }}>
-      <svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" className="block size-full">
-        {scene.shapes}
-      </svg>
+    <span className={cn("block overflow-hidden bg-hover", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {photo && <img src={photo} alt="" className="block size-full object-cover" />}
     </span>
   )
 }

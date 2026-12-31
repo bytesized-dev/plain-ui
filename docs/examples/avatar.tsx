@@ -6,10 +6,10 @@ import { Card } from "@/components/ui/card"
 
 export function Presence() {
   const people = [
-    { name: "Ana Costa", initials: "AC", photo: "/people/ac.svg", status: "Online", dot: "bg-ok" },
-    { name: "Jo Rivera", initials: "JR", photo: "/people/jr.svg", status: "In a meeting", dot: "bg-warn" },
-    { name: "Sam Okafor", initials: "SO", photo: "/people/so.svg", status: "Do not disturb", dot: "bg-danger" },
-    { name: "Mia Andersson", initials: "MA", photo: "/people/ma.svg", status: "Offline", dot: "bg-ink-3" },
+    { name: "Ana Costa", initials: "AC", photo: "/people/ana.webp", status: "Online", dot: "bg-ok" },
+    { name: "Jo Rivera", initials: "JR", photo: "/people/sam.webp", status: "In a meeting", dot: "bg-warn" },
+    { name: "Sam Okafor", initials: "SO", photo: "/people/femi.webp", status: "Do not disturb", dot: "bg-danger" },
+    { name: "Mia Andersson", initials: "MA", photo: "/people/lena.webp", status: "Offline", dot: "bg-ink-3" },
   ]
 
   return (
@@ -33,9 +33,9 @@ export function Presence() {
 
 export function Assignees() {
   const assignees = [
-    { name: "Ana Costa", initials: "AC", photo: "/people/ac.svg" },
-    { name: "Jo Rivera", initials: "JR", photo: "/people/jr.svg" },
-    { name: "Sam Okafor", initials: "SO", photo: "/people/so.svg" },
+    { name: "Ana Costa", initials: "AC", photo: "/people/ana.webp" },
+    { name: "Jo Rivera", initials: "JR", photo: "/people/sam.webp" },
+    { name: "Sam Okafor", initials: "SO", photo: "/people/femi.webp" },
   ]
 
   return (
@@ -61,7 +61,7 @@ export function ProfileRow() {
   return (
     <Card className="w-full max-w-sm flex-row items-center gap-3 p-4">
       <Avatar size="lg">
-        <AvatarImage src="/people/jr.svg" alt="" />
+        <AvatarImage src="/people/sam.webp" alt="" />
         <AvatarFallback>JR</AvatarFallback>
         <AvatarBadge />
       </Avatar>

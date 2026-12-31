@@ -1,0 +1,193 @@
+/*
+ * The search (search-dialog.tsx) grows out of the button in the bar into the middle of the window, top first, and goes back
+ * into it. One number says how far it is. Its place, its size, its cut and what can be seen in it all come from that, so they
+ * never come apart, and closing it halfway turns around from where it is. What is in the window is gone before it is
+ * small, and only then the words of the button come (.search-face), so there are never two texts in one place. At its end it
+ * looks like the button, and the real one takes over. Where no button shows, it only rises. A phone, and whoever asks for less
+ * motion, only sees it fade.
+ *
+ * It comes with the window (search-dialog.tsx), so no page loads it before someone searches.
+ */
+@property --grown {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+/* Nothing to see. What closes stays on the page for as long as this takes. */
+@keyframes search-stay {
+  to {
+    outline-offset: 0;
+  }
+}
+.search-box,
+.search-shade {
+  --takes: var(--motion-base);
+  --curve: var(--motion-out);
+  animation: none;
+  &[data-state="closed"] {
+    animation: search-stay var(--takes) forwards;
+  }
+}
+.search-shade {
+  transition: opacity var(--takes) var(--curve);
+  @starting-style {
+    opacity: 0;
+  }
+  &[data-state="closed"] {
+    opacity: 0;
+  }
+}
+.search-face {
+  opacity: 0;
+}
+/* The ground comes first and goes last, so what is in the window is never seen through the page. */
+@media (width < 40rem), (prefers-reduced-motion: reduce) {
+  .search-box {
+    transition: background-color 100ms linear;
+    @starting-style {
+      background-color: transparent;
+    }
+  }
+  .search-shell {
+    transition: opacity 100ms linear;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .search-inside {
+    transition: opacity 100ms 100ms linear;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .search-box[data-state="closed"] {
+    background-color: transparent;
+    transition-delay: 80ms;
+    .search-shell {
+      opacity: 0;
+      transition-delay: 80ms;
+    }
+    .search-inside {
+      opacity: 0;
+      transition: opacity 80ms linear;
+    }
+  }
+}
+/* No text cursor blinks in a window that is going away. */
+.search-box[data-state="closed"] input {
+  caret-color: transparent;
+}
+@media (min-width: 40rem) {
+  .search-button[data-away] {
+    opacity: 0;
+    transition-duration: 0s;
+  }
+}
+@media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .search-box,
+  .search-shade {
+    --takes: 420ms;
+    --curve: cubic-bezier(0.32, 0.72, 0, 1);
+    /* A soft start, so what is in it can go before it gets small. */
+    &[data-state="closed"] {
+      --takes: 360ms;
+      --curve: cubic-bezier(0.4, 0, 0.15, 1);
+    }
+  }
+  .search-box:not([data-grows]) {
+    transition: var(--takes) var(--curve);
+    transition-property: opacity, translate, scale;
+    @starting-style {
+      opacity: 0;
+      translate: 0 10px;
+      scale: 0.97;
+    }
+    &[data-state="closed"] {
+      --takes: 160ms;
+      opacity: 0;
+      scale: 0.985;
+    }
+  }
+  .search-card[data-fitted] {
+    transition: height 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* The button is back a moment before the window is taken away, in the same frame that its copy goes. Both see through, so together they would be brighter. */
+  .search-button:not([data-away], :active) {
+    transition-delay: 0s, 0s, 0s, 0s, 345ms;
+    transition-duration: var(--motion-base), var(--motion-fast), var(--motion-fast), var(--motion-fast), 0s;
+  }
+  .search-box[data-grows] {
+    --left: calc(1 - var(--grown));
+    /* How much is seen of what is in the window, of the words in its field, and of the button. */
+    --shows: clamp(0, (var(--grown) - 0.62) / 0.33, 1);
+    --reads: clamp(0, (var(--grown) - 0.42) / 0.33, 1);
+    --face: clamp(0, (0.4 - var(--grown)) / 0.28, 1);
+    --divide: color-mix(in srgb, var(--line) calc(var(--shows) * 100%), transparent);
+    translate: calc((var(--from-left) - var(--to-left)) * var(--left)) calc((var(--from-top) - var(--to-top) - var(--above, 0px)) * var(--left));
+    transition: --grown var(--takes) var(--curve);
+    @starting-style {
+      --grown: 0;
+    }
+  }
+  .search-box[data-grows][data-state="closed"] {
+    --grown: 0;
+  }
+  .search-box[data-grows] :is(.search-shell, .search-face) {
+    width: calc(100% * var(--grown) + var(--from-width) * var(--left));
+    height: calc(100% * var(--grown) + var(--from-height) * var(--left));
+  }
+  .search-box[data-grows] .search-shell {
+    opacity: clamp(0, var(--grown) / 0.12, 1);
+  }
+  .search-box[data-grows] .search-face {
+    opacity: var(--face);
+    > * {
+      border-color: var(--from-edge);
+      border-radius: 24px;
+      background-color: var(--from-fill);
+      color: var(--from-ink);
+    }
+  }
+  /* On one line with the glass, also while the window is still tall. */
+  .search-box[data-grows] .search-face > * > :not(svg) {
+    align-self: flex-start;
+    margin-top: calc((56px + (var(--from-height) - 56px) * var(--left)) / 2 - 1px);
+    translate: 0 -50%;
+  }
+  .search-box[data-grows] .search-inside {
+    clip-path: inset(0 calc((100% - var(--from-width)) * var(--left)) calc((100% - var(--from-height)) * var(--left)) 0 round 24px);
+  }
+  .search-box[data-grows] .search-field {
+    width: calc(100% * var(--grown) + var(--from-width) * var(--left));
+    translate: 0 calc((var(--from-height) - 56px) / 2 * var(--left));
+  }
+  /* The glass is the one of the button and of the field. It goes from its place in one to its place in the other. */
+  .search-box[data-grows] .search-glass {
+    translate: calc((var(--from-icon) - 29px) * var(--left)) calc(0.5px * var(--left));
+    scale: calc(1 - var(--left) / 9);
+    color: color-mix(in srgb, var(--ink-2) calc(var(--grown) * 100%), var(--from-ink));
+  }
+  .search-box[data-grows][data-state="closed"] :is(.search-face, .search-glass) {
+    visibility: hidden;
+    transition: visibility 0s 345ms;
+  }
+  .search-box[data-grows] .search-field > input {
+    opacity: var(--reads);
+  }
+  .search-box[data-grows] .search-field > :not(svg, input) {
+    opacity: var(--shows);
+    transition-property: background-color, color;
+  }
+  /* It gets smaller with the window, so nothing in it is cut off. */
+  .search-box[data-grows] .search-card {
+    opacity: var(--shows);
+    transform-origin: 0 0;
+    translate: 0 calc(-45px * var(--left));
+    scale: calc(var(--grown) + var(--from-size) * var(--left));
+  }
+}
+/* The icon of the button is the one that moves. */
+.search-face svg {
+  visibility: hidden;
+}

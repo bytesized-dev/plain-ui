@@ -4,4 +4,4 @@ title: A calmer search
 image: search
 ---
 
-Search opens as one simple window in the middle of every page. It grows out of the search field, starts with your recent searches and a few suggestions, and goes back into the field when you close it.
+Search opens as one simple window in the middle of every page, with your recent searches and a few suggestions. It grows out of the search field and goes back into it in one smooth movement.

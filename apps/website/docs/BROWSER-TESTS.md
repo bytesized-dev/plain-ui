@@ -20,8 +20,8 @@ makes icon pages, product parts and share pictures on demand. Main and release
 builds generate them ahead of time.
 
 A push to `release/<version>` or `hotfix/<version>` starts the complete run, and nothing goes live unless it passed on
-the same files. It uses 18 of GitHub's own machines, which are free for a public repository, and took about 12 minutes when it
-was last measured there. The pull request of that branch tests nothing again: `Works in every browser` on it is the answer of
+the same files. It uses 18 of GitHub's own machines, which are free for a public repository. At night, with the 18 of the
+kit, both took 27 minutes together, because only 20 run at once. The pull request of that branch tests nothing again: `Works in every browser` on it is the answer of
 that push. A new push stops the run before it, so push such a branch once.
 
 A change to the kit is tried in the website too, because the website uses its files. `scripts/ci-plan.ts` says which half a change
