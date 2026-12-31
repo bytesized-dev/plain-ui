@@ -15,7 +15,7 @@ Land one branch at a time, because each merge changes `main` for the next.
 ```bash
 git fetch origin
 git worktree list
-gh api "repos/bytesized-dev/plain-ui/pulls?state=open&per_page=100" --jq '.[] | "\(.number) \(.head.ref) \(.title)"'
+gh api "repos/cjjutba/plain-ui/pulls?state=open&per_page=100" --jq '.[] | "\(.number) \(.head.ref) \(.title)"'
 gh run list --workflow release.yml --branch main --limit 1
 ```
 
@@ -82,7 +82,7 @@ nothing can wake you, say which ones are left and stop. Never sit in a loop, and
 never `sleep`. This lists what has not passed:
 
 ```bash
-gh api "repos/bytesized-dev/plain-ui/commits/$(git rev-parse HEAD)/check-runs?per_page=100" --jq '.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped") | "\(.name): \(.conclusion // .status)"'
+gh api "repos/cjjutba/plain-ui/commits/$(git rev-parse HEAD)/check-runs?per_page=100" --jq '.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped") | "\(.name): \(.conclusion // .status)"'
 ```
 
 If a check fails, read only the log of that job and fix it here. If it also fails on
@@ -95,7 +95,7 @@ starts every check again.
 Then squash merge the commit you verified:
 
 ```bash
-gh api -X PUT repos/bytesized-dev/plain-ui/pulls/<number>/merge -f merge_method=squash -f sha="$(git rev-parse HEAD)"
+gh api -X PUT repos/cjjutba/plain-ui/pulls/<number>/merge -f merge_method=squash -f sha="$(git rev-parse HEAD)"
 ```
 
 If GitHub refuses, say what it said. Don't change a branch rule or use admin rights
@@ -111,7 +111,7 @@ to get past it.
    `git status --short` is empty.
 
    ```bash
-   gh api repos/bytesized-dev/plain-ui/pulls/<number> --jq '{merged, head: .head.sha}'
+   gh api repos/cjjutba/plain-ui/pulls/<number> --jq '{merged, head: .head.sha}'
    git rev-parse <branch>
    git worktree remove <path>
    git branch -D <branch>

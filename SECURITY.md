@@ -14,7 +14,7 @@ Please don't open a public issue for a security problem. Report it privately
 in one of these ways:
 
 - GitHub private vulnerability reporting: open the
-  [Security tab](https://github.com/bytesized-dev/plain-ui/security) and choose
+  [Security tab](https://github.com/cjjutba/plain-ui/security) and choose
   "Report a vulnerability".
 - Email support@plainui.dev.
 
