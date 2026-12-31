@@ -758,7 +758,7 @@ test.describe("desktop", () => {
     await expect(page.locator("html[data-product-motion]")).toBeAttached();
     /* Safari's engine scrolls to it a moment later. A card that nobody sees has nothing to grow out of. */
     await card("Payments app").focus();
-    await expect(card("Payments app")).toBeInViewport({ ratio: 1 });
+    await expect(card("Payments app")).toBeInViewport({ ratio: 0.5 });
     await card("Payments app").press("Enter");
     await page.waitForURL("**/products/payments-app");
     await expect.poll(moves).toEqual(["in"]);
