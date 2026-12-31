@@ -35,6 +35,9 @@ import {
   type NoteType,
 } from "../lib/releases.ts";
 import { SITE_URL } from "../lib/site.ts";
+/* From the kit itself: the copies in lib/ are not there without an install. */
+import { SCREENS } from "../../../lib/screens.ts";
+import { wholeScreen, type RegistryFile } from "../../../lib/whole-screen.ts";
 
 /* The version, the releases and their pictures are the website's. The notes and the install files are at the root, for the kit and the website together. */
 const SITE = "apps/website";
@@ -341,9 +344,15 @@ function due() {
   return version;
 }
 
+/* What the site answers for an item. A screen comes with all its parts in one file, as scripts/cloudflare.ts writes it. */
+function served(name: string) {
+  const item = (part: string) => read(`public/r/${part}.json`);
+  return SCREENS.some((screen) => screen.name === name) ? JSON.stringify(wholeScreen(name, (part): RegistryFile => JSON.parse(item(part)))) : item(name);
+}
+
 async function live(version: string) {
   const { added, changed } = parseRelease(read(releaseFile(version)), version, releaseFile(version)).items;
-  const files = ["registry", "tokens", ...added, ...changed].map((name) => `r/${name}.json`);
+  const names = ["registry", "tokens", ...added, ...changed];
   const get = (path: string, init?: RequestInit) => fetch(`${SITE_URL}/${path}`, { ...init, cache: "no-store", signal: AbortSignal.timeout(15_000) });
 
   const problem = async () => {
@@ -359,9 +368,9 @@ async function live(version: string) {
     });
     const serving = (await answer.text()).match(/"serverInfo":\{[^}]*"version":"([^"]+)"/)?.[1];
     if (serving !== version) return `/mcp answers ${answer.status} with version ${serving ?? "unknown"}`;
-    for (const file of files) {
-      const response = await get(file);
-      if (!response.ok || (await response.text()) !== read(`public/${file}`)) return `/${file} does not match the release (${response.status})`;
+    for (const name of names) {
+      const response = await get(`r/${name}.json`);
+      if (!response.ok || (await response.text()) !== served(name)) return `/r/${name}.json does not match the release (${response.status})`;
     }
   };
 
