@@ -2257,12 +2257,9 @@
         "@plain-ui/dialog",
         "@plain-ui/select",
         "@plain-ui/spinner",
-        "@plain-ui/icon-arrow-right",
-        "@plain-ui/icon-chevron-down",
         "@plain-ui/icon-chevron-left",
         "@plain-ui/icon-circle-alert",
         "@plain-ui/icon-circle-check",
-        "@plain-ui/icon-circle-help",
         "@plain-ui/icon-eye",
         "@plain-ui/icon-eye-off",
         "@plain-ui/icon-key"

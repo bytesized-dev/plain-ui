@@ -328,7 +328,7 @@ export function LogInPage() {
     name: "sky-auth-screen",
     title: "Sky auth",
     category: "auth",
-    description: "Log in and sign up on a sky blue page with a cream card: a region switch, an arrow inside the email field, three logo buttons, and code comments that type in the corner.",
+    description: "Log in and sign up on a sky blue page with a cream card, buttons that sink when pressed and code comments that type in the corner.",
     summary: "A cream card on a sky blue page.",
     usage: `"use client"
 
@@ -365,10 +365,10 @@ export function LogInPage() {
 }`,
     notes: [
       "One install has all twelve steps, with their errors and waits. Use it on your sign up page too, with defaultStep set to sign-up.",
-      "On the login and the sign up, the arrow in the email field opens the password in the same card. It opens for every email, so nobody can use it to find out who has an account. Answer the same way for a wrong email and a wrong password.",
+      "On the login and the sign up, Continue opens the password field in the same card. It opens for every email, so nobody can use it to find out who has an account. Answer the same way for a wrong email and a wrong password.",
       "onLogIn can answer { twoStep: true } to ask for a code from an authenticator app. Pass onCode with it.",
       "The comments in the corner are yours to write: two short lines for any step, in comments. They type once when the step changes, are hidden below 576px, and show at once for someone who asked for less motion.",
-      "The region switch starts with the United States and the European Union, each with two lines behind the question mark. Pass your own regions, or an empty list to leave it out. More than three become a menu.",
+      "The data region menu starts with the United States and the European Union, each with two lines behind \"which one is for me?\". Pass your own regions, or an empty list to leave it out.",
       "It has a look of its own, set at the top of the file: a blue sky, a cream card and an orange button, in light and dark. It changes nothing outside this screen. The type is Inter, and the comments use the mono font of the device.",
       "The link for a new password opens a page of yours. Render the same screen there with defaultStep set to new-password, and check the token from the link on your server before you save anything.",
       "A password needs 8 characters. Your server has to check that too.",
@@ -382,8 +382,8 @@ export function LogInPage() {
       ["onSso", "(email: string) => Promise<string | { error: string } | void>", "", "Send them to their company's own login page. Without it there is no SSO."],
       ["onProvider", "(provider: Provider) => Promise<string | { error: string } | void>", "", "Called with the logo that was pressed, or passkey. Without it the logos and the passkey are hidden. If it opens the provider's own page, go there and never answer: an answer runs onDone."],
       ["onDone", "() => void", "", "Logged in. Go to the app. If they come back with the Back button, the flow starts on its first step."],
-      ["providers", "Provider[]", "[\"google\", \"github\", \"passkey\", \"gitlab\", \"sso\"]", "Which buttons, in order. Three show and the rest open behind Other login methods. The passkey is left off the sign up."],
-      ["regions", "Region[]", "US and EU", "value, label, short, flag and points for each place data is kept. short is what its button says. Pass an empty list to leave them out."],
+      ["providers", "Provider[]", "[\"google\", \"github\", \"gitlab\", \"sso\", \"passkey\"]", "Which buttons, in order. The passkey is left off the sign up."],
+      ["regions", "Region[]", "US and EU", "value, label, flag and points for each place data is kept. Pass an empty list to leave the menu out."],
       ["region, onRegionChange", "string, (region: string) => void", "", "The region that is picked, and what to do with a new one."],
       ["comments", "Partial<Record<SkyAuthStep, [string, string]>>", "our own", "Your two lines for any step."],
       ["defaultStep", "SkyAuthStep", "\"log-in\"", "Where it starts: log-in, password, two-step, sso, sign-up, sign-up-password, verify, reset, reset-sent, new-password, changed or done."],

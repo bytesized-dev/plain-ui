@@ -27,11 +27,6 @@ const PROVIDERS: Record<Provider, { name: string; words?: string; icon: React.Re
   email: { name: "Email", words: "email", icon: <MailIcon /> },
 }
 
-/** The mark of one of them alone. */
-function ProviderIcon({ provider }: { provider: Provider }) {
-  return PROVIDERS[provider].icon
-}
-
 /* What does not fill the last row shares it. */
 const ROW = {
   2: "grid-cols-2 [&>*:last-child:nth-child(odd)]:col-span-2",
@@ -201,4 +196,4 @@ function ChatGPTLogo() {
   )
 }
 
-export { OrDivider, ProviderButtons, ProviderIcon, type Provider }
+export { OrDivider, ProviderButtons, type Provider }

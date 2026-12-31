@@ -6,13 +6,10 @@ import * as React from "react"
 
 import { problemIn, useCall, useFlow, useLatest, useResend, useStill, type Answer as Said } from "@/lib/block-hooks"
 import { cn } from "@/lib/utils"
-import { ProviderButtons, ProviderIcon, type Provider } from "@/components/blocks/provider-buttons"
-import { ArrowRightIcon } from "@/components/icons/arrow-right"
-import { ChevronDownIcon } from "@/components/icons/chevron-down"
+import { ProviderButtons, type Provider } from "@/components/blocks/provider-buttons"
 import { ChevronLeftIcon } from "@/components/icons/chevron-left"
 import { CircleAlertIcon } from "@/components/icons/circle-alert"
 import { CircleCheckIcon } from "@/components/icons/circle-check"
-import { CircleHelpIcon } from "@/components/icons/circle-help"
 import { EyeIcon } from "@/components/icons/eye"
 import { EyeOffIcon } from "@/components/icons/eye-off"
 import { KeyIcon } from "@/components/icons/key"
@@ -36,12 +33,12 @@ import { Spinner } from "@/components/ui/spinner"
 const look = [
   "font-['Inter_Variable',system-ui,sans-serif] tracking-[-0.29px]",
   "[--page:#dbe8f4] [--sky-1:#eef4fa] [--sky-2:#dbe8f4] [--sky-3:#c4d8ea] [--glow:rgb(255_255_255/0.55)]",
-  "[--surface:#f6f5f0] [--field:#ffffff] [--picked:#ffffff] [--hover:#f2f2f0] [--tint:rgb(0_0_0/0.075)] [--card-line:#e3e0d4] [--card-shadow:rgb(20_44_72/0.18)]",
+  "[--surface:#f6f5f0] [--field:#ffffff] [--hover:#f2f2f0] [--tint:rgb(0_0_0/0.075)] [--card-line:#e3e0d4] [--card-shadow:rgb(20_44_72/0.18)]",
   "[--ink:#111111] [--ink-2:#404040] [--ink-3:#666666] [--line:#86887d] [--line-soft:#dbded4] [--edge:#86887d] [--shelf:#e1dddd]",
   "[--brand:#f7a501] [--brand-ink:#111111] [--frame:#9d6a12] [--frame-hover:#7d5002]",
   "[--link:#bd3c00] [--link-hover:#a03300] [--mention:#1b5fcc] [--focus:#e04700] [--danger:#bd2f05] [--danger-ink:var(--danger)] [--ok:#388600] [--note:rgb(30_56_84/0.82)] [--foot:#46525e]",
   "dark:[--page:#132237] dark:[--sky-1:#0c1627] dark:[--sky-2:#132237] dark:[--sky-3:#1c3150] dark:[--glow:rgb(120_160_220/0.14)]",
-  "dark:[--surface:#23241f] dark:[--field:#171814] dark:[--picked:#4a4c42] dark:[--hover:#33352d] dark:[--tint:rgb(255_255_255/0.1)] dark:[--card-line:#3d3f36] dark:[--card-shadow:rgb(0_0_0/0.45)]",
+  "dark:[--surface:#23241f] dark:[--field:#171814] dark:[--hover:#33352d] dark:[--tint:rgb(255_255_255/0.1)] dark:[--card-line:#3d3f36] dark:[--card-shadow:rgb(0_0_0/0.45)]",
   "dark:[--ink:#f4f4ef] dark:[--ink-2:#c9cbc0] dark:[--ink-3:#a2a497] dark:[--line:#797b6e] dark:[--line-soft:#45473d] dark:[--edge:#797b6e] dark:[--shelf:#3a3c33]",
   "dark:[--frame:#96640a] dark:[--frame-hover:#c98a10]",
   "dark:[--link:#ff8b4d] dark:[--link-hover:#ffa674] dark:[--mention:#8ab8ff] dark:[--focus:#ff7a33] dark:[--danger:#ff8d6b] dark:[--ok:#74c443] dark:[--note:rgb(196_216_244/0.74)] dark:[--foot:#a9bbd4]",
@@ -62,10 +59,9 @@ const quietButton = cn(
   "h-[49px] w-full rounded-[6px]! border-(--edge) bg-transparent px-3 pb-[3px] text-[16px] tracking-[-0.36px] text-ink [--under:var(--shelf)] hover:border-ink-3 hover:bg-transparent has-[>svg:first-child]:ps-3",
   ring
 )
-/* A logo on a button as wide as the ones beside it, named under the pointer. */
+/* Logos in a row, each named under the pointer. */
 const providerButton = cn(
-  raised,
-  "relative h-[37px] w-full gap-0 rounded-[6px]! border-(--edge) bg-transparent p-0 pb-0.5 text-[0px] text-ink [--under:var(--shelf)] hover:border-ink-3 hover:bg-transparent has-[>svg:first-child]:ps-0 [&_svg]:size-6!",
+  "relative h-[49px] w-[52px] gap-0 rounded-[6px]! border-0 bg-transparent p-0 text-[0px] text-ink shadow-none transition-none hover:bg-(--tint) active:scale-100 has-[>svg:first-child]:ps-0 [&_svg]:size-7!",
   "after:pointer-events-none after:absolute after:bottom-full after:start-1/2 after:z-10 after:mb-1.5 after:hidden after:-translate-x-1/2 rtl:after:translate-x-1/2 after:rounded-[6px] after:bg-[#1d1f27] after:px-2.5 after:py-1.5 after:text-[13px] after:leading-4 after:tracking-normal after:whitespace-nowrap after:text-white after:content-[attr(aria-label)] hover:after:block focus-visible:after:block",
   ring
 )
@@ -105,8 +101,8 @@ type Answer = Promise<Said>
 /** What the link in an email is for. */
 type LinkReason = "verify" | "reset"
 
-/** Where their data is kept. `short` is what its button says, `flag` is an emoji, `points` are listed behind the question mark. */
-type Region = { value: string; label: string; short?: string; flag?: string; points?: string[] }
+/** Where their data is kept. `flag` is an emoji, `points` are listed behind "which one is for me?". */
+type Region = { value: string; label: string; flag?: string; points?: string[] }
 
 /** The two comments in the corner. */
 type Comment = [string, string]
@@ -149,7 +145,7 @@ const PAGE: Record<SkyAuthStep, string> = {
 function SkyAuthScreen({
   appName = "Plain UI",
   logo,
-  providers = ["google", "github", "passkey", "gitlab", "sso"],
+  providers = ["google", "github", "gitlab", "sso", "passkey"],
   regions = REGIONS,
   region,
   onRegionChange,
@@ -168,9 +164,9 @@ function SkyAuthScreen({
   appName?: string
   /** Your mark, before the name. It fills a square as tall as the line. */
   logo?: React.ReactNode
-  /** Which logos, in order. Three get a button and the rest wait behind "Other login methods". The passkey is left off the sign up. */
+  /** Which logos, in order. The passkey is left off the sign up. */
   providers?: Provider[]
-  /** The places data can be kept, as buttons, or as a menu when there are more than three. Pass an empty list to leave them out. */
+  /** The places data can be kept. Pass an empty list to leave the menu out. */
   regions?: Region[]
   region?: string
   onRegionChange?: (region: string) => void
@@ -221,9 +217,22 @@ function SkyAuthScreen({
 
   const shownProviders = providers.filter((one) => (one !== "sso" || actions.onSso) && (one !== "passkey" || page === "log-in"))
 
-  const others = actions.onProvider && shownProviders.length > 0 && (
-    <OtherWays key={page} providers={shownProviders} isNew={page === "sign-up"} disabled={busy} onProvider={provide} onPendingChange={setAway} />
-  )
+  const others = (words: string) =>
+    actions.onProvider &&
+    shownProviders.length > 0 && (
+      <>
+        <div aria-hidden className="my-4 h-px bg-[repeating-linear-gradient(to_right,var(--line-soft)_0_4px,transparent_4px_8px)]" />
+        <p className="leading-[22px] text-ink-2">{words}</p>
+        <ProviderButtons
+          className="mt-4 [&>div:first-child]:flex [&>div:first-child]:flex-wrap [&>div:first-child]:justify-center [&>div:first-child]:gap-4 max-[420px]:[&>div:first-child]:gap-1.5"
+          buttonClassName={providerButton}
+          providers={shownProviders}
+          onProvider={provide}
+          disabled={busy}
+          onPendingChange={setAway}
+        />
+      </>
+    )
 
   const regionField = regions.length > 0 && (
     <RegionField
@@ -262,7 +271,12 @@ function SkyAuthScreen({
                     Log in to <span className="rounded-[6px] bg-(--mention)/10 px-1 text-(--mention)">@{appName}</span>
                   </>
                 }
-              />
+              >
+                New here?{" "}
+                <button type="button" className={strong} onClick={() => go("sign-up")}>
+                  Create an account
+                </button>
+              </Heading>
               <EntryForm
                 open={step === "password"}
                 away={away}
@@ -285,23 +299,15 @@ function SkyAuthScreen({
                   else go("done", "close")
                 }}
               />
-              {others}
-              <div className="mt-6 grid gap-2 leading-5 text-ink-2">
-                <p>
-                  New here?{" "}
-                  <button type="button" className={strong} onClick={() => go("sign-up")}>
-                    Create an account
-                  </button>
+              {others("or continue with")}
+              {supportHref && (
+                <p className="mt-6 leading-5 text-ink-2">
+                  Can&apos;t log in?{" "}
+                  <a href={supportHref} className={strong}>
+                    Contact support
+                  </a>
                 </p>
-                {supportHref && (
-                  <p>
-                    Can&apos;t log in?{" "}
-                    <a href={supportHref} className={strong}>
-                      Contact support
-                    </a>
-                  </p>
-                )}
-              </div>
+              )}
             </>
           ),
         }
@@ -353,7 +359,7 @@ function SkyAuthScreen({
                   )
                 }
               />
-              {others}
+              {others(open ? "or sign up with" : "or continue with")}
               {!open && (
                 <button type="button" className={cn(strong, "mt-5 text-[12px] leading-[18px] tracking-[-0.25px] text-ink-2")} onClick={() => explain("team")}>
                   Trying to join a team that is already here?
@@ -535,7 +541,7 @@ function SkyAuthScreen({
               {logo}
               {appName}
             </a>
-            <div className="relative w-full rounded-[16px] border border-(--card-line) bg-surface px-5 py-8 text-center shadow-[0_16px_40px_var(--card-shadow)] min-[576px]:px-9">
+            <div className="w-full rounded-[16px] border border-(--card-line) bg-surface px-5 py-8 text-center shadow-[0_16px_40px_var(--card-shadow)] min-[576px]:px-9">
               {card}
             </div>
             {under}
@@ -659,27 +665,6 @@ function EntryForm({
         <Field
           ref={emailField}
           {...EMAIL}
-          tall
-          end={
-            /* The password has the button of the form under it, so this one is only for the email. */
-            !open && (
-              <Button
-                type="submit"
-                variant="outline"
-                aria-label={submit}
-                aria-disabled={pending || waiting}
-                className={cn(
-                  raised,
-                  "absolute end-[7px] top-[7px] h-[33px]! w-[42px] rounded-[6px]! has-[>svg:first-child]:ps-0 border-(--shelf) bg-field p-0 pb-0.5 text-ink-2 [--under:var(--shelf)] hover:border-ink-3 hover:bg-field hover:text-ink [&_svg]:size-5!",
-                  (pending || waiting) && "pointer-events-none",
-                  waiting && "opacity-45",
-                  ring
-                )}
-              >
-                {pending ? <Spinner label="Checking" /> : <ArrowRightIcon className="rtl:-scale-x-100" />}
-              </Button>
-            )
-          }
           value={email}
           readOnly={pending}
           error={wrongEmail}
@@ -744,11 +729,7 @@ function EntryForm({
           </div>
         </div>
       </div>
-      {open && (
-        <Submit pending={pending} waiting={waiting}>
-          {submit}
-        </Submit>
-      )}
+      <Submit pending={pending} waiting={waiting}>{submit}</Submit>
       {after && <div className="text-center">{after}</div>}
     </form>
   )
@@ -865,18 +846,18 @@ function Resend({ justSent, onResend }: { justSent: boolean; onResend: () => Ans
 /* ---- The parts ---- */
 
 /** The top of the card. With `focus` the title takes focus, on a step that has no field to start in. */
-function Heading({ title, children, focus = false }: { title: React.ReactNode; children?: React.ReactNode; focus?: boolean }) {
+function Heading({ title, children, focus = false }: { title: React.ReactNode; children: React.ReactNode; focus?: boolean }) {
   const heading = React.useRef<HTMLHeadingElement>(null)
   React.useEffect(() => {
     if (focus) heading.current?.focus()
   }, [focus])
 
   return (
-    <div className={children ? "mb-6" : "mb-3"}>
+    <div className="mb-6">
       <h1 ref={heading} tabIndex={-1} className="text-[20px] leading-[25px] font-bold tracking-[-0.96px] outline-none">
         {title}
       </h1>
-      {children && <p className="mt-2 leading-5 text-pretty text-ink-2">{children}</p>}
+      <p className="mt-2 leading-5 text-pretty text-ink-2">{children}</p>
     </div>
   )
 }
@@ -886,7 +867,6 @@ function Field({
   beside,
   error,
   end,
-  tall = false,
   ...props
 }: React.ComponentProps<"input"> & {
   label: string
@@ -895,8 +875,6 @@ function Field({
   error?: string
   /** A button inside the field, at the end. */
   end?: React.ReactNode
-  /** The large one a page starts with. */
-  tall?: boolean
 }) {
   const id = React.useId()
 
@@ -919,8 +897,7 @@ function Field({
             "aria-invalid:border-danger",
             /* Chrome paints its own colour on a field it filled in. */
             "autofill:shadow-[inset_0_0_0_37px_var(--field)] autofill:[-webkit-text-fill-color:var(--ink)]",
-            tall && "h-[47px] text-[16px] autofill:shadow-[inset_0_0_0_47px_var(--field)]",
-            end && (tall ? "pe-14" : "pe-10")
+            end && "pe-10"
           )}
           {...props}
         />
@@ -994,141 +971,49 @@ function Problem({ children, id }: { children?: React.ReactNode; id?: string }) 
   )
 }
 
-/**
- * The other ways in. Three have a button each, and the rest open behind a row
- * that shows whose they are.
- */
-function OtherWays({
-  providers,
-  isNew,
-  disabled,
-  onProvider,
-  onPendingChange,
-}: {
-  providers: Provider[]
-  isNew: boolean
-  disabled: boolean
-  onProvider: (provider: Provider) => Answer
-  onPendingChange: (pending: boolean) => void
-}) {
-  const id = React.useId()
-  const [open, setOpen] = React.useState(false)
-  /* Which of the two rows is working. The other one and the form wait. */
-  const [away, setAway] = React.useState<"first" | "rest" | null>(null)
-  const first = providers.slice(0, 3)
-  const rest = providers.slice(3)
-
-  /* A row starts over when the other one is tried, so an old error doesn't stay. */
-  const [tries, setTries] = React.useState({ first: 0, rest: 0 })
-
-  const row = (which: "first" | "rest", list: Provider[]) => (
-    <ProviderButtons
-      key={tries[which === "first" ? "rest" : "first"]}
-      layout="row"
-      columns={list.length > 2 ? 3 : 2}
-      buttonClassName={providerButton}
-      verb={isNew ? "Sign up with" : "Continue with"}
-      providers={list}
-      onProvider={onProvider}
-      disabled={disabled || (away !== null && away !== which)}
-      onPendingChange={(pending) => {
-        setAway((now) => (pending ? which : now === which ? null : now))
-        if (pending) setTries((now) => ({ ...now, [which]: now[which] + 1 }))
-        onPendingChange(pending)
-      }}
-    />
-  )
-
-  return (
-    <div className="mt-3">
-      {row("first", first)}
-      {rest.length > 0 && (
-        <>
-          <div className="mt-3 flex items-center gap-4">
-            <span aria-hidden className={dashes} />
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={id}
-              className={cn(link, "flex min-h-6 items-center gap-2 text-[12px] leading-[18px] tracking-[-0.1px] text-ink-2 hover:text-ink")}
-              /* It stays open while one of them works, or nobody would see that it failed. */
-              onClick={() => away !== "rest" && setOpen(!open)}
-            >
-              Other {isNew ? "ways to sign up" : "login methods"}
-              <span aria-hidden className="flex -space-x-1.5 rtl:space-x-reverse">
-                {rest.slice(0, 4).map((one) => (
-                  <span key={one} className="grid size-5 place-items-center rounded-full border border-line-soft bg-field text-ink [&_svg]:size-3">
-                    <ProviderIcon provider={one} />
-                  </span>
-                ))}
-              </span>
-              <ChevronDownIcon play="none" className={cn("size-4 transition-transform duration-150 motion-reduce:transition-none", open && "rotate-180")} />
-            </button>
-            <span aria-hidden className={dashes} />
-          </div>
-          <div id={id} hidden={!open} className="mt-3">
-            {row("rest", rest)}
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
-const dashes = "h-px flex-1 bg-[repeating-linear-gradient(to_right,var(--line-soft)_0_4px,transparent_4px_8px)]"
-
-/** The places side by side, with a question mark for what they mean. More than three are a menu, and so are three when one has no `short` name. */
+/** The menu of places, with a link to what they mean. */
 function RegionField({ regions, value, onChange, onAbout }: { regions: Region[]; value: string; onChange: (value: string) => void; onAbout: () => void }) {
   const id = React.useId()
-  const flagOf = (one: Region) =>
-    one.flag && (
-      <span aria-hidden className="shrink-0 leading-none">
-        {one.flag}
-      </span>
-    )
 
   return (
-    <div role="group" aria-label="Where we keep your data" className="flex items-center rounded-[6px] bg-(--tint) p-0.5">
-      {regions.length > 3 || (regions.length > 2 && regions.some((one) => !one.short)) ? (
-        <Select value={value} onValueChange={onChange}>
-          <SelectTrigger
-            aria-label="Region"
-            className={cn(
-              "min-w-0 flex-1 rounded-[5px] border-0 bg-(--picked) px-2 text-[13px] font-medium text-ink shadow-none data-[size=default]:h-[33px]! [&>svg]:size-4! [&>svg]:text-ink-2",
-              ring
-            )}
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent
-            sideOffset={4}
-            className={cn(look, "rounded-[10px] border-(--edge) bg-field text-ink shadow-[0_3px_0_var(--shelf)] duration-[50ms]!")}
-          >
-            {regions.map((one) => (
-              <SelectItem key={one.value} value={one.value} className="h-[33px] rounded-[6px] text-[14px] font-medium">
-                <span className="flex items-center gap-2">
-                  {flagOf(one)}
-                  {one.label}
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : (
-        regions.map((one) => (
-          <label
-            key={one.value}
-            className="flex h-[33px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] px-1.5 text-[12px] leading-4 font-medium text-ink-2 outline-(--focus) hover:text-ink has-checked:border has-checked:border-transparent has-checked:bg-(--picked) has-checked:text-ink has-checked:shadow-[0_1px_2px_rgb(0_0_0/0.08)] has-focus-visible:outline-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-1"
-          >
-            <input type="radio" name={`${id}region`} value={one.value} checked={one.value === value} onChange={() => onChange(one.value)} className="sr-only" />
-            {flagOf(one)}
-            <span className="truncate">{one.short ?? one.label}</span>
-          </label>
-        ))
-      )}
-      <button type="button" aria-label="Which region is for me?" className={cn(link, "grid h-[33px] w-10 shrink-0 place-items-center text-ink-2 hover:text-ink")} onClick={onAbout}>
-        <CircleHelpIcon play="none" className="size-5" />
-      </button>
+    <div>
+      <div className="flex items-center gap-1">
+        <label htmlFor={id} className={label}>
+          Where we keep your data
+        </label>
+        <button type="button" className={cn(orange, "text-[14px] leading-6")} onClick={onAbout}>
+          (which one is for me?)
+        </button>
+      </div>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger
+          id={id}
+          className={cn(
+            raised,
+            "mt-2 w-full rounded-[6px] border-(--edge) bg-transparent pe-2 pb-0.5 ps-2 font-medium text-ink [--under:var(--shelf)] hover:border-ink-3 data-[size=default]:h-[37px]! data-[state=open]:border-ink-3 data-[state=open]:bg-field [&>svg]:size-4! [&>svg]:text-ink-2",
+            ring
+          )}
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent
+          sideOffset={4}
+          className={cn(look, "rounded-[10px] border-(--edge) bg-field text-ink shadow-[0_3px_0_var(--shelf)] duration-[50ms]!")}
+        >
+          {regions.map((one) => (
+            <SelectItem key={one.value} value={one.value} className="h-[33px] rounded-[6px] text-[14px] font-medium">
+              <span className="flex items-center gap-2">
+                {one.flag && (
+                  <span aria-hidden className="w-[18px] shrink-0 leading-none">
+                    {one.flag}
+                  </span>
+                )}
+                {one.label}
+              </span>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   )
 }
@@ -1259,8 +1144,8 @@ const COMMENTS: Record<SkyAuthStep, Comment> = {
 }
 
 const REGIONS: Region[] = [
-  { value: "us", label: "United States", short: "US region", flag: "🇺🇸", points: ["Faster if you and your users are in the Americas", "Your data is kept in the United States"] },
-  { value: "eu", label: "European Union", short: "EU region", flag: "🇪🇺", points: ["Faster if you and your users are in Europe", "Your data is kept in the European Union"] },
+  { value: "us", label: "United States", flag: "🇺🇸", points: ["Faster if you and your users are in the Americas", "Your data is kept in the United States"] },
+  { value: "eu", label: "European Union", flag: "🇪🇺", points: ["Faster if you and your users are in Europe", "Your data is kept in the European Union"] },
 ]
 
 export { SkyAuthScreen, type SkyAuthActions, type SkyAuthStep, type Region as SkyAuthRegion }
