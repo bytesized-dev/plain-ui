@@ -13,6 +13,7 @@ import { PRO_ICONS } from "@/lib/all-icons";
 import { find as search } from "@/lib/find";
 import { library } from "@/lib/library";
 import { PRO_GRADIENTS } from "@/lib/gradients";
+import { filmFile, filmOf, hasPhoneFilm } from "@/lib/films";
 import { FREE_APPS, hasSmall, PAID_PRODUCTS, PRO_COMPONENTS, PRO_PRODUCTS, PRO_SCREENS, PRO_SETS, SCREEN_KINDS, findProduct, pictureName, picturesOf, piecesOf, type ProLinks } from "@/lib/pro";
 import { SCREENS, SCREEN_CATEGORIES } from "@/lib/screens";
 import { SKILLS } from "@/lib/skills";
@@ -74,11 +75,22 @@ test("a product with a video has all four of its files, and no other video is th
   for (const file of files) expect(statSync(`public/pro/${file}`).size, file).toBeLessThan(file.endsWith(".mp4") ? 8_000_000 : 300_000);
 });
 
+/* The films on the cards (lib/films.ts). They come from Plain Pro as they are. */
+const IS_FILM = /-loop(-small|-phone)?\.(mp4|avif)$/;
+
+test("a product with a film has all of its files, and no other film is there", () => {
+  const wanted = PRO_PRODUCTS.filter(({ name }) => filmOf(name)).flatMap(({ name }) => (["small", "large", ...(hasPhoneFilm(name) ? ["phone" as const] : [])] as const).flatMap((size) => ["avif", "mp4"].map((end) => `${filmFile(name, size)}.${end}`)));
+  const files = readdirSync("public/pro").filter((file) => IS_FILM.test(file));
+  expect(files.map((file) => `/pro/${file}`).sort()).toEqual(wanted.sort());
+  /* A card loads by itself, so its film is a small one. */
+  for (const file of files) expect(statSync(`public/pro/${file}`).size, file).toBeLessThan(file.endsWith(".avif") ? 200_000 : /-(small|phone)\.mp4$/.test(file) ? 1_600_000 : 8_000_000);
+});
+
 test("only pictures and videos of Pro are public, and no Pro name is in the registry", () => {
   /* The icons and the gradients are in a folder of their own, with tests of their own. */
   const files = readdirSync("public/pro").filter((file) => file !== "icons" && file !== "gradients");
   for (const file of files) {
-    expect(file).toMatch(/^[a-z0-9-]+\.avif$|^[a-z]+-video-(light|dark)\.mp4$/);
+    expect(file).toMatch(/^[a-z0-9-]+\.avif$|^[a-z]+-(video-(light|dark)|loop(-small|-phone)?)\.mp4$/);
     /* Both kinds say so in their first bytes. */
     expect(readFileSync(`public/pro/${file}`).subarray(4, 12).toString()).toMatch(file.endsWith(".mp4") ? /^ftyp/ : /^ftypavif$/);
   }
@@ -109,7 +121,7 @@ test("everything in the catalogue has its pictures, and no picture is left over"
     for (const { kind, picture } of piecesOf(product)) if (kind === "flow" || kind === "screen") expect(picturesOf(picture).phoneDark, picture).toBeDefined();
   const small = Object.keys(sizes).filter((file) => hasSmall(file, sizes[file][0])).map((file) => `${file}-small`);
   expect(small.length).toBeGreaterThan(200);
-  const pictures = readdirSync("public/pro").filter((file) => file !== "icons" && file !== "gradients" && !IS_VIDEO.test(file));
+  const pictures = readdirSync("public/pro").filter((file) => file !== "icons" && file !== "gradients" && !IS_VIDEO.test(file) && !IS_FILM.test(file));
   expect(pictures.map((file) => file.replace(".avif", "")).sort()).toEqual([...Object.keys(sizes), ...small].sort());
   expect(pictures.filter((file) => statSync(`public/pro/${file}`).size > 200_000)).toEqual([]);
 });

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import type { Account } from "./account/api";
 import { savedNow, useChosen } from "./account/saves";
 import { accountOnce, useWho } from "./account/who";
-import { PauseFilms, useFilmChoice } from "./film-of";
+import { FilmOf, PauseFilms, useFilmChoice } from "./film-of";
 import { FilterButton, type FilterGroup } from "./filter-button";
 import type { FilterMenu } from "./filter-menu";
 import { FilterRow, PILL } from "./filter-row";
@@ -113,7 +113,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
   const shown = cards && cards.length > 0 ? (
     <ul key={sample && `cards ${tab} ${price}`} role="list" className={PICTURES}>
       {cards.map((card, n) => (
-        <LibraryCardItem key={card.href} card={card} still={!!sample} late={!home || n >= first.length} />
+        <LibraryCardItem key={card.href} card={card} Film={sample ? undefined : FilmOf} late={!home || n >= first.length} />
       ))}
     </ul>
   ) : empty ? (

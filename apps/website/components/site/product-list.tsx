@@ -8,7 +8,7 @@ import { WHOLE_PAGES } from "@/lib/ahead";
 import { cn } from "@/lib/utils";
 
 import { CollectionBar } from "./collection-bar";
-import { PauseFilms, useFilmChoice } from "./film-of";
+import { FilmOf, PauseFilms, useFilmChoice } from "./film-of";
 import { GALLERY, GUTTER } from "./frame";
 import { LogoTile } from "./logo-tile";
 import { NewBadge } from "./new-badge";
@@ -24,7 +24,7 @@ const SORTS = [
 ] as const;
 type Sort = (typeof SORTS)[number]["id"];
 
-export type ListedProduct = ShowcaseItem & { screens: number;
+export type ListedProduct = ShowcaseItem & { /** The film of it (lib/films.ts). */ film?: string; screens: number;
   /** What it does, in a few words. */
   line: string; kinds: string[]; added: string; /** It is new until then (lib/new.ts). */ newUntil?: number };
 
@@ -99,7 +99,7 @@ function Card({ product: { href, title, logo, pictures, film, pro, line, screens
     <li className="min-w-0">
       <Link href={href} prefetch={WHOLE_PAGES ? false : undefined} className="group/card relative block rounded-xl focus-ring sm:rounded-card">
         <span data-item-box className="block rounded-xl sm:rounded-card">
-          <PagePicture pictures={pictures} film={film} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
+          <PagePicture pictures={pictures} film={film} Film={FilmOf} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
         </span>
         <span className="mt-3 flex items-start gap-2.5">
           <LogoTile logo={logo} className="size-8 shrink-0 max-sm:size-6" />

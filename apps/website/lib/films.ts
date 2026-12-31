@@ -22,8 +22,10 @@ const PHONE = { width: 480, height: 960 };
 
 export const filmFile = (name: string, size: "small" | "large" | "phone") => `/pro/${name}-loop${size === "large" ? "" : `-${size}`}`;
 
-/** What stands under a film until it plays, the same on a card and on the page of the product. `pictures` has the page of a phone where that has no film. */
-export function filmStills(name: string, { phone, phoneDark }: Pictures = {}): Pictures {
+/** What stands under a film until it plays, the same on a card and on the page of the product. `pictures` are the ones of a product without a film. */
+export function filmStills(name: string, pictures: Pictures = {}): Pictures {
+  if (!filmOf(name)) return pictures;
+  const { phone, phoneDark } = pictures;
   const [small, large] = [`${filmFile(name, "small")}.avif`, `${filmFile(name, "large")}.avif`];
   return {
     dark: { src: large, ...LARGE, srcSet: `${small} ${SMALL.width}w, ${large} ${LARGE.width}w` },

@@ -1,4 +1,4 @@
-import { filmOf } from "@/lib/films";
+import { filmOf, filmStills } from "@/lib/films";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, flowSlug, partsOfKind, pictureName, picturesOf, type ProFlow, type ProProduct } from "@/lib/pro";
 import { liveOf } from "@/lib/pro-live";
@@ -104,7 +104,7 @@ export const PRODUCT_CARDS = [...PRO_PRODUCTS]
     kinds: SHOWCASE[product.slug].kinds,
     added: SHOWCASE[product.slug].added,
     newUntil: newUntil(SHOWCASE[product.slug].added),
-    pictures: picturesOf(`${product.name}-flow-${flowOf(product)}`),
+    pictures: filmStills(product.name, picturesOf(`${product.name}-flow-${flowOf(product)}`)),
     film: filmOf(product.name),
   }));
 
