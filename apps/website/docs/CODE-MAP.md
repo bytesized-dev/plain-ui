@@ -160,7 +160,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   before anyone types. The website searches everything and the docs only the docs. A page can also hand the window a
   scope of its own, as the icons do. `lib/docs-search.ts` has every page
   and heading of the docs with what it says, at `/api/docs-search`.
-- `components/site/search-dialog.tsx`: the window of every search. How it grows out of its button is in `app/search.css`, which loads with it. `lib/find.ts` ranks the list
+- `components/site/search-dialog.tsx`: the window of every search. How it grows out of its button is in `app/search.css`, which loads with it. On a phone it fills the window, its button becomes the field, and the list behind doesn't follow the words. `lib/find.ts` ranks the list
   and reads typing mistakes, `lib/recent.ts` keeps what was opened and searched for last in the
   browser, and `lib/list-query.ts` lets the Screens and Blocks pages follow the words
   through `?q=`. The words, `/api/library` and the pictures load when it opens.
