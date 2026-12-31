@@ -9,13 +9,20 @@ import { ProStage } from "@/components/docs/pro-stage";
 import { ArrowLeftIcon } from "@/components/icons/arrow-left";
 import { ExpandIcon } from "@/components/icons/expand";
 import { Button } from "@/components/ui/button";
+import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
 import { grow } from "./item/grow";
 import { ItemFrame } from "./item/item-frame";
+import { saves } from "./near";
+import { PagePicture } from "./page-picture";
 import { PreviewLink } from "./preview-link";
 import { ASKED, coverNow, noCover, onCover, setCover, takeAsked } from "./product-cover";
 import { ProductVideo } from "./product-video";
+import { whenQuiet } from "./quiet";
+
+/* How wide the preview is beside the sidebar. */
+const SIZES = "(min-width: 1440px) 1160px, (min-width: 1024px) calc(100vw - 280px), 100vw";
 
 /** The way into the whole window (ViewPreview), which gets the focus back. */
 export const OPENS = "data-opens-whole";
@@ -24,7 +31,7 @@ export const OPENS = "data-opens-whole";
  * The preview of a product on its page. It comes with the picture of the card it grew out of (product-motion.tsx), until the app
  * runs. At /try/<product> it has the whole window: the same app in the same frame, so what someone did in it stays.
  */
-export function ProductPreview({ slug, video, live, ...stage }: { slug: string; video?: boolean; live: string } & React.ComponentProps<typeof ProStage>) {
+export function ProductPreview({ slug, video, live, still, others, ...stage }: { slug: string; video?: boolean; live: string; /** The picture of its card. */ still: Pictures; /** The ones of the other products, which load when the page is done. */ others: Pictures[] } & React.ComponentProps<typeof ProStage>) {
   const closed = useProClosed();
   const known = useSyncExternalStore(onCover, coverNow, noCover);
   const cover = known?.slug === slug ? known : undefined;
@@ -37,6 +44,23 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
   /* Back is on its way. */
   const closing = useRef(false);
   const address = `/try/${slug}`;
+
+  /* So the next preview is there at once when someone goes from product to product. */
+  const load = useEffectEvent(() => {
+    const phone = matchMedia("(max-width: 639px)").matches;
+    const dark = document.documentElement.classList.contains("dark");
+    for (const one of others) {
+      const wide = (dark ? one.dark : one.light) ?? one.light ?? one.dark;
+      const picture = (phone && ((dark && one.phoneDark) || one.phone)) || wide;
+      if (!picture) continue;
+      const img = new Image();
+      img.fetchPriority = "low";
+      img.sizes = SIZES;
+      if (picture.srcSet) img.srcset = picture.srcSet;
+      img.src = picture.src;
+    }
+  });
+  useEffect(() => (saves() ? undefined : whenQuiet(load)), []);
 
   const move = (out: boolean) => {
     moving.current?.stop();
@@ -173,7 +197,7 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
                 )}
               </div>
             ) : (
-              <ItemFrame item={{ name: stage.product, title: stage.title, picture: cover?.picture || undefined }} product={live} there={there} />
+              <ItemFrame item={{ name: stage.product, title: stage.title, picture: cover?.picture || undefined }} product={live} there={there} still={<PagePicture pictures={still} sizes={SIZES} eager className="rounded-none after:hidden sm:rounded-none" />} />
             )}
           </div>
         </div>

@@ -825,11 +825,59 @@ test.describe("desktop", () => {
     await expect(card("Payments app")).toBeInViewport();
     expect(await moves()).toEqual(["out"]);
     await still();
-    /* A link from the side has no card, so the pages only fade. */
-    await page.locator("[data-sidebar]").getByRole("link", { name: "Booking", exact: true }).click();
-    await page.waitForURL("**/products/booking-app");
+    /* A link from the side comes out of the card too, while that is in the window. */
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Payments", exact: true }).click();
+    await page.waitForURL("**/products/payments-app");
+    await expect.poll(moves).toEqual(["in"]);
     await still();
-    expect(await moves()).toEqual([]);
+  });
+
+  test("from product to product the next preview is there at once, and no two pages lie on each other", async ({ page }) => {
+    await open(page, "/products/ai-assistant-app");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
+    /* Looks at every frame that is drawn. */
+    await page.evaluate(() => {
+      const wrong: string[] = ((window as unknown as { wrong: string[] }).wrong = []);
+      const seen = (el: Element) => el.getClientRects().length > 0;
+      const look = () => {
+        const copy = document.querySelector<HTMLElement>("[data-page-copy]");
+        const ground = copy ? Number(getComputedStyle(copy).opacity) : 0;
+        const words = copy?.lastElementChild ? getComputedStyle(copy.lastElementChild) : undefined;
+        if (words && ground > 0 && ground < 1 && words.visibility !== "hidden" && Number(words.opacity) > 0.02) wrong.push("two pages at once");
+        if (ground === 1 && words?.visibility !== "hidden") return;
+        const stage = [...document.querySelectorAll("main [data-product] [data-item-stage]")].find(seen);
+        if (stage && ![...stage.querySelectorAll("img")].some((img) => seen(img) && img.complete && img.naturalWidth > 0)) wrong.push(`empty at ${location.pathname}`);
+      };
+      /* It is told right before the frame is painted, after everything that moves has had its turn. */
+      const last = new ResizeObserver(look);
+      const frame = () => {
+        requestAnimationFrame(frame);
+        last.unobserve(document.documentElement);
+        last.observe(document.documentElement);
+      };
+      frame();
+    });
+    const side = page.locator("[data-sidebar]");
+    const still = () => expect(page.locator("[data-page-copy]")).toHaveCount(0);
+    for (const [name, slug] of [["Booking", "booking-app"], ["Code review", "code-review-app"], ["Inspiration gallery", "inspiration-gallery"]]) {
+      await side.getByRole("link", { name, exact: true }).click();
+      await page.waitForURL(`**/products/${slug}`);
+      await still();
+    }
+    /* One after another, without waiting. */
+    for (const name of ["Payments", "Clinic notes", "Business account"]) await side.getByRole("link", { name, exact: true }).click();
+    await page.waitForURL("**/products/business-account-app");
+    await expect(page.getByRole("heading", { level: 1, name: /Business account app/ })).toBeVisible();
+    await still();
+    /* Back goes to the product before, at the top of its page, and not into its card at the foot. */
+    await page.goBack();
+    await still();
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    /* A page of another kind goes away before the next one shows. */
+    await side.getByRole("link", { name: "Changelog", exact: true }).click();
+    await page.waitForURL("**/changelog");
+    await still();
+    expect(await page.evaluate(() => (window as unknown as { wrong: string[] }).wrong)).toEqual([]);
   });
 
   test("a page someone goes to while a product is still coming is never covered", async ({ page }) => {

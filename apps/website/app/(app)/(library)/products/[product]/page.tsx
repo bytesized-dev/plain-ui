@@ -19,7 +19,7 @@ import { ViewPreview } from "@/components/site/view-preview";
 import { Button } from "@/components/ui/button";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
-import { SHOWCASE, moreLike, startOf } from "@/lib/showcase";
+import { PRODUCT_CARDS, SHOWCASE, moreLike, startOf } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ product: string }> };
@@ -85,7 +85,7 @@ async function Content({ params }: Props) {
             </>
           }
           tabs={[
-            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} /> },
+            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} still={PRODUCT_CARDS.find((card) => card.slug === slug)!.pictures} others={PRODUCT_CARDS.filter((card) => card.slug !== slug).map((card) => card.pictures)} /> },
             { id: "flows", label: "Flows", count: product.flows.length, content: <Flows product={product} /> },
             ...(["screen", "block", "component"] as const).map((kind) => ({ id: `${kind}s`, label: { screen: "Screens", block: "Blocks", component: "Components" }[kind], count: partsOfKind(product, kind).length, content: <Parts product={product} kind={kind} /> })),
           ]}
