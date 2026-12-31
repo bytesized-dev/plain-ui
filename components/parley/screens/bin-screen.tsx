@@ -5,7 +5,6 @@ import { BIN_DAYS } from "@/lib/form-home"
 import { ArrowLeftIcon } from "@/components/icons/arrow-left"
 import { ParleyBin, type ParleyBinned } from "@/components/parley/blocks/bin"
 import { ParleyPage } from "@/components/parley/blocks/page"
-import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton, ParleyIconButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -29,7 +28,7 @@ function ParleyBinScreen({ items, onRestore, onDelete, onRetry, backHref, onNavi
       ) : items.length ? (
         <ParleyBin items={items} onRestore={onRestore} onDelete={onDelete} />
       ) : (
-        <ParleyEmpty title="The bin is empty" art={<ParleyArt src="art:tiles" />}>A form you delete waits here, in case you want it back.</ParleyEmpty>
+        <ParleyEmpty title="The bin is empty">A form you delete waits here, in case you want it back.</ParleyEmpty>
       )}
     </ParleyPage>
   )

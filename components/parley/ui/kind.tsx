@@ -33,10 +33,11 @@ import { VideoIcon } from "@/components/icons/video"
 type Icon = React.ComponentType<{ className?: string; play?: "none" }>
 type ParleyKindInfo = { kind: FormKind; label: string; hint: string; words: string; Icon: Icon }
 
-/* The kinds of question, in the groups the list shows them in. */
-const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
+/* The kinds of question, in the groups the list shows them in. Each group has a colour, so a long form is quick to read. */
+const PARLEY_KINDS: { title: string; tone: string; kinds: ParleyKindInfo[] }[] = [
   {
     title: "Write",
+    tone: "bg-(--kind-write) text-(--kind-write-ink)",
     kinds: [
       { kind: "text", label: "Short text", hint: "A name or a few words", words: "line input name", Icon: TypeIcon },
       { kind: "long", label: "Long text", hint: "A few sentences", words: "paragraph textarea comment", Icon: AlignLeftIcon },
@@ -46,6 +47,7 @@ const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
   },
   {
     title: "Pick",
+    tone: "bg-(--kind-pick) text-(--kind-pick-ink)",
     kinds: [
       { kind: "choice", label: "Choices", hint: "One, or more than one", words: "multiple select radio checkbox option", Icon: ListChecksIcon },
       { kind: "picture", label: "Pictures", hint: "Pick what looks right", words: "image photo choice", Icon: ImageIcon },
@@ -57,6 +59,7 @@ const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
   },
   {
     title: "Rate",
+    tone: "bg-(--kind-rate) text-(--kind-rate-ink)",
     kinds: [
       { kind: "rating", label: "Stars", hint: "Three to ten of them", words: "rating review", Icon: StarIcon },
       { kind: "scale", label: "Scale", hint: "From 0 to 10, or shorter", words: "opinion likely recommend number satisfaction", Icon: GaugeIcon },
@@ -67,6 +70,7 @@ const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
   },
   {
     title: "Reach",
+    tone: "bg-(--kind-reach) text-(--kind-reach-ink)",
     kinds: [
       { kind: "contact", label: "Contact", hint: "Name, email and more at once", words: "lead person details", Icon: IdCardIcon },
       { kind: "email", label: "Email", hint: "Checked before they go on", words: "mail address", Icon: MailIcon },
@@ -78,6 +82,7 @@ const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
   },
   {
     title: "Say and show",
+    tone: "bg-(--kind-show) text-(--kind-show-ink)",
     kinds: [
       { kind: "voice", label: "Voice", hint: "They say it, up to two minutes", words: "audio record microphone speak", Icon: MicIcon },
       { kind: "video", label: "Video", hint: "They show it with their camera", words: "record camera film", Icon: VideoIcon },
@@ -85,24 +90,27 @@ const PARLEY_KINDS: { title: string; kinds: ParleyKindInfo[] }[] = [
   },
   {
     title: "Agree and pay",
+    tone: "bg-(--kind-pay) text-(--kind-pay-ink)",
     kinds: [
       { kind: "signature", label: "Signature", hint: "Drawn, or typed as a name", words: "sign contract waiver", Icon: PencilIcon },
       { kind: "payment", label: "Payment", hint: "A price, paid by card", words: "pay card money checkout deposit", Icon: CreditCardIcon },
       { kind: "booking", label: "Booking", hint: "They pick a time that is free", words: "appointment calendar meeting schedule time slot", Icon: CalendarCheckIcon },
     ],
   },
-  { title: "Tell", kinds: [{ kind: "statement", label: "Only words", hint: "Something to read, no answer", words: "statement text information", Icon: QuoteIcon }] },
+  { title: "Tell", tone: "bg-fill text-ink-2", kinds: [{ kind: "statement", label: "Only words", hint: "Something to read, no answer", words: "statement text information", Icon: QuoteIcon }] },
 ]
 
 const byKind = new Map(PARLEY_KINDS.flatMap((group) => group.kinds).map((info) => [info.kind, info]))
+const toneOf = new Map(PARLEY_KINDS.flatMap(({ kinds, tone }) => kinds.map((info) => [info.kind, tone])))
 const kindInfo = (kind: FormKind) => byKind.get(kind)!
 
-/** The icon of a kind of question, on a small tile. */
-function ParleyKind({ kind, className }: { kind: FormKind; className?: string }) {
+/** The icon of a kind of question, on a small tile in the colour of its group. With a number it is wider, and has both. */
+function ParleyKind({ kind, number, className }: { kind: FormKind; /** Its place in the form. */ number?: number; className?: string }) {
   const { Icon } = kindInfo(kind)
   return (
-    <span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-[8px] bg-(--tint) text-(--tint-ink)", className)}>
+    <span aria-hidden className={cn("inline-flex size-7 shrink-0 items-center justify-center rounded-[8px]", toneOf.get(kind), number !== undefined && "w-12 justify-between px-2 text-[13px] font-medium tabular-nums", className)}>
       <Icon play="none" className="size-4" />
+      {number}
     </span>
   )
 }

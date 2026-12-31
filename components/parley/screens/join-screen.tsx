@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { followLink } from "@/lib/block-utils"
 import { ParleyJoin } from "@/components/parley/blocks/join"
-import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleyMarkBar } from "@/components/parley/ui/mark"
@@ -31,9 +30,9 @@ function ParleyJoinScreen({ state, homeHref, onRetry, onNavigate, ...join }: { s
             {state === "failed" ? (
               <ParleyEmpty title="The invite did not load" action={<ParleyButton kind="outline" onClick={onRetry}>Try again</ParleyButton>}>Check your connection.</ParleyEmpty>
             ) : state === "declined" ? (
-              <ParleyEmpty title="You said no" art={<ParleyArt src="art:waves" />} action={home}>Nothing was made for you. You can close this page.</ParleyEmpty>
+              <ParleyEmpty title="You said no" action={home}>Nothing was made for you. You can close this page.</ParleyEmpty>
             ) : (
-              <ParleyEmpty title="This invite does not work any more" art={<ParleyArt src="art:tiles" />} action={home}>It was used, or taken back. Ask for a new one.</ParleyEmpty>
+              <ParleyEmpty title="This invite does not work any more" action={home}>It was used, or taken back. Ask for a new one.</ParleyEmpty>
             )}
           </div>
         )}

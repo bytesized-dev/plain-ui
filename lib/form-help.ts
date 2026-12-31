@@ -23,7 +23,7 @@ export type FormArticle = {
 }
 
 /** One thing that changed, on a day as yyyy-mm-dd. */
-export type FormNews = { id: string; date: string; title: string; text: string; kind: "new" | "better"; /** A drawing, or the address of a picture. */ picture?: string; go?: { label: string; href: string } }
+export type FormNews = { id: string; date: string; title: string; text: string; kind: "new" | "better"; /** The address of a picture. */ picture?: string; go?: { label: string; href: string } }
 
 /** The articles with all of these words, the ones that have them in the title first. */
 export function findArticles(articles: FormArticle[], text: string) {

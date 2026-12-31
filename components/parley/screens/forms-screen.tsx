@@ -13,7 +13,6 @@ import { TrashIcon } from "@/components/icons/trash"
 import { XIcon } from "@/components/icons/x"
 import { ParleyForms, type ParleyFormActions, type ParleyFormItem } from "@/components/parley/blocks/forms"
 import { ParleyPage } from "@/components/parley/blocks/page"
-import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton, ParleyIconButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleySearch } from "@/components/parley/ui/field"
@@ -90,7 +89,7 @@ function ParleyFormsScreen({
       }
     >
       {forms.length === 0 ? (
-        <ParleyEmpty title="No forms here yet" art={<ParleyArt src="art:vase" />} action={onNew && <ParleyButton onClick={onNew}>Make a form</ParleyButton>}>
+        <ParleyEmpty title="No forms here yet" action={onNew && <ParleyButton onClick={onNew}>Make a form</ParleyButton>}>
           {onNew ? "Start from a template, paste your questions, or say what you want to know." : "Nobody shared one with you. Ask an admin to let you into a space."}
         </ParleyEmpty>
       ) : (

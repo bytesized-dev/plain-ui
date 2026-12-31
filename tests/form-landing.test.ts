@@ -8,7 +8,7 @@ const live = {} as FormContent
 
 describe("a page around a form", () => {
   it("says what is missing before people see it", () => {
-    const content: FormLandingContent = { sections: [{ id: "a", kind: "top", title: " " }, { id: "b", kind: "picture", picture: "art:hills" }, { id: "c", kind: "points", items: [{ id: "i", title: "" }] }] }
+    const content: FormLandingContent = { sections: [{ id: "a", kind: "top", title: " " }, { id: "b", kind: "picture", picture: "/hills.webp" }, { id: "c", kind: "points", items: [{ id: "i", title: "" }] }] }
     expect(landingIssues(content, { live }).map((one) => one.about)).toEqual(["form", "a", "b", "c"])
     const whole: FormLandingContent = { sections: [{ id: "a", kind: "top", title: "Hello" }, { id: "f", kind: "form" }] }
     expect(landingIssues(whole, { live })).toEqual([])

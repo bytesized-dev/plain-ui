@@ -7,7 +7,6 @@
   "registryDependencies": [
     "@plain-ui/block-utils",
     "@plain-ui/icon-plus",
-    "@plain-ui/parley-art",
     "@plain-ui/parley-button",
     "@plain-ui/parley-empty",
     "@plain-ui/parley-landing-list",
@@ -17,7 +16,7 @@
   "files": [
     {
       "path": "components/parley/screens/landings-screen.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport { PlusIcon } from \"@/components/icons/plus\"\nimport { ParleyLandings } from \"@/components/parley/blocks/landing-list\"\nimport { ParleyPage } from \"@/components/parley/blocks/page\"\nimport { ParleyArt } from \"@/components/parley/ui/art\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\n\n/** Your pages: each one says what a form is about, and has the form on it. */\nfunction ParleyLandingsScreen({ newHref, ...list }: React.ComponentProps<typeof ParleyLandings> & { /** Leave it out for someone who may only look. */ newHref?: string }) {\n  const start = newHref && (\n    <ParleyButton {...{ asChild: true }}>\n      <a href={newHref} onClick={(event) => followLink(event, newHref, list.onNavigate)}><PlusIcon />New page</a>\n    </ParleyButton>\n  )\n  return (\n    <ParleyPage wide title=\"Pages\" description=\"A page around a form: what it is about first, then the form.\" action={list.pages.length > 0 && start}>\n      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title=\"No pages yet\" art={<ParleyArt src=\"art:hills\" />} action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}\n    </ParleyPage>\n  )\n}\n\nexport { ParleyLandingsScreen }\n",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { followLink } from \"@/lib/block-utils\"\nimport { PlusIcon } from \"@/components/icons/plus\"\nimport { ParleyLandings } from \"@/components/parley/blocks/landing-list\"\nimport { ParleyPage } from \"@/components/parley/blocks/page\"\nimport { ParleyButton } from \"@/components/parley/ui/button\"\nimport { ParleyEmpty } from \"@/components/parley/ui/empty\"\n\n/** Your pages: each one says what a form is about, and has the form on it. */\nfunction ParleyLandingsScreen({ newHref, ...list }: React.ComponentProps<typeof ParleyLandings> & { /** Leave it out for someone who may only look. */ newHref?: string }) {\n  const start = newHref && (\n    <ParleyButton {...{ asChild: true }}>\n      <a href={newHref} onClick={(event) => followLink(event, newHref, list.onNavigate)}><PlusIcon />New page</a>\n    </ParleyButton>\n  )\n  return (\n    <ParleyPage wide title=\"Pages\" description=\"A page around a form: what it is about first, then the form.\" action={list.pages.length > 0 && start}>\n      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title=\"No pages yet\" action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}\n    </ParleyPage>\n  )\n}\n\nexport { ParleyLandingsScreen }\n",
       "type": "registry:component",
       "target": "@components/parley/screens/landings-screen.tsx"
     }

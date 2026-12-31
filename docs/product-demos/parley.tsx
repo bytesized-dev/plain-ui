@@ -85,7 +85,7 @@ const DATA = sampleData(SAMPLE_ACCOUNT, ANSWERS);
 const SPRING = DATA.forms.find((form) => form.id === "spring")!;
 const SPRING_ANSWERS = ANSWERS.filter((answer) => answer.formId === "spring");
 const FORMS: ParleyFormItem[] = DATA.forms.map((form) => ({ id: form.id, name: form.name, href: "#", state: form.live ? "live" : "draft", answers: form.answers, edited: "yesterday", spaceId: form.spaceId, cover: <ParleyThemeCard theme={form.draft.theme} title={form.draft.welcome?.title} /> }));
-const READY = TEMPLATES.map((one) => ({ ...one, questions: one.content.questions.length, theme: one.content.theme }));
+const READY = TEMPLATES.map((one) => ({ ...one, questions: one.content.questions.length, theme: one.content.theme, title: one.content.welcome?.title || one.content.questions[0]?.title }));
 const RATING: FormQuestion = { id: "q", kind: "rating", title: "How was the class?" };
 const RANK: FormQuestion = { id: "r", kind: "rank", title: "What matters most?", options: [{ id: "a", label: "The teacher" }, { id: "b", label: "The hours" }, { id: "c", label: "The price" }] };
 

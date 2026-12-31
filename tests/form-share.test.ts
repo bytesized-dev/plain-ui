@@ -17,7 +17,7 @@ describe("the link of a form", () => {
     expect(cardOf("Mine", { ...content, welcome: { title: "Hi {{name}}", button: "Start" } }).title).toBe("Hi")
     expect(sayPlain("Welcome, {{name}}!")).toBe("Welcome!")
     expect(cardOf("Mine", { ...content, welcome: null }, { text: " " })).toMatchObject({ title: "Mine", text: "0 questions." })
-    expect(cardOf("Mine", content, { title: "Own", picture: "art:sun", listed: true })).toMatchObject({ title: "Own", picture: "art:sun", listed: true })
+    expect(cardOf("Mine", content, { title: "Own", picture: "/sun.webp", listed: true })).toMatchObject({ title: "Own", picture: "/sun.webp", listed: true })
   })
 
   it("reads a web address and says what is wrong with it", () => {

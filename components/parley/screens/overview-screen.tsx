@@ -7,7 +7,6 @@ import { ParleyLatest, type ParleyLatestAnswer } from "@/components/parley/block
 import { ParleyNotices } from "@/components/parley/blocks/notices"
 import { ParleyPage } from "@/components/parley/blocks/page"
 import { ParleyPulse } from "@/components/parley/blocks/pulse"
-import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyEmpty } from "@/components/parley/ui/empty"
 import { ParleySegment } from "@/components/parley/ui/segment"
@@ -45,7 +44,7 @@ function ParleyOverviewScreen({ greeting, days, onDays, pulse, busy, notices, no
   return (
     <ParleyPage wide title={greeting} action={hasForms && start}>
       {!hasForms ? (
-        <ParleyEmpty title="Make your first form" art={<ParleyArt src="art:cup" />} action={start}>When answers come in, you see here how it goes.</ParleyEmpty>
+        <ParleyEmpty title="Make your first form" action={start}>When answers come in, you see here how it goes.</ParleyEmpty>
       ) : (
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-9 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-9">
