@@ -6,7 +6,7 @@ import { PRO_ICONS } from "@/lib/all-icons";
 import { PRO_GRADIENTS, PRO_SURFACES, proGradientPicture } from "@/lib/gradients";
 import { ICON_STYLES } from "@/lib/icons";
 import { PRO_COUNT, picturesOf } from "@/lib/pro";
-import { SKILLS, RESULTS } from "@/lib/skills";
+import { RESULTS, SKILLS_IN_WORDS } from "@/lib/skills";
 import { cn } from "@/lib/utils";
 
 import { GradientPick } from "./gradient-pick";
@@ -23,6 +23,9 @@ const BLOCKS = [
 const GRADIENTS = PRO_SURFACES.slice(0, 5).map((surface) => PRO_GRADIENTS.filter((one) => one.surface === surface)[1]);
 /* A few of every kind, spread over the whole list. */
 const ICONS = Array.from({ length: 18 }, (_, n) => PRO_ICONS[Math.floor(((n + 0.5) * PRO_ICONS.length) / 18)]).map(({ name, sheet }) => ({ name, sheet }));
+
+/* One of each kind. The page of the skills has all of them. */
+const SHOWN = ["Settings", "Onboarding", "Dashboard", "Landing page, holiday homes"];
 
 function Card({ title, href, tone, className, children }: { title: string; href: string; /** Its colour. The one with a gradient has none. */ tone?: number; className?: string; children: React.ReactNode }) {
   return (
@@ -60,32 +63,23 @@ export function Also() {
       <Card title={`${PRO_GRADIENTS.length} moving gradients`} href="/gradients" className="lg:col-span-5">
         <GradientPick picks={GRADIENTS.map(({ name, title }) => ({ name, title, small: proGradientPicture(name), large: proGradientPicture(name, true) }))} />
       </Card>
-      <Card title={`${["No", "One", "Two", "Three", "Four"][SKILLS.length]} skills for your agent`} href="/skills" tone={1} className="lg:col-span-7">
+      <Card title={`${SKILLS_IN_WORDS} skills for your agent`} href="/skills" tone={1} className="lg:col-span-7">
         <ul role="list" className="mt-auto grid gap-2.5 pt-6 sm:grid-cols-2">
-          {RESULTS.map((row) => (
+          {RESULTS.filter(({ title }) => SHOWN.includes(title)).map((row) => (
             <li key={row.title} className="rounded-2xl bg-white/35 p-4">
               <h4 className="text-[15px] leading-5 font-semibold tracking-[-0.01em]">{row.title}</h4>
               <dl className="mt-4 flex justify-between gap-4 text-[13px]">
-                {([["Without", row.without], ["With", row.with]] as const).map(([when, good]) => (
+                {([["Without", row.without], ["With", row.with]] as const).map(([when, points]) => (
                   <div key={when}>
                     <dt className="font-medium opacity-75">{when}</dt>
-                    <dd className="mt-1.5">
-                      <span className="sr-only">
-                        {good} of {row.of}
-                      </span>
-                      <span aria-hidden className="flex gap-1">
-                        {Array.from({ length: row.of }, (_, at) => (
-                          <i key={at} className={cn("size-2.5 rounded-full", at < good ? "bg-(--on)" : "border border-(--on)/40")} />
-                        ))}
-                      </span>
-                    </dd>
+                    <dd className={cn("mt-0.5 text-[28px] leading-8 tracking-[-0.03em] tabular-nums", when === "With" ? "font-semibold" : "opacity-75")}>{points}</dd>
                   </div>
                 ))}
               </dl>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-[13px] opacity-75">Our own small test, with two Claude models.</p>
+        <p className="mt-4 text-[13px] opacity-75">Points of 10 in our own small test with Claude. The judges are AI too.</p>
       </Card>
     </ul>
   );

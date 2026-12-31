@@ -238,7 +238,7 @@ const PRO: DocContent = {
     {
       id: "skills",
       title: "Skills",
-      blocks: ["Skills are files that teach a coding agent. They come with Pro.", { list: SKILLS.map((s) => `[${s.title}](/skills/${s.id}): ${s.text}`) }],
+      blocks: ["Skills are files that teach a coding agent. They come with Pro.", ...(ACCOUNTS_ON ? ["One command brings them all, with your key in the project: `npx shadcn@latest add @plain-pro/skills` for Claude Code, or `@plain-pro/skills-for-agents` for agents that read `.agents/skills`."] : []), { list: SKILLS.map((s) => `[${s.title}](/skills/${s.id}): ${s.text}`) }],
     },
     {
       id: "license",

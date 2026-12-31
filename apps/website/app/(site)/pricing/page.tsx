@@ -42,7 +42,7 @@ const QUESTIONS: QA[] = [
   { q: "Can I give a client the code?", a: <>Yes, the finished app with all its code. They may change it and let other developers work on it. {more("/license", "License")}</> },
   { q: "What do I need to use Pro?", a: <>A React app with Tailwind CSS and shadcn. {more("/docs/installation", "How to install")}</> },
   { q: "Does Pro come with a server?", a: "No. It is the interface. You connect your own sign in, database, payments and emails." },
-  { q: "Which agents do the skills work with?", a: "We tested Claude Sonnet 5.6 and Claude Haiku 5.5. Other agents may work." },
+  { q: "Which agents do the skills work with?", a: "We tested Claude Sonnet 5.6. Other agents may work." },
 ];
 
 export default function PricingPage() {
