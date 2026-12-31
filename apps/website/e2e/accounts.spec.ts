@@ -133,6 +133,13 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       expect(now.asked.slice(asked).filter((one) => one.includes("/receipt/order-1"))).toHaveLength(3);
     });
 
+    test("an order that cost nothing has no receipt to open", async ({ page }) => {
+      await server(page, { email: "mara@example.com", purchase: { pro: true, key: KEY, plan: "once", receipts: [{ ...RECEIPT, amount: 0 }] } });
+      await open(page, "/account#billing");
+      await expect(page.getByRole("listitem").filter({ hasText: "24 Dec 2026" })).toHaveText(/\$0\s*Free, so no receipt$/);
+      await expect(page.getByRole("button", { name: /receipt of/ })).toHaveCount(0);
+    });
+
     test("nothing scrolls sideways, and a scan finds nothing", async ({ page, browserName }) => {
       await pick(page, size === "phone" ? "light" : "dark");
       const now = await server(page, { email: "a-long-name-that-goes-on-and-on@a-long-company-name.example.com", saved: ["screens/pill-auth-screen", "blocks/board"], purchase: YEARLY });

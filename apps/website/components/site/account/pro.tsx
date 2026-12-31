@@ -272,10 +272,15 @@ function Receipt({ receipt }: { receipt: Purchase["receipts"][number] }) {
       {dateOf(receipt.date)}
       <span className="text-ink-2">{moneyOf(receipt.amount, receipt.currency)}</span>
       {receipt.refunded && <Badge>Refunded</Badge>}
-      <Button variant="ghost" size="sm" className="-mr-2 ml-auto" aria-label={`${error ? "Try again to open" : "Open"} the receipt of ${dateOf(receipt.date)}`} aria-disabled={busy || undefined} onClick={openReceipt}>
-        {error ? "Try again" : "Open"}
-        {busy ? <Spinner /> : <ArrowUpRightIcon />}
-      </Button>
+      {/* Polar makes no receipt for an order that cost nothing, such as one with a code for all of the price. */}
+      {receipt.amount === 0 ? (
+        <span className="ml-auto flex min-h-7 items-center text-[13.5px] text-ink-2">Free, so no receipt</span>
+      ) : (
+        <Button variant="ghost" size="sm" className="-mr-2 ml-auto" aria-label={`${error ? "Try again to open" : "Open"} the receipt of ${dateOf(receipt.date)}`} aria-disabled={busy || undefined} onClick={openReceipt}>
+          {error ? "Try again" : "Open"}
+          {busy ? <Spinner /> : <ArrowUpRightIcon />}
+        </Button>
+      )}
       <p role="alert" className="w-full text-[13.5px] text-ink-2 empty:hidden">
         {error}
       </p>
