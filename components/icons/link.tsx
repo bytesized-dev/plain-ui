@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The two halves pull apart, the bar between them stretches, and they snap together. */
 const motion: IconMotion = {
-  left: nudge(-0.9, 0.9),
-  right: nudge(0.9, -0.9),
-  bar: pop(1.35),
+  left: nudge(-1.4, 1.4),
+  right: nudge(1.4, -1.4),
+  bar: pop(1.55),
 }
 
 function LinkIcon(props: IconProps) {

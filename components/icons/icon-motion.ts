@@ -22,12 +22,16 @@ const CURVES = {
   swing: [[0, 0], [0.13, -0.38], [0.33, 1], [0.53, -0.68], [0.71, 0.36], [0.87, -0.13], [1, 0]],
   /** Leaves the ground, hangs at the top, lands and gives one small bounce. */
   hop: [[0, 0], [0.2, 0], [0.43, 1, "up"], [0.64, 0, "down"], [0.76, 0.17, "up"], [0.88, 0, "down"], [1, 0]],
+  /** Dropped or thrown: it comes down, bounces, and bounces once more. */
+  bounce: [[0, 0], [0.12, 0], [0.33, 1, "up"], [0.52, 0, "down"], [0.65, 0.36, "up"], [0.78, 0, "down"], [0.87, 0.1, "up"], [0.96, 0, "down"], [1, 0]],
   /** What the weight does to a thing that hops: it ducks, stretches, lands flat and gives. */
   squash: [[0, 0], [0.18, 1], [0.32, -0.6], [0.46, 0], [0.62, -0.35], [0.73, 0.85], [0.86, -0.18], [1, 0]],
   /** It is knocked, so there is no wind-up: it gives, comes back a little too far and rests. */
   give: [[0, 0], [0.32, 1], [0.6, -0.2], [0.8, 0.06], [1, 0]],
   /** A fast shake that gets smaller. */
   shake: [[0, 0], [0.09, -0.28], [0.23, 1], [0.38, -0.85], [0.53, 0.6], [0.68, -0.32], [0.84, 0.13], [1, 0]],
+  /** A telephone: it shakes, takes a breath, and shakes again, softer. */
+  ring: [[0, 0], [0.07, -0.35], [0.15, 1], [0.23, -1], [0.31, 1], [0.38, -0.5], [0.45, 0], [0.54, 0], [0.61, -0.45], [0.69, 0.7], [0.77, -0.6], [0.85, 0.3], [0.93, -0.1], [1, 0]],
   /** One soft swell. For small dots, where more than that looks like jitter. */
   float: [[0, 0], [0.5, 1], [1, 0]],
   /** A lid: it opens, hangs, drops shut and bounces once. It never goes below shut. */
@@ -54,7 +58,7 @@ const GIVE = 0.035
 
 /** How far along its curve a part is. Time goes from 0 to 1. */
 function valueAt(curve: IconCurve, at: number): number {
-  if (curve !== "hop") return pointAt(curve, at)
+  if (curve !== "hop" && curve !== "bounce") return pointAt(curve, at)
   return [-1, -0.5, 0, 0.5, 1].reduce((sum, step) => sum + pointAt(curve, at + step * GIVE), 0) / 5
 }
 
@@ -180,7 +184,7 @@ const drift = (x: number, timing?: Timing): IconMove => sway({ x }, CENTRE, timi
 const jiggle = (rotate: number, origin = CENTRE, timing?: Timing): IconMove => ({ to: { rotate }, curve: "shake", origin, duration: 800, ...timing })
 
 /** Quick strokes back and forth, the way a pen fills in a line. */
-const scribble = (timing?: Timing): IconMove => ({ to: { x: -0.9, y: 0.6 }, curve: "shake", duration: 900, ...timing })
+const scribble = (timing?: Timing): IconMove => ({ to: { x: -1.5, y: 1 }, curve: "shake", duration: 900, ...timing })
 
 /** It gets flat under its weight and wider by nearly as much. The origin is what it stands on. */
 const squash = (amount: number, origin: string, timing?: Timing): IconMove => ({
@@ -196,6 +200,27 @@ const hop = (height: number, origin = CENTRE, timing?: Timing): IconMove[] => [
   { to: { y: -height }, curve: "hop", duration: 900, ...timing },
   squash(0.12, origin, timing),
 ]
+
+/** It is thrown up and bounces until it lies still. */
+const bounce = (height: number, timing?: Timing): IconMove => ({ to: { y: -height }, curve: "bounce", duration: 1000, ...timing })
+
+/** Something heavy lands on it: it gets flat and wide, and springs back. The origin is what it stands on. */
+const press = (amount: number, origin: string, timing?: Timing): IconMove => ({
+  to: { scaleX: 0.4 * amount, scaleY: -amount },
+  curve: "give",
+  origin,
+  duration: 760,
+  ...timing,
+})
+
+/** It goes to another pose like a door on its hinge, hangs there, falls back and bounces once. */
+const open = (to: IconPose, origin = CENTRE, timing?: Timing): IconMove => ({ to, curve: "lid", origin, duration: 900, ...timing })
+
+/** It is held up close and put down hard, like a stamp. */
+const stamp = (amount: number, origin = CENTRE, timing?: Timing): IconMove => open({ scaleX: amount, scaleY: amount }, origin, timing)
+
+/** It shakes like a telephone: twice, with a breath between. */
+const buzz = (rotate: number, origin = CENTRE, timing?: Timing): IconMove => ({ to: { rotate }, curve: "ring", origin, duration: 1000, ...timing })
 
 /** It floats up and sinks back, with no knock. For small dots that go one after another. */
 const wave = (height: number, timing?: Timing): IconMove => ({ to: { y: -height }, curve: "float", duration: 700, ...timing })
@@ -220,7 +245,7 @@ const blink = (origin = CENTRE, timing?: Timing): IconMove => ({ to: { scaleY: -
 
 /** Tossed like a coin: it turns over in the air and lands. A sign on it is never seen back to front. */
 const flip = (timing?: Timing): IconMove[] => [
-  { to: { y: -1.6 }, curve: "hop", duration: 950, ...timing },
+  { to: { y: -2.4 }, curve: "hop", duration: 950, ...timing },
   { to: { scaleX: -0.94 }, curve: "coin", duration: 950, ...timing },
 ]
 
@@ -254,6 +279,7 @@ const fly = (x: number, y: number, timing?: Timing): IconMove => ({
 
 export { EASE_IN, EASE_OUT, REACH, valueAt }
 export {
-  act, beat, blink, dart, draw, drift, flip, fly, hold, hop, jiggle, lean, look, nudge, pop, pull, push, scribble, settle, span, squash, stretch, stretchY, sway, swing, tip, trail, turn, twist, wave,
+  act, beat, blink, bounce, buzz, dart, draw, drift, flip, fly, hold, hop, jiggle, lean, look, nudge, open, pop, press, pull, push, scribble, settle, span, squash, stamp, stretch, stretchY, sway, swing, tip, trail,
+  turn, twist, wave,
 }
 export type { IconCurve, IconWay }

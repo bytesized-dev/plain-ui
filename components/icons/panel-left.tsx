@@ -7,9 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The panel slides shut and springs open. */
+const sliding = nudge(1.7, 0)
 const motion: IconMotion = {
-  panel: nudge(-1.7, 0),
-  frame: nudge(0.4, 0, { delay: 80 }),
+  panel: [sliding, nudge(-2, 0)],
+  frame: sliding,
 }
 
 function PanelLeftIcon(props: IconProps) {

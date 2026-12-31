@@ -7,7 +7,7 @@ const drawing: IconDrawing = [
 
 /* The prompt nudges forward and the line is typed again. */
 const motion: IconMotion = {
-  prompt: nudge(1.2, 0),
+  prompt: nudge(1.9, 0),
   line: draw({ delay: 100 }),
 }
 

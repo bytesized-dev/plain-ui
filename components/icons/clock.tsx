@@ -8,7 +8,7 @@ const drawing: IconDrawing = [
 /* The hands sweep once round, run a little past the hour and tick back. */
 const motion: IconMotion = {
   hands: turn(360, "8px 8px", { duration: 750 }),
-  ring: pop(0.96),
+  ring: pop(0.88),
 }
 
 function ClockIcon(props: IconProps) {

@@ -7,10 +7,11 @@ const drawing: IconDrawing = [
 ]
 
 /* It gets a grip, turns in the lock and springs back. */
+const turning = swing(-21, "5.25px 10.75px")
 const motion: IconMotion = {
-  blade: swing(-14, "5.25px 10.75px"),
-  bow: swing(-14, "5.25px 10.75px"),
-  hole: swing(-14, "5.25px 10.75px"),
+  blade: turning,
+  bow: turning,
+  hole: turning,
 }
 
 function KeyIcon(props: IconProps) {

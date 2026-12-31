@@ -1,4 +1,4 @@
-import { Icon, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, hop, press, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "mattress", as: "body", d: "M7 6h4.5c2 0 3 1 3 3v2.5h-13V9H7Z", low: true, joined: true },
@@ -6,11 +6,11 @@ const drawing: IconDrawing = [
   { part: "pillow", as: "body", d: "M5.75 6.25a1.5 1.5 0 1 1 -3 0a1.5 1.5 0 1 1 3 0Z", stone: true },
 ]
 
-/* Someone turns over under the blanket. */
+/* Someone falls into it: the mattress gives and the pillow jumps. */
 const motion: IconMotion = {
-  frame: settle(0.2),
-  mattress: settle(0.6),
-  pillow: settle(0.6, { delay: 40 }),
+  frame: settle(0.3),
+  mattress: press(0.24, "8px 11.5px"),
+  pillow: [settle(0.4), ...hop(1.7, "4.3px 7.8px", { delay: 40 })],
 }
 
 function BedIcon(props: IconProps) {

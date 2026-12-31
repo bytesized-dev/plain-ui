@@ -1,4 +1,4 @@
-import { Icon, beat, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, beat, pop, turn, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "pins", as: "line", d: "M5.75 1.5v2M10.25 1.5v2M5.75 12.5v2M10.25 12.5v2M1.5 5.75h2M1.5 10.25h2M12.5 5.75h2M12.5 10.25h2", low: true },
@@ -6,11 +6,12 @@ const drawing: IconDrawing = [
   { part: "core", as: "body", d: "M7.15 6.25h1.7c.56 0 .9 .34 .9 .9v1.7c0 .56-.34 .9-.9 .9h-1.7c-.56 0-.9-.34-.9-.9v-1.7c0-.56 .34-.9 .9-.9Z", cut: true, stone: true },
 ]
 
-/* The chip hums and its pins spark. */
+/* The chip draws in and springs out, and its core turns. */
+const thinking = pop(0.82)
 const motion: IconMotion = {
-  pins: pop(1.03),
-  chip: pop(0.975),
-  core: beat(),
+  pins: thinking,
+  chip: thinking,
+  core: [thinking, beat(), turn(90)],
 }
 
 function CpuIcon(props: IconProps) {
