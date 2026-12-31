@@ -1,0 +1,79 @@
+import { readFileSync } from "node:fs";
+
+import { COMPONENTS } from "@/lib/catalog";
+import { DESIGN_PAGES, DOC_PAGES } from "@/lib/pages";
+import { SCREENS } from "@/lib/screens";
+
+import { ownChange, touched, touchedDemo } from "./changed";
+
+/** `later` is a page the scan for accessibility leaves out, such as a step after the first one. */
+export type Opened = { name: string; path: string; later?: boolean };
+
+/** The pages of the site itself that the change reaches. One component and screen page stand for the rest, which are built the same way. */
+export const SITE: Opened[] = [
+  "/",
+  "/pricing",
+  "/components/seat-picker",
+  "/pro",
+  "/products",
+  "/products/ai-assistant-app",
+  "/products/ai-assistant-app/flow-upgrade",
+  "/products/ai-assistant-app/button",
+  "/products/user-accounts-app",
+  "/products/inspiration-gallery",
+  "/products/code-review-app",
+  "/products/product-analytics-app",
+  "/products/clinic-notes-app",
+  "/products/forms-and-surveys-app",
+  "/products/business-account-app",
+  "/products/developer-cloud",
+  "/products/payments-app",
+  "/try/ai-assistant-app",
+  "/screens/claret-checkout-screen",
+  "/components",
+  "/components/button",
+  "/components/data-table",
+  "/blocks",
+  "/blocks/ai-assistant-app",
+  "/screens",
+  "/screens/pill-auth-screen",
+  "/screens/auth",
+  "/screens/billing",
+  "/try/thread-issue-screen",
+  "/icons",
+  "/icons/lock",
+  "/icons/radiator",
+  "/gradients",
+  "/gradients/sunrise",
+  "/gradients/tangerine",
+  "/skills",
+  "/signin",
+  "/welcome",
+  "/privacy",
+  "/terms",
+  "/refunds",
+  "/license",
+  ...DOC_PAGES.map((page) => page.href),
+  ...DESIGN_PAGES.map((page) => page.href),
+]
+  .filter(touched)
+  .map((path) => ({ name: path, path }));
+
+/** The page of every component a change reaches, with its live demo and examples. All of them at night. */
+export const COMPONENT_PAGES: Opened[] = COMPONENTS.filter(({ name }) => touchedDemo(name)).map(({ name }) => ({ name, path: `/components/${name}`, later: true }));
+
+/** The steps or views the menu on a demo lists, read from its source so that a new one is never forgotten. */
+function views(screen: string) {
+  const source = readFileSync(`components/docs/screen-demos/${screen}.tsx`, "utf8");
+  const list = source.match(/^const (STEPS|VIEWS)\b[^=]*= \[\n([\s\S]*?)^\]/m);
+  if (!list) return [];
+  const values = [...list[2].matchAll(/^ {2}\{ value: "([^"]+)"/gm)].map((match) => match[1]);
+  if (!values.length) throw new Error(`Can't read the steps of ${screen}. Its demo no longer looks the way e2e/pages.ts expects`);
+  return values.map((value) => `?${list[1] === "STEPS" ? "step" : "view"}=${value}`);
+}
+
+/** Every screen the change reaches on its first page, and every other step or view when its own code changed. */
+export const SCREEN_VIEWS: Opened[] = SCREENS.filter(({ name }) => touched(`/view/${name}`)).flatMap(({ name }) => {
+  const [first = "", ...rest] = views(name);
+  return [first, ...(ownChange(name) ? rest : [])].map((query) => ({ name: name + query, path: `/view/${name}${query}`, later: query !== first }));
+});

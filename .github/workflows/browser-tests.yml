@@ -1,0 +1,207 @@
+name: Browser tests of one half
+
+# Builds the kit's preview app or the website and opens it in the browsers. browsers.yml calls it for each.
+# It gets no secret, because it runs the code of every package.
+on:
+  workflow_call:
+    inputs:
+      half:
+        description: kit or website
+        required: true
+        type: string
+      steps:
+        description: changed, or all for every step of everything in three browsers
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  E2E_STEPS: ${{ inputs.steps }}
+  # The checkout is the pull request merged into its base. The first parent
+  # is the base it was merged with.
+  E2E_BASE: HEAD^1
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.half == 'website' && 'apps/website' || '.' }}
+    outputs:
+      playwright: ${{ steps.playwright.outputs.version }}
+      browsers: ${{ steps.plan.outputs.browsers }}
+      parts: ${{ steps.plan.outputs.parts }}
+    env:
+      NEXT: ${{ inputs.half == 'website' && '.next' || 'preview/.next' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+
+      - uses: ./.github/actions/kit
+        if: inputs.half == 'kit'
+      - uses: ./.github/actions/website
+        if: inputs.half == 'website'
+
+      - name: Which browsers, and why
+        id: plan
+        run: pnpm exec tsx scripts/browser-plan.ts >> "$GITHUB_OUTPUT"
+
+      # Saved by the CI workflow.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        if: steps.plan.outputs.browsers != '[]' && inputs.half == 'kit'
+        with:
+          path: preview/.next/cache
+          key: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        if: steps.plan.outputs.browsers != '[]' && inputs.half == 'website'
+        with:
+          path: apps/website/.next/cache
+          key: next-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}-
+
+      # Once Pro is on sale the live site has accounts, so the tests try it with them (build-site.yml does the same).
+      - name: Are there accounts
+        if: inputs.half == 'website'
+        run: |
+          if grep -q '^export const ON_SALE = true;' lib/pricing.ts; then echo NEXT_PUBLIC_ACCOUNTS=1 >> "$GITHUB_ENV"; fi
+
+      # For a pull request the long lists of icons and product parts are not made
+      # ahead (lib/ahead.ts). The CI workflow makes every page of a release.
+      - run: pnpm build
+        if: steps.plan.outputs.browsers != '[]'
+        env:
+          PLAIN_QUICK_BUILD: ${{ inputs.steps == 'changed' && '1' || '' }}
+
+      - run: tar --exclude="$NEXT/cache" -c "$NEXT" | gzip -1 > "$RUNNER_TEMP/site.tar.gz"
+        if: steps.plan.outputs.browsers != '[]'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.plan.outputs.browsers != '[]'
+        with:
+          name: ${{ inputs.half }}-to-test
+          path: ${{ runner.temp }}/site.tar.gz
+          compression-level: 0
+          overwrite: true
+          retention-days: 1
+
+      # The browsers have to be the ones this version of Playwright expects.
+      - id: playwright
+        run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
+
+  use:
+    name: ${{ matrix.browser }} ${{ matrix.part }}
+    needs: build
+    if: needs.build.outputs.browsers != '[]'
+    # Not latest, which is 26.04 now: there Safari's engine writes _ for each space in the name of a download.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ${{ inputs.half == 'website' && 'apps/website' || '.' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(needs.build.outputs.browsers) }}
+        part: ${{ fromJSON(needs.build.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+
+      - uses: ./.github/actions/kit
+        if: inputs.half == 'kit'
+      - uses: ./.github/actions/website
+        if: inputs.half == 'website'
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-24.04-${{ runner.arch }}-${{ needs.build.outputs.playwright }}-${{ matrix.browser }}
+      - name: Install the matching engine
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: pnpm exec playwright install --with-deps "$BROWSER"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ inputs.half }}-to-test
+          path: ${{ runner.temp }}
+
+      - run: tar -xzf "$RUNNER_TEMP/site.tar.gz"
+
+      # Firefox starts no sound at all on a machine without a sound card. This is one that plays into nothing.
+      # It has no WebGL without a screen either, so it gets one that nobody sees, and a driver that draws in software.
+      - if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends pulseaudio libegl1 libgl1 libgl1-mesa-dri
+          pulseaudio --daemonize --exit-idle-time=-1
+          nohup Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+
+      # The tests read this too: some are only for a site with accounts, and some only for one without.
+      - name: Are there accounts
+        if: inputs.half == 'website'
+        run: |
+          if grep -q '^export const ON_SALE = true;' lib/pricing.ts; then echo NEXT_PUBLIC_ACCOUNTS=1 >> "$GITHUB_ENV"; fi
+
+      - name: Test
+        id: test
+        run: pnpm test:browsers --project=${{ matrix.browser }} --shard=${{ matrix.part }}
+
+      # An agent in the cloud can read this log, and can't download the files below.
+      - name: What was on the page
+        if: failure() && steps.test.outcome == 'failure'
+        run: find test-results -name error-context.md | head -10 | xargs -I{} head -c 12000 {}
+
+      # Recording slows every test down, so only what failed is run again to be
+      # recorded. It can't turn the job green.
+      - name: Record what failed
+        if: failure() && steps.test.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          cp -r test-results first-run
+          pnpm test:browsers --project=${{ matrix.browser }} --last-failed --trace=on --max-failures=10 --reporter=list
+
+      - name: Name the pictures and recordings
+        if: failure()
+        id: name
+        env:
+          PART: ${{ matrix.part }}
+        run: echo "part=${PART%/*}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: browsers-${{ inputs.half }}-${{ matrix.browser }}-${{ steps.name.outputs.part }}
+          path: |
+            ${{ inputs.half == 'website' && 'apps/website/' || '' }}first-run
+            ${{ inputs.half == 'website' && 'apps/website/' || '' }}test-results
+          overwrite: true
+          retention-days: 7
+
+  passed:
+    name: Passed
+    needs: [build, use]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BUILD: ${{ needs.build.result }}
+      BROWSERS: ${{ needs.build.outputs.browsers }}
+      RESULT: ${{ needs.use.result }}
+    steps:
+      - run: |
+          echo "Build: $BUILD. Browsers: ${BROWSERS:-not known}. Tests: $RESULT."
+          [ "$BUILD" = success ] || exit 1
+          # A complete run is every step in all three, and nothing less.
+          if [ "$E2E_STEPS" = all ] && [ "$BROWSERS" != '["chromium","webkit","firefox"]' ]; then exit 1; fi
+          # Nothing in the change can be seen in a browser.
+          [ "$BROWSERS" = "[]" ] && [ "$RESULT" = skipped ] && exit 0
+          [ "$RESULT" = success ]
