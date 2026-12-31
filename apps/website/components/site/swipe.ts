@@ -4,7 +4,7 @@ export type Swipe = { /** How far it is from where it started. */ dx: number; /*
 /* The phone's own way back starts at the edge. */
 const EDGE = 24;
 /* What goes sideways by itself. */
-const OWN = "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role=slider], [role=tablist], [aria-roledescription=carousel], [draggable=true]";
+const OWN = "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role=slider], [role=tablist], [aria-roledescription=carousel], [draggable=true], [data-item-code]";
 
 function taken(target: Element, root: Node) {
   if (target.closest(OWN)) return true;

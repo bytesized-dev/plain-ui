@@ -426,7 +426,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("touch-pan-y in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? [PAGE_TALL, /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? PART_TALL : THING_TALL)}>
+        <div ref={stageRef} data-item-stage className={cn("max-sm:touch-pan-y max-sm:touch-pinch-zoom in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? [PAGE_TALL, /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? PART_TALL : THING_TALL)}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -545,7 +545,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       {!product && <AboutPanel item={item} data={data} screen={screen} onAgain={onAgain} className={inspectorOpen ? undefined : "@5xl/viewer:mt-18"} />}
 
       {/* It stands under the preview and never on it. Further down the page it stays in sight. */}
-      <div ref={barRef} data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex touch-pan-y justify-center px-3 *:pointer-events-auto max-sm:gap-2", inspectorOpen && "@5xl/viewer:hidden")}>
+      <div ref={barRef} data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center max-sm:touch-pan-y max-sm:touch-pinch-zoom px-3 *:pointer-events-auto max-sm:gap-2", inspectorOpen && "@5xl/viewer:hidden")}>
         {/* On a phone the way back stands alone, so that the bar has only what changes the view. */}
         <div className="self-center rounded-full bg-raised p-1 shadow-float sm:hidden">{goBack}</div>
         <div className="flex items-center gap-0.5 rounded-full bg-raised p-1 shadow-float max-sm:gap-1.5">
@@ -556,7 +556,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           {item.pro ? (
             <>
               {tabs("max-sm:hidden")}
-              {/* It has no code to show, so a phone has the preview and the way to get it. */}
+              {/* A phone has the preview and the way to get it. Someone who has Pro copies the command, which is all its Code tab has. */}
               <Seg label="View" value={tab} onChange={pickTab} options={[{ value: "preview", label: "Preview" }]} className="sm:hidden" />
               <UnlockPro className="h-8 px-4 text-[13px] sm:hidden" />
               {product ? (

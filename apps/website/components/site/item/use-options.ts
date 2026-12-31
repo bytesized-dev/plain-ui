@@ -22,13 +22,17 @@ export function useOptions(inspector: React.RefObject<HTMLElement | null>, state
   const there = () => {
     const el = scroller();
     const atEnd = el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
-    return inReach() && (inspector.current!.getBoundingClientRect().top < window.innerHeight / 3 || (atEnd && inspector.current!.getBoundingClientRect().bottom > 0));
+    const { top, bottom } = inspector.current!.getBoundingClientRect();
+    /* Further down in the docs they are out of sight again, and a press goes back to them. */
+    return inReach() && bottom > 0 && (top < window.innerHeight / 3 || atEnd);
   };
   const go = (top: number) => {
     const el = scroller();
+    /* One that is still on its way the other way has to be turned around, even where it has not moved yet. */
+    const moving = going.current !== null;
     going.current = Math.max(0, Math.min(top, el.scrollHeight - el.clientHeight));
-    if (Math.abs(el.scrollTop - going.current) < 2) going.current = null;
-    else el.scrollTo({ top, behavior: glide() });
+    if (!moving && Math.abs(el.scrollTop - going.current) < 2) going.current = null;
+    else el.scrollTo({ top: going.current, behavior: glide() });
   };
   const toggle = () => {
     const el = scroller();
