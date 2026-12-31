@@ -163,6 +163,6 @@ to protect this Worker. That covers its files too.
 
 ## Keep it small
 
-- Cloudflare takes 20,000 files for one site, each up to 25 MB. `pnpm build:cloudflare` counts them and stops above 19,000.
+- Cloudflare takes 20,000 files for one site, each up to 25 MB. `pnpm build:cloudflare` counts them and stops above 19,500, so there is time to put more pages into packs (`lib/packs.ts`) before a build is refused.
 - Keep what runs code short and rare. A page loads ahead only when someone rests on its link, and `@plain-ui/icons` holds every
   icon in one file. A new route that can be a file is a file.

@@ -57,7 +57,7 @@ const WORKER = ".cloudflare";
 /** What Cloudflare allows on the free plan. */
 const MAX_FILES = 20_000;
 /** The build stops here, so there is time to act before Cloudflare refuses one. */
-const FILE_LIMIT = 19_000;
+const FILE_LIMIT = 19_500;
 const MAX_FILE_MB = 25;
 
 type Redirect = { source: string; destination: string; permanent?: boolean };
