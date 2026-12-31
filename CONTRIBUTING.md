@@ -23,15 +23,23 @@ opening an issue.
 You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
 `packageManager` in `package.json`; `corepack enable` picks it up.
 
-```bash
-git clone https://github.com/bytesized-dev/plain-ui.git
-cd plain-ui
-pnpm install
-pnpm dev   # http://localhost:3000
-```
+1. Press Fork on [the repository](https://github.com/bytesized-dev/plain-ui), then clone your fork:
 
-`pnpm dev` runs a small preview app. Every component is at `/components/<name>`, every
-screen at `/view/<name>` and every icon at `/icons`.
+   ```bash
+   git clone https://github.com/<you>/plain-ui.git
+   cd plain-ui
+   git switch -c fix/select-focus
+   pnpm install
+   pnpm dev   # http://localhost:3000
+   ```
+
+2. Open http://localhost:3000. It lists everything in the kit, with a search, and each part opens live.
+3. Change a part, such as `components/ui/select.tsx`. Its page follows when you save.
+4. Run `pnpm check`, commit, `git push -u origin fix/select-focus`, and open a pull request.
+
+Every component is at `/components/<name>`, every screen at `/view/<name>`, every part of the forms
+app at `/parts/<name>` and every icon at `/icons`. The lists come from `lib/`, so a new part shows up
+once it is [added there](#adding-things).
 
 ## Scripts
 
