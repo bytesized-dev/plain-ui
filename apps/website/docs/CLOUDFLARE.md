@@ -60,6 +60,11 @@ server, so `scripts/cloudflare.ts` does those parts:
   first answer slower, so look at the size of `.cloudflare/worker.js` after such a change.
 - Cloudflare sends a file whole, and Safari plays a video only from a server that sends parts. So the
   Worker answers for the videos (`lib/ranges.ts`). A new folder with videos needs a line in `wrangler.jsonc`.
+- The free plan runs the Worker 100,000 times a day for all sites of the account together. After that, what runs code answers 429
+  until midnight UTC, the home page too. So what a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
+  that start with `!` in `wrangler.jsonc`. A new product with parts needs its line there, and a test says so.
+- A cloud machine whose network writes `!` as `%21` sees redirects that go round for those files. People don't get them (checked in
+  three browsers from another network), so count the requests of a visit from a machine of GitHub.
 - A page that doesn't exist answers 404 without `proxy.ts`, because there is no file.
 - Cache Components and Partial Prefetching are off, because an export doesn't
   support them. So a link that comes into view would load its whole page. The links of long lists
