@@ -869,7 +869,7 @@ test.describe("desktop", () => {
     /* Far enough that the card is under the window. A second Escape while it closes doesn't leave the product. */
     await cards.first().click();
     for (let step = 0; step < 20; step++) await view.press("ArrowRight");
-    await expect(view.getByText(/^21 of/).first()).toBeVisible();
+    await expect(view.getByText(/^21 of/).filter({ visible: true })).toBeVisible();
     await view.getByRole("button", { name: "Back" }).click();
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
@@ -2506,7 +2506,7 @@ for (const width of [1024, 768, 375, 320])
     boxes.forEach((box, n) => expect(box.left, `part ${n}`).toBeGreaterThanOrEqual(n ? boxes[n - 1].right - 1 : 0));
     expect(boxes.at(-1)!.right).toBeLessThanOrEqual(width);
     expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(800);
-    await bar.getByRole("button", { name: "Go to the options" }).press("Enter");
+    await bar.getByRole("button", { name: "Options", exact: true }).press("Enter");
     await expect(page.getByRole("group", { name: "Theme" }).getByRole("button", { name: "Dark" }).filter({ visible: true })).toBeInViewport();
     await expect(bar).toBeInViewport();
     /* The code comes into view, also when the preview was scrolled away. */
@@ -2519,7 +2519,7 @@ for (const height of [844, 667])
     await page.setViewportSize({ width: 390, height });
     await open(page, "/products/booking-app/calendar-bar");
     const button = (await page.locator("[data-item-panel] aside").getByRole("link", { name: "Unlock Pro" }).boundingBox())!;
-    const bar = (await page.locator("[data-item-bar] > div").boundingBox())!;
+    const bar = (await page.locator("[data-item-bar] > div").last().boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
   });
 
@@ -2951,4 +2951,53 @@ test("on a phone the search of the app shell is one button, and the bar fits", a
     expect((await button.boundingBox())!.width).toBeLessThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
+});
+
+test("on a phone the options button opens and closes, and a swipe goes on to the next one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await open(page, "/gradients");
+  await page.getByRole("link", { name: "Deep water" }).first().click();
+  await settled(page);
+  const bar = page.locator("[data-item-bar]");
+  /* The bar has what changes the view, and the way back stands beside it. */
+  await expect(bar.getByRole("button", { name: "Previous" })).toBeHidden();
+  const options = bar.getByRole("button", { name: "Options", exact: true });
+  const top = () => page.locator("[data-item-view=open]").evaluate((el) => el.scrollTop);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(top).toBeGreaterThan(200);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(top).toBe(0);
+  await options.click();
+  await expect.poll(top).toBeGreaterThan(200);
+  await page.keyboard.press("Escape");
+  await expect.poll(top).toBe(0);
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+
+  /* No engine sends a real finger from here, so the events are made where it would be. */
+  const swipe = (dx: number) =>
+    page.evaluate(async (dx) => {
+      const under = document.elementFromPoint(200, 120)!;
+      const send = (type: string, x: number) => {
+        const touch = { clientX: x, clientY: 120, screenX: x, screenY: 120 };
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperties(event, { touches: { value: type === "touchend" ? [] : [touch] }, changedTouches: { value: [touch] } });
+        under.dispatchEvent(event);
+      };
+      const from = dx < 0 ? 330 : 60;
+      send("touchstart", from);
+      for (let n = 1; n <= 8; n++) {
+        send("touchmove", from + (dx * n) / 8);
+        await new Promise(requestAnimationFrame);
+      }
+      send("touchend", from + dx);
+    }, dx);
+  /* The first one springs back. */
+  await swipe(220);
+  /* It has sprung back once it no longer says that it slides. */
+  await expect(page.locator("[data-item-panel]")).not.toHaveAttribute("data-sliding");
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+  await swipe(-220);
+  await expect(page).toHaveURL(/\/gradients\/sunrise/);
 });

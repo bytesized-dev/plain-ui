@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { pinMode, type Mode } from "@/lib/site-look";
 
 import { useLook } from "./look";
+import { watchSwipe } from "./swipe";
 
 /** What a view tells the window around it: what it shows now, and in which mode. */
 export type Shown = { name: string; title: string; mode: Mode };
@@ -43,6 +44,28 @@ let drawn = false;
 export function ViewTalk({ name, title }: Omit<Shown, "mode">) {
   const { mode } = useLook();
   const router = useRouter();
+  /* The window around shows the menu of the demo itself. */
+  const [outside, setOutside] = useState(false);
+
+  /* On a phone the window around holds the menu, and a sideways swipe is for it. The stylesheet hides the menu. */
+  useEffect(() => {
+    if (!outside) return;
+    document.documentElement.toggleAttribute("data-menu-around", true);
+    const stop = watchSwipe(document, (swipe) => say({ swipe }));
+    return () => {
+      document.documentElement.toggleAttribute("data-menu-around", false);
+      stop();
+    };
+  }, [outside]);
+
+  /* The menu of the demo tells what it has (screen-demos/shared.tsx), and it is passed on. */
+  useEffect(() => {
+    if (!isLive()) return;
+    const tell = (e: Event) => say({ menu: (e as CustomEvent).detail });
+    window.addEventListener("plain:demo-menu", tell);
+    window.dispatchEvent(new Event("plain:demo-ask"));
+    return () => window.removeEventListener("plain:demo-menu", tell);
+  }, []);
 
   useEffect(() => {
     if (window.parent !== window) say({ shown: { name, title, mode } satisfies Shown });
@@ -60,11 +83,17 @@ export function ViewTalk({ name, title }: Omit<Shown, "mode">) {
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== window.parent) return;
-      const { open, mode } = e.data ?? {};
+      const { open, mode, outside, pick } = e.data ?? {};
+      if (typeof pick === "string") window.dispatchEvent(new CustomEvent("plain:demo-pick", { detail: pick }));
+      if (typeof outside === "boolean") setOutside(outside);
       if (mode === "light" || mode === "dark") pinMode(mode);
       if (typeof open !== "string" || !/^\/view\/[\w-]+(\?|$)/.test(open)) return;
       if (open !== here()) router.replace(open);
-      else if (drawn) say({ drawn: open });
+      else if (drawn) {
+        /* The window around may have forgotten the menu. */
+        window.dispatchEvent(new Event("plain:demo-ask"));
+        say({ drawn: open });
+      }
     };
     /* Escape that nothing in the screen had a use for is for the dialog around it. */
     const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && say({ key: "Escape" });

@@ -6,10 +6,25 @@ import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { frameFor, type LiveItem } from "./live-frames";
+import { frameFor, type DemoMenu, type LiveItem, type Shown } from "./live-frames";
 import { useLook } from "./look";
 
 export { warm, type LiveItem } from "./live-frames";
+
+export type LiveFrameProps = {
+  item: LiveItem;
+  title: string;
+  width?: number | ((box: { width: number; height: number }) => number | undefined);
+  /** Each time what was asked for is drawn and can be used. */
+  onReady?: (live: string) => void;
+  /** It did not load, and says so in its box. */
+  onFailed?: (live: string) => void;
+  /** How tall a part is. */
+  onHeight?: (height: number) => void;
+  /** The menu of a demo, when what runs has one, and what picks from it. */
+  onMenu?: (menu: DemoMenu | undefined, pick: (value: string) => void) => void;
+  className?: string;
+};
 
 /**
  * Something that runs, in the box around it. Until it can be used the box is empty, in the colour of the page.
@@ -18,19 +33,19 @@ export { warm, type LiveItem } from "./live-frames";
  * `width` is how wide the page in it is at least. It is made smaller to fit, and in a larger box the page gets wider.
  * Without a width it is as wide as the box. A box with no height of its own gets it from `onHeight`.
  */
-export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, className }: { item: LiveItem; title: string; width?: number | ((box: { width: number; height: number }) => number | undefined); /** Each time what was asked for is drawn and can be used. */ onReady?: (live: string) => void; /** It did not load, and says so in its box. */ onFailed?: (live: string) => void; /** How tall a part is. */ onHeight?: (height: number) => void; className?: string }) {
+export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, onMenu, className }: LiveFrameProps) {
   const place = useRef<HTMLDivElement>(null);
   const frame = frameFor(item.pro);
-  const [shown, setShown] = useState({ drawn: false, failed: false, height: 0 });
+  const [shown, setShown] = useState<Shown>({ drawn: false, failed: false, height: 0 });
   const [box, setBox] = useState({ width: 0, height: 0 });
   const site = useLook().mode;
   /* A frame goes from one thing to the next, so it is always told the mode. */
   const mode = item.mode ?? site;
-  const { live, pro, part } = item;
+  const { live, pro, part, outside } = item;
 
-  const start = useEffectEvent((el: HTMLElement) => frame.show(el, { live, pro, part, mode }, () => setShown(frame.now())));
+  const start = useEffectEvent((el: HTMLElement) => frame.show(el, { live, pro, part, mode, outside }, () => setShown(frame.now())));
   useLayoutEffect(() => start(place.current!), [frame]);
-  useLayoutEffect(() => frame.next(place.current!, { live, pro, part, mode }), [frame, live, pro, part, mode]);
+  useLayoutEffect(() => frame.next(place.current!, { live, pro, part, mode, outside }), [frame, live, pro, part, mode, outside]);
 
   useLayoutEffect(() => {
     const watch = new ResizeObserver(([{ contentRect }]) => setBox({ width: contentRect.width, height: contentRect.height }));
@@ -47,7 +62,7 @@ export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, cla
     own.style.cssText = `display:block;border:0;transform-origin:0 0;width:${wide}px;height:${box.height / scale}px;transform:scale(${scale})`;
   });
 
-  const { drawn, failed, height } = shown;
+  const { drawn, failed, height, menu } = shown;
   /* When the item changes, `drawn` is still the one of the item before for a moment. The frame knows. */
   const ready = useEffectEvent(() => frame.now().drawn && onReady?.(live));
   useEffect(() => {
@@ -57,6 +72,8 @@ export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, cla
   useEffect(() => {
     if (failed) broke();
   }, [failed, live]);
+  const offered = useEffectEvent(() => onMenu?.(frame.now().menu, (value) => frame.pick(value)));
+  useEffect(() => offered(), [menu]);
   const grown = useEffectEvent((height: number) => onHeight?.(height));
   useEffect(() => {
     if (height) grown(height);
