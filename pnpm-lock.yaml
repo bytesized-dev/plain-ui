@@ -116,8 +116,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/baloo-2':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^5.3.2
         version: 5.3.2
@@ -682,8 +682,8 @@ packages:
   '@fontsource-variable/anybody@5.3.1':
     resolution: {integrity: sha512-xS8yhGWXhaO8YURvQYuAni0oiss0MwoPn2ipppUNvQt+di0MoByCKxP2nBvFwPc78iQcYnNL8TT0XmJHaCdc5w==}
 
-  '@fontsource-variable/baloo-2@5.3.1':
-    resolution: {integrity: sha512-Hb/tOhwssg0B8uYDTqnqHDcLrOukyTsCDQJMwroGfKg55OnelriNvXiokHxwuru9HELliwkSUPwLshjLY+EosQ==}
+  '@fontsource-variable/baloo-2@6.0.1':
+    resolution: {integrity: sha512-QD23qlfMCHyWWQ5n6WW22yIuVyS4dxYrppqMLPIzYAekfxpmKw3K7kVppCxMDFcWaZFVGTlTOtczjepdhGvYEQ==}
 
   '@fontsource-variable/bricolage-grotesque@5.3.2':
     resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
@@ -4956,7 +4956,7 @@ snapshots:
 
   '@fontsource-variable/anybody@5.3.1': {}
 
-  '@fontsource-variable/baloo-2@5.3.1': {}
+  '@fontsource-variable/baloo-2@6.0.1': {}
 
   '@fontsource-variable/bricolage-grotesque@5.3.2': {}
 
