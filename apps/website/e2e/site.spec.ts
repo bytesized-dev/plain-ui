@@ -6,7 +6,7 @@ import { SCORES } from "@/components/icons/icon-scores";
 import { REPO_URL } from "@/lib/install";
 import { ON_SALE } from "@/lib/pricing";
 
-import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
+import { SIZES, expect, filmsPaused, open, pick, ready, settled, test, wheel } from "./test";
 
 /* What people come to the site for: to find a part and copy its command. */
 
@@ -3170,6 +3170,8 @@ const CARDS = [
 ];
 
 test("a card stands still under the mouse", async ({ page }) => {
+  /* A film that begins while the mouse is on its card is no answer to the mouse. */
+  await filmsPaused(page);
   await page.setViewportSize(SIZES.desktop);
   for (const [path, href] of CARDS) {
     await open(page, path);

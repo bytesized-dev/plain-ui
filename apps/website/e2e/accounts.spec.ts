@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Browser, BrowserContext, Locator, Page } from "@playwright/test";
 
 import { ON_SALE } from "../lib/pricing";
-import { PEOPLE, SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
+import { PEOPLE, SIZES, expect, filmsPaused, open, pick, ready, settled, test, wheel } from "./test";
 
 /*
  * Joining, the account and the page after paying. The account server is not in this
@@ -345,11 +345,13 @@ test("someone who wanted to buy goes on to the checkout after signing in, unless
     paid.push(route.request().postData());
     return route.fulfill({ contentType: "text/html", body: "<title>Checkout</title>" });
   });
+  /* They pressed the button of Pro, and Google sent them back. */
+  await page.addInitScript(() => {
+    if (location.pathname === "/signin") localStorage.setItem("plain-joining", JSON.stringify({ buy: "once", at: Date.now() }));
+  });
   for (const [purchase, lands] of [[undefined, "/api/buy"], [YEARLY, "/account"]] as const) {
     now.purchase = purchase;
     now.email = undefined;
-    await open(page, "/signin?google=failed");
-    await page.evaluate(() => localStorage.setItem("plain-joining", JSON.stringify({ buy: "once", at: Date.now() })));
     await open(page, "/signin?google=failed");
     await page.getByRole("textbox", { name: "Email" }).fill("mara@example.com");
     await page.keyboard.press("Enter");
@@ -1118,6 +1120,8 @@ test("the way in and the picture keep one place at the top right, with the sideb
 });
 
 test("the logo leads someone who is signed in straight to the library, and the main menu has the landing page", async ({ page, context, baseURL }) => {
+  /* It goes to and from the landing page and the library many times, and the films there are not what it is about. */
+  await filmsPaused(page);
   await server(page, { email: "mara@example.com" });
   const logo = page.getByRole("link", { name: "Plain UI", exact: true }).first();
   await open(page, "/components");
@@ -1359,6 +1363,8 @@ test("the library keeps its pictures when the rest does not load, and tries agai
 });
 
 test("the row on the home page goes on past the filter button on a phone, and a picked word comes into sight", async ({ page, context, baseURL }) => {
+  /* Five widths, and the films of all of them would play. */
+  await filmsPaused(page);
   await server(page, { email: "mara@example.com" });
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
   for (const width of [360, 375, 390, 402, 430]) {
