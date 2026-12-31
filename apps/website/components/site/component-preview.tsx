@@ -11,7 +11,7 @@ import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
 import { LivePart } from "./live-part";
-import { ProPicture } from "./pro-picture";
+import { PictureGround, ProPicture } from "./pro-picture";
 
 /** The surface every component stands on in the list. All in one group are one shape, so names line up and nothing moves as they load. */
 export const PREVIEW = "relative aspect-[4/3] w-full overflow-hidden rounded-card bg-canvas dark:bg-surface";
@@ -103,22 +103,38 @@ export function ComponentPreview({ name, now, tall }: { name: string; /** Drawn 
 }
 
 /** One of Pro or of a product: its picture at its own shape, which runs while someone is on the card. */
-export function ProPreview({ name, title, pictures, tall }: { name: string; title: string; pictures: Pictures; tall?: boolean }) {
+export function ProPreview({ name, title, pictures, tall, ground }: { name: string; title: string; pictures: Pictures; tall?: boolean; /** It fills its card with the colour its product stands on. */ ground?: boolean }) {
   const size = pictures.light;
   return (
     <div data-item-box className={boxOf(tall)}>
       <div data-item-thing className="absolute inset-0">
+        {ground && size && <PictureGround pictures={pictures} />}
         {size && (
-          <LivePart live={`/view/${name}`} size={size} title={title} className="absolute inset-0 [container-type:size]">
+          <LivePart live={`/view/${name}`} size={size} title={title} className={cn("absolute inset-0 [container-type:size]", ground && "bg-transparent dark:bg-transparent")}>
             <span className="absolute inset-0 grid place-items-center">
               {/* As large as it will be when it runs, with the same room around it (live-part.tsx). */}
               <span className="relative block" style={{ aspectRatio: `${size.width} / ${size.height}`, width: `min(${size.width}px, ${(100 * size.width) / (size.width + 48)}cqw, ${(100 * size.width) / (size.height + 48)}cqh)` }}>
-                <ProPicture pictures={pictures} sizes="420px" alt="" className="absolute inset-0 size-full rounded-card object-contain" />
+                <ProPicture pictures={pictures} sizes="420px" alt="" className={cn("absolute inset-0 size-full rounded-card object-contain", /* The box a part was cut out of can leave a thin line on the edge of its picture. */ ground && "[clip-path:inset(2px)]")} />
               </span>
             </span>
           </LivePart>
         )}
       </div>
     </div>
+  );
+}
+
+/** A few parts of a product, one over the other, on the colour they stand on. They are to see its look, so each is as large as in a card of its own. */
+export function ProductSample({ sample }: { sample: Pictures[] }) {
+  return (
+    <span className={cn(BOX, "grid content-center justify-items-center [container-type:size]")}>
+      {sample[0] && <PictureGround pictures={sample[0]} />}
+      {sample.map((pictures, n) => (
+        /* It goes a little over the next one, by most of the empty room a picture has around its part. */
+        <span key={n} className="relative -my-(--room) block" style={{ width: `min(${pictures.light!.width * 0.9}px, 100cqw)`, "--room": `min(18px, ${2000 / pictures.light!.width}cqw)` } as React.CSSProperties}>
+          <ProPicture pictures={pictures} sizes="420px" alt="" className="[clip-path:inset(12%_1%)]" />
+        </span>
+      ))}
+    </span>
   );
 }

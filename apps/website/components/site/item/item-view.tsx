@@ -24,6 +24,7 @@ import { SlidersIcon } from "@/components/icons/sliders";
 import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
+import { LogoTile } from "@/components/site/logo-tile";
 import { Seg, useLook } from "@/components/site/look";
 import { ProBadge } from "@/components/site/pro-badge";
 import { UnlockPro } from "@/components/site/unlock-pro";
@@ -492,6 +493,19 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           </div>
 
           <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-5 overflow-y-auto px-5 py-3 empty:py-0">
+            {/* What is in a product says which one, and leads to it. */}
+            {kind === "part" && (
+              <Row label="From" className="-mb-3.5">
+                {data?.part?.logo ? (
+                  <Link href={data.part.href} className="flex min-w-0 items-center gap-2 rounded-md text-ink underline-offset-3 hover:underline focus-ring">
+                    <LogoTile logo={data.part.logo} className="size-5.5" />
+                    <span className="truncate">{data.part.title}</span>
+                  </Link>
+                ) : (
+                  <Skeleton className="h-5.5 w-32" />
+                )}
+              </Row>
+            )}
             {inspectorBody}
           </div>
 

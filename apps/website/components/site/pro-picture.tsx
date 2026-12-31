@@ -32,16 +32,18 @@ export function ProPicture({ pictures, mode, alt, eager, sizes = "100vw", classN
   );
 }
 
-/**
- * A block or a component, which has a picture of any shape. It stands in the middle, and the same picture,
- * so large that only the colour at its right side shows, fills the rest. So there is no box inside a box.
- */
+/** Fills the box around it with the colour a product stands on: its picture, so large that only the colour at its right side shows. */
+export const PictureGround = (picture: Omit<React.ComponentProps<typeof ProPicture>, "alt" | "className" | "thing">) => (
+  <span aria-hidden="true" className="absolute inset-0 overflow-hidden">
+    <ProPicture {...picture} alt="" className="h-full origin-[99.2%_50%] scale-[160]" />
+  </span>
+);
+
+/** A block or a component, which has a picture of any shape. It stands in the middle, on the colour of its product. So there is no box inside a box. */
 export function PartPicture({ className, imageClassName, alt, ...picture }: React.ComponentProps<typeof ProPicture> & { imageClassName?: string }) {
   return (
     <span className={cn("relative grid place-items-center overflow-hidden bg-fill after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line", className)}>
-      <span aria-hidden="true" className="absolute inset-0">
-        <ProPicture {...picture} alt="" className="h-full origin-[99.2%_50%] scale-[160]" />
-      </span>
+      <PictureGround {...picture} />
       {/* The box a part was cut out of can leave a thin line on the edge of its picture. */}
       <ProPicture {...picture} thing alt={alt} className={cn("relative min-h-0 w-auto max-w-full object-contain [clip-path:inset(3px_round_14px)]", imageClassName)} />
     </span>

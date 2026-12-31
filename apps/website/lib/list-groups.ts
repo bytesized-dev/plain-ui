@@ -3,7 +3,8 @@ import { SCREENS } from "@/lib/screens";
 import { cardShots, phoneShot } from "@/lib/shots";
 
 import { blockCards, latestCards, type LibraryCard } from "./latest";
-import { SHOWCASE } from "./showcase";
+import type { ProductLogo } from "./product-logos";
+import { PRODUCT_CARDS, SHOWCASE } from "./showcase";
 
 /*
  * What the pages of the screens and the blocks list, a group for each line of the menu. The free screens
@@ -23,6 +24,8 @@ export type ListGroup = {
   pro: boolean;
   /** Some of it is free and some comes with Plain Pro. */
   mixed?: boolean;
+  /** Of the product it is. */
+  logo?: ProductLogo;
   cards: LibraryCard[];
 };
 
@@ -41,7 +44,8 @@ export const screenGroups = (): ListGroup[] =>
   });
 
 export const blockGroups = (): ListGroup[] =>
-  PRO_PRODUCTS.map((product) => {
+  PRODUCT_CARDS.map(({ slug, logo }) => {
+    const product = PRO_PRODUCTS.find((one) => one.slug === slug)!;
     const cards = partsOfKind(product, "block").map((part): LibraryCard => ({ kind: "block", title: part.title, href: `/products/${product.slug}/${part.slug}`, pro: !product.free, pictures: picturesOf(part.name), live: `/view/${part.name}` }));
     return {
       id: product.slug,
@@ -51,6 +55,7 @@ export const blockGroups = (): ListGroup[] =>
       text: `${cards.length} parts of one app, in the same look, ${product.free ? "free" : "with Pro"}.`,
       href: `/blocks/${product.slug}`,
       pro: !product.free,
+      logo,
       cards,
     };
   });

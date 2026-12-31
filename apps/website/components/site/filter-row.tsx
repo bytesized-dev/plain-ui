@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { GUTTER } from "./frame";
 import { useKeepInRow } from "./keep-in-row";
 
-type Choice<T extends string> = { id: T; label: string; /** It has an address of its own, so it is a link. */ href?: string; className?: string };
+type Choice<T extends string> = { id: T; label: string; /** It has an address of its own, so it is a link. */ href?: string; /** How many it has. */ count?: number; className?: string };
 type Group<T extends string> = {
   /** What the choices are, for screen readers. */
   label: string;
@@ -23,6 +23,8 @@ type Group<T extends string> = {
 /** The one look of everything in the row, and of tabs anywhere on the site: words in a pill with a line around it. The picked one is filled with ink. */
 export const PILL =
   "inline-flex h-9 shrink-0 items-center rounded-pill border border-line px-3 sm:px-3.5 text-[14px] font-medium whitespace-nowrap text-ink-2 transition-[color,background-color,border-color,scale] hover:border-line-strong hover:text-ink active:scale-(--motion-press) focus-ring-inset motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-45 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-page aria-selected:border-ink aria-selected:bg-ink aria-selected:text-page aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-page";
+
+const Amount = ({ count }: { count?: number }) => count !== undefined && <span className="ms-1.5 text-[12.5px] font-normal tabular-nums opacity-75">{count.toLocaleString("en")}</span>;
 
 /** One choice out of a few, as pills in a row. */
 export function Choices<T extends string>({ group: { label, choices, picked, onPick, newUntil }, className }: { group: Group<T>; className?: string }) {
@@ -47,10 +49,12 @@ export function Choices<T extends string>({ group: { label, choices, picked, onP
             className={cn(PILL, choice.className)}
           >
             {choice.label}
+            <Amount count={choice.count} />
           </Link>
         ) : (
           <button key={choice.id} type="button" aria-pressed={choice.id === picked} onClick={() => onPick?.(choice.id)} className={cn(PILL, choice.className)}>
             {choice.label}
+            <Amount count={choice.count} />
           </button>
         ),
       )}
@@ -74,6 +78,7 @@ const TO_THE_SIDE = "max-sm:-ms-5 max-sm:max-w-none max-sm:ps-5 max-sm:scroll-ps
  * FilterButton with the same choices, takes the place of `also` and `after`.
  */
 export function FilterRow<A extends string, B extends string>({
+  pills,
   before,
   show,
   also,
@@ -83,6 +88,8 @@ export function FilterRow<A extends string, B extends string>({
   wraps = false,
   end,
 }: {
+  /** Choices that have to show at every size: first in the row, and on a phone a line of their own under it. */
+  pills?: Group<string>;
   before?: React.ReactNode;
   show?: Group<A>;
   also?: Group<B>;
@@ -95,7 +102,8 @@ export function FilterRow<A extends string, B extends string>({
   end?: React.ReactNode;
 }) {
   return (
-    <div data-row-stays={stays || undefined} /* bar-away.ts can set its room before React gets here. */ suppressHydrationWarning className={cn("flex items-center justify-between", stays ? cn("py-2 sm:gap-6 sm:py-2.5", STUCK, GUTTER) : "sm:flex-wrap sm:gap-x-1 sm:gap-y-3", wraps && "gap-2 sm:flex-wrap sm:gap-2")}>
+    <div data-row-stays={stays || undefined} /* bar-away.ts can set its room before React gets here. */ suppressHydrationWarning className={cn("flex items-center justify-between", stays ? cn("py-2 sm:gap-6 sm:py-2.5", STUCK, GUTTER) : "sm:flex-wrap sm:gap-x-1 sm:gap-y-3", wraps && "gap-2 sm:flex-wrap sm:gap-2", pills && "flex-wrap")}>
+      {pills && <Choices group={pills} className={cn(FADES, TO_THE_SIDE, "max-sm:order-last max-sm:-me-5 max-sm:w-[calc(100%+2.5rem)] max-sm:shrink-0")} />}
       <div className={cn("flex max-w-full min-w-0 items-center gap-1 sm:gap-2", wraps && "flex-1 sm:flex-wrap")}>
         {before}
         {show && <Choices group={show} className={cn(FADES, !before && TO_THE_SIDE, wraps && "max-sm:hidden")} />}

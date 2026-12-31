@@ -6,7 +6,7 @@ import { mixed, type ListGroup } from "@/lib/list-groups";
 import { LibraryList } from "./library-list";
 import { CollectionPage } from "./page-top";
 
-const menuOf = (groups: ListGroup[]) => groups.map(({ id, label, href, pro, mixed }) => ({ id, label, href, pro, mixed }));
+const menuOf = (groups: ListGroup[]) => groups.map(({ id, label, title, href, pro, mixed, logo }) => ({ id, label, title, href, pro, mixed, logo }));
 
 /** The page with every screen or every block. */
 export function ListPage({ kind, title, text, groups }: { kind: "screen" | "block"; title: string; text: string; groups: ListGroup[] }) {

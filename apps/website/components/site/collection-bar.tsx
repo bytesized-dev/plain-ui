@@ -31,11 +31,14 @@ type Category = { /** What it chooses, for screen readers. */ label: string; cho
  * behind one button. A page passes only what it has. A change starts the list at its top again.
  */
 export function CollectionBar({
+  groups: pills,
   category,
   search,
   filters = [],
   end,
 }: {
+  /** The large groups of the list, which show at every size. On a phone they take the place of the category. */
+  groups?: { label: string; choices: readonly { id: string; label: string; count?: number }[]; picked: string; onPick: (id: string) => void };
   /** The first choice is all of them. */
   category?: Category;
   search?: { value: string; onChange: (words: string) => void; /** What it looks in, as "Search screens". */ label: string };
@@ -56,11 +59,12 @@ export function CollectionBar({
       <FilterRow
         stays
         wraps
+        pills={pills && { ...pills, onPick: (id) => (pills.onPick(id), toTop()) }}
         before={
           <>
-            {category && <FilterMenu label={category.label} choices={category.choices} picked={category.picked} usual={category.choices[0]?.id} onPick={category.onPick && ((id) => (category.onPick!(id), toTop()))} className="max-w-40 sm:max-w-none" />}
+            {category && <FilterMenu label={category.label} choices={category.choices} picked={category.picked} usual={category.choices[0]?.id} onPick={category.onPick && ((id) => (category.onPick!(id), toTop()))} className={cn("max-w-40 sm:max-w-none", pills && "max-sm:hidden")} />}
             {search && (
-              <SearchField ref={input} value={search.value} onValueChange={(words) => (search.onChange(words), toTop())} placeholder="Search" aria-label={search.label} aria-keyshortcuts="/" shortcut="/" className={cn(SEARCH_LOOK, IN_ROW, "min-w-0 flex-1 ps-3 sm:ps-3.5 [--control:36px] sm:max-w-64 sm:basis-36 max-lg:[&_kbd]:hidden")} />
+              <SearchField ref={input} value={search.value} onValueChange={(words) => (search.onChange(words), toTop())} placeholder="Search" aria-label={search.label} aria-keyshortcuts="/" shortcut="/" className={cn(SEARCH_LOOK, IN_ROW, "min-w-0 flex-1 ps-3 sm:ps-3.5 [--control:36px] sm:max-w-64 sm:basis-36 max-lg:[&_kbd]:hidden", pills && "ms-auto")} />
             )}
           </>
         }
