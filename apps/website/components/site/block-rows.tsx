@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import type { LibraryCard } from "@/lib/latest";
 
@@ -19,7 +18,7 @@ const easyFirst = (cards: LibraryCard[]) => [...cards.filter(isEasy), ...cards.f
 /** The blocks by their product: a row of a few for each, with the way to all of them. Only /blocks hands it to its list, so no other list loads it. */
 export function BlockRows({ groups }: { groups: ListGroups }) {
   const { cards: listed, visited } = useListed();
-  const [box, columns] = useColumns<HTMLDivElement>(usePathname() === "/blocks");
+  const [box, columns] = useColumns<HTMLDivElement>();
   const rows = groups
     .map((group) => ({ group, all: listed.filter(({ href }) => href.startsWith(`/products/${group.id}/`)) }))
     .filter(({ all }) => all.length)

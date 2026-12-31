@@ -55,7 +55,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
   const [query, setQuery] = useState(kept.query);
   const [grown, setGrown] = useState(kept.grown);
   const bar = useRef<HTMLDivElement>(null);
-    useEffect(() => {
+  useEffect(() => {
     kept = { at, show, query, grown };
   }, [at, show, query, grown]);
   useKeptPlace(grown, setGrown);
@@ -64,7 +64,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
    * ?type=animated or ?type=basic, which are groups now. While a component is open over the list, the address is the one of that.
    */
   const here = usePathname() === "/components";
-  const [box, columns] = useColumns<HTMLDivElement>(here);
+  const [box, columns] = useColumns<HTMLDivElement>();
   const read = useEffectEvent(() => {
     const known = [...COMPONENT_GROUPS, ...categories, ...products].map(({ id }) => id as string);
     const id = window.location.hash.slice(1);
