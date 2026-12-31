@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { stageOf } from "@/components/docs/pro-page";
-import { inApp } from "@/lib/pro-live";
 import { ProductWindow } from "@/components/site/product-window";
 import { Tips } from "@/components/site/tips";
 import { TryWindow } from "@/components/site/try-window";
 import { PRO_PRODUCTS, findProduct } from "@/lib/pro";
 import { SCREENS, findScreen } from "@/lib/screens";
+import { startOf } from "@/lib/showcase";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: item && `${product ? "Preview of the" : "Try"} ${item.title}`, description: item?.description, robots: { index: false }, alternates: { canonical: `/${product ? "products" : "screens"}/${name}` } };
 }
 
-/** One screen or product to use, as large as the window. The pictures of a screen and the page of a product lead here. */
+/** One screen to use, as large as the window. For a product it goes on to the demo (product-window.tsx). */
 export default function TryPage({ params }: Props) {
   return (
     <>
@@ -39,7 +39,10 @@ export default function TryPage({ params }: Props) {
 async function Content({ params }: Props) {
   const { name } = await params;
   const product = findProduct(name);
-  if (product) return <ProductWindow free={product.free} home={`/products/${name}`} {...stageOf(product)} live={inApp(product.href)} />;
+  if (product) {
+    const start = startOf(product);
+    return <ProductWindow free={product.free} home={`/products/${name}`} {...stageOf(product)} start={start.id} live={start.live} />;
+  }
   const screen = findScreen(name);
   if (!screen) notFound();
   return <TryWindow name={name} title={screen.title} mode={screen.mode} />;
