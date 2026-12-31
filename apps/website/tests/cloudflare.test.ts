@@ -102,9 +102,25 @@ test("an icon alone in the registry is in a pack, and what all of them share is 
   for (const shared of ["/icons", "/r/icon.json", "/r/icons.json", "/r/bell.json"]) expect(packOf(shared)).toBeUndefined();
 });
 
+/* The products whose parts are in packs. */
+const PACKED = [...new Set(PAGES.filter((page) => page.startsWith("/products/")).map((page) => page.split("/").slice(0, 3).join("/")))];
+const AHEAD = ["/docs", "/docs/*", "/design-system", "/design-system/*", "/icons", ...PACKED].map((page) => `!${page}/__next.*`);
+
+test("what a page loads ahead costs none of the free requests of the day, unless it is in a pack", () => {
+  const rules: string[] = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "")).assets.run_worker_first;
+  const says = (rule: string, path: string) => new RegExp(`^${rule.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`).test(path);
+  /* As Cloudflare reads them: a rule with ! wins. */
+  const runs = (path: string) => rules.some((rule) => !rule.startsWith("!") && says(rule, path)) && !rules.some((rule) => rule.startsWith("!") && says(rule.slice(1), path));
+  const file = "__next.!KGFwcCk.$d$name.__PAGE__.txt";
+  for (const page of ["/docs", "/docs/mcp", "/design-system", "/design-system/colors", "/icons", ...PACKED]) expect(runs(`${page}/${file}`), page).toBe(false);
+  for (const page of PAGES) for (const path of [page, `${page}/${file}`]) expect(runs(path), path).toBe(true);
+  for (const page of ["/", "/docs", "/docs/mcp", "/icons", "/mcp"]) expect(runs(page), page).toBe(true);
+  expect(rules.length).toBeLessThanOrEqual(100);
+});
+
 test("Cloudflare runs the Worker for the MCP server, the pages in packs, the videos, the docs, the icons and what is passed on, and for nothing else", () => {
   const settings = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
-  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST]);
+  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
   /* Every folder with a video has its line. */
   for (const { name, parentPath } of readdirSync("public", { recursive: true, withFileTypes: true })) if (name.endsWith(".mp4")) expect(["public/home", "public/pro"]).toContain(parentPath);
 });
