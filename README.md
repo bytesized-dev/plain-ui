@@ -54,7 +54,7 @@ The data table and the carousel have none.
 You need [Node 24](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
 ```bash
-git clone https://github.com/bytesized-dev/plain-ui.git
+git clone https://github.com/cjjutba/plain-ui.git
 cd plain-ui
 pnpm install
 pnpm dev
@@ -121,7 +121,7 @@ Take the new `styles/plain.css` first (`add @plain-ui/tokens`): every component
 needs the tokens in it.
 
 Each release has a git tag. To stay on one, use
-`https://raw.githubusercontent.com/bytesized-dev/plain-ui/v<version>/public/r/{name}.json`
+`https://raw.githubusercontent.com/cjjutba/plain-ui/v<version>/public/r/{name}.json`
 as the registry URL.
 
 Put `class="dark"` on `<html>` for dark mode. The full guide is at
