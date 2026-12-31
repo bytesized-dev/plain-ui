@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
-import { FREE_GRADIENTS, GRADIENTS, PRO_GRADIENTS, PRO_SURFACES, SURFACES, TEXT, gradientCode, gradientPrompt, textColor } from "@/lib/gradients";
+import { FREE_GRADIENTS, GRADIENTS, GRADIENT_KINDS, PRO_GRADIENTS, PRO_SURFACES, SURFACES, TEXT, gradientCode, gradientPrompt, textColor } from "@/lib/gradients";
 
 test("a gradient of Pro is here by its name, its surface and a picture, and by nothing else", () => {
   expect(PRO_GRADIENTS.length).toBeGreaterThan(0);
@@ -58,4 +58,15 @@ test("words read on their background", () => {
 
 test("every gradient has a name of its own", () => {
   expect(new Set(GRADIENTS.map(({ name }) => name)).size).toBe(GRADIENTS.length);
+});
+
+test("each gradient has a kind, and no two of one surface of Pro stand side by side", () => {
+  for (const { name, kind } of GRADIENTS) expect(GRADIENT_KINDS, name).toContain(kind);
+  const pro = GRADIENTS.filter((one) => one.pro);
+  for (let at = 1; at < pro.length; at++) expect(pro[at].surface, pro[at].name).not.toBe(pro[at - 1].surface);
+});
+
+test("the code says how wide a surface with a size in pixels was drawn, so it looks the same in an app", () => {
+  expect(gradientCode(FREE_GRADIENTS[0].look, 0)).toContain("drawnAt={400}");
+  expect(gradientCode({ ...FREE_GRADIENTS[0].look, surface: "clean" }, 0)).not.toContain("drawnAt");
 });

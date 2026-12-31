@@ -1,61 +1,22 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef } from "react";
 
-import { AppWindowIcon } from "@/components/icons/app-window";
-import { BookmarkIcon } from "@/components/icons/bookmark";
-import { CreditCardIcon } from "@/components/icons/credit-card";
-import { DownloadIcon } from "@/components/icons/download";
-import { KeyIcon } from "@/components/icons/key";
-import { LockOpenIcon } from "@/components/icons/lock-open";
 import { LogOutIcon } from "@/components/icons/log-out";
 import { MoonIcon } from "@/components/icons/moon";
-import { PlugIcon } from "@/components/icons/plug";
-import { SettingsIcon } from "@/components/icons/settings";
 import { SunIcon } from "@/components/icons/sun";
-import { SparklesIcon } from "@/components/icons/sparkles";
-import { UserIcon } from "@/components/icons/user";
 import { useCloseOnLeave } from "@/components/site/leave";
 import { useLook } from "@/components/site/look";
 import { ProBadge } from "@/components/site/pro-badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Skeleton } from "@/components/ui/skeleton";
-import { LANDING, NOTIFY } from "@/lib/accounts";
-import { hrefOf } from "@/lib/addresses";
 import { LIGHT_MODE } from "@/lib/light-mode";
 import type { Mode } from "@/lib/look";
 import { cn } from "@/lib/utils";
 
-import type { Account } from "./api";
-import { useFace } from "./face";
-import { accountOnce, signOut } from "./who";
+import { rowsFor, RowLink, useMe, useSignOut, type MenuProps } from "./me-rows";
 
-/*
- * Next moves to a tab of the page someone is on without telling the page (no hashchange), so
- * there this says it. The browser can't follow the link alone: Next would not know the
- * address, and Back from the next page would show the wrong one.
- */
-function TabLink({ tab, onClick, ...props }: { tab: "profile" | "news" | "saved" | "pro" | "billing" | "downloads" | "settings" } & Omit<React.ComponentProps<"a">, "href">) {
-  const href = `/account#${tab}`;
-  const here = usePathname() === "/account";
-  return (
-    <Link
-      {...props}
-      href={href}
-      onClick={(e) => {
-        onClick?.(e);
-        if (!here || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        window.history.pushState(null, "", href);
-        window.dispatchEvent(new Event("hashchange"));
-      }}
-    />
-  );
-}
-
-/* Larger rows than a menu of the kit: it is the only one that is opened by pointing, and a phone has it too. On each row,
+/* Larger rows than a menu of the kit: it is the only one that is opened by pointing. On each row,
    and not as variants on the menu, which would add rules that every page of the site downloads. */
 const ROW = "min-h-10 gap-3 rounded-xl px-3 text-[15px]";
 const LINE = "-mx-2 my-2";
@@ -91,31 +52,14 @@ function ThemeRow() {
   );
 }
 
-type Props = {
-  pro: boolean;
-  /** Signed in without Pro. Between signing in and the first answer it is neither. */
-  free: boolean;
-  /** "over" is open for as long as the mouse is on it. */
-  open: false | "over" | "press";
-  onClose: () => void;
-  /** The button gets the focus back. */
-  button: React.RefObject<HTMLButtonElement | null>;
-  /** What is around everything that opens it. A press in there is not one outside the menu. */
-  buttons: React.RefObject<HTMLElement | null>;
-  labelledBy: string;
-  onPointerEnter: React.PointerEventHandler;
-  onPointerLeave: React.PointerEventHandler;
-};
-
 /**
- * What the picture in the header opens. nav-account.tsx loads it when someone reaches for it. It hangs from a span
+ * What the picture in the header opens, but for a phone, which has me-sheet.tsx. nav-account.tsx loads it when someone reaches for it. It hangs from a span
  * over the buttons, so they stay where they are when this arrives. The page behind it still takes the mouse
  * (`modal`), or nothing would say that the mouse has left the button.
  */
-export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, onPointerEnter, onPointerLeave }: Props) {
-  const [me, setMe] = useState<Account>();
-  const face = useFace();
-  const router = useRouter();
+export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, onPointerEnter, onPointerLeave }: MenuProps) {
+  const me = useMe();
+  const leave = useSignOut();
   const shown = open !== false;
   useCloseOnLeave(shown, onClose);
   /* Where the keyboard was when the mouse opened it, such as a field someone types in. It goes back there, or nowhere
@@ -124,14 +68,6 @@ export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, 
   useEffect(() => {
     if (open === "press") before.current = undefined;
   }, [open]);
-  useEffect(() => {
-    let over = false;
-    void accountOnce().then((account) => account && !over && setMe(account));
-    return () => {
-      over = true;
-    };
-    /* Another person can sign in in another tab. */
-  }, [face?.letters, face?.picture]);
   return (
     <DropdownMenu modal={false} open={shown} onOpenChange={(next) => !next && onClose()}>
       <DropdownMenuTrigger asChild>
@@ -156,89 +92,15 @@ export function MeMenu({ pro, free, open, onClose, button, buttons, labelledBy, 
           if (document.activeElement === document.body) (before.current === undefined ? button : before).current?.focus({ preventScroll: true });
         }}
       >
-        {free && (
-          <DropdownMenuItem asChild className={ROW}>
-            {NOTIFY ? (
-              <Link href="/notify">
-                <LockOpenIcon />
-                Get notified
-              </Link>
-            ) : (
-              <Link href="/pricing">
-                <LockOpenIcon />
-                Unlock Pro
-              </Link>
-            )}
+        {rowsFor({ pro, free }).map(({ href, label, Icon }) => (
+          <DropdownMenuItem key={href} asChild className={ROW}>
+            <RowLink href={href}>
+              <Icon />
+              {label}
+            </RowLink>
           </DropdownMenuItem>
-        )}
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="profile">
-            <UserIcon />
-            Profile
-          </TabLink>
-        </DropdownMenuItem>
-        {pro && (
-          <DropdownMenuItem asChild className={ROW}>
-            <TabLink tab="pro">
-              <KeyIcon />
-              License key
-            </TabLink>
-          </DropdownMenuItem>
-        )}
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="news">
-            <SparklesIcon />
-            What&apos;s new
-          </TabLink>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="saved">
-            <BookmarkIcon />
-            Saved
-          </TabLink>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="billing">
-            <CreditCardIcon />
-            Billing
-          </TabLink>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="downloads">
-            <DownloadIcon />
-            Downloads
-          </TabLink>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <TabLink tab="settings">
-            <SettingsIcon />
-            Settings
-          </TabLink>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <Link href={hrefOf("/docs/mcp")}>
-            <PlugIcon />
-            MCP server
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild className={ROW}>
-          <Link href={LANDING}>
-            <AppWindowIcon />
-            Landing page
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          className={ROW}
-          onSelect={async () => {
-            if (!(await signOut())) return;
-            if (["/account", "/library"].includes(window.location.pathname)) router.push("/");
-            /* A visitor has the landing page at "/", and whoever joins there goes on to the library. */
-            if (window.location.pathname === "/") {
-              window.history.replaceState(null, "", "/");
-              document.documentElement.removeAttribute("data-landing-open");
-            }
-          }}
-        >
+        ))}
+        <DropdownMenuItem className={ROW} onSelect={leave}>
           <LogOutIcon />
           Sign out
         </DropdownMenuItem>

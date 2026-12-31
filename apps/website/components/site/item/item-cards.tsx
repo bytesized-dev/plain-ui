@@ -22,6 +22,8 @@ const bring = () =>
     (file) => (here = file.ItemView),
     () => (coming = undefined),
   ));
+/** What only the list of one kind needs, so the others don't carry it: files a card can't grow without, and what to load before a press. */
+export type OwnParts = { here: () => unknown; bring: () => Promise<unknown>; near: (one: ViewItem) => void };
 
 /* What was asked for, by address. It outlives the page. */
 const asking = new Map<string, Promise<unknown>>();
@@ -58,11 +60,12 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind, items, onReach, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
+export function ItemCards({ kind, items, onReach, own, className, children }: { kind: ItemKind; /** What can be opened, in the order of the list. */ items: ViewItem[]; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; own?: OwnParts; className?: string; children: React.ReactNode }) {
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kind}s/${name}`), [kind]);
   const path = usePathname();
-  const [{ View }, setView] = useState(() => ({ View: here }));
-  const need = useCallback(() => void bring().then((View) => View && setView((now) => (now.View ? now : { View }))), []);
+  const [{ View }, setView] = useState(() => ({ View: own && !own.here() ? undefined : here }));
+  const load = useCallback(async () => (await own?.bring().catch(() => {}), bring()), [own]);
+  const need = useCallback(() => void load().then((View) => View && setView((now) => (now.View ? now : { View }))), [load]);
   useEffect(() => whenQuiet(need), [need]);
   const cards = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
@@ -381,7 +384,8 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
       want(name);
       const one = items.find((one) => one.name === name)!;
       /* Where one in the live demos runs comes with what is known about it. */
-      if (one.pro || one.of)
+      if (own) own.near(one);
+      else if (one.pro || one.of)
         void ask(kind, name).then(
           ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!one.size, mode: one.mode ?? mode }),
           () => {},
@@ -409,7 +413,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
           const { href } = link;
           if (View) open(name);
           /* It opens by the address once the view is here. If that does not come, its page does. */
-          else void bring().then((View) => (View ? setView({ View }) : window.location.assign(href)));
+          else void load().then((View) => (View ? setView({ View }) : window.location.assign(href)));
           /* A second press before the view is here takes the place of the first, or Back would not lead to the list. */
           window.history[items.some((one) => window.location.pathname === addressOf(one.name)) ? "replaceState" : "pushState"](null, "", href);
         }}

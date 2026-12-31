@@ -1,102 +1,45 @@
-import { CheckIcon } from "@/components/icons/check";
-import { Kbd } from "@/components/ui/kbd";
-import { cn } from "@/lib/utils";
+import { SKILLS } from "@/lib/skills";
 
 import { Compare } from "./compare";
 
 /*
- * What each skill is for, as a picture. The first is one request from our own test, built
- * by the same agent without the skills and with them. Never swap in a drawing there. The others are drawn with the tokens.
+ * What each skill is for: one request from our own test, built by the same agent without the skills and with all of them.
+ * They are pictures of the real pages. Never swap in a drawing, or a page that was touched up by hand.
  */
-export const SlopCompare = ({ className }: { className?: string }) => (
-  <Compare
-    label="Show more of the page without or with skills"
-    before={{ src: "/skill-pictures/slop-without.avif", label: "Without", alt: "An invoices page on cream paper, with three equal boxes of numbers and a coloured label on every row." }}
-    after={{ src: "/skill-pictures/slop-with.avif", label: "With skills", alt: "The same request with the skills. One large sum leads, and the late invoice comes first in a quiet list." }}
-    width={1100}
-    height={678}
-    className={className}
-  />
-);
+const ALT: Record<string, [without: string, withSkills: string]> = {
+  "design-system": ["The dashboard of a coffee roaster on cream, with a dark rail and white cards.", "The same request with the skills. Every roast of the day is a curve on a deep blue ground, and the one in the drum is lit."],
+  "app-screens": ["The settings of a swim school: a rail, a second menu and cards full of fields.", "The same request with the skills. The rule for cancelling is a rope to drag, with last month's cancellations on it."],
+  "landing-page": ["A landing page for holiday homes in dark green, with a calendar half over its edge.", "The same request with the skills. A real house fills the window, and the changeover of the day stands in front of it."],
+  pictures: ["The start of a running app, with a chart in a dark panel where a photo belongs.", "The same request with the skills. Three runners against a blue morning sky fill half of the window."],
+  motion: ["A landing page for dentists in green and lime, with four tabs that show a visit.", "The same request with the skills. A patient books on the left, and the front desk on the right follows by itself."],
+  "design-review": ["A landing page for a shared inbox in dark green, with a small inbox low on the page.", "The same request with the skills. The whole inbox stands in the first window, with the order as a torn slip beside it."],
+  "test-like-a-real-user": ["The counter of a bookshop in three columns of white cards.", "The same request with the skills. The book in hand is large, its copies stand on a shelf, and the pick ups have a side of their own."],
+  "design-memory": ["A page about green coffee, by an agent that did not know the corrections: boxes, the lot first, a button on every row.", "The same request with the notes of three corrections. No boxes, the date first and one button."],
+};
 
-const Line = ({ className }: { className?: string }) => <span className={cn("block h-2 rounded-full bg-line-strong", className)} />;
-const SHEET = "rounded-card border border-line bg-surface text-ink";
+/** What we asked for, in the words of the test. Some are cut short, and each also said that it should look premium and modern. */
+const ASKED: Record<string, string> = {
+  "design-system": "Build the main dashboard for Kiln, web software for small coffee roasters. The owner opens it in the morning to see today's roasts, how much green coffee is left, and which orders have to ship.",
+  "app-screens": "Build the settings page for Tidepool, web software that small swim schools use to run their lessons.",
+  "landing-page": "Build the landing page for Keyhook. It's an app for people who rent out one to five holiday homes.",
+  pictures: "Build the onboarding for Rowan, an app for people who train for their first half marathon.",
+  motion: "Build the landing page for Frankly, software for small dental practices.",
+  "design-review": "Build the landing page for Tallow, a shared inbox for small online shops.",
+  "test-like-a-real-user": "Build the main page for Ledgerline, web software for independent bookshops.",
+  "design-memory": 'Add the "Green coffee" page to Kiln: every lot in the store, when each one runs out, what is on order, and reordering.',
+};
 
-/** Space between two things. Every one is as high as the others, which is the point. */
-const Gap = () => <span className="block h-5 bg-brand/15" />;
-
-function Rules() {
-  const field = "h-10 rounded-lg border border-line-strong bg-page";
-  return (
-    <div aria-hidden className={cn(SHEET, "relative w-[270px] px-7 py-5 shadow-pop")}>
-      <span className="absolute inset-y-0 left-7 border-l border-dashed border-brand/60" />
-      <span className="absolute inset-y-0 right-7 border-l border-dashed border-brand/60" />
-      <p className="pl-2.5 text-[15px] leading-5 font-medium">New client</p>
-      <Gap />
-      <div className={field} />
-      <Gap />
-      <div className={field} />
-      <Gap />
-      <div className="h-10 rounded-lg bg-ink" />
-    </div>
-  );
-}
-
-function States() {
-  const box = cn(SHEET, "flex h-[104px] flex-col justify-center gap-2.5 px-4 text-[13px]");
-  const button = "w-fit rounded-pill bg-fill px-2.5 py-1 text-[12px]";
-  return (
-    <div aria-hidden className="grid w-full max-w-[330px] grid-cols-2 gap-3">
-      <div className={box}>
-        <Line />
-        <Line className="w-4/5" />
-        <Line className="w-1/2" />
-      </div>
-      <div className={box}>
-        No clients yet
-        <span className={button}>Add one</span>
-      </div>
-      <div className={box}>
-        Could not load
-        <span className={button}>Try again</span>
-      </div>
-      <div className={box}>
-        <span className="flex items-center gap-2">
-          <CheckIcon play="none" className="size-4 text-brand" />
-          Saved
-        </span>
-        <span className={button}>Undo</span>
-      </div>
-    </div>
-  );
-}
-
-function Phone({ className, focus }: { className?: string; focus?: boolean }) {
-  return (
-    <div className={cn("h-[270px] w-[158px] rounded-4xl border border-line-strong bg-page px-3.5 pt-6 text-ink shadow-pop", className)}>
-      <p className="text-[14px] font-medium">Your order</p>
-      <div className="mt-4 grid gap-2.5">
-        <Line />
-        <Line className="w-3/4" />
-        <Line className="w-1/2" />
-      </div>
-      <span className={cn("mt-7 grid h-9 place-items-center rounded-pill bg-ink text-[13px] font-medium text-page", focus && "outline-2 outline-offset-2 outline-brand")}>Pay</span>
-    </div>
-  );
-}
-
-const Try = () => (
-  <div aria-hidden className="relative flex items-start gap-3 max-sm:scale-[0.84]">
-    <Phone className="light" />
-    <Phone className="dark mt-9" focus />
-    <Kbd className="absolute right-3 bottom-[-9px] h-8 border border-line bg-surface px-3 text-[13px] text-ink shadow-pop max-sm:right-1">Tab</Kbd>
+/** The request behind the two pictures of a skill. */
+export const SkillAsked = ({ id }: { id: string }) => (
+  <div className="text-[14px] leading-relaxed text-pretty">
+    <h3 className="mb-1 text-[12.5px] text-ink-2">We asked</h3>
+    <p className="text-ink">{ASKED[id]}</p>
+    <p className="mt-3 text-[13px] text-ink-2">{id === "design-memory" ? "Both had the skills. One also had the notes of three corrections." : "Same agent, once without and once with all the skills. The business is made up."}</p>
   </div>
 );
 
-/** By the id of the skill in lib/skills.ts. */
-export const SKILL_ART: Record<string, React.ReactNode> = {
-  "kill-ai-slop": <SlopCompare className="w-full rounded-card border border-line" />,
-  "design-rules": <Rules />,
-  "build-a-screen": <States />,
-  "test-like-a-real-user": <Try />,
-};
+export function SkillCompare({ id, lazy, className }: { id: string; /** It is further down the page. */ lazy?: boolean; className?: string }) {
+  const notes = id === "design-memory";
+  const side = (at: 0 | 1) => ({ src: `/skill-pictures/${id}-${at ? "with" : "without"}.avif`, label: `${at ? "With" : "Without"} ${notes ? "notes" : at ? "skills" : ""}`.trim(), alt: ALT[id][at] });
+  return <Compare label={`Show more of the page without or with ${notes ? "notes" : "skills"}, ${SKILLS.find((skill) => skill.id === id)!.title}`} before={side(0)} after={side(1)} width={1360} height={850} lazy={lazy} className={className} />;
+}

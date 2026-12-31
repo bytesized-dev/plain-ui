@@ -6,7 +6,7 @@ import { FREE_GRADIENTS, GRADIENT_COUNT, PRO_GRADIENTS } from "@/lib/gradients";
 
 export const metadata: Metadata = {
   title: "Gradients",
-  description: `${GRADIENT_COUNT} gradient backgrounds for React, still or slowly moving. ${FREE_GRADIENTS.length} are free, with ribbed glass, grain and dither. Change the colours, then copy the code or save a PNG.`,
+  description: `${GRADIENT_COUNT} gradient backgrounds for React, still or slowly moving. ${FREE_GRADIENTS.length} are free, with ribbed glass, grain and dither. Change the colors, then copy the code or save a PNG.`,
 };
 
 export default function GradientsPage() {

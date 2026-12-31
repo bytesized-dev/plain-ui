@@ -11,8 +11,8 @@ afterEach(() => {
 });
 
 test("what was opened last comes first, once, and only the page of one thing counts", () => {
-  for (const path of ["/", "/screens", "/docs/theming", "/blocks/board", "/icons/bell", "/skills", "/skills/design-rules", "/products/ai-assistant-app/flow-welcome", "/blocks/board"]) addRecent(path);
-  expect(getRecent()).toEqual(["/blocks/board", "/products/ai-assistant-app/flow-welcome", "/skills/design-rules", "/icons/bell"]);
+  for (const path of ["/", "/screens", "/docs/theming", "/blocks/board", "/icons/bell", "/skills", "/skills/design-system", "/products/ai-assistant-app/flow-welcome", "/blocks/board"]) addRecent(path);
+  expect(getRecent()).toEqual(["/blocks/board", "/products/ai-assistant-app/flow-welcome", "/skills/design-system", "/icons/bell"]);
   for (let n = 0; n < 20; n++) addRecent(`/components/part-${n}`);
   expect(getRecent()).toHaveLength(12);
   clearRecent();
