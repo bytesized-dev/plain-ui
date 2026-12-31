@@ -1,4 +1,4 @@
-import { Icon, blink, nudge, settle, stretch, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, blink, nudge, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "light", as: "line", d: "M8 5.5V3.25" },
@@ -8,13 +8,13 @@ const drawing: IconDrawing = [
   { part: "eyes", as: "line", d: "M6.5 8.75v1.5M9.5 8.75v1.5", cut: true },
 ]
 
-/* It nods, blinks twice, and the light on top shoots up. */
-const nodding = settle(1.2)
+/* It nods, blinks, and the light on top goes up. */
+const nodding = settle(0.6)
 const motion: IconMotion = {
-  light: [nodding, stretchY(1.6, "8px 5.5px")],
-  lamp: [nodding, nudge(0, -1.3)],
+  light: [nodding, stretchY(1.25, "8px 5.5px")],
+  lamp: [nodding, nudge(0, -0.56)],
   face: nodding,
-  ears: [nodding, stretch(0.93)],
+  ears: nodding,
   eyes: [nodding, blink("8px 9.5px")],
 }
 

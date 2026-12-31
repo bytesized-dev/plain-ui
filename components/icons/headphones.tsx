@@ -1,4 +1,4 @@
-import { Icon, beat, type IconDrawing, type IconMotion, type IconMove, type IconProps } from "@/components/icons/icon"
+import { Icon, beat, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "band", as: "line", d: "M2.5 8.75V7.5a5.5 5.5 0 0 1 11 0v1.25", low: true },
@@ -7,7 +7,7 @@ const drawing: IconDrawing = [
 ]
 
 /* The cups thump twice, in time with the beat. */
-const nodding: IconMove = { to: { y: 1 }, curve: "beat", duration: 950 }
+const nodding = settle(0.4)
 const motion: IconMotion = {
   band: nodding,
   left: [nodding, beat("2.9px 8.75px")],

@@ -1,15 +1,14 @@
-import { Icon, act, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pop, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "camera", as: "body", d: "M4.6 4.5c.5 0 .85-.2 1.1-.6l.5-.75C6.5 2.7 6.95 2.5 7.5 2.5h1c.55 0 1 .2 1.3.65l.5.75c.25.4.6.6 1.1.6h.35c1.85 0 2.75.9 2.75 2.75v3.5c0 1.85-.9 2.75-2.75 2.75h-7.5c-1.85 0-2.75-.9-2.75-2.75v-3.5C1.5 5.4 2.4 4.5 4.25 4.5Z", low: true },
   { part: "lens", as: "body", d: "M10.4 8.75a2.4 2.4 0 1 1 -4.8 0a2.4 2.4 0 1 1 4.8 0Z", cut: true, stone: true },
 ]
 
-/* The lens snaps shut and open, and the body jerks with it. */
-const giving = act({ y: 0.9, rotate: -3 })
+/* The lens shuts and opens, and the body gives with the click. */
 const motion: IconMotion = {
-  lens: [giving, pop(0.3, "8px 8.65px")],
-  camera: giving,
+  lens: pop(0.35, "8px 8.65px"),
+  camera: settle(0.5, { delay: 90 }),
 }
 
 function CameraIcon(props: IconProps) {

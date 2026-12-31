@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* Both arrows dart back towards the senders, the second a beat behind the first. */
 const motion: IconMotion = {
-  far: nudge(-2, 0),
-  near: nudge(-1.8, 0, { delay: 60 }),
-  line: nudge(-1.8, 0, { delay: 60 }),
+  far: nudge(-1.3, 0),
+  near: nudge(-1.1, 0, { delay: 60 }),
+  line: nudge(-0.9, 0, { delay: 60 }),
 }
 
 function ReplyAllIcon(props: IconProps) {

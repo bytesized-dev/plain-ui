@@ -1,4 +1,4 @@
-import { Icon, hop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "dome", as: "body", d: "M2.75 11V9.25C2.75 5.85 4.85 3.5 8 3.5s5.25 2.35 5.25 5.75V11Z", low: true, joined: true },
@@ -8,12 +8,11 @@ const drawing: IconDrawing = [
   { part: "brim", as: "body", d: "M2.35 11h11.3c.68 0 1.1 .42 1.1 1.1v.3c0 .68-.42 1.1-1.1 1.1h-11.3c-.68 0-1.1-.42-1.1-1.1v-.3c0-.68 .42-1.1 1.1-1.1Z", joined: true },
 ]
 
-/* It is thrown up and lands on the head with a knock. */
-const put = hop(2, "8px 13.5px")
+/* It is put on. */
 const motion: IconMotion = {
-  dome: put,
-  ridge: put,
-  brim: put,
+  dome: nudge(0, 1),
+  ridge: nudge(0, 1),
+  brim: nudge(0, 1),
 }
 
 function HardHatIcon(props: IconProps) {

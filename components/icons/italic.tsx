@@ -6,10 +6,9 @@ const drawing: IconDrawing = [
 ]
 
 /* It stands up straight, leans too far and settles into its slant. */
-const leaning = lean(20, "8px 13.4px")
 const motion: IconMotion = {
-  bars: leaning,
-  stem: leaning,
+  bars: lean(12, "8px 13.4px"),
+  stem: lean(12, "8px 13.4px"),
 }
 
 function ItalicIcon(props: IconProps) {

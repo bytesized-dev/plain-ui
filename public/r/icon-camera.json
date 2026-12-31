@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-camera",
   "title": "Camera icon",
-  "description": "The lens snaps shut and open, and the body jerks with it.",
+  "description": "The lens shuts and opens, and the body gives with the click.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/camera.tsx",
-      "content": "import { Icon, act, pop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"camera\", as: \"body\", d: \"M4.6 4.5c.5 0 .85-.2 1.1-.6l.5-.75C6.5 2.7 6.95 2.5 7.5 2.5h1c.55 0 1 .2 1.3.65l.5.75c.25.4.6.6 1.1.6h.35c1.85 0 2.75.9 2.75 2.75v3.5c0 1.85-.9 2.75-2.75 2.75h-7.5c-1.85 0-2.75-.9-2.75-2.75v-3.5C1.5 5.4 2.4 4.5 4.25 4.5Z\", low: true },\n  { part: \"lens\", as: \"body\", d: \"M10.4 8.75a2.4 2.4 0 1 1 -4.8 0a2.4 2.4 0 1 1 4.8 0Z\", cut: true, stone: true },\n]\n\n/* The lens snaps shut and open, and the body jerks with it. */\nconst giving = act({ y: 0.9, rotate: -3 })\nconst motion: IconMotion = {\n  lens: [giving, pop(0.3, \"8px 8.65px\")],\n  camera: giving,\n}\n\nfunction CameraIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"camera\" {...props} />\n}\n\nexport { CameraIcon }\n",
+      "content": "import { Icon, pop, settle, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"camera\", as: \"body\", d: \"M4.6 4.5c.5 0 .85-.2 1.1-.6l.5-.75C6.5 2.7 6.95 2.5 7.5 2.5h1c.55 0 1 .2 1.3.65l.5.75c.25.4.6.6 1.1.6h.35c1.85 0 2.75.9 2.75 2.75v3.5c0 1.85-.9 2.75-2.75 2.75h-7.5c-1.85 0-2.75-.9-2.75-2.75v-3.5C1.5 5.4 2.4 4.5 4.25 4.5Z\", low: true },\n  { part: \"lens\", as: \"body\", d: \"M10.4 8.75a2.4 2.4 0 1 1 -4.8 0a2.4 2.4 0 1 1 4.8 0Z\", cut: true, stone: true },\n]\n\n/* The lens shuts and opens, and the body gives with the click. */\nconst motion: IconMotion = {\n  lens: pop(0.35, \"8px 8.65px\"),\n  camera: settle(0.5, { delay: 90 }),\n}\n\nfunction CameraIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"camera\" {...props} />\n}\n\nexport { CameraIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/camera.tsx"
     }

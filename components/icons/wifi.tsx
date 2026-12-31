@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The signal climbs from the dot to the outer line. */
 const motion: IconMotion = {
-  dot: hop(1.7, "8px 13.75px"),
-  inner: nudge(0, -1.5, { delay: 80 }),
-  outer: nudge(0, -1.5, { delay: 210 }),
+  dot: hop(1, "8px 13.75px"),
+  inner: nudge(0, -0.9, { delay: 80 }),
+  outer: nudge(0, -0.9, { delay: 210 }),
 }
 
 function WifiIcon(props: IconProps) {

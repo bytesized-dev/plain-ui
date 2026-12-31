@@ -1,4 +1,4 @@
-import { Icon, press, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "roof", as: "body", d: "M8 1.5C8.35 1.5 8.7 1.6 9 1.75L13.9 4.4C14.3 4.6 14.5 4.95 14.5 5.4C14.5 6.1 14.1 6.5 13.4 6.5L8 6.5L2.6 6.5C1.9 6.5 1.5 6.1 1.5 5.4C1.5 4.95 1.7 4.6 2.1 4.4L7 1.75C7.3 1.6 7.65 1.5 8 1.5Z", joined: true },
@@ -6,12 +6,11 @@ const drawing: IconDrawing = [
   { part: "step", as: "line", d: "M1.5 14.5h13", stone: true },
 ]
 
-/* The roof comes down on the columns, which give and stand up again. */
-const shaking = press(0.2, "8px 14.5px")
+/* The columns stretch up and the roof goes with them. */
 const motion: IconMotion = {
-  roof: shaking,
-  columns: shaking,
-  step: settle(0.5),
+  roof: nudge(0, -0.83),
+  columns: stretchY(1.15, "8px 12px"),
+  step: settle(0.25, { delay: 390 }),
 }
 
 function LandmarkIcon(props: IconProps) {

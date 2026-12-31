@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-file",
   "title": "File icon",
-  "description": "The page is picked up on a curve and laid down again, and its corner curls a moment later.",
+  "description": "The corner flicks up and springs back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

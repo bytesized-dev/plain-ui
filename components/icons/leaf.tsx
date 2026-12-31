@@ -8,10 +8,9 @@ const drawing: IconDrawing = [
 ]
 
 /* It flutters on its stem. */
-const fluttering = swing(15, "2px 14px")
 const motion: IconMotion = {
-  leaf: fluttering,
-  vein: fluttering,
+  leaf: swing(9, "2px 14px"),
+  vein: swing(9, "2px 14px"),
 }
 
 function LeafIcon(props: IconProps) {

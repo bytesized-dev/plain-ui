@@ -5,10 +5,10 @@ const drawing: IconDrawing = [
   { part: "core", as: "line", d: "M8 8h.1", stone: true },
 ]
 
-/* The sparks are sucked in to one point and burst out. */
+/* They burst. */
 const motion: IconMotion = {
-  burst: pop(0.2),
-  core: pop(2),
+  burst: pop(1.12),
+  core: pop(1.5),
 }
 
 function FireworksIcon(props: IconProps) {

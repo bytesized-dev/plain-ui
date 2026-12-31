@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The two lines swap sides. */
 const motion: IconMotion = {
-  up: nudge(2, 0),
-  down: nudge(2, 0, { delay: 70 }),
+  up: nudge(1.4, 0),
+  down: nudge(1.4, 0, { delay: 70 }),
 }
 
 function ShuffleIcon(props: IconProps) {

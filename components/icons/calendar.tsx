@@ -10,12 +10,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The day hops into place as the rings lift and the page gives. */
-const giving = settle(0.9, { delay: 330 })
 const motion: IconMotion = {
-  rings: hop(1.4, "8px 4px"),
-  day: [giving, ...hop(1.4, "10px 11.6px", { delay: 60 })],
-  page: giving,
-  line: giving,
+  rings: hop(0.9, "8px 4px"),
+  day: hop(0.8, "10px 11.6px", { delay: 60 }),
+  page: settle(0.5, { delay: 260 }),
+  line: settle(0.2, { delay: 260 }),
 }
 
 function CalendarIcon(props: IconProps) {

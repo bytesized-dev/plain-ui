@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The person nods as the plus takes a quarter turn. */
 const motion: IconMotion = {
-  head: nudge(0, 1.7),
+  head: nudge(0, 1.1),
   plus: turn(90, "12.5px 5.5px"),
-  shoulders: settle(0.9, { delay: 80 }),
+  shoulders: settle(0.5, { delay: 80 }),
 }
 
 function UserPlusIcon(props: IconProps) {

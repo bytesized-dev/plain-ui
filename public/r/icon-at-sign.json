@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-at-sign",
   "title": "At sign icon",
-  "description": "It winds back and turns once round.",
+  "description": "The tail winds back and whips once round the letter, which ducks out of its way.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

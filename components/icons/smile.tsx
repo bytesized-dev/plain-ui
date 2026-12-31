@@ -1,4 +1,4 @@
-import { Icon, jiggle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, jiggle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "face", as: "body", d: "M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z", low: true },
@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* It laughs: the face bobs and rocks, less each time. */
 const motion: IconMotion = {
-  face: jiggle(15),
-  mouth: [jiggle(15), stretchY(1.5, "8px 9.5px")],
+  face: jiggle(8),
+  mouth: jiggle(8),
 }
 
 function SmileIcon(props: IconProps) {

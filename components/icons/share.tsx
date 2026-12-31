@@ -9,9 +9,9 @@ const drawing: IconDrawing = [
 
 /* What is shared runs from the sender out to the others, and each one swells as it gets there. */
 const motion: IconMotion = {
-  sender: pop(0.7, "5.9px 8px"),
-  top: pop(1.42, "10.2px 4.5px", { delay: 110 }),
-  bottom: pop(1.42, "10.2px 11.5px", { delay: 180 }),
+  sender: pop(0.88, "5.9px 8px"),
+  top: pop(1.2, "10.2px 4.5px", { delay: 110 }),
+  bottom: pop(1.2, "10.2px 11.5px", { delay: 180 }),
 }
 
 function ShareIcon(props: IconProps) {

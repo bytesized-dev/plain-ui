@@ -1,4 +1,4 @@
-import { Icon, pop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "lines", as: "line", d: "M7 5.75L4.75 9.97M9 5.75L11.25 9.97M6 12h4" },
@@ -8,12 +8,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The event is passed on from one to the next. */
-const passing = swing(15, "8px 9px")
 const motion: IconMotion = {
-  lines: passing,
-  one: [passing, pop(1.22, "8px 3.75px")],
-  two: [passing, pop(1.22, "3.75px 12px", { delay: 140 })],
-  three: [passing, pop(1.22, "12.25px 12px", { delay: 240 })],
+  one: pop(1.08, "8px 3.75px"),
+  two: pop(1.08, "3.75px 12px", { delay: 140 }),
+  three: pop(1.08, "12.25px 12px", { delay: 240 }),
 }
 
 function WebhookIcon(props: IconProps) {

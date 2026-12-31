@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The four corners pull in. */
 const motion: IconMotion = {
-  rest: pop(0.7),
-  stone: pop(0.7, "8px 8px", { delay: 40 }),
+  rest: pop(0.86),
+  stone: pop(0.86, "8px 8px", { delay: 40 }),
 }
 
 function MinimizeIcon(props: IconProps) {

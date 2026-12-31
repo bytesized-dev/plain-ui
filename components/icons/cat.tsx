@@ -1,4 +1,4 @@
-import { Icon, blink, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, blink, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "head", as: "body", d: "M8 4.6C9 4.6 9.85 4.75 10.6 5.05L12.3 2.75C12.85 2.05 13.9 2.4 13.9 3.3L13.9 8.9C13.9 12.2 11.5 14.4 8 14.4C4.5 14.4 2.1 12.2 2.1 8.9L2.1 3.3C2.1 2.4 3.15 2.05 3.7 2.75L5.4 5.05C6.15 4.75 7 4.6 8 4.6Z", low: true },
@@ -6,12 +6,11 @@ const drawing: IconDrawing = [
   { part: "nose", as: "line", d: "M6.6 11.1c.5.5 1.1.45 1.4-.25.3.7.9.75 1.4.25", cut: true, stone: true },
 ]
 
-/* It tilts its head and blinks twice. */
-const tilting = swing(10, "8px 14px")
+/* Its ears twitch and it blinks. */
 const motion: IconMotion = {
-  head: tilting,
-  eyes: [tilting, blink("8px 8.5px")],
-  nose: [tilting, nudge(0, 0.6)],
+  head: swing(5, "8px 14px"),
+  eyes: [swing(5, "8px 14px"), blink("8px 8.5px")],
+  nose: swing(5, "8px 14px"),
 }
 
 function CatIcon(props: IconProps) {

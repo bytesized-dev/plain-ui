@@ -6,10 +6,10 @@ const drawing: IconDrawing = [
 ]
 
 /* It draws back, pushes on to the next person and springs home. */
-const darting = nudge(2, 0)
+const darting = nudge(1.4, 0)
 const motion: IconMotion = {
   line: darting,
-  head: [darting, stretchY(0.8, "14px 6.5px", { delay: 50 })],
+  head: [darting, stretchY(0.9, "14px 6.5px", { delay: 50 })],
 }
 
 function ForwardIcon(props: IconProps) {

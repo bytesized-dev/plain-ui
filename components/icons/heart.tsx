@@ -5,7 +5,7 @@ const drawing: IconDrawing = [
   { part: "glint", as: "line", d: "M4.25 6.1c0-1 .6-1.75 1.5-1.8", cut: true, stone: true },
 ]
 
-/* It draws in, beats, and beats again softer. */
+/* It beats twice, the second time softer. */
 const motion: IconMotion = {
   heart: beat("8px 9px"),
   glint: beat("8px 9px"),

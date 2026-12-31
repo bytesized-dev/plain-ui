@@ -1,4 +1,4 @@
-import { Icon, press, stretchY, sway, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, settle, stretch, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "flag", as: "line", d: "M8 4V1.5h2.75", stone: true },
@@ -7,13 +7,12 @@ const drawing: IconDrawing = [
   { part: "door", as: "line", d: "M6.75 14.25v-1.5a1.25 1.25 0 0 1 2.5 0v1.5M8 8h.1", cut: true },
 ]
 
-/* The flag waves on the roof as the bell calls everyone in. */
-const giving = press(0.1, "8px 14.5px")
+/* The flag waves on the roof. */
 const motion: IconMotion = {
-  flag: sway({ scaleX: -0.55 }, "8px 2px"),
-  wings: giving,
-  hall: [giving, stretchY(1.06, "8px 14.5px")],
-  door: giving,
+  flag: stretch(0.7, "8px 2px"),
+  wings: settle(0.3),
+  hall: settle(0.3),
+  door: settle(0.3),
 }
 
 function SchoolIcon(props: IconProps) {

@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-door-open",
   "title": "Open door icon",
-  "description": "The door falls shut, its handle dips and it swings open again.",
+  "description": "The door swings open.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/door-open.tsx",
-      "content": "import { Icon, hold, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"frame\", as: \"line\", d: \"M9 2.5h1.75c1.2 0 1.75.6 1.75 1.75V14.5M1.5 14.5h3M9.25 14.5h5.25\" },\n  { part: \"door\", as: \"body\", d: \"M4.5 4c0-.85.35-1.3 1.15-1.55l2.6-.85c.5-.15.75 0 .75.55v12.5l-4.5-.15Z\", low: true, joined: true },\n  { part: \"handle\", as: \"line\", d: \"M7 7.75V9\", cut: true, stone: true },\n]\n\n/* The door falls shut, its handle dips and it swings open again. */\nconst swinging = hold({ scaleX: 0.778 }, \"4.5px 8px\")\nconst motion: IconMotion = {\n  door: swinging,\n  handle: [swinging, { to: { rotate: 38 }, curve: \"give\", origin: \"7px 7.75px\", delay: 466, duration: 420 }],\n}\n\nfunction DoorOpenIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"door-open\" {...props} />\n}\n\nexport { DoorOpenIcon }\n",
+      "content": "import { Icon, stretch, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"frame\", as: \"line\", d: \"M9 2.5h1.75c1.2 0 1.75.6 1.75 1.75V14.5M1.5 14.5h3M9.25 14.5h5.25\" },\n  { part: \"door\", as: \"body\", d: \"M4.5 4c0-.85.35-1.3 1.15-1.55l2.6-.85c.5-.15.75 0 .75.55v12.5l-4.5-.15Z\", low: true, joined: true },\n  { part: \"handle\", as: \"line\", d: \"M7 7.75V9\", cut: true, stone: true },\n]\n\n/* The door swings open. */\nconst motion: IconMotion = {\n  door: stretch(1.07, \"4.5px 8px\"),\n  handle: stretch(1.07, \"4.5px 8px\"),\n}\n\nfunction DoorOpenIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"door-open\" {...props} />\n}\n\nexport { DoorOpenIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/door-open.tsx"
     }

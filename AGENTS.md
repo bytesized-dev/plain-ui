@@ -34,8 +34,8 @@ the commands.
 - `components/icons/`: the animated icons, one file each. An icon is one list of shapes and a
   motion. `icon-frame.tsx` plays it, `icon-styles.tsx` paints it in every style, `icon-motion.ts`
   has the moves, and `icon.tsx` brings them together.
-- `components/icons/sounds/`: the recordings the icons play, one file each, an MP3 as text. `icon-scores.ts` says which ones an
-  icon plays and when, by the name in its `data-sound`. `icon-player.ts` plays them, and `icon-sounds.tsx` is what an app puts in its layout. `DESIGN.md` has the rules.
+- `components/icons/sounds/`: the sounds of the icons, one file each, an MP3 as text. `data-sound` on an icon names its
+  own. `icon-player.ts` plays them, and `icon-sounds.tsx` is what an app puts in its layout. `DESIGN.md` has the rules.
 - `registry.json`: what an install brings. `pnpm registry:build` writes `public/r/` from it. Never run `shadcn build` alone: `scripts/registry-build.ts` says why.
 - `lib/catalog.ts`, `lib/screens.ts`, `lib/icons.ts`: every component, screen and icon, with its
   description, usage and props. `lib/details/` has the longer guide of each component.

@@ -1,4 +1,4 @@
-import { Icon, nudge, open, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, pop, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "plunger", as: "line", d: "M10.58 5.42l2.14-2.14M11.73 1.64l2.63 2.63", stone: true },
@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 ]
 
 /* The plunger goes in and the needle follows. */
-const pushing = nudge(-0.9, 0.9)
+const pushing = nudge(-0.5, 0.5)
 const motion: IconMotion = {
-  plunger: [pushing, open({ x: -1.25, y: 1.25 })],
+  plunger: [pushing, pop(0.76, "10.58px 5.42px")],
   barrel: pushing,
   marks: pushing,
   needle: pushing,

@@ -6,11 +6,11 @@ const drawing: IconDrawing = [
   { part: "stem", as: "line", d: "M8 9.5v5M5 14.5h6" },
 ]
 
-/* The glass is swirled, and the wine stays level. */
-const tipping = swing(-12, "8px 14.5px")
+/* The glass is swirled. */
+const tipping = swing(-9, "8px 14.5px")
 const motion: IconMotion = {
   glass: tipping,
-  level: [tipping, swing(9, "8px 5.25px", { delay: 60 })],
+  level: tipping,
   stem: tipping,
 }
 

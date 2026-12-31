@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-car",
   "title": "Car icon",
-  "description": "The engine shakes it awake, the lights flash, and it rears up and drives at you.",
+  "description": "It pulls off with a little bounce.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/car.tsx",
-      "content": "import { Icon, act, blink, jiggle, stretch, stretchY, swing, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"cabin\", as: \"body\", d: \"M3 6.75l1-3C4.35 2.8 4.95 2.25 6 2.25h4c1.05 0 1.65.55 2 1.5l1 3Z\" },\n  { part: \"car\", as: \"body\", d: \"M3.5 6.75h9c1.24 0 2 .76 2 2v1.25c0 1.24-.76 2-2 2h-9c-1.24 0-2-.76-2-2v-1.25c0-1.24 .76-2 2-2Z\", low: true, joined: true },\n  { part: \"left\", as: \"line\", d: \"M4.25 9.4h1\", cut: true, stone: true },\n  { part: \"right\", as: \"line\", d: \"M10.75 9.4h1\", cut: true, stone: true },\n  { part: \"wheels\", as: \"line\", d: \"M3.75 12.25v1.5M12.25 12.25v1.5\" },\n]\n\n/* The engine shakes it awake, the lights flash, and it rears up and drives at you. */\nconst driving = [jiggle(4, \"8px 13.8px\", { duration: 420 }), act({ y: -1.2, scaleX: 0.14, scaleY: 0.14 }, \"8px 13.8px\", { delay: 180 }), swing(7, \"8px 13.8px\", { delay: 240, duration: 860 })]\nconst motion: IconMotion = {\n  cabin: driving,\n  car: driving,\n  wheels: [...driving, stretchY(0.75, \"8px 12.3px\")],\n  left: [...driving, blink(\"4.75px 9.4px\"), stretch(0.3, \"4.75px 9.4px\")],\n  right: [...driving, blink(\"11.25px 9.4px\"), stretch(0.3, \"11.25px 9.4px\")],\n}\n\nfunction CarIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"car\" {...props} />\n}\n\nexport { CarIcon }\n",
+      "content": "import { Icon, settle, stretch, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"cabin\", as: \"body\", d: \"M3 6.75l1-3C4.35 2.8 4.95 2.25 6 2.25h4c1.05 0 1.65.55 2 1.5l1 3Z\" },\n  { part: \"car\", as: \"body\", d: \"M3.5 6.75h9c1.24 0 2 .76 2 2v1.25c0 1.24-.76 2-2 2h-9c-1.24 0-2-.76-2-2v-1.25c0-1.24 .76-2 2-2Z\", low: true, joined: true },\n  { part: \"left\", as: \"line\", d: \"M4.25 9.4h1\", cut: true, stone: true },\n  { part: \"right\", as: \"line\", d: \"M10.75 9.4h1\", cut: true, stone: true },\n  { part: \"wheels\", as: \"line\", d: \"M3.75 12.25v1.5M12.25 12.25v1.5\" },\n]\n\n/* It pulls off with a little bounce. */\nconst rocking = settle(-0.4)\nconst motion: IconMotion = {\n  wheels: rocking,\n  cabin: rocking,\n  car: rocking,\n  left: [rocking, stretch(0.3, \"4.75px 9.4px\")],\n  right: [rocking, stretch(0.3, \"11.25px 9.4px\")],\n}\n\nfunction CarIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"car\" {...props} />\n}\n\nexport { CarIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/car.tsx"
     }

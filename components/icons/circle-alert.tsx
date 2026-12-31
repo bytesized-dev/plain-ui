@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The mark shakes its head, less each time. */
 const motion: IconMotion = {
-  mark: swing(20, "8px 11px"),
-  dot: pop(0.45, "8px 11.15px"),
-  ring: pop(0.88),
+  mark: swing(13, "8px 11px"),
+  dot: pop(0.6, "8px 11.15px"),
+  ring: pop(0.95),
 }
 
 function CircleAlertIcon(props: IconProps) {

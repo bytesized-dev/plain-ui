@@ -6,12 +6,12 @@ const drawing: IconDrawing = [
   { part: "chain", as: "line", d: "M10.75 8.5v2.25" },
 ]
 
-/* The chain is pulled, and the lamp sways. */
-const swaying = swing(8, "8px 14.5px")
+/* The chain is pulled. */
+const swaying = swing(3, "8px 14px")
 const motion: IconMotion = {
   shade: swaying,
   stand: swaying,
-  chain: [swaying, stretchY(2, "10.75px 8.25px")],
+  chain: [swaying, stretchY(1.35, "10.75px 8.25px")],
 }
 
 function LampIcon(props: IconProps) {

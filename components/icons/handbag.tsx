@@ -8,12 +8,11 @@ const drawing: IconDrawing = [
 ]
 
 /* It swings from its handle. */
-const swinging = swing(12, "8px 1.5px")
 const motion: IconMotion = {
-  handle: swinging,
-  bag: swinging,
-  flap: swinging,
-  clasp: swinging,
+  handle: swing(7, "8px 1.5px"),
+  bag: swing(7, "8px 1.5px"),
+  flap: swing(7, "8px 1.5px"),
+  clasp: swing(7, "8px 1.5px"),
 }
 
 function HandbagIcon(props: IconProps) {

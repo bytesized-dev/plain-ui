@@ -4,9 +4,9 @@ const drawing: IconDrawing = [
   { part: "line", as: "line", d: "M3 8h10", stone: true },
 ]
 
-/* The line draws in to its middle and springs out past its ends. */
+/* The line draws in to its middle and springs back out. */
 const motion: IconMotion = {
-  line: stretch(0.4, "8px 8px", { duration: 760 }),
+  line: stretch(0.5),
 }
 
 function MinusIcon(props: IconProps) {

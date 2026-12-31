@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The line runs on and its tip shoots down. */
 const motion: IconMotion = {
-  line: act({ scaleX: 0.125, scaleY: 0.21 }, "1.5px 4.5px"),
-  head: nudge(1.6, 1.6),
+  line: act({ scaleX: 0.07, scaleY: 0.12 }, "1.5px 4.5px"),
+  head: nudge(0.9, 0.9),
 }
 
 function TrendingDownIcon(props: IconProps) {

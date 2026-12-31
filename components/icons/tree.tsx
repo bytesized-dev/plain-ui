@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The crown sways in the wind. */
 const motion: IconMotion = {
-  crown: swing(9, "8px 14.5px"),
-  trunk: swing(5, "8px 14.5px"),
+  crown: swing(5, "8px 14.5px"),
+  trunk: swing(3, "8px 14.5px"),
 }
 
 function TreeIcon(props: IconProps) {

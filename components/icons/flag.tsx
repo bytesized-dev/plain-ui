@@ -6,9 +6,9 @@ const drawing: IconDrawing = [
 ]
 
 /* The cloth waves from the pole and dies down. */
-const standing = settle(0.3)
+const standing = settle(0.2)
 const motion: IconMotion = {
-  cloth: [standing, sway({ scaleX: -0.24, skew: 7 }, "3.5px 6px")],
+  cloth: [standing, sway({ scaleX: -0.14 }, "3.5px 6px")],
   pole: standing,
 }
 

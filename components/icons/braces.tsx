@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The braces squeeze together and spring apart. */
 const motion: IconMotion = {
-  left: nudge(-1.5, 0),
-  right: nudge(1.5, 0),
+  left: nudge(-0.9, 0),
+  right: nudge(0.9, 0),
 }
 
 function BracesIcon(props: IconProps) {

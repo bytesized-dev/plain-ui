@@ -1,4 +1,4 @@
-import { Icon, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "bits", as: "body", d: "M3.51 2.07l1.5 .55c.4 .15 .57 .49 .42 .9l-.55 1.5c-.15 .4-.49 .57-.9 .42l-1.5-.55c-.4-.15-.57-.49-.42-.9l.55-1.5c.15-.4 .49-.57 .9-.42Z", stone: true },
@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* It rains down. */
 const motion: IconMotion = {
-  bits: [nudge(0, 2), swing(20)],
-  ribbons: [nudge(0, 2), swing(15, "8px 8px", { delay: 30 })],
+  bits: nudge(0, 0.9),
+  ribbons: nudge(0, 1.2),
 }
 
 function ConfettiIcon(props: IconProps) {

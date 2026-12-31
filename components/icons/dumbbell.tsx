@@ -1,4 +1,4 @@
-import { Icon, type IconDrawing, type IconMotion, type IconMove, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "bar", as: "line", d: "M6.76 9.24l2.47-2.47" },
@@ -8,11 +8,10 @@ const drawing: IconDrawing = [
 ]
 
 /* It is lifted twice. */
-const lifting: IconMove = { to: { y: -2 }, curve: "beat", duration: 1000 }
 const motion: IconMotion = {
-  bar: lifting,
-  inner: lifting,
-  ends: lifting,
+  bar: nudge(0, -1.1),
+  inner: nudge(0, -1.1),
+  ends: nudge(0, -1.1),
 }
 
 function DumbbellIcon(props: IconProps) {

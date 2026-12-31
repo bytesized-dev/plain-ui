@@ -10,9 +10,9 @@ const drawing: IconDrawing = [
 
 /* The change is pulled across and the branch it comes from gives a start. */
 const motion: IconMotion = {
-  pull: stretch(1.22, "12px 8px"),
-  one: pop(0.62, "4px 5.75px", { delay: 80 }),
-  two: pop(1.4, "12px 10.25px"),
+  pull: stretch(1.16, "12px 8px"),
+  one: pop(0.85, "4px 5.75px", { delay: 80 }),
+  two: pop(0.85, "12px 10.25px"),
 }
 
 function GitPullRequestIcon(props: IconProps) {

@@ -53,7 +53,7 @@ test("a part that turns ends where it looks the same as at the start", async () 
 
 test("a move starts and ends at rest, and never jumps on the way", () => {
   const CURVES: Record<IconCurve, true> = {
-    act: true, hold: true, swing: true, hop: true, bounce: true, ring: true, squash: true, give: true, shake: true, float: true, lid: true,
+    act: true, hold: true, swing: true, hop: true, squash: true, give: true, shake: true, float: true, lid: true,
     beat: true, blink: true, coin: true, turn: true, round: true, across: true,
   };
   for (const curve of Object.keys(CURVES) as IconCurve[]) {
@@ -62,8 +62,7 @@ test("a move starts and ends at rest, and never jumps on the way", () => {
     expect(path[60], curve).toBe(curve === "turn" ? 1 : 0);
     /* The change from one frame to the next, over a second. */
     const steps = path.slice(1).map((value, at) => Math.abs(value - path[at]));
-    /* A telephone shakes as fast as a screen can show, and by a few degrees only. */
-    expect(Math.max(...steps), curve).toBeLessThan(curve === "ring" ? 0.7 : 0.35);
+    expect(Math.max(...steps), curve).toBeLessThan(0.35);
     expect(steps[0], `${curve} starts softly`).toBeLessThan(0.05);
     expect(steps.at(-1), `${curve} ends softly`).toBeLessThan(0.05);
   }

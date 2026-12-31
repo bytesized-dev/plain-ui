@@ -10,12 +10,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The plus makes a half turn on the page. */
-const giving = settle(0.9, { delay: 330 })
 const motion: IconMotion = {
-  rings: hop(1.4, "8px 4px"),
-  page: giving,
-  line: giving,
-  mark: [giving, turn(180, "8px 10.5px")],
+  rings: hop(0.9, "8px 4px"),
+  page: settle(0.5, { delay: 260 }),
+  line: settle(0.2, { delay: 260 }),
+  mark: turn(180, "8px 10.5px"),
 }
 
 function CalendarPlusIcon(props: IconProps) {
