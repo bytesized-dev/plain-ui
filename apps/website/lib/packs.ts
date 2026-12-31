@@ -2,7 +2,7 @@
  * The files of the pages there are thousands of, on Cloudflare, where a site has at most
  * 20,000 files. An icon makes eight: its page, the page's data in three parts, its picture for
  * shared links, its markdown, its registry file and what its view asks for. A flow, a screen or a part of a product makes
- * four. So scripts/cloudflare.ts puts those of eight pages into one pack, and the Worker takes the
+ * four, and a gradient makes seven. So scripts/cloudflare.ts puts those of eight pages into one pack, and the Worker takes the
  * one asked for out of it.
  *
  * A pack is the length of its list in four bytes, the list as JSON, then every file
@@ -19,10 +19,11 @@ type PackList = Record<string, Packed>;
 
 const PLACES = new Map(PAGES.map((page, at) => [page, Math.floor(at / PAGES_IN_PACK)]));
 
-/** `/icons/bell`, everything under it, `/icons/bell.md`, `/r/icon-bell.json` and `/api/items/icon/bell` are in the pack of the bell. A page of a product has the same, but no markdown and nothing in the registry. */
+/** `/icons/bell`, everything under it, `/icons/bell.md`, `/r/icon-bell.json` and `/api/items/icon/bell` are in the pack of the bell. A page of a product has the same, but no markdown and nothing in the registry. A gradient has its two small pictures of the search. */
 export function packOf(path: string) {
   const icon = /^(?:\/icon-sounds\/([a-z0-9-]+)\.mp3|\/r\/icon-([a-z0-9-]+)\.json|\/api\/items\/icon\/([a-z0-9-]+))$/.exec(path)?.slice(1).find(Boolean);
-  const page = icon ? `/icons/${icon}` : /^(\/icons\/[a-z0-9-]+|\/products\/[a-z0-9-]+\/[a-z0-9-]+)(?:[./]|$)/.exec(path)?.[1];
+  const gradient = /^(?:\/api\/items\/gradient\/([a-z0-9-]+)|\/thumbs\/gradient-([a-z0-9-]+)-(?:dark|light)\.avif)$/.exec(path)?.slice(1).find(Boolean);
+  const page = icon ? `/icons/${icon}` : gradient ? `/gradients/${gradient}` : /^(\/icons\/[a-z0-9-]+|\/gradients\/[a-z0-9-]+|\/products\/[a-z0-9-]+\/[a-z0-9-]+)(?:[./]|$)/.exec(path)?.[1];
   const place = PLACES.get(page ?? "");
   return place === undefined ? undefined : `/packs/${place}`;
 }

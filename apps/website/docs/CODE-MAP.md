@@ -78,7 +78,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   of `components/site/item/`, as the kind `gradient`. That view shows `stage.tsx`, the large one with its bar, and `controls.tsx`, what can be
   set beside it. `editor.ts` holds what someone made of the open one, so those parts share it. `words.tsx` is the text to drag and to
   write in, and `picture.ts` saves it all as a PNG. `lib/gradients.ts` has the free looks, where words go and the code to copy, which the preview uses too.
-  Of the ones of Pro it has only names, and `public/pro/gradients/` two pictures of each. `pnpm pro:gradients` writes both from Plain Pro, which has to run.
+  `KINDS` in it sorts the surfaces, and a new surface goes there. `drawnAt` keeps a card and its preview the same picture at any size, and `ready.ts` loads the view before a card grows into it.
+  Of the ones of Pro it has only names, and what draws them never comes here: `pro-live.tsx` lays the live one from the demos of Plain Pro over its picture and tells it what is set. `public/pro/gradients/` has two pictures of each. `pnpm pro:gradients` writes both from Plain Pro, which has to run. Names after it take only those again.
 - `app/(app)/`: every page but the home page, `/pro` and `/pricing`, in one app shell (`app-shell.tsx` in `components/site/`). It has the sidebar
   (`app-sidebar.tsx`, listing what `lib/app-nav.ts` says), the panel set beside it (`panel-frame.tsx`), and a bar with the toggle,
   the search, and at its end the account (`account/nav-account.tsx`): Join free, or the picture with its menu. It is nowhere else, so it keeps one place. There is no footer: the legal pages are a line at the foot of the sidebar and of the phone menu

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { CheckIcon } from "@/components/icons/check";
 import { DownloadIcon } from "@/components/icons/download";
@@ -11,11 +11,12 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Gradient } from "@/components/ui/gradient";
 import { toast } from "@/components/ui/toast";
-import { proGradientPicture } from "@/lib/gradients";
+import { drawnAt, proGradientPicture, type GradientLook } from "@/lib/gradients";
 import { cn } from "@/lib/utils";
 
-import { useEditor } from "./editor";
+import { settle, useClock, useEditor } from "./editor";
 import { picture } from "./picture";
+import { ProLive } from "./pro-live";
 import { Words } from "./words";
 
 const FILL = "size-full overflow-hidden";
@@ -23,16 +24,9 @@ const SPEEDS = [0.25, 0.5, 1, 1.5, 2, 3];
 /** How long the bar stays after the mouse stood still, in milliseconds. */
 const RESTS = 2200;
 
-/** The large gradient of the view. One of Pro is a picture, the small one of its card until the large one is here. */
-export function GradientStage({ name, title, pro, small }: { name: string; title: string; pro?: boolean; small?: string }) {
-  if (pro)
-    return (
-      <div data-item-thing className={FILL} style={{ background: `center / cover url(${small ?? proGradientPicture(name)})` }}>
-        <span className="absolute inset-x-0 top-3 mx-auto w-fit rounded-full bg-fill/90 px-3 py-1 text-[13px] text-ink">Static preview</span>
-        <img src={proGradientPicture(name, true)} width={1600} height={1164} alt={`The ${title} gradient`} className="size-full object-cover" />
-      </div>
-    );
-  return <Live name={name} />;
+/** The large gradient of the view. */
+export function GradientStage({ name, title, pro, small, leaving = false }: { name: string; title: string; pro?: boolean; small?: string; /** On its way back into its card. */ leaving?: boolean }) {
+  return pro ? <Pro name={name} title={title} small={small} leaving={leaving} /> : <Live name={name} leaving={leaving} />;
 }
 
 /** Whether someone is at the picture. A mouse that stands still on it for a moment is not. */
@@ -51,49 +45,93 @@ function useAwake() {
   return [awake, wake] as const;
 }
 
-function Live({ name }: { name: string }) {
-  const { look, words, speed, pace, moving, move, setPace, shuffle, write } = useEditor(name);
+/** What the card shows, under the large one until that is drawn, so it grows out of its card with no other picture in between. */
+function FromCard({ name }: { name: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const canvas = ref.current!;
+    const card = document.querySelector<HTMLCanvasElement>(`[data-item="${name}"] canvas`);
+    if (!card?.width || !card.height) return;
+    canvas.width = card.width;
+    canvas.height = card.height;
+    canvas.getContext("2d")?.drawImage(card, 0, 0);
+  }, [name]);
+  return <canvas ref={ref} data-from-card aria-hidden className="pointer-events-none absolute inset-0 -z-20 size-full" />;
+}
+
+/** One of Pro: the small picture of its card until the large one is here, and the live one over both once that runs. */
+function Pro({ name, title, small, leaving }: { name: string; title: string; small?: string; leaving: boolean }) {
+  const { look, words, write } = useEditor(name);
   const [awake, wake] = useAwake();
-  const [open, setOpen] = useState(false);
+  const [here, setHere] = useState(false);
+  return (
+    <div onPointerMove={wake} onPointerDown={wake} className="relative size-full">
+      <div data-item-thing data-stage={here ? "" : undefined} className={cn(FILL, "relative isolate @container")} style={{ background: `center / cover url(${small ?? proGradientPicture(name)})` }}>
+        <img src={proGradientPicture(name, true)} width={1600} height={1000} alt={`The ${title} gradient`} className="size-full object-cover" />
+        <ProLive name={name} leaving={leaving} onHere={setHere} />
+        {here && !leaving && words && <Words words={words} look={look} onWrite={write} />}
+      </div>
+      {here && <Bar name={name} awake={awake} />}
+    </div>
+  );
+}
+
+function Live({ name, leaving }: { name: string; leaving: boolean }) {
+  const { look: set, words, speed, write } = useEditor(name);
+  const look = set as GradientLook;
+  const [awake, wake] = useAwake();
+  const clock = useClock(name);
+  useLayoutEffect(() => {
+    if (leaving) settle(name);
+  }, [leaving, name]);
 
   return (
     <div onPointerMove={wake} onPointerDown={wake} className="relative size-full">
-      <Gradient {...look} speed={speed} data-stage data-item-thing className={cn(FILL, "@container")}>
+      <Gradient {...look} drawnAt={drawnAt(look.surface)} clock={clock} speed={leaving ? 0 : speed} data-stage data-item-thing className={cn(FILL, "@container")}>
+        <FromCard name={name} />
         {words && <Words words={words} look={look} onWrite={write} />}
       </Gradient>
-      {/* One bar for what plays, as on a video. It goes away while the mouse rests, and stays for the keyboard and where there is no mouse. */}
-      <div data-item-around className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
-        <div
-          role="group"
-          aria-label="Gradient"
-          className={cn("pointer-events-auto flex items-center gap-0.5 rounded-full border border-line bg-raised p-1 text-ink shadow-float transition-opacity duration-(--motion-slow) focus-within:opacity-100 hover:opacity-100", !awake && !open && "[@media(hover:hover)]:opacity-0")}
-        >
-          <Button variant="ghost" size="md" className="px-3 text-ink" onClick={shuffle}>
-            <ShuffleIcon />
-            Shuffle
-          </Button>
-          {/* Nothing moves for someone who asked for less motion, so there is nothing to pause. */}
-          <span aria-hidden className="mx-0.5 h-4 w-px bg-line-strong motion-reduce:hidden" />
-          <Button variant="ghost" size="icon-md" aria-label={moving ? "Pause" : "Play"} className="text-ink motion-reduce:hidden" onClick={() => move(!moving)}>
-            {moving ? <PauseIcon /> : <PlayIcon />}
-          </Button>
-          <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="md" aria-label={`Speed: ${pace} times`} className="min-w-13 px-2.5 text-ink tabular-nums motion-reduce:hidden">
-                {pace}x
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="center" className="min-w-28">
-              <DropdownMenuRadioGroup value={String(pace)} onValueChange={(to) => setPace(Number(to))}>
-                {SPEEDS.map((one) => (
-                  <DropdownMenuRadioItem key={one} value={String(one)}>
-                    {one}x
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
+      <Bar name={name} awake={awake} />
+    </div>
+  );
+}
+
+/** What plays, as on a video. It goes away while the mouse rests, and stays for the keyboard and where there is no mouse. */
+function Bar({ name, awake }: { name: string; awake: boolean }) {
+  const { moving, pace, move, setPace, shuffle } = useEditor(name);
+  const [open, setOpen] = useState(false);
+  return (
+    <div data-item-around className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
+      <div
+        role="group"
+        aria-label="Gradient"
+        className={cn("pointer-events-auto flex items-center gap-0.5 rounded-full border border-line bg-raised p-1 text-ink shadow-float transition-opacity duration-(--motion-slow) focus-within:opacity-100 hover:opacity-100", !awake && !open && "[@media(hover:hover)]:opacity-0")}
+      >
+        <Button variant="ghost" size="md" className="px-3 text-ink" onClick={shuffle}>
+          <ShuffleIcon />
+          Shuffle
+        </Button>
+        {/* Nothing moves for someone who asked for less motion, so there is nothing to pause. */}
+        <span aria-hidden className="mx-0.5 h-4 w-px bg-line-strong motion-reduce:hidden" />
+        <Button variant="ghost" size="icon-md" aria-label={moving ? "Pause" : "Play"} className="text-ink motion-reduce:hidden" onClick={() => move(!moving)}>
+          {moving ? <PauseIcon /> : <PlayIcon />}
+        </Button>
+        <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="md" aria-label={`Speed: ${pace} times`} className="min-w-13 px-2.5 text-ink tabular-nums motion-reduce:hidden">
+              {pace}x
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="center" className="min-w-28">
+            <DropdownMenuRadioGroup value={String(pace)} onValueChange={(to) => setPace(Number(to))}>
+              {SPEEDS.map((one) => (
+                <DropdownMenuRadioItem key={one} value={String(one)}>
+                  {one}x
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
   );

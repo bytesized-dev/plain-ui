@@ -25,6 +25,7 @@ import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
 import { Seg, useLook } from "@/components/site/look";
+import { gradientParts } from "@/components/site/gradients/ready";
 import { ProBadge } from "@/components/site/pro-badge";
 import { UnlockPro } from "@/components/site/unlock-pro";
 import { Button } from "@/components/ui/button";
@@ -48,11 +49,20 @@ const ItemDemo = later(demo, undefined, dynamic(demo));
 const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
-const GradientStage = dynamic(stage);
+const LaterStage = dynamic(stage);
+/** Drawn at once where a list has brought it, because the card grows into it. Its own page has it in the HTML. */
+function GradientStage(props: React.ComponentProps<typeof LaterStage>) {
+  const [ready] = useState(gradientParts);
+  return ready ? <ready.Stage {...props} /> : <LaterStage {...props} />;
+}
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
 const GradientDownload = dynamic(saves);
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const GradientControls = dynamic(controls);
+const LaterControls = dynamic(controls);
+function GradientControls(props: React.ComponentProps<typeof LaterControls>) {
+  const [ready] = useState(gradientParts);
+  return ready ? <ready.Controls {...props} /> : <LaterControls {...props} />;
+}
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
 const GradientCopies = dynamic(copies);
 /** What the view needs at once, before the rest has come. */
@@ -304,7 +314,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
     kind === "skill" ? (
       <SkillOptions name={item.name} example={example} onChange={setExample} />
     ) : isGradient ? (
-      !item.pro && <GradientControls key={item.name} name={item.name} />
+      <GradientControls key={item.name} name={item.name} />
     ) : screen ? (
       <ScreenOptions
         views={views}
@@ -398,13 +408,17 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         data-item-panel
         className={cn(
           "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height] duration-(--motion-base) ease-plain motion-reduce:transition-none",
-          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot. */
-          inspectorOpen
+          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot, but a gradient gets smaller there, so it is always the picture of its card. */
+          isGradient
+            ? inspectorOpen
+              ? "transition-[grid-template-columns,column-gap,height,width] @5xl/viewer:mx-auto @5xl/viewer:h-[max(360px,min(100dvh-5rem,(100cqw-316px)*0.625))] @5xl/viewer:w-[min(100%,max(360px,100dvh-5rem)*1.6+316px)] @5xl/viewer:grid-cols-[minmax(0,1fr)_304px] @5xl/viewer:gap-x-3"
+              : "transition-[grid-template-columns,column-gap,height,width] @5xl/viewer:mx-auto @5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:w-[min(100%,max(320px,100dvh-6rem)*1.6)] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]"
+            : inspectorOpen
             ? "@5xl/viewer:h-[max(440px,min(100dvh-5rem,(100cqw-316px)*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_304px] @5xl/viewer:gap-x-3"
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
+        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : isGradient ? /* It covers its stage. A background would show around it when the movement drops a frame. */ "h-[62.5cqw] bg-transparent dark:bg-transparent" : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -434,7 +448,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
                 )}
               </>
             )}
-            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} />}
+            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} leaving={state === "leaving"} />}
             {product && closed ? (
               <div data-item-thing className="size-full overflow-auto pb-16">
                 <p className="py-5 text-center text-[13px] text-ink-2">Linked screenshots</p>

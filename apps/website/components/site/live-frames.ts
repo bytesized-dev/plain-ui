@@ -33,6 +33,9 @@ const SILENT = 5000;
 export type Shown = { drawn: boolean; failed: boolean; /** How tall a part says it is. */ height: number };
 const NOTHING: Shown = { drawn: false, failed: false, height: 0 };
 
+/** What only one kind of thing says. A gradient of Pro has two: how each looks at the start, and which one is drawn (gradients/pro-live.tsx). */
+export type Heard = { gradients?: Parameters<typeof import("./gradients/editor").learn>[0]; gradient?: string };
+
 class LiveFrame {
   private frame: HTMLIFrameElement | undefined;
   private item: LiveItem | undefined;
@@ -40,6 +43,8 @@ class LiveFrame {
   private shown = NOTHING;
   private place: HTMLElement | undefined;
   private tell: (() => void) | undefined;
+  /** What the page in the frame says that is not one of the above. */
+  private hear: ((data: Heard) => void) | undefined;
   private late: ReturnType<typeof setTimeout> | undefined;
   private leaves: ReturnType<typeof setTimeout> | undefined;
 
@@ -70,6 +75,7 @@ class LiveFrame {
       this.hears = true;
       if (!this.shown.drawn) this.ask();
     }
+    this.hear?.(data);
     if (typeof data.height === "number") this.change({ height: Math.min(1200, Math.ceil(data.height)) });
     /* The page broke. It hears the next thing all the same. */
     if (data.failed) {
@@ -86,6 +92,11 @@ class LiveFrame {
 
   private ask() {
     if (this.hears && this.item) this.frame?.contentWindow?.postMessage({ open: this.item.live, mode: this.item.mode ?? null }, this.origin());
+  }
+
+  /** Something for the page that is there. One that is not there yet says when it can hear. */
+  say(what: object) {
+    if (this.hears) this.frame?.contentWindow?.postMessage(what, this.origin());
   }
 
   private wait() {
@@ -158,8 +169,9 @@ class LiveFrame {
   }
 
   /** Gets something ready that is likely opened next. Never while someone looks at another one. */
-  warm(item: LiveItem) {
+  warm(item: LiveItem, hear?: (data: Heard) => void) {
     if (this.place || saves()) return;
+    this.hear = hear;
     this.leaveLater();
     if (this.frame) return this.open(item);
     this.item = item;
@@ -174,10 +186,11 @@ class LiveFrame {
   }
 
   /** Shows it in this place, until the answer is called. */
-  show(place: HTMLElement, item: LiveItem, tell: () => void) {
+  show(place: HTMLElement, item: LiveItem, tell: () => void, hear?: (data: Heard) => void) {
     clearTimeout(this.leaves);
     this.place = place;
     this.tell = tell;
+    this.hear = hear;
     /* What went wrong out of sight gets another try. */
     if (this.shown.failed) this.end();
     if (this.frame) {
@@ -195,6 +208,7 @@ class LiveFrame {
       if (this.place !== place) return;
       this.place = undefined;
       this.tell = undefined;
+      this.hear = undefined;
       /* The frame keeps the keyboard where it goes, and then nothing on the page would get it back. */
       if (document.activeElement === this.frame) this.frame?.blur();
       this.move(this.park());
@@ -230,6 +244,6 @@ const FREE = new LiveFrame(() => window.location.origin);
 export const frameFor = (pro = false) => (pro ? PRO : FREE);
 
 /** Call it when someone rests on something that opens a preview, or presses it. The preview then loads before the click. */
-export function warm(item: LiveItem) {
-  if (!item.pro || PRO_URL) frameFor(item.pro).warm(item);
+export function warm(item: LiveItem, hear?: (data: Heard) => void) {
+  if (!item.pro || PRO_URL) frameFor(item.pro).warm(item, hear);
 }
