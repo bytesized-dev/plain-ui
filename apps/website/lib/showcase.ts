@@ -38,8 +38,7 @@ type Show = {
   /** The free screen it starts from, which has the same look. The page of that screen links to the product. */
   signIn?: Screen["name"];
   /**
-   * It has a video, which its Preview tab shows in place of the pictures. It is four files in public/pro/, each 1920 by 1200:
-   * <name>-video-light.mp4 and -dark.mp4, and a still of each that ends in .avif. The name is the one in Plain Pro, such as loft.
+   * It has a video, which its Preview tab shows in place of the pictures. `lib/films.ts` says which files it needs in public/pro/.
    */
   video?: boolean;
 };
