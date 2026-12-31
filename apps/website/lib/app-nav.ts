@@ -5,7 +5,7 @@
 import { LANDING } from "@/lib/accounts";
 import { ALL_ICONS } from "@/lib/all-icons";
 import { CATEGORIES, byCategory } from "@/lib/catalog";
-import { GRADIENTS } from "@/lib/gradients";
+import { GRADIENTS, GRADIENT_KINDS } from "@/lib/gradients";
 import { ICON_CATEGORIES } from "@/lib/icons";
 import { blockGroups, screenGroups } from "@/lib/list-groups";
 import { navCounts } from "@/lib/nav-counts";
@@ -68,7 +68,7 @@ export function appNav(): AppNav {
         title: "Gradients",
         icon: "gradients",
         count: count["/gradients"],
-        items: [...new Set(GRADIENTS.map(({ surface }) => surface))].map((surface) => ({ href: `/gradients?surface=${encodeURIComponent(surface)}`, title: surface, count: GRADIENTS.filter((one) => one.surface === surface).length })),
+        items: GRADIENT_KINDS.map((kind) => ({ href: `/gradients?kind=${kind}`, title: kind, count: GRADIENTS.filter((one) => one.kind === kind).length })),
       },
       { href: "/skills", title: "Skills", icon: "skills", count: count["/skills"] },
     ],

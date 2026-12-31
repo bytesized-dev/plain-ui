@@ -50,7 +50,7 @@ server, so `scripts/cloudflare.ts` does those parts:
 - Next writes the frame and the sidebar of each page as files next to it. Where all pages of
   a kind have the same ones, the script keeps one in `out/parts/` and `_redirects` sends the
   others to it. That saves about 2,800 files.
-- An icon makes seven files plus its MP3 preview where there is one, and a flow, a screen or a part of a product four. They are put into
+- An icon makes seven files plus its MP3 preview where there is one, and a flow, a screen or a part of a product four, and a gradient seven. They are put into
   packs in `out/packs/`, eight pages in one. The Worker takes a file out of its pack at the address
   it always had (`lib/packs.ts`). Such a page adds an eighth of a file, so thousands more fit. The
   headers are in the pack with each file.
