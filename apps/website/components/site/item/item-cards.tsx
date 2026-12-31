@@ -62,7 +62,7 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind: usual = "screen", items, total, onMore, onReach, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
+export function ItemCards({ kind: usual = "screen", items, home, busy, total, onMore, onReach, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** The address of the list, when its items can come after the page. */ home?: string; /** They are not all here yet. */ busy?: boolean; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; className?: string; children: React.ReactNode }) {
   const kindOf = useCallback((name: string) => items.find((one) => one.name === name)?.kind ?? usual, [items, usual]);
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kindOf(name)}s/${name}`), [kindOf]);
   const path = usePathname();
@@ -87,6 +87,8 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
   const closing = useRef(false);
   /* Where someone left it to, since it was opened. */
   const came = useRef("");
+  /* Where in the list the open one is. */
+  const was = useRef(0);
   const moving = useRef<ReturnType<typeof grow>>(undefined);
   /* The box of the card is empty while what was in it is in the view. */
   const empty = useRef<HTMLElement>(undefined);
@@ -217,7 +219,9 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
         flushSync(() => setShown(undefined));
         motion.stop();
         moving.current = undefined;
-        card?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
+        /* What left the list while it was open has no card. The one in its place is next. */
+        const links = card ? [card] : [...cards.current!.querySelectorAll<HTMLElement>("[data-item]")].slice(0, was.current + 1);
+        links.at(-1)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
       });
     },
     [cardOf, giveBack, fill, sizeOf, shrunk],
@@ -253,11 +257,20 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
       open(name);
     } else if (!name && shown?.is === "open") close(shown.name);
   });
+  /* Next can draw the list anew at the address of something in it, after a long way back. Then its items may come later than the page. */
+  const known = items.some((one) => path === addressOf(one.name));
   /* A moment later, because the view has to be drawn at once and an effect can't do that. */
   useEffect(() => {
     const soon = requestAnimationFrame(() => follow(window.location.pathname));
     return () => cancelAnimationFrame(soon);
-  }, [path, View]);
+  }, [path, View, known]);
+  /* The list came and doesn't have it, so its page comes. */
+  const astray = !!home && !busy && !known && path !== home;
+  useEffect(() => {
+    if (!astray) return;
+    const soon = requestAnimationFrame(() => window.location.pathname === path && window.location.reload());
+    return () => cancelAnimationFrame(soon);
+  }, [astray, path]);
   /* A Back right after the press can come before React has heard of the new address, and then nothing changed for it. The browser scrolls the list to where it was before the next frame, so it closes after that. */
   useEffect(() => {
     let soon = 0;
@@ -275,15 +288,15 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
 
   const out = shown?.is === "open";
   /* The address of the list. The sidebar stays on it while something is open, or it would change behind the view on its way. */
-  const home = useRef(path);
+  const under = useRef(home);
   useEffect(() => {
-    if (!items.some((one) => path === addressOf(one.name))) home.current = path;
-  }, [path, items, addressOf]);
+    if (!home && !known) under.current = path;
+  }, [path, home, known]);
   useLayoutEffect(() => {
-    if (!out) return;
+    if (!out || !under.current) return;
     const say = () => window.dispatchEvent(new Event("plain:address"));
     const { dataset } = document.documentElement;
-    dataset.over = home.current;
+    dataset.over = under.current;
     say();
     return () => {
       delete dataset.over;
@@ -347,6 +360,9 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
   );
 
   const at = found ? items.indexOf(found) : -1;
+  useEffect(() => {
+    if (out && at >= 0) was.current = at;
+  }, [out, at]);
   /* The next ones come before someone gets to the last that is here. */
   const ends = out && !!total && total > items.length && at > items.length - AHEAD;
   const more = useEffectEvent(() => onMore?.());

@@ -436,7 +436,39 @@ test("what is saved opens in place in the library and in the account, and one th
     await expect(page).toHaveURL(home);
     await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
     await expect(main.getByRole("link", { name: "Button" })).toHaveCount(0);
-    await expect(main.getByRole("link", { name: "Pill auth" })).toBeVisible();
+    /* The card before it, or the one that moved up, has the focus now. */
+    await expect(main.locator("a[data-item-link]:focus")).toHaveCount(1);
+  }
+});
+
+test("Back to what was opened from a saved list opens it again, also after so many pages that the list is made anew", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  await server(page, { email: "mara@example.com", saved: ["screens/feed-images-screen", "components/button"] });
+  const view = page.locator("[data-item-view=open]");
+  for (const path of ["/library", "/account#saved"]) {
+    await page.goto("about:blank");
+    await open(page, path);
+    if (path === "/library") await page.getByRole("button", { name: "Saved", exact: true }).click();
+    await page.getByRole("main").getByRole("link", { name: "Feed images" }).click();
+    await view.getByRole("link", { name: "Pricing" }).or(view.locator('a[href="/pricing"]')).filter({ visible: true }).first().click();
+    await expect(page).toHaveURL(/\/pricing$/);
+    const trip = ["/docs", "/skills", "/gradients", "/components"];
+    for (const to of trip) {
+      await page.locator(`a[href="${to}"]`).filter({ visible: true }).first().click();
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+      await settled(page);
+    }
+    for (const to of [...trip.slice(0, -1).reverse(), "/pricing"]) {
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/\/screens\/feed-images-screen$/);
+    await expect(view).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(view).toHaveCount(0);
+    await expect(page.getByRole("main").getByRole("link", { name: "Feed images" })).toBeVisible();
   }
 });
 

@@ -273,7 +273,7 @@ function Saved({ person, onFound }: { person: Person; onFound: () => void }) {
 
   return (
     <>
-      <ItemCards items={items.flatMap((item) => itemOf(item) ?? [])}>
+      <ItemCards items={items.flatMap((item) => itemOf(item) ?? [])} home="/account" busy={some && !all}>
       {!some ? (
         <EmptyState className="py-16">
           <EmptyStateIcon>

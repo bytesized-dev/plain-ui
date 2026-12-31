@@ -162,7 +162,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
 
       <div inert={sample ? true : undefined} className={sample ? "pt-6" : cn(GUTTER, "pt-4")}>
       {Cards ? (
-        <Cards items={items} total={tab === "saved" ? undefined : list.files > 0 ? list.opens : opens} onMore={want} onReach={(name) => show({ tab, price, count: upTo(came!.findIndex((card) => itemOf(card)?.name === name), STEP) })}>
+        <Cards items={items} home="/library" busy={empty} total={tab === "saved" ? undefined : list.files > 0 ? list.opens : opens} onMore={want} onReach={(name) => show({ tab, price, count: upTo(came!.findIndex((card) => itemOf(card)?.name === name), STEP) })}>
           {shown}
         </Cards>
       ) : (

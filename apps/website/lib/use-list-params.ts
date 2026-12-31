@@ -11,10 +11,10 @@ export function useListParams(home: string) {
   return params;
 }
 
-/** The list at `home` as it was when something of it opened, until that is closed. What is taken away in the view leaves the list after it. `list` has to stay the same one while nothing in it changed. */
+/** The list at `home` as it was when something of it opened, until that is closed. A list that is still undefined is waited for. What is taken away in the view leaves the list after it. `list` has to stay the same one while nothing in it changed. */
 export function useHeld<List>(list: List, home: string) {
   const here = usePathname() === home;
   const [held, setHeld] = useState(list);
-  if (here && held !== list) setHeld(() => list);
-  return here ? list : held;
+  if ((here || !held) && held !== list) setHeld(() => list);
+  return here ? list : (held ?? list);
 }
