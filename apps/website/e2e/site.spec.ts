@@ -2803,7 +2803,11 @@ test("every skill comes with Pro, shows two real pages, and an old address still
   await open(page, "/skills/kill-ai-slop");
   await expect(page).toHaveURL(/\/skills\/design-review$/);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
-  for (const picture of await page.getByRole("main").locator("img").all()) expect(await picture.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(100);
+  for (const picture of await page.getByRole("main").locator("img").all()) {
+    /* The ones further down load when they are near. */
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(100);
+  }
   await expect(page.getByText("We asked", { exact: true })).toBeVisible();
   await expect(page.getByText("npx skills add")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Unlock Pro" }).first()).toBeVisible();
