@@ -20,6 +20,8 @@ import { SCREENS } from "@/lib/screens";
 import { UNRELEASED, readNotes, readReleases } from "@/lib/releases";
 import { KIT_VERSION } from "@/lib/site";
 
+import { keepAsChild } from "./registry-build";
+
 type RegistryItem = {
   name: string;
   type: string;
@@ -81,6 +83,8 @@ const pkgJson: { dependencies: Record<string, string> } = JSON.parse(read("packa
 
 for (const item of registry.items) {
   if (!existsSync(join(root, "public/r", `${item.name}.json`))) fail("registry", `public/r/${item.name}.json is missing, run pnpm registry:build`);
+  else if (JSON.parse(read(`public/r/${item.name}.json`)).files?.some((f: { content?: string }) => f.content && keepAsChild(f.content) !== f.content))
+    fail("registry", `public/r/${item.name}.json has an asChild that the shadcn CLI rewrites. Run pnpm registry:build, not shadcn build`);
   const deps = new Set<string>();
   for (const dep of item.registryDependencies ?? []) {
     if (!dep.startsWith("@plain-ui/")) continue;
