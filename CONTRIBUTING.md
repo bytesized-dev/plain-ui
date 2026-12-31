@@ -110,7 +110,7 @@ Don't change the version.
 ## Check it in the browser
 
 Every component works in light, dark and both densities. Look at each page you changed
-in all of them, and at phone width. At `/demo/<name>` and `/view/<name>` the D key switches
+in all of them, and at phone width. The switches at the top of `/demo/<name>` change
 the mode and the density.
 
 ## Pull requests
