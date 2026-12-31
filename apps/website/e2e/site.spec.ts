@@ -977,16 +977,16 @@ test.describe("desktop", () => {
       const now = inside.locator("p[role=status]");
       const first = (await now.textContent())!;
       const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-      await links.getByRole("button", { name: "Open Payments", exact: true }).first().click();
-      await expect(now).toHaveText("Payments");
+      await links.getByRole("button", { name: "Open Explore", exact: true }).first().click();
+      await expect(now).toHaveText("Explore");
       await inside.getByRole("button", { name: "Back to the page before" }).click();
       await expect(now).toHaveText(first);
     };
-    await open(page, "/try/payments-app");
+    await open(page, "/try/inspiration-gallery");
     const main = page.getByRole("main");
     await through(main);
     await page.getByRole("button", { name: "Phone" }).click();
-    await expect(main.getByRole("img", { name: /^Payments app, .+, on a phone$/ })).toBeVisible();
+    await expect(main.getByRole("img", { name: /^Inspiration gallery, .+, on a phone$/ })).toBeVisible();
     await through(main);
   });
 
@@ -1063,7 +1063,7 @@ test.describe("desktop", () => {
 
   test("a page of a product with no links on it has a button to the next one", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, "/try/product-analytics-app");
+    await open(page, "/try/payments-app");
     const now = page.getByRole("main").locator("p[role=status]");
     const first = await now.textContent();
     await page.getByRole("button", { name: "Go to the next page" }).click();
