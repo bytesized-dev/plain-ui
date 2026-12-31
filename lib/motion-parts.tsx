@@ -53,7 +53,8 @@ export function Roll({ children, live, className }: { children: string; live?: b
   return (
     <span className={cn("inline-flex leading-none tabular-nums", className)}>
       <span className="sr-only">{children}</span>
-      <span aria-hidden className="inline-flex [mask-image:linear-gradient(transparent,#000_16%,#000_84%,transparent)] py-[0.14em]">
+      {/* Safari can leave the mask out while a number is under the edge of the window, so the overflow cuts the digits too. */}
+      <span aria-hidden className="inline-flex overflow-hidden [mask-image:linear-gradient(transparent,#000_16%,#000_84%,transparent)] py-[0.14em]">
         {chars.map((char, n) => {
           /* Counted from the end, so the cents stay the cents when a digit comes in front. */
           const key = chars.length - n

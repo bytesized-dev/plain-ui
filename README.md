@@ -121,7 +121,7 @@ Take the new `styles/plain.css` first (`add @plain-ui/tokens`): every component
 needs the tokens in it.
 
 Each release has a git tag. To stay on one, use
-`https://raw.githubusercontent.com/cjjutba/plain-ui/v<version>/public/r/{name}.json`
+`https://raw.githubusercontent.com/bytesized-dev/plain-ui/v<version>/public/r/{name}.json`
 as the registry URL.
 
 Put `class="dark"` on `<html>` for dark mode. The full guide is at
@@ -169,7 +169,7 @@ browser before it says the page is done: with the keyboard, on a phone, in light
 network that fails. It works in any web project, with or without Plain.
 
 ```bash
-npx skills add cjjutba/plain-ui --skill test-like-a-user
+npx skills add bytesized-dev/plain-ui --skill test-like-a-user
 ```
 
 Or copy the folder into the place your agent reads, which is `.claude/skills` for Claude Code. Its script
