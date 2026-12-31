@@ -26,11 +26,12 @@ async function listen(page: Page) {
   });
 }
 const heard = (page: Page) => page.evaluate(() => (window as unknown as { heard: Heard }).heard);
-const icon = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+/* Each card of the website's page of icons is a link to the icon, and a press plays it. */
+const icon = (page: Page, name: string) => page.locator(`[data-picks] li[data-item="${name.toLowerCase()}"] a`);
 
 /* The code comes a moment after the page, so the first presses may be silent. */
 async function open(page: Page) {
-  await page.goto("/icons?sound=on");
+  await page.goto("/icons");
   await ready(page);
   await expect(async () => {
     await icon(page, "Lock").click();
@@ -39,15 +40,16 @@ async function open(page: Page) {
   }).toPass();
 }
 
+/* A screen is a page that has no IconSounds in it, as an app that did not add it. */
 test("an app without the sounds is silent and loads nothing for them", async ({ page }) => {
   await listen(page);
   const scripts: string[] = [];
   page.on("response", async (response) => {
     if (response.request().resourceType() === "script") scripts.push(await response.text().catch(() => ""));
   });
-  await page.goto("/icons");
+  await page.goto("/view/pill-auth-screen");
   await ready(page);
-  await icon(page, "Lock").click();
+  await page.locator("button:has(svg[data-sound])").first().click();
   await page.waitForLoadState("networkidle");
   expect(await heard(page)).toMatchObject({ started: 0, contexts: 0 });
   expect(scripts.some((code) => code.includes("outputLatency"))).toBe(false);
@@ -71,7 +73,7 @@ test("many fast presses share one context, never pile up and are all cleaned up"
   await listen(page);
   await open(page);
   await page.evaluate(async () => {
-    const buttons = ["Heart", "Bell", "Trash", "Star", "Home"].map((name) => document.querySelector<HTMLElement>(`button[aria-label="${name}"]`)!);
+    const buttons = ["Heart", "Bell", "Trash", "Star", "Home"].map((name) => document.querySelector<HTMLElement>(`[data-picks] li[data-item="${name.toLowerCase()}"] a`)!);
     for (let i = 0; i < 40; i++) {
       buttons[i % buttons.length].click();
       await new Promise((next) => setTimeout(next, 25));
@@ -94,9 +96,11 @@ test("a recording that can't be read fails quietly, also when it is pressed twic
   const tries = await page.evaluate(async () => {
     let tries = 0;
     OfflineAudioContext.prototype.decodeAudioData = () => (tries++, Promise.reject(new Error("Not a sound")));
-    const button = document.querySelector<HTMLElement>('button[aria-label="Heart"]')!;
+    const button = document.querySelector<HTMLElement>('[data-picks] li[data-item="heart"] a')!;
     /* The same icon in two places, so the second press is not taken for the first one. */
     const other = button.cloneNode(true) as HTMLElement;
+    /* The copy is only there to be pressed. It must not leave the page. */
+    other.removeAttribute("href");
     button.after(other);
     button.click();
     other.click();
@@ -113,7 +117,10 @@ test("every icon is heard on its movement", async ({ page }) => {
   test.setTimeout(180_000);
   await listen(page);
   await open(page);
-  /* Click each button once. Wait for the audio nodes themselves so this also tests a cold load. */
+  /* The page draws what is near the window. Before it prints it draws every icon. */
+  await page.evaluate(() => dispatchEvent(new Event("beforeprint")));
+  await expect(page.locator("[data-picks] svg[data-sound]")).toHaveCount(ICONS.length);
+  /* Click each card once. Wait for the audio nodes themselves so this also tests a cold load. */
   const counts = Object.fromEntries(Object.entries(SCORES).map(([name, score]) => [name, score.length]));
   const starts = await page.evaluate(async (counts) => {
     const starts: { icon: string; cue: number; elapsed: number; firstAt: number; rate: number }[] = [];
@@ -134,13 +141,13 @@ test("every icon is heard on its movement", async ({ page }) => {
       start.call(this, when, offset, ...rest);
       if (cue === counts[icon]) next();
     };
-    for (const svg of document.querySelectorAll<SVGSVGElement>("svg[data-sound]")) {
+    for (const svg of document.querySelectorAll<SVGSVGElement>("[data-picks] svg[data-sound]")) {
       icon = svg.dataset.sound!;
       cue = 0;
       await new Promise<void>((resolve) => {
         next = resolve;
         pressed = performance.now();
-        svg.closest("button")!.click();
+        svg.closest("a")!.click();
       });
     }
     return starts;

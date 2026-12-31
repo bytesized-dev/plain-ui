@@ -1,16 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /*
- * Opens the built preview app in the engines of Chrome, Safari and Firefox and uses
- * it the way a person would. pnpm build first, then pnpm test:browsers.
- * e2e/changed.ts says what a run opens.
+ * Opens the built website in the engines of Chrome, Safari and Firefox and uses
+ * it the way a person would, with the kit's screens, parts and forms app in it. Build it first
+ * (pnpm --dir apps/website build), then pnpm test:browsers. e2e/changed.ts says what a run opens.
  *
  * There are no retries. A test that passes only sometimes has a bug in it or
  * found one, and a retry would hide which.
  */
 const port = Number(process.env.E2E_PORT ?? 3210);
 
-/** Tests an app that is already running somewhere, instead of the build here. */
+/** Tests a site that is already running somewhere, instead of the build here. */
 const url = process.env.E2E_URL;
 
 export default defineConfig({
@@ -37,7 +37,7 @@ export default defineConfig({
   webServer: url
     ? undefined
     : {
-        command: `pnpm exec next start preview -p ${port}`,
+        command: `pnpm --dir apps/website exec next start -p ${port}`,
         port,
         /* Never the server of another checkout, which would be other code. */
         reuseExistingServer: false,

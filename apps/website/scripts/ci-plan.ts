@@ -22,11 +22,13 @@ export const RELEASE = /^(release|hotfix)\/\d+\.\d+\.\d+$/;
 const KIT_ONLY = /^(preview|e2e|tests|skills|\.claude|\.agents)\/|^(?!README)[^/]+\.md$|^(playwright|vitest)\.config\./;
 /** What only the website reads. The notes are for both, and the website checks them. */
 const SITE_ONLY = /^(apps|\.changes)\//;
+/** What of the website the kit's browser tests open (e2e/), and what builds it. */
+const KIT_OPENS = /^apps\/website\/(app\/(view|\(forms\))\/|app\/layout\.tsx$|lib\/site-look\.ts$|components\/site\/part-toasts\.tsx$|next\.config\.ts$|package\.json$|pnpm-lock\.yaml$)/;
 
 export function halves(files: string[]) {
   /* A change with no files is one we can't read. */
   if (!files.length) return { kit: true, site: true };
-  return { kit: files.some((file) => !SITE_ONLY.test(file)), site: files.some((file) => !KIT_ONLY.test(file) || inSite(file) !== undefined) };
+  return { kit: files.some((file) => !SITE_ONLY.test(file) || KIT_OPENS.test(file)), site: files.some((file) => !KIT_ONLY.test(file) || inSite(file) !== undefined) };
 }
 
 /** Throws, with the reason, unless ci.yml passed on the pull request of this release, with the same files. */

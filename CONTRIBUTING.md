@@ -56,7 +56,7 @@ address. It follows what you change in the kit. You need no key and no account. 
 | `pnpm registry:build` | Writes `public/r/` from `registry.json` |
 | `pnpm build` | `registry:build` and `typecheck`, then the preview app |
 | `pnpm check` | All of the above, in order. CI runs the same |
-| `pnpm test:browsers` | Opens the built preview in the engines of Chrome, Safari and Firefox and walks the main flows. `-g button` runs only what has that name |
+| `pnpm test:browsers` | Opens the built website (`pnpm --dir apps/website build` first) in the engines of Chrome, Safari and Firefox and walks the kit's main flows. `-g button` runs only what has that name |
 | `pnpm test:install` | Installs Plain into a fresh Next app, the way a user would, and builds it. It takes minutes |
 
 Run `pnpm check` before you open a pull request. CI also fails if the build changes a

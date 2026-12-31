@@ -179,7 +179,7 @@ the few recordings an icon needs on demand, about 3 KB each.
 pnpm dev             # the website, at http://localhost:3000
 pnpm dev:kit         # only the kit, a plain list of every part, at the same address
 pnpm check           # lint, types, the lists, the tests and the build, the same as CI
-pnpm test:browsers   # opens the built preview in the engines of Chrome, Safari and Firefox
+pnpm test:browsers   # opens the built website (pnpm --dir apps/website build) in Chrome, Safari and Firefox
 pnpm test:install    # installs Plain into a fresh Next app and builds it
 ```
 

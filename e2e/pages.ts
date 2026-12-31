@@ -8,13 +8,8 @@ import { ownChange, touched, touchedDemo } from "./changed";
 /** `later` is a page the scan for accessibility leaves out, such as a step after the first one. */
 export type Opened = { name: string; path: string; later?: boolean };
 
-/** The lists of the preview app that the change reaches. */
-export const LISTS: Opened[] = ["/", "/icons"]
-  .filter(touched)
-  .map((path) => ({ name: path, path }));
-
 /** The page of every component a change reaches, with its live demo and examples. All of them at night. */
-export const COMPONENT_PAGES: Opened[] = COMPONENTS.filter(({ name }) => touchedDemo(name)).map(({ name }) => ({ name, path: `/components/${name}`, later: true }));
+export const COMPONENT_PAGES: Opened[] = COMPONENTS.filter(({ name }) => touchedDemo(name)).map(({ name }) => ({ name, path: `/demo/${name}`, later: true }));
 
 /** The steps or views the menu on a demo lists, read from its source so that a new one is never forgotten. */
 function views(screen: string) {

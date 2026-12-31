@@ -1,7 +1,7 @@
 name: Browsers
 
-# Opens the kit's preview app and the website in the engines of Chrome, Safari and Firefox and uses them the way a
-# person would (e2e/ and apps/website/e2e/). A pull request opens what it changes, in Chrome. A risky one, such as a
+# Opens the website in the engines of Chrome, Safari and Firefox and uses it the way a person would, with the kit's
+# tests (e2e/) and the website's own (apps/website/e2e/). A pull request opens what it changes, in Chrome. A risky one, such as a
 # change to a part that many screens share, opens it in all three. browser-tests.yml has the steps.
 #
 # A push to release/<numbers> or hotfix/<numbers> tries every step of the website in three browsers, with the kit in it.

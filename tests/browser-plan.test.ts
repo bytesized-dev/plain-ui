@@ -17,9 +17,9 @@ async function plan(...changed: string[]) {
   vi.stubEnv("E2E_STEPS", "changed");
   vi.resetModules();
   const { risks, visible } = await import("../e2e/changed");
-  const { COMPONENT_PAGES, SCREEN_VIEWS, LISTS } = await import("../e2e/pages");
+  const { COMPONENT_PAGES, SCREEN_VIEWS } = await import("../e2e/pages");
   const names = (list: { path: string }[]) => list.map(({ path }) => path);
-  return { risks, visible, lists: names(LISTS), screens: names(SCREEN_VIEWS), components: names(COMPONENT_PAGES) };
+  return { risks, visible, screens: names(SCREEN_VIEWS), components: names(COMPONENT_PAGES) };
 }
 
 test("a change nobody can see opens nothing", async () => {
@@ -43,23 +43,19 @@ test("a part under many screens opens each on its first step, and is risky", asy
   const { screens, components, risks } = await plan("components/ui/button.tsx");
   expect(screens.length).toBeGreaterThan(20);
   expect(new Set(screens.map((path) => path.split("?")[0])).size).toBe(screens.length);
-  expect(components).toContain("/components/button");
+  expect(components).toContain("/demo/button");
   expect(risks).toHaveLength(1);
 });
 
 test("tokens and packages reach everything, and are risky", async () => {
-  for (const file of ["registry/plain/tokens.css", "preview/app/globals.css", "pnpm-lock.yaml"]) {
-    const { lists, screens, risks } = await plan(file);
-    expect(lists).toContain("/icons");
+  for (const file of ["registry/plain/tokens.css", "apps/website/app/globals.css", "pnpm-lock.yaml"]) {
+    const { screens, risks } = await plan(file);
     expect(screens.length).toBeGreaterThan(30);
     expect(risks).toHaveLength(1);
   }
 });
 
-test("what is around every page is risky, and one list is not", async () => {
-  expect((await plan("preview/parts/look.tsx")).risks).toEqual([]);
-  expect((await plan("preview/app/layout.tsx")).risks).toHaveLength(1);
-  const { lists, screens, risks } = await plan("preview/app/icons/page.tsx");
-  expect(lists).toEqual(["/icons"]);
-  expect([...screens, ...risks]).toEqual([]);
+test("what is around every page is risky, and a page of the website is not", async () => {
+  expect((await plan("apps/website/components/site/list-note.tsx")).risks).toEqual([]);
+  expect((await plan("apps/website/app/layout.tsx")).risks).toHaveLength(1);
 });

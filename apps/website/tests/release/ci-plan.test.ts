@@ -28,6 +28,8 @@ describe("which half a change reaches", () => {
     [["apps/website/lib/site.ts", ".changes/unreleased/a.md"], "site"],
     [["preview/app/page.tsx", "tests/icons.test.ts", "AGENTS.md"], "kit"],
     [["components/ui/button.tsx"], "kit site"],
+    [["apps/website/app/(forms)/layout.local.tsx"], "kit site"],
+    [["apps/website/app/view/[name]/page.tsx"], "kit site"],
     [["preview/app/parley/page.tsx"], "kit site"],
     [["README.md"], "kit site"],
     [[".github/workflows/ci.yml"], "kit site"],
