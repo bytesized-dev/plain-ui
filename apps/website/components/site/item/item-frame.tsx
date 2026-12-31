@@ -100,7 +100,7 @@ function PageFrame(props: Props) {
         {item.picture && (
           <div key={item.name} data-item-cover className={cn("pointer-events-none absolute inset-0", (gone || leaving) && "transition-opacity duration-(--motion-base) motion-reduce:transition-none", !covers && "opacity-0")}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already */}
-            <img src={item.picture} alt="" className="absolute inset-x-0 top-0 w-full" />
+            <img src={item.picture} alt="" decoding="sync" className="absolute inset-x-0 top-0 w-full" />
           </div>
         )}
       </div>

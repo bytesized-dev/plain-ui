@@ -1268,11 +1268,15 @@ test("someone who has Pro is never asked to buy it, from the first paint", async
     });
 });
 
-test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL }) => {
+test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL, browserName }) => {
   await server(page, { email: "mara@example.com", purchase: YEARLY });
   await plan(context, "pro", baseURL!);
   await open(page, "/products/ai-assistant-app");
-  await expect(command(page, "npx shadcn@latest add @plain-pro/loft-app")).toBeVisible();
+  await expect(command(page, "pnpm dlx shadcn@latest add @plain-pro/loft-app")).toBeVisible();
+  await expect(page.getByText("Included in your Pro.")).toBeVisible();
+  await page.getByRole("button", { name: "Copy command" }).filter({ visible: true }).click();
+  /* Only Chromium lets a page read it back. */
+  if (browserName === "chromium") await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("pnpm dlx shadcn@latest add @plain-pro/loft-app");
   await page.getByRole("tab", { name: /^Flows/ }).click();
   await page.getByRole("link", { name: "Sign up", exact: true }).click();
   const view = page.getByRole("region", { name: "Sign up", exact: true });
@@ -1296,6 +1300,6 @@ test("badges and prices come back when a plan has ended", async ({ page, context
   await page.evaluate(() => localStorage.setItem("plain-face", JSON.stringify({ ...JSON.parse(localStorage.getItem("plain-face")!), at: Date.now() - 13 * 3_600_000 })));
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 }).getByText("Pro", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "From $79 a year" })).toBeVisible();
-  await expect(command(page, "npx shadcn@latest add @plain-pro/loft-app")).toBeHidden();
+  await expect(page.getByRole("main").getByRole("link", { name: "Unlock Pro" }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("Included in your Pro.")).toBeHidden();
 });

@@ -24,11 +24,13 @@ const subscribe = (tell: () => void) => {
 const kept = new Map<string, string>();
 const tabOf = (home: string) => {
   if (location.pathname === home) kept.set(home, location.hash.slice(1));
+  /* The whole window grows out of the preview, so Forward to it opens that tab. */
+  else if (location.pathname === home.replace("/products/", "/try/")) kept.delete(home);
   return kept.get(home) ?? "";
 };
 
 /** The first tab has the bare address. */
-function openTab(id?: string) {
+export function openTab(id?: string) {
   window.history.replaceState(null, "", `${location.pathname}${location.search}${id ? `#${id}` : ""}`);
   window.dispatchEvent(new Event(CHANGED));
 }
@@ -48,7 +50,7 @@ export function ProductTabs({ home, label, tabs, end }: { /** The address of the
 
   return (
     <Tabs value={open.id} onValueChange={show} className="gap-4">
-      <div className="@container flex items-center gap-1 py-1">
+      <div data-item-around className="@container flex items-center gap-1 py-1">
         {/* They leave at the side of the screen on the left, and fade out before the buttons on the right. The scroll padding keeps the open one clear of both. */}
         <div ref={row} className="-ms-5 min-w-0 flex-1 scroll-px-5 overflow-x-auto px-5 [scrollbar-width:none] [mask-image:linear-gradient(to_left,transparent,black_20px)] [&::-webkit-scrollbar]:hidden">
           <TabsPrimitive.List aria-label={label} className="flex w-max gap-1.5">
