@@ -828,6 +828,1806 @@
       "content": "const wrenchClickSound = {\n  /* A ratchet wrench. */\n  at: 65.4,\n  hit: 68.4,\n  mp3: \"//tQxAADwAABpAAAACAAADSAAAAEEAEAAAMPAACwKYxjkd5CVdDuhCTnf5zn/Oc85z6EJ0JnO9TnQQAQOKAgcZRMPi5/6w+XPiAMLBBYPv4nPh8o4mXeCH/zmQ3fy/X69Xx+Xp2GouAgywACDADGU55l0CzF7HeaeMWwqW9oXgiGFfOFyxXBiMqDcb7T2/9dgBGDjy7eerGfeWb7OGwpXrNcKkz3avWKmNuX3LN+A6ZItk/MN2MN4Syrbt94zsumrhUjO3uot2//n85n3uHMP//7UsRdgAjQsuL0EoACX6TstzGAAvdJ25+5C+7r8/////////+//+khKXXjrlyKBo/UtkU0Xf45yoaGZ4VoVmUVM60AEA0kTEC5g3E6mFO8G+La3GyeqjBLBBFK6ZMHENnS5eNongYDaaZKWdtQrljc0KL+2woyv1W+xmmXIwItmVyQza+7b3HzaI4GnnfbrRv8Y+j0B1lgOtrXmtE59vr1pb/8925rP1HLDo0zQzrX3i1Yt9///98p1wZR9ELUrE9ZXPywbRs6/t/fOtY//6sh//tSxEwAE0lDa/j3gAIbJ2nrnvACHfq75VQAAAAzRMUwaReiUE8GsnCUtDKTlRE9LiqWpqfO7xKszArhdxaHu3F5LqBWviK/aMszv9Zhb80I4YEmqxdUpA/xTe7Ww2M0dkRLEoiwIUOkbsRcsLNPSm8fe/87zXGd//+mq//VcXjWtn/y3nrBitcHNtxn07HSmbT6xP/v/4jf/6Pu4o3S3pRgCcahODQghSQWh7UJTKBDUtNGTfI483TpTA7TV1lwje98dwvqqrbINImmGG8syJr/+1LEGYAPiSNKhjzTiZkmavzECthSR7sc0D+vhtz1+1b+1k4ZlOfppQyzF7cvzCXI6U4l5p1NH8sKSr/EAdcXEXrH88xArZ/XZxzIViG93Llmcwb7DhCdBkAra1Z+smopouEWEAACAJhDBiTiYKhyCoLhIXEAeizUkGOmKRcss1tySIJNcrzUa273/1NTqMmW6HIPn6pYp4G/uUNYoIlLDqGChgTo/6mdmarMUi1Yu9VW2lW/RbamOxjCgtBjVBBsvJWCSrqalnqkSoAAGBcneP/7UsQGAAtEp1XnsGeBgqTpePSKOLcTRhPAmb9UFZDLw0RqAbmSeiNadTNnlZSF/ju5CH4Vy4K9IhM2ycP5cxqs/FEJKDiBgww5HQSHDo3te+WS7MuLCmZUQNB4TiQmvJKndayjoztBgogmZgj5Th0RDNQpLrCUTuESg1tXzwFzA88RbJA1FE1sNyUC9ZWQj0S137jasmp383cqV7/aS3cREYsKpjCCLipL/Hc+xxrdQa5wmquRTGf//9xMxn4UYwQCflaOJW2gIAABUeKpT2TY//tSxAaAC603Q6egsYFtpuZs9BaomJxk8PxVhxk9OgyUu9HwwJvL5cJ5rg8PiNZRliRVSa7ZrOGPWJSatSNtPkdetqzSKiKSQHzggeCY1ntSuZizGdQ6qFdb/+O/1Tr6Oajv+MGg0IAgAAseFKeiPP1UpIuL0uw/iQm4bZo/CqptsW4lGaj7b3VLzVFmZnJjtTTphgdBs0MLarAqs6odi00tMd0NfVfk1WuVpuQ6aZACOxnM//o5v8rf5Wyo5UtQWkACAAAA5c1hkGhqsmyFjYD/+1LECAPJmJMbIaRqwAAANIAAAAStELNCouGSwrjGFJmMMOAkzGq4UgI1WN7GAkx1vpMdAQbhESCpIOnVDgq61aQkPGuf//u+z/cRKqexFf+qTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==\",\n}\n\nexport { wrenchClickSound }\n",
       "type": "registry:component",
       "target": "@components/icons/sounds/wrench-click.ts"
+    },
+    {
+      "path": "components/icons/sounds/accessibility.ts",
+      "content": "export { wheelSpinSound as accessibilitySound } from \"./wheel-spin\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/accessibility.ts"
+    },
+    {
+      "path": "components/icons/sounds/activity.ts",
+      "content": "export { heartLubSound as activitySound } from \"./heart-lub\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/activity.ts"
+    },
+    {
+      "path": "components/icons/sounds/align-center.ts",
+      "content": "export { cardLaySound as alignCenterSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/align-center.ts"
+    },
+    {
+      "path": "components/icons/sounds/align-left.ts",
+      "content": "export { cardLaySound as alignLeftSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/align-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/align-right.ts",
+      "content": "export { cardLaySound as alignRightSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/align-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/app-window.ts",
+      "content": "export { cardLaySound as appWindowSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/app-window.ts"
+    },
+    {
+      "path": "components/icons/sounds/apple.ts",
+      "content": "export { appleBiteSound as appleSound } from \"./apple-bite\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/apple.ts"
+    },
+    {
+      "path": "components/icons/sounds/archive.ts",
+      "content": "export { bookDownSound as archiveSound } from \"./book-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/archive.ts"
+    },
+    {
+      "path": "components/icons/sounds/armchair.ts",
+      "content": "export { sofaSitSound as armchairSound } from \"./sofa-sit\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/armchair.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-down.ts",
+      "content": "export { cardSlideSound as arrowDownSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-down-right.ts",
+      "content": "export { cardSlideSound as arrowDownRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-down-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-left.ts",
+      "content": "export { cardSlideSound as arrowLeftSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-left-right.ts",
+      "content": "export { cardSlideSound as arrowLeftRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-left-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-right.ts",
+      "content": "export { cardSlideSound as arrowRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-up.ts",
+      "content": "export { cardSlideSound as arrowUpSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-up.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-up-down.ts",
+      "content": "export { cardSlideSound as arrowUpDownSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-up-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/arrow-up-right.ts",
+      "content": "export { cardSlideSound as arrowUpRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/arrow-up-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/at-sign.ts",
+      "content": "export { keyboardKeySound as atSignSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/at-sign.ts"
+    },
+    {
+      "path": "components/icons/sounds/atom.ts",
+      "content": "export { chipsTouchSound as atomSound } from \"./chips-touch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/atom.ts"
+    },
+    {
+      "path": "components/icons/sounds/balloon.ts",
+      "content": "export { rubberSqueakSound as balloonSound } from \"./rubber-squeak\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/balloon.ts"
+    },
+    {
+      "path": "components/icons/sounds/banknote.ts",
+      "content": "export { paperFlickSound as banknoteSound } from \"./paper-flick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/banknote.ts"
+    },
+    {
+      "path": "components/icons/sounds/bar-chart.ts",
+      "content": "export { claveSound as barChartSound } from \"./clave\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bar-chart.ts"
+    },
+    {
+      "path": "components/icons/sounds/basketball.ts",
+      "content": "export { ballBounceSound as basketballSound } from \"./ball-bounce\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/basketball.ts"
+    },
+    {
+      "path": "components/icons/sounds/bathtub.ts",
+      "content": "export { waterPlopSound as bathtubSound } from \"./water-plop\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bathtub.ts"
+    },
+    {
+      "path": "components/icons/sounds/bed.ts",
+      "content": "export { bedCreakSound as bedSound } from \"./bed-creak\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bed.ts"
+    },
+    {
+      "path": "components/icons/sounds/bell.ts",
+      "content": "export { bellLargeSound as bellSound } from \"./bell-large\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bell.ts"
+    },
+    {
+      "path": "components/icons/sounds/bell-off.ts",
+      "content": "export { bellLargeSound as bellOffSound } from \"./bell-large\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bell-off.ts"
+    },
+    {
+      "path": "components/icons/sounds/bell-ring.ts",
+      "content": "export { bellLargeSound as bellRingSound } from \"./bell-large\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bell-ring.ts"
+    },
+    {
+      "path": "components/icons/sounds/blocks.ts",
+      "content": "export { woodKnockSound as blocksSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/blocks.ts"
+    },
+    {
+      "path": "components/icons/sounds/bold.ts",
+      "content": "export { typewriterKeySound as boldSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bold.ts"
+    },
+    {
+      "path": "components/icons/sounds/book-open.ts",
+      "content": "export { pageTurnSound as bookOpenSound } from \"./page-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/book-open.ts"
+    },
+    {
+      "path": "components/icons/sounds/bookmark.ts",
+      "content": "export { bookDownSound as bookmarkSound } from \"./book-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bookmark.ts"
+    },
+    {
+      "path": "components/icons/sounds/bot.ts",
+      "content": "export { metalClickSound as botSound } from \"./metal-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bot.ts"
+    },
+    {
+      "path": "components/icons/sounds/box.ts",
+      "content": "export { bookPileSound as boxSound } from \"./book-pile\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/box.ts"
+    },
+    {
+      "path": "components/icons/sounds/braces.ts",
+      "content": "export { keyboardKeySound as bracesSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/braces.ts"
+    },
+    {
+      "path": "components/icons/sounds/brain.ts",
+      "content": "export { woodKnockSound as brainSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/brain.ts"
+    },
+    {
+      "path": "components/icons/sounds/briefcase.ts",
+      "content": "export { bookCoverSound as briefcaseSound } from \"./book-cover\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/briefcase.ts"
+    },
+    {
+      "path": "components/icons/sounds/bug.ts",
+      "content": "export { fingersScuttleSound as bugSound } from \"./fingers-scuttle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/bug.ts"
+    },
+    {
+      "path": "components/icons/sounds/building.ts",
+      "content": "export { stepConcreteSound as buildingSound } from \"./step-concrete\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/building.ts"
+    },
+    {
+      "path": "components/icons/sounds/burger.ts",
+      "content": "export { appleBiteSound as burgerSound } from \"./apple-bite\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/burger.ts"
+    },
+    {
+      "path": "components/icons/sounds/cake.ts",
+      "content": "export { matchStrikeSound as cakeSound } from \"./match-strike\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cake.ts"
+    },
+    {
+      "path": "components/icons/sounds/calendar.ts",
+      "content": "export { pageOverSound as calendarSound } from \"./page-over\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/calendar.ts"
+    },
+    {
+      "path": "components/icons/sounds/calendar-check.ts",
+      "content": "export { pencilLongSound as calendarCheckSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/calendar-check.ts"
+    },
+    {
+      "path": "components/icons/sounds/calendar-plus.ts",
+      "content": "export { buttonPressSound as calendarPlusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/calendar-plus.ts"
+    },
+    {
+      "path": "components/icons/sounds/calendar-x.ts",
+      "content": "export { buttonPressSound as calendarXSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/calendar-x.ts"
+    },
+    {
+      "path": "components/icons/sounds/camera.ts",
+      "content": "export { shutterOpenSound as cameraSound } from \"./shutter-open\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/camera.ts"
+    },
+    {
+      "path": "components/icons/sounds/cap.ts",
+      "content": "export { clothPatSound as capSound } from \"./cloth-pat\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cap.ts"
+    },
+    {
+      "path": "components/icons/sounds/car.ts",
+      "content": "export { engineStartSound as carSound } from \"./engine-start\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/car.ts"
+    },
+    {
+      "path": "components/icons/sounds/cat.ts",
+      "content": "export { catMeowSound as catSound } from \"./cat-meow\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cat.ts"
+    },
+    {
+      "path": "components/icons/sounds/certificate.ts",
+      "content": "export { staplerSound as certificateSound } from \"./stapler\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/certificate.ts"
+    },
+    {
+      "path": "components/icons/sounds/check.ts",
+      "content": "export { pencilLongSound as checkSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/check.ts"
+    },
+    {
+      "path": "components/icons/sounds/check-check.ts",
+      "content": "export { pencilLongSound as checkCheckSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/check-check.ts"
+    },
+    {
+      "path": "components/icons/sounds/chef-hat.ts",
+      "content": "export { potLidSound as chefHatSound } from \"./pot-lid\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chef-hat.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevron-down.ts",
+      "content": "export { cardSlideSound as chevronDownSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevron-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevron-left.ts",
+      "content": "export { cardSlideSound as chevronLeftSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevron-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevron-right.ts",
+      "content": "export { cardSlideSound as chevronRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevron-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevron-up.ts",
+      "content": "export { cardSlideSound as chevronUpSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevron-up.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevrons-left.ts",
+      "content": "export { cardSlideSound as chevronsLeftSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevrons-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevrons-right.ts",
+      "content": "export { cardSlideSound as chevronsRightSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevrons-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/chevrons-up-down.ts",
+      "content": "export { cardSlideSound as chevronsUpDownSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/chevrons-up-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-check.ts",
+      "content": "export { pencilLongSound as circleCheckSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-check.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-dashed.ts",
+      "content": "export { ratchetSound as circleDashedSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-dashed.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-dot.ts",
+      "content": "export { buttonPressSound as circleDotSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-dot.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-help.ts",
+      "content": "export { woodKnockSound as circleHelpSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-help.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-plus.ts",
+      "content": "export { buttonPressSound as circlePlusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-plus.ts"
+    },
+    {
+      "path": "components/icons/sounds/circle-x.ts",
+      "content": "export { buttonPressSound as circleXSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/circle-x.ts"
+    },
+    {
+      "path": "components/icons/sounds/clipboard.ts",
+      "content": "export { clipSnapSound as clipboardSound } from \"./clip-snap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/clipboard.ts"
+    },
+    {
+      "path": "components/icons/sounds/clock.ts",
+      "content": "export { clockTickSound as clockSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/clock.ts"
+    },
+    {
+      "path": "components/icons/sounds/cloud.ts",
+      "content": "export { clothRustleSound as cloudSound } from \"./cloth-rustle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cloud.ts"
+    },
+    {
+      "path": "components/icons/sounds/cloud-alert.ts",
+      "content": "export { doorKnockSound as cloudAlertSound } from \"./door-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cloud-alert.ts"
+    },
+    {
+      "path": "components/icons/sounds/cloud-rain.ts",
+      "content": "export { rainRoofSound as cloudRainSound } from \"./rain-roof\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cloud-rain.ts"
+    },
+    {
+      "path": "components/icons/sounds/cloud-sun.ts",
+      "content": "export { birdChirpSound as cloudSunSound } from \"./bird-chirp\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cloud-sun.ts"
+    },
+    {
+      "path": "components/icons/sounds/code.ts",
+      "content": "export { keyboardKeySound as codeSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/code.ts"
+    },
+    {
+      "path": "components/icons/sounds/coffee.ts",
+      "content": "export { plateSetSound as coffeeSound } from \"./plate-set\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/coffee.ts"
+    },
+    {
+      "path": "components/icons/sounds/coins.ts",
+      "content": "export { coinsHandfulSound as coinsSound } from \"./coins-handful\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/coins.ts"
+    },
+    {
+      "path": "components/icons/sounds/columns.ts",
+      "content": "export { cardLaySound as columnsSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/columns.ts"
+    },
+    {
+      "path": "components/icons/sounds/command.ts",
+      "content": "export { keyboardKeySound as commandSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/command.ts"
+    },
+    {
+      "path": "components/icons/sounds/component.ts",
+      "content": "export { chipsTouchSound as componentSound } from \"./chips-touch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/component.ts"
+    },
+    {
+      "path": "components/icons/sounds/confetti.ts",
+      "content": "export { popperBitsSound as confettiSound } from \"./popper-bits\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/confetti.ts"
+    },
+    {
+      "path": "components/icons/sounds/copy.ts",
+      "content": "export { pageTurnSound as copySound } from \"./page-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/copy.ts"
+    },
+    {
+      "path": "components/icons/sounds/corner-down-left.ts",
+      "content": "export { cardSlideSound as cornerDownLeftSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/corner-down-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/cpu.ts",
+      "content": "export { relayClickSound as cpuSound } from \"./relay-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/cpu.ts"
+    },
+    {
+      "path": "components/icons/sounds/credit-card.ts",
+      "content": "export { cardSlideSound as creditCardSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/credit-card.ts"
+    },
+    {
+      "path": "components/icons/sounds/dashboard.ts",
+      "content": "export { cardLaySound as dashboardSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/dashboard.ts"
+    },
+    {
+      "path": "components/icons/sounds/database.ts",
+      "content": "export { weightDownSound as databaseSound } from \"./weight-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/database.ts"
+    },
+    {
+      "path": "components/icons/sounds/desk.ts",
+      "content": "export { drawerShutSound as deskSound } from \"./drawer-shut\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/desk.ts"
+    },
+    {
+      "path": "components/icons/sounds/dice.ts",
+      "content": "export { diceLandSound as diceSound } from \"./dice-land\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/dice.ts"
+    },
+    {
+      "path": "components/icons/sounds/dog.ts",
+      "content": "export { dogBarkSound as dogSound } from \"./dog-bark\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/dog.ts"
+    },
+    {
+      "path": "components/icons/sounds/dollar-sign.ts",
+      "content": "export { coinSound as dollarSignSound } from \"./coin\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/dollar-sign.ts"
+    },
+    {
+      "path": "components/icons/sounds/door-open.ts",
+      "content": "export { doorHandleSound as doorOpenSound } from \"./door-handle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/door-open.ts"
+    },
+    {
+      "path": "components/icons/sounds/download.ts",
+      "content": "export { cardSlideSound as downloadSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/download.ts"
+    },
+    {
+      "path": "components/icons/sounds/drill.ts",
+      "content": "export { drillRunSound as drillSound } from \"./drill-run\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/drill.ts"
+    },
+    {
+      "path": "components/icons/sounds/droplet.ts",
+      "content": "export { waterDropSound as dropletSound } from \"./water-drop\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/droplet.ts"
+    },
+    {
+      "path": "components/icons/sounds/drum.ts",
+      "content": "export { snareDrumSound as drumSound } from \"./snare-drum\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/drum.ts"
+    },
+    {
+      "path": "components/icons/sounds/dumbbell.ts",
+      "content": "export { weightDownSound as dumbbellSound } from \"./weight-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/dumbbell.ts"
+    },
+    {
+      "path": "components/icons/sounds/error.ts",
+      "content": "export { doorKnockSound as errorSound } from \"./door-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/error.ts"
+    },
+    {
+      "path": "components/icons/sounds/expand.ts",
+      "content": "export { cardSlideSound as expandSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/expand.ts"
+    },
+    {
+      "path": "components/icons/sounds/external-link.ts",
+      "content": "export { cardSlideSound as externalLinkSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/external-link.ts"
+    },
+    {
+      "path": "components/icons/sounds/eye.ts",
+      "content": "export { windowTapSound as eyeSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/eye.ts"
+    },
+    {
+      "path": "components/icons/sounds/eye-off.ts",
+      "content": "export { windowTapSound as eyeOffSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/eye-off.ts"
+    },
+    {
+      "path": "components/icons/sounds/file.ts",
+      "content": "export { paperFlickSound as fileSound } from \"./paper-flick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/file.ts"
+    },
+    {
+      "path": "components/icons/sounds/file-code.ts",
+      "content": "export { keyboardKeySound as fileCodeSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/file-code.ts"
+    },
+    {
+      "path": "components/icons/sounds/file-text.ts",
+      "content": "export { pencilLongSound as fileTextSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/file-text.ts"
+    },
+    {
+      "path": "components/icons/sounds/file-up.ts",
+      "content": "export { paperFlickSound as fileUpSound } from \"./paper-flick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/file-up.ts"
+    },
+    {
+      "path": "components/icons/sounds/filter.ts",
+      "content": "export { cardLaySound as filterSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/filter.ts"
+    },
+    {
+      "path": "components/icons/sounds/fingerprint.ts",
+      "content": "export { metalLatchSound as fingerprintSound } from \"./metal-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/fingerprint.ts"
+    },
+    {
+      "path": "components/icons/sounds/fireworks.ts",
+      "content": "export { popperBangSound as fireworksSound } from \"./popper-bang\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/fireworks.ts"
+    },
+    {
+      "path": "components/icons/sounds/first-aid-kit.ts",
+      "content": "export { metalLatchSound as firstAidKitSound } from \"./metal-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/first-aid-kit.ts"
+    },
+    {
+      "path": "components/icons/sounds/flag.ts",
+      "content": "export { flagFlapSound as flagSound } from \"./flag-flap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/flag.ts"
+    },
+    {
+      "path": "components/icons/sounds/flower.ts",
+      "content": "export { leavesRustleSound as flowerSound } from \"./leaves-rustle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/flower.ts"
+    },
+    {
+      "path": "components/icons/sounds/folder.ts",
+      "content": "export { pageTurnSound as folderSound } from \"./page-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/folder.ts"
+    },
+    {
+      "path": "components/icons/sounds/folder-open.ts",
+      "content": "export { pageTurnSound as folderOpenSound } from \"./page-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/folder-open.ts"
+    },
+    {
+      "path": "components/icons/sounds/folder-plus.ts",
+      "content": "export { buttonPressSound as folderPlusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/folder-plus.ts"
+    },
+    {
+      "path": "components/icons/sounds/forward.ts",
+      "content": "export { cardSlideSound as forwardSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/forward.ts"
+    },
+    {
+      "path": "components/icons/sounds/gauge.ts",
+      "content": "export { clockTickSound as gaugeSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/gauge.ts"
+    },
+    {
+      "path": "components/icons/sounds/gift.ts",
+      "content": "export { bookCoverSound as giftSound } from \"./book-cover\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/gift.ts"
+    },
+    {
+      "path": "components/icons/sounds/git-branch.ts",
+      "content": "export { chipLaySound as gitBranchSound } from \"./chip-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/git-branch.ts"
+    },
+    {
+      "path": "components/icons/sounds/git-commit.ts",
+      "content": "export { chipLaySound as gitCommitSound } from \"./chip-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/git-commit.ts"
+    },
+    {
+      "path": "components/icons/sounds/git-merge.ts",
+      "content": "export { chipLaySound as gitMergeSound } from \"./chip-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/git-merge.ts"
+    },
+    {
+      "path": "components/icons/sounds/git-pull-request.ts",
+      "content": "export { chipLaySound as gitPullRequestSound } from \"./chip-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/git-pull-request.ts"
+    },
+    {
+      "path": "components/icons/sounds/globe.ts",
+      "content": "export { wheelsRollSound as globeSound } from \"./wheels-roll\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/globe.ts"
+    },
+    {
+      "path": "components/icons/sounds/graduation-cap.ts",
+      "content": "export { bookDownSound as graduationCapSound } from \"./book-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/graduation-cap.ts"
+    },
+    {
+      "path": "components/icons/sounds/grid.ts",
+      "content": "export { cardLaySound as gridSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/grid.ts"
+    },
+    {
+      "path": "components/icons/sounds/grip-vertical.ts",
+      "content": "export { cardLaySound as gripVerticalSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/grip-vertical.ts"
+    },
+    {
+      "path": "components/icons/sounds/guitar.ts",
+      "content": "export { stringPluckSound as guitarSound } from \"./string-pluck\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/guitar.ts"
+    },
+    {
+      "path": "components/icons/sounds/hammer.ts",
+      "content": "export { hammerNailSound as hammerSound } from \"./hammer-nail\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hammer.ts"
+    },
+    {
+      "path": "components/icons/sounds/hand.ts",
+      "content": "export { handsClapSound as handSound } from \"./hands-clap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hand.ts"
+    },
+    {
+      "path": "components/icons/sounds/handbag.ts",
+      "content": "export { leatherStrapSound as handbagSound } from \"./leather-strap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/handbag.ts"
+    },
+    {
+      "path": "components/icons/sounds/hard-drive.ts",
+      "content": "export { diskSpinSound as hardDriveSound } from \"./disk-spin\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hard-drive.ts"
+    },
+    {
+      "path": "components/icons/sounds/hard-hat.ts",
+      "content": "export { lidOpenSound as hardHatSound } from \"./lid-open\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hard-hat.ts"
+    },
+    {
+      "path": "components/icons/sounds/hash.ts",
+      "content": "export { cardLaySound as hashSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hash.ts"
+    },
+    {
+      "path": "components/icons/sounds/headphones.ts",
+      "content": "export { rimClickSound as headphonesSound } from \"./rim-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/headphones.ts"
+    },
+    {
+      "path": "components/icons/sounds/heart.ts",
+      "content": "export { heartLubSound as heartSound } from \"./heart-lub\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/heart.ts"
+    },
+    {
+      "path": "components/icons/sounds/heart-pulse.ts",
+      "content": "export { heartLubSound as heartPulseSound } from \"./heart-lub\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/heart-pulse.ts"
+    },
+    {
+      "path": "components/icons/sounds/history.ts",
+      "content": "export { clockTickSound as historySound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/history.ts"
+    },
+    {
+      "path": "components/icons/sounds/home.ts",
+      "content": "export { doorKnockSound as homeSound } from \"./door-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/home.ts"
+    },
+    {
+      "path": "components/icons/sounds/hospital.ts",
+      "content": "export { heartLubSound as hospitalSound } from \"./heart-lub\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/hospital.ts"
+    },
+    {
+      "path": "components/icons/sounds/id-card.ts",
+      "content": "export { cardLaySound as idCardSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/id-card.ts"
+    },
+    {
+      "path": "components/icons/sounds/image.ts",
+      "content": "export { woodKnockSound as imageSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/image.ts"
+    },
+    {
+      "path": "components/icons/sounds/inbox.ts",
+      "content": "export { drawerWoodSound as inboxSound } from \"./drawer-wood\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/inbox.ts"
+    },
+    {
+      "path": "components/icons/sounds/info.ts",
+      "content": "export { woodKnockSound as infoSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/info.ts"
+    },
+    {
+      "path": "components/icons/sounds/italic.ts",
+      "content": "export { typewriterKeySound as italicSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/italic.ts"
+    },
+    {
+      "path": "components/icons/sounds/kanban.ts",
+      "content": "export { cardLaySound as kanbanSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/kanban.ts"
+    },
+    {
+      "path": "components/icons/sounds/key.ts",
+      "content": "export { keyTurnSound as keySound } from \"./key-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/key.ts"
+    },
+    {
+      "path": "components/icons/sounds/lamp.ts",
+      "content": "export { lampSwitchSound as lampSound } from \"./lamp-switch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/lamp.ts"
+    },
+    {
+      "path": "components/icons/sounds/landmark.ts",
+      "content": "export { gavelSound as landmarkSound } from \"./gavel\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/landmark.ts"
+    },
+    {
+      "path": "components/icons/sounds/laptop.ts",
+      "content": "export { bookCoverSound as laptopSound } from \"./book-cover\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/laptop.ts"
+    },
+    {
+      "path": "components/icons/sounds/layers.ts",
+      "content": "export { bookCoverSound as layersSound } from \"./book-cover\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/layers.ts"
+    },
+    {
+      "path": "components/icons/sounds/layout.ts",
+      "content": "export { cardLaySound as layoutSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/layout.ts"
+    },
+    {
+      "path": "components/icons/sounds/leaf.ts",
+      "content": "export { leavesRustleSound as leafSound } from \"./leaves-rustle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/leaf.ts"
+    },
+    {
+      "path": "components/icons/sounds/library.ts",
+      "content": "export { bookDownSound as librarySound } from \"./book-down\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/library.ts"
+    },
+    {
+      "path": "components/icons/sounds/line-chart.ts",
+      "content": "export { pencilLongSound as lineChartSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/line-chart.ts"
+    },
+    {
+      "path": "components/icons/sounds/link.ts",
+      "content": "export { metalClickSound as linkSound } from \"./metal-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/link.ts"
+    },
+    {
+      "path": "components/icons/sounds/list.ts",
+      "content": "export { cardLaySound as listSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/list.ts"
+    },
+    {
+      "path": "components/icons/sounds/list-checks.ts",
+      "content": "export { pencilLongSound as listChecksSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/list-checks.ts"
+    },
+    {
+      "path": "components/icons/sounds/list-ordered.ts",
+      "content": "export { cardLaySound as listOrderedSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/list-ordered.ts"
+    },
+    {
+      "path": "components/icons/sounds/loader.ts",
+      "content": "export { ratchetSound as loaderSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/loader.ts"
+    },
+    {
+      "path": "components/icons/sounds/locate.ts",
+      "content": "export { windowTapSound as locateSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/locate.ts"
+    },
+    {
+      "path": "components/icons/sounds/lock.ts",
+      "content": "export { metalLatchSound as lockSound } from \"./metal-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/lock.ts"
+    },
+    {
+      "path": "components/icons/sounds/log-in.ts",
+      "content": "export { cardSlideSound as logInSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/log-in.ts"
+    },
+    {
+      "path": "components/icons/sounds/log-out.ts",
+      "content": "export { cardSlideSound as logOutSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/log-out.ts"
+    },
+    {
+      "path": "components/icons/sounds/mail.ts",
+      "content": "export { bookCoverSound as mailSound } from \"./book-cover\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/mail.ts"
+    },
+    {
+      "path": "components/icons/sounds/map.ts",
+      "content": "export { pageTurnSound as mapSound } from \"./page-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/map.ts"
+    },
+    {
+      "path": "components/icons/sounds/map-pin.ts",
+      "content": "export { dartHitSound as mapPinSound } from \"./dart-hit\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/map-pin.ts"
+    },
+    {
+      "path": "components/icons/sounds/maximize.ts",
+      "content": "export { cardSlideSound as maximizeSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/maximize.ts"
+    },
+    {
+      "path": "components/icons/sounds/megaphone.ts",
+      "content": "export { handsClapSound as megaphoneSound } from \"./hands-clap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/megaphone.ts"
+    },
+    {
+      "path": "components/icons/sounds/menu.ts",
+      "content": "export { cardLaySound as menuSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/menu.ts"
+    },
+    {
+      "path": "components/icons/sounds/message.ts",
+      "content": "export { laptopKeySound as messageSound } from \"./laptop-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/message.ts"
+    },
+    {
+      "path": "components/icons/sounds/message-text.ts",
+      "content": "export { laptopKeySound as messageTextSound } from \"./laptop-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/message-text.ts"
+    },
+    {
+      "path": "components/icons/sounds/mic.ts",
+      "content": "export { bongoSound as micSound } from \"./bongo\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/mic.ts"
+    },
+    {
+      "path": "components/icons/sounds/minimize.ts",
+      "content": "export { cardSlideSound as minimizeSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/minimize.ts"
+    },
+    {
+      "path": "components/icons/sounds/minus.ts",
+      "content": "export { buttonPressSound as minusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/minus.ts"
+    },
+    {
+      "path": "components/icons/sounds/monitor.ts",
+      "content": "export { windowTapSound as monitorSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/monitor.ts"
+    },
+    {
+      "path": "components/icons/sounds/moon.ts",
+      "content": "export { owlHootSound as moonSound } from \"./owl-hoot\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/moon.ts"
+    },
+    {
+      "path": "components/icons/sounds/more.ts",
+      "content": "export { woodKnockSound as moreSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/more.ts"
+    },
+    {
+      "path": "components/icons/sounds/move-horizontal.ts",
+      "content": "export { cardSlideSound as moveHorizontalSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/move-horizontal.ts"
+    },
+    {
+      "path": "components/icons/sounds/music.ts",
+      "content": "export { pianoNoteSound as musicSound } from \"./piano-note\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/music.ts"
+    },
+    {
+      "path": "components/icons/sounds/navigation.ts",
+      "content": "export { clockTickSound as navigationSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/navigation.ts"
+    },
+    {
+      "path": "components/icons/sounds/package.ts",
+      "content": "export { bookPileSound as packageSound } from \"./book-pile\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/package.ts"
+    },
+    {
+      "path": "components/icons/sounds/package-check.ts",
+      "content": "export { pencilLongSound as packageCheckSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/package-check.ts"
+    },
+    {
+      "path": "components/icons/sounds/paint-roller.ts",
+      "content": "export { markerBoardSound as paintRollerSound } from \"./marker-board\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/paint-roller.ts"
+    },
+    {
+      "path": "components/icons/sounds/palette.ts",
+      "content": "export { markerLineSound as paletteSound } from \"./marker-line\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/palette.ts"
+    },
+    {
+      "path": "components/icons/sounds/panel-left.ts",
+      "content": "export { drawerWoodSound as panelLeftSound } from \"./drawer-wood\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/panel-left.ts"
+    },
+    {
+      "path": "components/icons/sounds/panel-right.ts",
+      "content": "export { drawerWoodSound as panelRightSound } from \"./drawer-wood\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/panel-right.ts"
+    },
+    {
+      "path": "components/icons/sounds/paperclip.ts",
+      "content": "export { clipSnapSound as paperclipSound } from \"./clip-snap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/paperclip.ts"
+    },
+    {
+      "path": "components/icons/sounds/party-hat.ts",
+      "content": "export { popperPopSound as partyHatSound } from \"./popper-pop\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/party-hat.ts"
+    },
+    {
+      "path": "components/icons/sounds/party-popper.ts",
+      "content": "export { popperPopSound as partyPopperSound } from \"./popper-pop\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/party-popper.ts"
+    },
+    {
+      "path": "components/icons/sounds/pause.ts",
+      "content": "export { leverSound as pauseSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pause.ts"
+    },
+    {
+      "path": "components/icons/sounds/pencil.ts",
+      "content": "export { pencilLongSound as pencilSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pencil.ts"
+    },
+    {
+      "path": "components/icons/sounds/percent.ts",
+      "content": "export { leverSound as percentSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/percent.ts"
+    },
+    {
+      "path": "components/icons/sounds/phone.ts",
+      "content": "export { phoneBellSound as phoneSound } from \"./phone-bell\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/phone.ts"
+    },
+    {
+      "path": "components/icons/sounds/piano.ts",
+      "content": "export { pianoNoteSound as pianoSound } from \"./piano-note\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/piano.ts"
+    },
+    {
+      "path": "components/icons/sounds/pie-chart.ts",
+      "content": "export { knifeCutSound as pieChartSound } from \"./knife-cut\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pie-chart.ts"
+    },
+    {
+      "path": "components/icons/sounds/pill.ts",
+      "content": "export { bubbleWrapSound as pillSound } from \"./bubble-wrap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pill.ts"
+    },
+    {
+      "path": "components/icons/sounds/pin.ts",
+      "content": "export { dartHitSound as pinSound } from \"./dart-hit\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pin.ts"
+    },
+    {
+      "path": "components/icons/sounds/pizza.ts",
+      "content": "export { knifeCutSound as pizzaSound } from \"./knife-cut\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/pizza.ts"
+    },
+    {
+      "path": "components/icons/sounds/plane.ts",
+      "content": "export { softDingSound as planeSound } from \"./soft-ding\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/plane.ts"
+    },
+    {
+      "path": "components/icons/sounds/play.ts",
+      "content": "export { leverSound as playSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/play.ts"
+    },
+    {
+      "path": "components/icons/sounds/plug.ts",
+      "content": "export { powerSwitchSound as plugSound } from \"./power-switch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/plug.ts"
+    },
+    {
+      "path": "components/icons/sounds/plug-sparkle.ts",
+      "content": "export { powerSwitchSound as plugSparkleSound } from \"./power-switch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/plug-sparkle.ts"
+    },
+    {
+      "path": "components/icons/sounds/plus.ts",
+      "content": "export { buttonPressSound as plusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/plus.ts"
+    },
+    {
+      "path": "components/icons/sounds/printer.ts",
+      "content": "export { printerFeedSound as printerSound } from \"./printer-feed\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/printer.ts"
+    },
+    {
+      "path": "components/icons/sounds/puzzle.ts",
+      "content": "export { clipSnapSound as puzzleSound } from \"./clip-snap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/puzzle.ts"
+    },
+    {
+      "path": "components/icons/sounds/qr-code.ts",
+      "content": "export { cardLaySound as qrCodeSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/qr-code.ts"
+    },
+    {
+      "path": "components/icons/sounds/quote.ts",
+      "content": "export { typewriterKeySound as quoteSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/quote.ts"
+    },
+    {
+      "path": "components/icons/sounds/receipt.ts",
+      "content": "export { paperRipSound as receiptSound } from \"./paper-rip\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/receipt.ts"
+    },
+    {
+      "path": "components/icons/sounds/redo.ts",
+      "content": "export { cardSlideSound as redoSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/redo.ts"
+    },
+    {
+      "path": "components/icons/sounds/refresh-cw.ts",
+      "content": "export { ratchetSound as refreshCwSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/refresh-cw.ts"
+    },
+    {
+      "path": "components/icons/sounds/refrigerator.ts",
+      "content": "export { fridgeShutSound as refrigeratorSound } from \"./fridge-shut\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/refrigerator.ts"
+    },
+    {
+      "path": "components/icons/sounds/repeat.ts",
+      "content": "export { cardSlideSound as repeatSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/repeat.ts"
+    },
+    {
+      "path": "components/icons/sounds/reply.ts",
+      "content": "export { cardSlideSound as replySound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/reply.ts"
+    },
+    {
+      "path": "components/icons/sounds/reply-all.ts",
+      "content": "export { cardSlideSound as replyAllSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/reply-all.ts"
+    },
+    {
+      "path": "components/icons/sounds/ring.ts",
+      "content": "export { coinRingSound as ringSound } from \"./coin-ring\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/ring.ts"
+    },
+    {
+      "path": "components/icons/sounds/rocket.ts",
+      "content": "export { rocketLaunchSound as rocketSound } from \"./rocket-launch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/rocket.ts"
+    },
+    {
+      "path": "components/icons/sounds/rotate-ccw.ts",
+      "content": "export { ratchetSound as rotateCcwSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/rotate-ccw.ts"
+    },
+    {
+      "path": "components/icons/sounds/rotate-cw.ts",
+      "content": "export { ratchetSound as rotateCwSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/rotate-cw.ts"
+    },
+    {
+      "path": "components/icons/sounds/rows.ts",
+      "content": "export { cardLaySound as rowsSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/rows.ts"
+    },
+    {
+      "path": "components/icons/sounds/ruler.ts",
+      "content": "export { woodKnockSound as rulerSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/ruler.ts"
+    },
+    {
+      "path": "components/icons/sounds/runner.ts",
+      "content": "export { stepTileSound as runnerSound } from \"./step-tile\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/runner.ts"
+    },
+    {
+      "path": "components/icons/sounds/save.ts",
+      "content": "export { doorLatchSound as saveSound } from \"./door-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/save.ts"
+    },
+    {
+      "path": "components/icons/sounds/school.ts",
+      "content": "export { softDingSound as schoolSound } from \"./soft-ding\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/school.ts"
+    },
+    {
+      "path": "components/icons/sounds/screwdriver.ts",
+      "content": "export { screwTurnSound as screwdriverSound } from \"./screw-turn\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/screwdriver.ts"
+    },
+    {
+      "path": "components/icons/sounds/search.ts",
+      "content": "export { windowTapSound as searchSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/search.ts"
+    },
+    {
+      "path": "components/icons/sounds/send.ts",
+      "content": "export { paperFlickSound as sendSound } from \"./paper-flick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/send.ts"
+    },
+    {
+      "path": "components/icons/sounds/server.ts",
+      "content": "export { panelSwitchSound as serverSound } from \"./panel-switch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/server.ts"
+    },
+    {
+      "path": "components/icons/sounds/service-bell.ts",
+      "content": "export { softDingSound as serviceBellSound } from \"./soft-ding\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/service-bell.ts"
+    },
+    {
+      "path": "components/icons/sounds/settings.ts",
+      "content": "export { ratchetSound as settingsSound } from \"./ratchet\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/settings.ts"
+    },
+    {
+      "path": "components/icons/sounds/shapes.ts",
+      "content": "export { woodKnockSound as shapesSound } from \"./wood-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shapes.ts"
+    },
+    {
+      "path": "components/icons/sounds/share.ts",
+      "content": "export { cardLaySound as shareSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/share.ts"
+    },
+    {
+      "path": "components/icons/sounds/shield.ts",
+      "content": "export { pencilLongSound as shieldSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shield.ts"
+    },
+    {
+      "path": "components/icons/sounds/shirt.ts",
+      "content": "export { clothRustleSound as shirtSound } from \"./cloth-rustle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shirt.ts"
+    },
+    {
+      "path": "components/icons/sounds/shopping-bag.ts",
+      "content": "export { bagCrinkleSound as shoppingBagSound } from \"./bag-crinkle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shopping-bag.ts"
+    },
+    {
+      "path": "components/icons/sounds/shopping-cart.ts",
+      "content": "export { wheelsRollSound as shoppingCartSound } from \"./wheels-roll\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shopping-cart.ts"
+    },
+    {
+      "path": "components/icons/sounds/shower.ts",
+      "content": "export { showerRunSound as showerSound } from \"./shower-run\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shower.ts"
+    },
+    {
+      "path": "components/icons/sounds/shuffle.ts",
+      "content": "export { cardSlideSound as shuffleSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/shuffle.ts"
+    },
+    {
+      "path": "components/icons/sounds/skip-back.ts",
+      "content": "export { leverSound as skipBackSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/skip-back.ts"
+    },
+    {
+      "path": "components/icons/sounds/skip-forward.ts",
+      "content": "export { leverSound as skipForwardSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/skip-forward.ts"
+    },
+    {
+      "path": "components/icons/sounds/sliders.ts",
+      "content": "export { leverSound as slidersSound } from \"./lever\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sliders.ts"
+    },
+    {
+      "path": "components/icons/sounds/smartphone.ts",
+      "content": "export { phoneBuzzSound as smartphoneSound } from \"./phone-buzz\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/smartphone.ts"
+    },
+    {
+      "path": "components/icons/sounds/smile.ts",
+      "content": "export { personGiggleSound as smileSound } from \"./person-giggle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/smile.ts"
+    },
+    {
+      "path": "components/icons/sounds/sneaker.ts",
+      "content": "export { stepTileSound as sneakerSound } from \"./step-tile\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sneaker.ts"
+    },
+    {
+      "path": "components/icons/sounds/snowflake.ts",
+      "content": "export { iceCubesSound as snowflakeSound } from \"./ice-cubes\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/snowflake.ts"
+    },
+    {
+      "path": "components/icons/sounds/soccer-ball.ts",
+      "content": "export { ballKickSound as soccerBallSound } from \"./ball-kick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/soccer-ball.ts"
+    },
+    {
+      "path": "components/icons/sounds/sofa.ts",
+      "content": "export { sofaSitSound as sofaSound } from \"./sofa-sit\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sofa.ts"
+    },
+    {
+      "path": "components/icons/sounds/sparkles.ts",
+      "content": "export { glassTapSound as sparklesSound } from \"./glass-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sparkles.ts"
+    },
+    {
+      "path": "components/icons/sounds/split.ts",
+      "content": "export { cardSlideSound as splitSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/split.ts"
+    },
+    {
+      "path": "components/icons/sounds/square.ts",
+      "content": "export { cardLaySound as squareSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/square.ts"
+    },
+    {
+      "path": "components/icons/sounds/square-pen.ts",
+      "content": "export { pencilLongSound as squarePenSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/square-pen.ts"
+    },
+    {
+      "path": "components/icons/sounds/star.ts",
+      "content": "export { glassTapSound as starSound } from \"./glass-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/star.ts"
+    },
+    {
+      "path": "components/icons/sounds/stethoscope.ts",
+      "content": "export { heartLubSound as stethoscopeSound } from \"./heart-lub\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/stethoscope.ts"
+    },
+    {
+      "path": "components/icons/sounds/store.ts",
+      "content": "export { registerOpenSound as storeSound } from \"./register-open\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/store.ts"
+    },
+    {
+      "path": "components/icons/sounds/strikethrough.ts",
+      "content": "export { pencilLongSound as strikethroughSound } from \"./pencil-long\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/strikethrough.ts"
+    },
+    {
+      "path": "components/icons/sounds/sun.ts",
+      "content": "export { birdChirpSound as sunSound } from \"./bird-chirp\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sun.ts"
+    },
+    {
+      "path": "components/icons/sounds/sunglasses.ts",
+      "content": "export { clipSnapSound as sunglassesSound } from \"./clip-snap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/sunglasses.ts"
+    },
+    {
+      "path": "components/icons/sounds/swatch-book.ts",
+      "content": "export { cardsRiffleSound as swatchBookSound } from \"./cards-riffle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/swatch-book.ts"
+    },
+    {
+      "path": "components/icons/sounds/syringe.ts",
+      "content": "export { penClickSound as syringeSound } from \"./pen-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/syringe.ts"
+    },
+    {
+      "path": "components/icons/sounds/table.ts",
+      "content": "export { cardLaySound as tableSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/table.ts"
+    },
+    {
+      "path": "components/icons/sounds/tablet.ts",
+      "content": "export { windowTapSound as tabletSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/tablet.ts"
+    },
+    {
+      "path": "components/icons/sounds/tag.ts",
+      "content": "export { cardLaySound as tagSound } from \"./card-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/tag.ts"
+    },
+    {
+      "path": "components/icons/sounds/target.ts",
+      "content": "export { dartHitSound as targetSound } from \"./dart-hit\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/target.ts"
+    },
+    {
+      "path": "components/icons/sounds/tea.ts",
+      "content": "export { spoonCupSound as teaSound } from \"./spoon-cup\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/tea.ts"
+    },
+    {
+      "path": "components/icons/sounds/terminal.ts",
+      "content": "export { keyboardKeySound as terminalSound } from \"./keyboard-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/terminal.ts"
+    },
+    {
+      "path": "components/icons/sounds/thermometer.ts",
+      "content": "export { windowTapSound as thermometerSound } from \"./window-tap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/thermometer.ts"
+    },
+    {
+      "path": "components/icons/sounds/thumbs-down.ts",
+      "content": "export { knuckleCrackSound as thumbsDownSound } from \"./knuckle-crack\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/thumbs-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/thumbs-up.ts",
+      "content": "export { knuckleCrackSound as thumbsUpSound } from \"./knuckle-crack\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/thumbs-up.ts"
+    },
+    {
+      "path": "components/icons/sounds/ticket.ts",
+      "content": "export { paperRipSound as ticketSound } from \"./paper-rip\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/ticket.ts"
+    },
+    {
+      "path": "components/icons/sounds/toolbox.ts",
+      "content": "export { metalLatchSound as toolboxSound } from \"./metal-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/toolbox.ts"
+    },
+    {
+      "path": "components/icons/sounds/trash.ts",
+      "content": "export { lidOpenSound as trashSound } from \"./lid-open\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/trash.ts"
+    },
+    {
+      "path": "components/icons/sounds/tree.ts",
+      "content": "export { leavesRustleSound as treeSound } from \"./leaves-rustle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/tree.ts"
+    },
+    {
+      "path": "components/icons/sounds/trending-down.ts",
+      "content": "export { claveSound as trendingDownSound } from \"./clave\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/trending-down.ts"
+    },
+    {
+      "path": "components/icons/sounds/trending-up.ts",
+      "content": "export { claveSound as trendingUpSound } from \"./clave\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/trending-up.ts"
+    },
+    {
+      "path": "components/icons/sounds/triangle-alert.ts",
+      "content": "export { doorKnockSound as triangleAlertSound } from \"./door-knock\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/triangle-alert.ts"
+    },
+    {
+      "path": "components/icons/sounds/trophy.ts",
+      "content": "export { anvilStrikeSound as trophySound } from \"./anvil-strike\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/trophy.ts"
+    },
+    {
+      "path": "components/icons/sounds/truck.ts",
+      "content": "export { engineDieselSound as truckSound } from \"./engine-diesel\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/truck.ts"
+    },
+    {
+      "path": "components/icons/sounds/type.ts",
+      "content": "export { typewriterKeySound as typeSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/type.ts"
+    },
+    {
+      "path": "components/icons/sounds/umbrella.ts",
+      "content": "export { flagFlapSound as umbrellaSound } from \"./flag-flap\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/umbrella.ts"
+    },
+    {
+      "path": "components/icons/sounds/underline.ts",
+      "content": "export { typewriterKeySound as underlineSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/underline.ts"
+    },
+    {
+      "path": "components/icons/sounds/undo.ts",
+      "content": "export { cardSlideSound as undoSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/undo.ts"
+    },
+    {
+      "path": "components/icons/sounds/unlock.ts",
+      "content": "export { metalLatchSound as unlockSound } from \"./metal-latch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/unlock.ts"
+    },
+    {
+      "path": "components/icons/sounds/upload.ts",
+      "content": "export { cardSlideSound as uploadSound } from \"./card-slide\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/upload.ts"
+    },
+    {
+      "path": "components/icons/sounds/user.ts",
+      "content": "export { stepHeelSound as userSound } from \"./step-heel\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/user.ts"
+    },
+    {
+      "path": "components/icons/sounds/user-minus.ts",
+      "content": "export { buttonPressSound as userMinusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/user-minus.ts"
+    },
+    {
+      "path": "components/icons/sounds/user-plus.ts",
+      "content": "export { buttonPressSound as userPlusSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/user-plus.ts"
+    },
+    {
+      "path": "components/icons/sounds/users.ts",
+      "content": "export { stepHeelSound as usersSound } from \"./step-heel\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/users.ts"
+    },
+    {
+      "path": "components/icons/sounds/utensils.ts",
+      "content": "export { forkPlateSound as utensilsSound } from \"./fork-plate\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/utensils.ts"
+    },
+    {
+      "path": "components/icons/sounds/variable.ts",
+      "content": "export { typewriterKeySound as variableSound } from \"./typewriter-key\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/variable.ts"
+    },
+    {
+      "path": "components/icons/sounds/video.ts",
+      "content": "export { shutterCloseSound as videoSound } from \"./shutter-close\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/video.ts"
+    },
+    {
+      "path": "components/icons/sounds/vinyl.ts",
+      "content": "export { recordScratchSound as vinylSound } from \"./record-scratch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/vinyl.ts"
+    },
+    {
+      "path": "components/icons/sounds/volume.ts",
+      "content": "export { bongoSound as volumeSound } from \"./bongo\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/volume.ts"
+    },
+    {
+      "path": "components/icons/sounds/volume-off.ts",
+      "content": "export { heavySwitchSound as volumeOffSound } from \"./heavy-switch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/volume-off.ts"
+    },
+    {
+      "path": "components/icons/sounds/wallet.ts",
+      "content": "export { coinsSettleSound as walletSound } from \"./coins-settle\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/wallet.ts"
+    },
+    {
+      "path": "components/icons/sounds/washing-machine.ts",
+      "content": "export { washerSpinSound as washingMachineSound } from \"./washer-spin\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/washing-machine.ts"
+    },
+    {
+      "path": "components/icons/sounds/webhook.ts",
+      "content": "export { chipLaySound as webhookSound } from \"./chip-lay\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/webhook.ts"
+    },
+    {
+      "path": "components/icons/sounds/wifi.ts",
+      "content": "export { clockTickSound as wifiSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/wifi.ts"
+    },
+    {
+      "path": "components/icons/sounds/wine.ts",
+      "content": "export { glassesTouchSound as wineSound } from \"./glasses-touch\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/wine.ts"
+    },
+    {
+      "path": "components/icons/sounds/wrench.ts",
+      "content": "export { wrenchClickSound as wrenchSound } from \"./wrench-click\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/wrench.ts"
+    },
+    {
+      "path": "components/icons/sounds/x.ts",
+      "content": "export { buttonPressSound as xSound } from \"./button-press\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/x.ts"
+    },
+    {
+      "path": "components/icons/sounds/zap.ts",
+      "content": "export { gasIgniteSound as zapSound } from \"./gas-ignite\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/zap.ts"
+    },
+    {
+      "path": "components/icons/sounds/zoom-in.ts",
+      "content": "export { clockTickSound as zoomInSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/zoom-in.ts"
+    },
+    {
+      "path": "components/icons/sounds/zoom-out.ts",
+      "content": "export { clockTickSound as zoomOutSound } from \"./clock-tick\"\n/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */\n",
+      "type": "registry:component",
+      "target": "@components/icons/sounds/zoom-out.ts"
     }
   ],
   "type": "registry:component"
