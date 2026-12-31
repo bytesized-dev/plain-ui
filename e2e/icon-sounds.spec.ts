@@ -120,6 +120,8 @@ test("every icon is heard on its movement", async ({ page }) => {
   /* The page draws what is near the window. Before it prints it draws every icon. */
   await page.evaluate(() => dispatchEvent(new Event("beforeprint")));
   await expect(page.locator("[data-picks] svg[data-sound]")).toHaveCount(ICONS.length);
+  /* Each press writes the icon into the address. Safari's engine refuses that more than 100 times in 10 seconds, which no hand can do. */
+  await page.evaluate(() => (history.replaceState = () => {}));
   /* Click each card once. Wait for the audio nodes themselves so this also tests a cold load. */
   const counts = Object.fromEntries(Object.entries(SCORES).map(([name, score]) => [name, score.length]));
   const starts = await page.evaluate(async (counts) => {
