@@ -42,7 +42,7 @@ export type ProLink = [x: number, y: number, width: number, height: number, to: 
 /** The links on the pictures of one product, by the name of the picture. */
 export type ProLinks = Record<string, { wide?: ProLink[]; phone?: ProLink[] }>;
 
-export type Picture = { src: string; width: number; height: number; /** The addresses with their widths in pixels, when there is a small copy. */ srcSet?: string };
+export type Picture = { src: string; width: number; height: number; /** It was taken with the room around it (PART_ROOM), and its ground is clear. */ room?: boolean; /** The addresses with their widths in pixels, when there is a small copy. */ srcSet?: string };
 /** One thing in the modes it was taken in. */
 /** The one on a phone is in the mode the thing starts in. A product can have a dark one beside it. */
 export type Pictures = Partial<Record<Mode | "phone" | "phoneDark", Picture>>;
@@ -67,7 +67,7 @@ export const PRO_SCREENS = PRO_SETS.flatMap((set) => set.screens);
 export const partsOfKind = (product: ProProduct, kind: ProGroup["kind"]) => product.groups.filter((group) => group.kind === kind).flatMap((group) => group.parts);
 
 /* A string is the name of another picture: a flow that starts on a screen shows the picture of that screen. */
-const SIZES = sizes as unknown as Record<string, [number, number] | string>;
+const SIZES = sizes as unknown as Record<string, [width: number, height: number, room?: number] | string>;
 
 /** The name its pictures are under, which is its own unless it shows the same page as something else. */
 export function pictureName(name: string) {
@@ -123,7 +123,7 @@ function picture(file: string): Picture | undefined {
   if (!size || typeof size === "string") return;
   const src = `/pro/${file}.avif`;
   const srcSet = hasSmall(file, size[0]) ? `/pro/${file}-small.avif ${SMALL}w, ${src} ${Math.round(size[0] * SCALE)}w` : undefined;
-  return { src, width: size[0], height: size[1], srcSet };
+  return { src, width: size[0], height: size[1], srcSet, ...(size[2] && { room: true }) };
 }
 
 /** The pictures of a screen or a part, by its registry name. */
