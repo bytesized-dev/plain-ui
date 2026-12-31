@@ -209,7 +209,7 @@ export function SearchDialog(props: Props) {
           onOpenAutoFocus={(e) => {
             e.preventDefault();
             const had = document.activeElement as HTMLElement | null;
-            before.current = had?.dataset.held === undefined ? had : document.querySelector<HTMLElement>(".search-button[data-away]");
+            before.current = !had?.classList.contains("held") ? had : document.querySelector<HTMLElement>(".search-button[data-away]");
             handed.current = undefined;
             const field = (e.currentTarget as HTMLElement).querySelector("input");
             field?.focus({ preventScroll: true });
