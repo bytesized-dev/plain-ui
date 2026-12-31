@@ -10,12 +10,12 @@ import { ItemCards } from "@/components/site/item/item-cards";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
 import { ProBadge } from "@/components/site/pro-badge";
 import { PieceCard } from "@/components/site/piece-card";
+import { PreviewLink } from "@/components/site/preview-link";
 import { ProductAction, ProductInstall } from "@/components/site/product-install";
 import { ProductPreview } from "@/components/site/product-preview";
 import { ProductIcon } from "@/components/site/product-icon";
 import { ProductTabs } from "@/components/site/product-tabs";
 import { Showcase } from "@/components/site/showcase";
-import { ViewPreview } from "@/components/site/view-preview";
 import { Button } from "@/components/ui/button";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
@@ -76,10 +76,10 @@ async function Content({ params }: Props) {
             <>
               <SaveButton icon name={home.slice(1)} title={product.title} />
               <Button asChild size="md" variant="outline" className="@max-[700px]:w-9 @max-[700px]:px-0!">
-                <ViewPreview slug={slug}>
+                <PreviewLink slug={slug} live={start.live}>
                   <EyeIcon />
                   <span className="@max-[700px]:sr-only">View preview</span>
-                </ViewPreview>
+                </PreviewLink>
               </Button>
               <ProductAction item={item} title={product.title} free={!!product.free} quiet className="max-sm:hidden" />
             </>

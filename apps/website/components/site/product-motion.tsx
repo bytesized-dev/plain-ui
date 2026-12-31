@@ -95,7 +95,7 @@ export function ProductMotion() {
       const page = main();
       if (to === here || to === trip?.to || (!next && !left) || !page) return;
       /* A flow that is open over the page of its product is not another page. */
-      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`)) || to === `/try/${left}` || here === `/try/${next}`) return;
+      if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`))) return;
       trip?.stop();
 
       if (link && next) from.set(next, here);

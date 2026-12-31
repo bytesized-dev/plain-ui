@@ -94,7 +94,6 @@ type Props = {
   item: ViewItem;
   product?: {
     home: string;
-    live: string;
     pictures: (viewport: "desktop" | "phone", mode: Mode) => React.ReactNode;
   };
   data?: ItemData;
@@ -373,7 +372,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
     <div className="flex items-center">
       {!isWholePage && tab === "preview" && <FullscreenButton ref={fullRef} target={stageRef} className={ROUND} />}
       {isGradient && !item.pro && tab === "preview" && <GradientDownload name={item.name} className={ROUND} />}
-      {product ? <ProTab title={item.title} live={product.live} mode={mode} /> : demos
+      {demos
         ? view && <ProTab title={item.title} live={view.live} mode={mode} pictures={kind === "part" ? `/try/${item.name.split("/")[0]}` : undefined} />
         : screen && <NewTab title={item.title} href={`/try/${item.name}${mode && mode !== item.mode ? `?mode=${mode}` : ""}`} />}
       {save}
@@ -472,7 +471,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
               </>
             )}
             {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} leaving={state === "leaving"} />}
-            {product && closed ? (
+            {product ? (
               <div data-item-thing className="size-full overflow-auto pb-16">
                 <p className="py-5 text-center text-[13px] text-ink-2">Linked screenshots</p>
                 {product.pictures(viewport, mode ?? look.mode)}
@@ -482,7 +481,6 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
                 part={centeredFrame}
                 item={item}
                 view={view}
-                product={product?.live}
                 mode={mode}
                 viewport={isWholePage ? viewport : "desktop"}
                 there={!over || !!there}
