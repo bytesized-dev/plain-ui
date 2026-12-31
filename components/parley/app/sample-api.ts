@@ -11,7 +11,7 @@ import { countLanding, countLandings, landingIssues, landingLive, landingTitle, 
 import { inLanguage, languagesOf } from "@/lib/form-translate"
 import { countAnswers, type FormAddress } from "@/lib/form-share"
 import { afterCycle, doingsIn, heldBack, mayOf, switchPlan, type FormDoing, type FormDoingKind } from "@/lib/form-team"
-import { nameOf, wait } from "@/lib/sample-store"
+import { hasOwn, keepSignUp, LINK_OPENS, nameOf, takesCode, wait } from "@/lib/sample-store"
 import type { ParleyAccount, ParleyApi, ParleyBinnedForm, ParleyContacts, ParleyData, ParleySending } from "@/components/parley/app/api"
 import type { ParleyReceipt } from "@/components/parley/blocks/form-payment"
 import type { ParleyCycle, ParleyPlan } from "@/components/parley/blocks/plans"
@@ -29,11 +29,14 @@ import { TEMPLATES } from "@/components/parley/app/templates"
  * in localStorage, so the whole app can be tried without an account. It sends
  * nothing anywhere. Write your own ParleyApi in its place before real people use it.
  *
- * - Any email works. jo@example.com has an account with forms and answers in it.
+ * - Any email works, and opens the account of jo@example.com, which has forms and answers in it.
+ * - An email that starts with "new", such as new@example.com, has nothing in it yet. So has one that signed up here.
  * - full@example.com has the same forms on the free plan, which is full.
  * - parley/join/sam is an invite that waits for an answer.
- * - Any password of 8 characters works, but "wrong-password" is refused.
- * - The code of the second step is 246810, and the spare codes work once each.
+ * - Any password works, but "wrong-password" is refused.
+ * - The code of the second step is any six numbers but 404404, and the spare codes work once each.
+ * - No email is sent. The link to a new account opens by itself after a few seconds, and the one for a new
+ *   password is /parley/sign-in?step=new-password.
  * - An answer with the text "fail" in it is not sent, to see what the form says then.
  * - A webhook whose address has "fail" in it answers with an error.
  * - An email to an address with "fail" in it does not arrive.
@@ -44,7 +47,6 @@ import { TEMPLATES } from "@/components/parley/app/templates"
  * - In a form, 4000 0000 0000 0119 is charged, but the answer gets lost on the way. Check the payment, and it is there.
  */
 const KEY = "parley-sample"
-export const SAMPLE_CODE = "246810"
 
 type Charge = { key: string; answerId: string; formId: string; questionId: string; receipt: ParleyReceipt }
 type Server = { signedIn: boolean; data: ParleyData; answers: FormAnswer[]; /** Deleted, and can come back. */ bin?: ParleyBinnedForm[]; /** What was paid in forms. */ charges?: Charge[]; /** What was sent, the newest first. */ mails?: FormSentMail[]; /** The forms this browser answered. */ said?: string[]; contacts?: ParleyContacts; automations?: FormAutomation[]; runs?: FormRun[]; comments?: FormComment[]; versions?: FormVersion[]; /** What people did, the newest first. */ doings?: FormDoing[]; /** Why someone stopped their plan. */ left?: unknown[]; /** Who is asked for a code when they sign in, by address, with the spare codes that are left. */ steps?: Record<string, { spare: string[]; trusted?: boolean }> }
@@ -108,6 +110,7 @@ const takeOut = (id: string) => change((data) => ({ members: data.members.filter
 
 /* One browser holds one workspace. Someone who is in it goes on there, and anyone else starts over. */
 function enter(account: ParleyAccount) {
+  opensAt = 0
   const now = read()
   const member = now?.data.members.find((one) => one.email === account.email && !one.invited)
   if (now && member && now.data.account.id !== member.id) {
@@ -120,6 +123,14 @@ function enter(account: ParleyAccount) {
 
 const accountOf = (email: string, welcomed = true): ParleyAccount => ([SAMPLE_ACCOUNT, FULL_ACCOUNT].find((one) => one.email === email.toLowerCase()) ?? { id: email.toLowerCase(), name: nameOf(email), email: email.toLowerCase(), welcomed })
 
+/** Who an email logs in as. One that nobody here has opens the sample account. */
+function whoHas(email: string) {
+  const mail = email.trim().toLowerCase()
+  const now = read()?.data
+  const here = now && (now.account.email === mail || now.members.some((one) => one.email === mail && !one.invited))
+  return here || mail === FULL_ACCOUNT.email || hasOwn("parley", mail) ? accountOf(mail) : SAMPLE_ACCOUNT
+}
+
 /* Who gave the right password, and still has to give a code. */
 let half: ParleyAccount | undefined
 function enterOrAsk(account: ParleyAccount) {
@@ -130,8 +141,12 @@ function enterOrAsk(account: ParleyAccount) {
 }
 const spareCode = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (n, at) => (at === 4 ? "-" : "") + "abcdefghjkmnpqrstuvwxyz23456789"[n % 31]).join("")
 
-/* Who the last link went to. */
-let linked = SAMPLE_ACCOUNT.email
+/* Who the last link went to. The link can open in a new page, so it is kept. */
+const LINKED = "parley-sample-linked"
+let linked = ""
+const linkedTo = () => linked || localStorage.getItem(LINKED) || SAMPLE_ACCOUNT.email
+/* When the link to a new account opens by itself, or 0 when nobody waits for one. */
+let opensAt = 0
 /* What each key was answered. The same key is the same payment, so a second try charges nothing. */
 const paid = new Map<string, Pick<ParleyData, "billing" | "usage">>()
 
@@ -338,6 +353,7 @@ function put(sent: ParleySending, more: Partial<FormAnswer>) {
 
 const answers: ParleyApi = {
   async load() {
+    if (opensAt && Date.now() >= opensAt && !read()?.signedIn) await sampleApi.newPassword("")
     const now = read()
     if (!now?.signedIn) return null
     const { data } = now
@@ -345,8 +361,8 @@ const answers: ParleyApi = {
   },
   async logIn(email, password) {
     await wait(600)
-    if (password.length < 8 || password === "wrong-password") return "That email and password don't match."
-    return enterOrAsk(accountOf(email))
+    if (password === "wrong-password") return "That email and password don't match."
+    return enterOrAsk(whoHas(email))
   },
   async giveCode({ code, spare, trust }) {
     await wait(500)
@@ -354,7 +370,7 @@ const answers: ParleyApi = {
     const step = half && now.steps?.[half.email]
     if (!half || !step) return "That took too long. Log in again."
     const given = code.toLowerCase()
-    if (spare ? !step.spare.includes(given) : code !== SAMPLE_CODE) return spare ? "That spare code is not right, or it was used." : "That code is not right. Wait for the next one, and try again."
+    if (spare ? !step.spare.includes(given) : !takesCode(code)) return spare ? "That spare code is not right, or it was used." : "That code is not right. Wait for the next one, and try again."
     write({ ...now, steps: { ...now.steps, [half.email]: { spare: step.spare.filter((one) => !spare || one !== given), trusted: trust } } })
     enter(half)
     half = undefined
@@ -362,14 +378,19 @@ const answers: ParleyApi = {
   async signUp({ email }) {
     await wait(600)
     linked = email
+    opensAt = Date.now() + LINK_OPENS
   },
-  async sendLink(email) {
+  async sendLink(email, reason) {
     await wait(500)
     linked = email
+    localStorage.setItem(LINKED, email)
+    opensAt = reason === "sign-up" ? Date.now() + LINK_OPENS : 0
   },
   async newPassword() {
     await wait(500)
-    return enterOrAsk(accountOf(linked, false))
+    if (!opensAt) return enterOrAsk(whoHas(linkedTo()))
+    keepSignUp("parley", linked)
+    return enter(accountOf(linked, false))
   },
   async signInWith() {
     await wait(700)
@@ -1049,7 +1070,7 @@ const answers: ParleyApi = {
   },
   async setTwoStep(twoStep, code) {
     await wait(500)
-    if (twoStep && code !== SAMPLE_CODE) return "That code is not right. Wait for the next one, and try again."
+    if (twoStep && !takesCode(code)) return "That code is not right. Wait for the next one, and try again."
     const codes = twoStep ? Array.from({ length: 8 }, spareCode) : []
     const now = server()
     const steps = { ...now.steps }
