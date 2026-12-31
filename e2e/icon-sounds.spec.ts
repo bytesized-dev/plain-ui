@@ -84,9 +84,10 @@ test("many fast presses share one context, never pile up and are all cleaned up"
 });
 
 test("every sound can be read, and starts when its icon does", async ({ page }) => {
+  /* Set before the page opens, because the first sound can take long on a busy machine. */
+  test.setTimeout(180_000);
   await listen(page);
   await open(page);
-  test.setTimeout(180_000);
   /* Click each button once. Wait for the audio node itself so this also tests a cold load. */
   const files = await page.evaluate(async () => {
     const starts: { sound: string; elapsed: number; heardAt: number }[] = [];

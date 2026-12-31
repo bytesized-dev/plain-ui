@@ -16,14 +16,14 @@
   },
   "scripts": {
     "dev": "next dev preview",
-    "build": "shadcn build && pnpm typecheck && next build preview",
+    "build": "pnpm registry:build && pnpm typecheck && next build preview",
     "start": "next start preview",
     "lint": "node scripts/lint.mjs",
     "typecheck": "next typegen preview && node node_modules/typescript-7/bin/tsc --noEmit -p . --tsBuildInfoFile node_modules/.cache/tsbuildinfo",
     "check:consistency": "tsx scripts/check-consistency.ts",
     "test": "vitest run",
     "check": "pnpm lint && pnpm typecheck && pnpm check:consistency && pnpm test && pnpm build",
-    "registry:build": "shadcn build",
+    "registry:build": "tsx scripts/registry-build.ts",
     "test:browsers": "playwright test",
     "test:install": "tsx scripts/e2e-install.ts"
   },

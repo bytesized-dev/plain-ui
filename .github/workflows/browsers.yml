@@ -84,7 +84,8 @@ jobs:
     name: ${{ matrix.browser }} ${{ matrix.part }}
     needs: build
     if: needs.build.outputs.browsers != '[]'
-    runs-on: ubuntu-latest
+    # Not latest, which is 26.04 now: there Safari's engine writes _ for each space in the name of a download.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -109,7 +110,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: pw-${{ runner.os }}-${{ runner.arch }}-${{ needs.build.outputs.playwright }}-${{ matrix.browser }}
+          key: pw-24.04-${{ runner.arch }}-${{ needs.build.outputs.playwright }}-${{ matrix.browser }}
       - name: Install the matching engine
         env:
           BROWSER: ${{ matrix.browser }}

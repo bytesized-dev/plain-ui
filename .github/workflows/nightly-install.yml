@@ -50,6 +50,11 @@ jobs:
             template: next
             registry: ""
             shadcn: latest
+          - name: Next app in the Radix style of shadcn
+            template: next
+            registry: ""
+            shadcn: latest
+            flags: --style radix
           - name: Next app on Windows, files and imports only
             os: windows-latest
             template: next
@@ -112,7 +117,7 @@ jobs:
           fi
           body="The nightly install test failed ($RESULT): $RUN_URL
 
-          It installs every Plain item into a fresh app five ways: a Next app and a Vite app from the live site, a Vite app from this commit's registry, a Next app with shadcn@latest against this commit's registry, and a Next app on Windows from this commit's registry, where it checks only the files and imports. The run's job names say which one broke, and each failed job uploads its fixture and logs as an artifact."
+          It installs every Plain item into a fresh app six ways: a Next app and a Vite app from the live site, a Vite app from this commit's registry, a Next app with shadcn@latest against this commit's registry in shadcn's default style and in its Radix style, and a Next app on Windows from this commit's registry, where it checks only the files and imports. The run's job names say which one broke, and each failed job uploads its fixture and logs as an artifact."
           if [ -n "$open" ]; then
             gh issue comment "$open" --body "Still failing ($RESULT): $RUN_URL"
           else
