@@ -23,6 +23,7 @@ import { PanelRightIcon } from "@/components/icons/panel-right";
 import { SlidersIcon } from "@/components/icons/sliders";
 import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
+import { PILL } from "@/components/site/filter-row";
 import { WIDTH } from "@/components/site/frame";
 import type { DemoMenu } from "@/components/site/live-frames";
 import { LogoTile } from "@/components/site/logo-tile";
@@ -350,6 +351,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         viewport={isWholePage && (!closed || !demos || product || view?.pictures?.phone) ? viewport : undefined}
         onViewport={isWholePage ? setViewport : undefined}
         menu={phoneWide && menu?.of === item.name ? menu : undefined}
+        menuComes={!demos}
       />
     ) : (
       <ComponentOptions
@@ -759,6 +761,7 @@ function ScreenOptions({
   viewport,
   onViewport,
   menu,
+  menuComes,
 }: {
   views: NonNullable<ItemData["views"]>;
   pickedView?: string;
@@ -769,6 +772,8 @@ function ScreenOptions({
   viewport?: "desktop" | "phone";
   onViewport?: (viewport: "desktop" | "phone") => void;
   menu?: DemoMenu & { pick: (value: string) => void };
+  /** Every free screen has a menu, which its demo tells once it runs. */
+  menuComes: boolean;
 }) {
   return (
     <div className="grid gap-4">
@@ -799,6 +804,13 @@ function ScreenOptions({
         <div role="group" aria-label={menu.label} className="grid gap-1.5">
           <span className="text-[12.5px] text-ink-2">{menu.label}</span>
           <FilterMenu label={menu.label} picked={menu.value} choices={menu.options.map((one) => ({ id: one.value, label: one.label }))} onPick={menu.pick} className="w-full justify-between" />
+        </div>
+      )}
+      {/* Its room is there from the start, or the buttons below would move away under a finger. */}
+      {!menu && menuComes && (
+        <div aria-hidden="true" className="grid gap-1.5 sm:hidden">
+          <span className="text-[12.5px]">&nbsp;</span>
+          <span className={cn(PILL, "w-full")} />
         </div>
       )}
     </div>
