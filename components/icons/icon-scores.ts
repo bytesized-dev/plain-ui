@@ -1,11 +1,3 @@
-/*
- * What each icon sounds like: which recordings are played, and when. A hit is on
- * the moment the icon gets there, so the times come from its motion. Icons of one
- * family share their recordings. What differs is what differs in the picture: how
- * often, which way, how large. The gains are measured, so every icon is as loud
- * as the others.
- */
-
 type IconCue = {
   /** The recording, a file in sounds/. */
   sound: string
@@ -23,6 +15,13 @@ type IconCue = {
 
 type IconScore = readonly IconCue[]
 
+/*
+ * What each icon sounds like: which recordings are played, and when. A hit is on
+ * the moment the icon gets there, so the times come from its motion. Icons of one
+ * family share their recordings. What differs is what differs in the picture: how
+ * often, which way, how large. The gains are measured, so every icon is as loud
+ * as the others.
+ */
 const SCORES: Readonly<Record<string, IconScore>> = {
   /* Tick */
   check: [
