@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 
 import { useProClosed } from "@/components/docs/pro-open";
 import { LiveFrame } from "@/components/site/live-frame";
-import { GROUND, phonePictures, ProPicture } from "@/components/site/pro-picture";
+import { GROUND, PartGround, phonePictures, ProPicture } from "@/components/site/pro-picture";
 import type { ItemData } from "@/lib/item-data";
 import type { Mode } from "@/lib/look";
 import { PAGE_SIZES, partScale, partWidth } from "@/lib/page-size";
@@ -139,8 +139,17 @@ function PartFrame(props: Props) {
   );
   /* What runs fills the box, with the part in its middle, so all of the box travels between the card and here. A picture alone is its own size. */
   return (
-    <div className="relative size-full">
-      <div data-item-thing="" className={cn("relative size-full overflow-hidden [container-type:size]", ground)}>
+    <div className={cn("relative size-full overflow-hidden", ground)}>
+      {/* The colour of its product fills all of the box, as on its card. On the way the part is smaller than the box, so this doesn't travel with it. */}
+      {size && !size.room && (closed && gone ? (
+        <PartGround pictures={pictures ?? {}} mode={mode} />
+      ) : cover && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the same picture as below */}
+          <img src={cover} alt="" className={cn("w-full", GROUND)} />
+        </span>
+      ))}
+      <div data-item-thing="" className="relative size-full overflow-hidden [container-type:size]">
         {!closed && live && (
           <LiveFrame
             {...frame}
@@ -154,13 +163,6 @@ function PartFrame(props: Props) {
           />
         )}
         {closed && !gone && !cover && NOTHING}
-        {/* The colour of its product fills the box, as on its card and as in what runs. */}
-        {size && !size.room && cover && (
-          <span aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", gone && !closed && FADES_LATE)}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the same picture as below */}
-            <img src={cover} alt="" className={cn("w-full", GROUND)} />
-          </span>
-        )}
         {size ? (
           <div className="pointer-events-none absolute inset-0 grid place-content-center">
             {/* The box it was cut out of can leave a thin line on the edge of its picture. */}
