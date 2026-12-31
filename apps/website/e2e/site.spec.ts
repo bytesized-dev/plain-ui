@@ -2269,6 +2269,28 @@ for (const size of ["desktop", "phone"] as const)
     await tab.waitForURL("**/screens");
   });
 
+test("on a phone the menu of a screen comes without moving the buttons under it", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const name of ["pill-auth-screen", "stone-files-screen"]) {
+    /* The screen in the preview tells what is in its menu, so it is held back until the buttons are measured. */
+    let go = () => {};
+    const held = new Promise<void>((done) => (go = done));
+    await page.route(`**/view/${name}*`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(`/screens/${name}`);
+    const button = page.getByRole("link", { name: /^Open .+ in a new tab$/ });
+    await expect(button).toBeVisible();
+    const menu = page.getByRole("button", { name: /^(Step|State): / });
+    await expect(menu).toHaveCount(0);
+    const before = await button.boundingBox();
+    go();
+    await expect(menu).toBeVisible();
+    expect(await button.boundingBox()).toEqual(before);
+  }
+});
+
 test("the group of components is in the address, and a search finds one by another name", async ({ page }) => {
   await open(page, "/components#navigation");
   const main = page.getByRole("main");
