@@ -127,8 +127,8 @@ test("what a page loads ahead costs none of the free requests of the day, unless
 
 test("Cloudflare runs the Worker for the MCP server, the pages in packs, the videos, the docs, the icons and what is passed on, and for nothing else", () => {
   const settings = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
-  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/gradients/*", "/thumbs/gradient-*", "/api/items/gradient/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
-  /* Every folder with a video has its line. */
+  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/gradients/*", "/thumbs/gradient-*", "/api/items/gradient/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", "!/pro/*-loop-small.mp4", "!/pro/*-loop-phone.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
+  /* Every folder with a video has its line. The films on the cards are loaded whole, so they need no code. */
   for (const { name, parentPath } of readdirSync("public", { recursive: true, withFileTypes: true })) if (name.endsWith(".mp4")) expect(["public/home", "public/pro"]).toContain(parentPath);
 });
 

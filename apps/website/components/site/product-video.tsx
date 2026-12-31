@@ -32,7 +32,7 @@ export function ProductVideo({ name, title }: { /** The name of the product in P
   const [shows, setShows] = useState<string>();
   const [broken, setBroken] = useState<string>();
   const wanted = asked ?? !less;
-  const file = `/pro/${name}-video-${mode}`;
+  const file = `/pro/${name}-loop`;
   const src = `${file}.mp4`;
   const { video, film, picture, times } = useFilmPlace({ name, mode, onShow: () => setShows(`${src} ${times}`) });
   /* Safari loads a video even with preload="none", so it gets the file when it first plays. */
@@ -49,7 +49,6 @@ export function ProductVideo({ name, title }: { /** The name of the product in P
     setAsked(!wanted);
     setPressed((n) => n + 1);
   }
-  const still = (one: "light" | "dark") => ({ src: `/pro/${name}-video-${one}.avif`, ...SIZE });
 
   useEffect(() => {
     const el = video.current;
@@ -63,7 +62,7 @@ export function ProductVideo({ name, title }: { /** The name of the product in P
 
   return (
     <div ref={box} className="relative aspect-[1.6] w-full overflow-hidden rounded-[12px] bg-fill after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line sm:rounded-card">
-      <ProPicture pictures={{ light: still("light"), dark: still("dark") }} alt={`A look around the ${title}`} />
+      <ProPicture pictures={{ dark: { src: `${file}.avif`, ...SIZE } }} alt={`A look around the ${title}`} />
       <FilmPicture name={name} ref={picture} />
       {broken !== src && (
         <>
