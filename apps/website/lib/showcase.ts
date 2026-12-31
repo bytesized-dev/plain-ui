@@ -1,3 +1,4 @@
+import { filmOf, filmStills } from "@/lib/films";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, flowSlug, partsOfKind, pictureName, picturesOf, type ProFlow, type ProProduct } from "@/lib/pro";
 import { liveOf } from "@/lib/pro-live";
@@ -37,8 +38,7 @@ type Show = {
   /** The free screen it starts from, which has the same look. The page of that screen links to the product. */
   signIn?: Screen["name"];
   /**
-   * It has a video, which its Preview tab shows in place of the pictures. It is four files in public/pro/, each 1920 by 1200:
-   * <name>-video-light.mp4 and -dark.mp4, and a still of each that ends in .avif. The name is the one in Plain Pro, such as loft.
+   * It has a video, which its Preview tab shows in place of the pictures. `lib/films.ts` says which files it needs in public/pro/.
    */
   video?: boolean;
 };
@@ -103,7 +103,8 @@ export const PRODUCT_CARDS = [...PRO_PRODUCTS]
     kinds: SHOWCASE[product.slug].kinds,
     added: SHOWCASE[product.slug].added,
     newUntil: newUntil(SHOWCASE[product.slug].added),
-    pictures: picturesOf(`${product.name}-flow-${flowOf(product)}`),
+    pictures: filmStills(product.name, picturesOf(`${product.name}-flow-${flowOf(product)}`)),
+    film: filmOf(product.name),
   }));
 
 /** The other products, the ones most like it first. */

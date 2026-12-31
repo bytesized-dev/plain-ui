@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 import { PICTURE_SIZES } from "./frame";
 import { LogoTile } from "./logo-tile";
-import { PagePicture } from "./page-picture";
+import { PagePicture, type PlaysFilm } from "./page-picture";
 import { ProBadge } from "./pro-badge";
 import { PartPicture } from "./pro-picture";
 import { Thumb } from "./thumb";
@@ -22,11 +22,11 @@ const WIDE = "aspect-[1/0.62]";
 /** A screen with a look of its own has the picture of its mode, and anything else follows the site. */
 const shownPictures = (pictures: Pictures, mode: LibraryCard["mode"]): Pictures => (mode && pictures[mode] ? { [mode]: pictures[mode], phone: pictures.phone } : pictures);
 
-function CardPicture({ card: { kind, pictures, thumb, mode }, eager }: { card: LibraryCard; eager?: boolean }) {
+function CardPicture({ card: { kind, pictures, thumb, mode, film }, eager, Film }: { card: LibraryCard; eager?: boolean; Film?: PlaysFilm }) {
   if (pictures && kind === "block") {
     return <PartPicture pictures={pictures} alt="" eager={eager} sizes={PICTURE_SIZES} className={cn(WIDE, "rounded-card p-3")} imageClassName="max-h-full" />;
   }
-  if (pictures) return <PagePicture pictures={shownPictures(pictures, mode)} eager={eager} sizes={PICTURE_SIZES} className={cn(!pictures.phone && WIDE)} />;
+  if (pictures) return <PagePicture film={film} Film={Film} pictures={shownPictures(pictures, mode)} eager={eager} sizes={PICTURE_SIZES} className={cn(!pictures.phone && WIDE)} />;
   /* A part that someone saved, which has only the small picture of the search. */
   return <span className={cn(WIDE, "relative block overflow-hidden rounded-card bg-fill after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line")}>{thumb && <Thumb {...thumb} />}</span>;
 }
@@ -61,13 +61,13 @@ export function CardName({ href, title, logo, pro, meta, children }: { href: str
 }
 
 /** A picture with its name under it. It is the card of the library home and of the pages with every screen or block. Kept as it is while more come after it, or a long list would draw every card again. */
-export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, logo, meta }: { card: LibraryCard; eager?: boolean; logo?: ProductLogo; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
+export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, Film, logo, meta }: { card: LibraryCard; eager?: boolean; /** Plays the film of a product (film-of.tsx). */ Film?: PlaysFilm; logo?: ProductLogo; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
   const [waits, setWaits] = useState(late && !!(card.pictures ?? card.thumb));
   return (
     /* What has no picture at phone size takes the whole row on a phone. */
     <li data-item={nameOf(card)} className={cn("relative min-w-0", !card.pictures?.phone && "max-sm:col-span-2")}>
       <div data-item-box data-item-thing={card.kind === "block" ? undefined : ""} className="relative rounded-xl sm:rounded-card" onLoadCapture={() => setWaits(false)} onErrorCapture={() => setWaits(false)}>
-        <CardPicture card={card} eager={eager} />
+        <CardPicture card={card} eager={eager} Film={Film} />
         {waits && CARD_LOADING}
       </div>
       <CardName href={card.href} title={card.title} logo={logo} pro={card.pro} meta={meta} />

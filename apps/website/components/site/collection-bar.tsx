@@ -56,7 +56,7 @@ export function CollectionBar({
     if (mark.current && mark.current.getBoundingClientRect().top < 0) mark.current.scrollIntoView({ behavior: "instant" });
   };
   const groups = filters.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
-  const more = onPhone.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
+  const more = onPhone.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), filter.stays || toTop()) }));
   return (
     <>
       <div ref={mark} className="scroll-mt-[-4rem]" />

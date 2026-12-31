@@ -2212,14 +2212,14 @@ test("the video of a product goes on from where it was after a reload", async ({
   const at = () => video.evaluate((el: HTMLVideoElement) => (el.seeking || el.paused ? 0 : el.currentTime));
   /* A page keeps the picture of a film that was seen. It is a moment later there than the place is right, and nobody reloads in between. */
   const plays = async () => {
-    await expect.poll(at).toBeGreaterThan(15);
+    await expect.poll(at).toBeGreaterThan(8);
     await expect(video).toBeVisible();
   };
   await video.scrollIntoViewIfNeeded();
   await expect.poll(at).toBeGreaterThan(0);
   /* The first time it starts at the beginning. */
   expect(await at()).toBeLessThan(8);
-  await video.evaluate((el: HTMLVideoElement) => void (el.currentTime = 15));
+  await video.evaluate((el: HTMLVideoElement) => void (el.currentTime = 8));
   await plays();
   await page.reload();
   /* Its last picture stands there until it plays again. */
@@ -2231,7 +2231,7 @@ test("the video of a product goes on from where it was after a reload", async ({
     new MutationObserver((all) => all.forEach(({ target }) => target instanceof HTMLElement && target.style.backgroundImage === "none" && gone.push("none"))).observe(document, { subtree: true, attributeFilter: ["style"] });
   });
   await page.reload();
-  await expect.poll(at).toBeGreaterThan(15);
+  await expect.poll(at).toBeGreaterThan(8);
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
@@ -2243,6 +2243,63 @@ test("someone can leave the page of a product just as its video starts", async (
     await page.waitForTimeout(wait);
     await page.goto("/pricing", { timeout: 10_000 });
   }
+});
+
+/* The films of the products on their cards (lib/films.ts). */
+for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
+  test(`the films on the cards play where someone looks, on ${size}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/products");
+    if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
+    const film = page.locator("video[data-film]").first();
+    const at = () => film.evaluate((el: HTMLVideoElement) => (el.seeking || el.paused || el.dataset.shows !== "" ? 0 : el.currentTime));
+    const runs = () => film.evaluate((el: HTMLVideoElement) => !el.paused);
+    await expect.poll(at).toBeGreaterThan(0);
+    expect(await film.evaluate((el: HTMLVideoElement) => [el.muted, el.loop, el.playsInline, el.controls])).toEqual([true, true, true, false]);
+
+    /* It stops where nobody looks, and goes on when someone is back. */
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(runs).toBe(false);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect.poll(runs).toBe(true);
+
+    /* It goes on after a reload, and the picture it had stands there until then. */
+    await film.evaluate((el: HTMLVideoElement) => void (el.currentTime = 5));
+    await expect.poll(at).toBeGreaterThan(5);
+    await page.reload();
+    await expect(page.locator("main [data-item-box] div[aria-hidden]").first()).toHaveCSS("background-image", /^url\("data:image\/jpeg/);
+    await expect.poll(at).toBeGreaterThan(5);
+
+    /* One press stops them all, and the browser remembers that. */
+    if (width > 640) {
+      await page.getByRole("button", { name: "Pause videos" }).press("Enter");
+      await expect.poll(runs).toBe(false);
+      await page.reload();
+      await expect(page.getByRole("button", { name: "Play videos" })).toBeVisible();
+      await expect(film).toHaveCount(0);
+      await page.getByRole("button", { name: "Play videos" }).press("Enter");
+    } else {
+      await page.evaluate(() => scrollTo(0, 300));
+      await page.getByRole("button", { name: "Filter" }).click();
+      await page.getByText("Paused", { exact: true }).click();
+      await expect.poll(runs).toBe(false);
+      /* The list is the same, so the page stays. */
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(250);
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.getByRole("button", { name: "Filter: Paused" }).click();
+      await page.getByText("Play", { exact: true }).click();
+    }
+    await expect.poll(runs).toBe(true);
+  });
+}
+
+test("the cards show only stills for less motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "/products");
+  await expect(page.locator("main [data-item-box] img").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pause videos" })).toHaveCount(0);
+  await expect(page.locator("video")).toHaveCount(0);
 });
 
 test("the talk with an agent goes on with a new request", async ({ page }) => {
