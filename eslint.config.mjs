@@ -23,5 +23,7 @@ export default defineConfig([
   ...next,
   ...nextTs,
   { settings: { next: { rootDir: "preview" }, "plain/packages": packages.digest("hex") } },
-  globalIgnores(["**/.next/**", "**/next-env.d.ts"]),
+  globalIgnores([
+    // The website has rules of its own.
+    "apps/**","**/.next/**", "**/next-env.d.ts"]),
 ]);

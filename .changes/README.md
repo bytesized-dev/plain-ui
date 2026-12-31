@@ -2,22 +2,11 @@
 
 A pull request that changes what people get adds a note: one small file in
 `.changes/unreleased/`, written by whoever makes the change, in the same pull
-request. A release turns the waiting notes into the changelog.
+request. A release turns the waiting notes into
+`apps/website/content/releases/<version>.md`, which is the changelog entry and the GitHub
+release.
 
 Never change the version yourself. Only a release does that.
-
-## Before the first release
-
-Nobody has an earlier version, so a note can't say what broke, got better or was
-fixed since then. Until the first release:
-
-- Something people can use, such as a screen, a block or an icon, gets a `new`
-  note. Say what it is, not how it changed.
-- Anything else, a rename or a fix included, gets an `internal` note. If a `new`
-  note is no longer true, edit it too.
-- Don't name a version.
-
-Only `new` notes are published in the first release.
 
 ## The file
 
@@ -54,6 +43,32 @@ These are breaking:
 These are not: a refactor with the same props and look, a new npm package that
 the CLI installs, or a stricter type that only rejects code that never worked.
 
+## Its picture
+
+People look before they read, so a `new` or `improved` note shows what it is about. Pick one:
+
+- **It is about one thing of the library.** One note for each thing. Start the text with the link to it, such as
+  `[Data grid](/components/data-grid): typed cells you edit in place.` The changelog lists it with
+  its small picture, its name and its Pro badge. That picture comes from `pnpm search:pictures`.
+- **It is large news.** Give it a `title` and an `image`. It stands large at the top of its release:
+
+  ```md
+  ---
+  type: new
+  title: Icons that move
+  image: icons
+  ---
+  ```
+
+  Then make the picture, in `apps/website`: `pnpm changelog:picture icons /icons` takes a page of the running site, and
+  `pnpm changelog:picture sign-in pill-auth-screen` uses pictures we have. It writes both modes to
+  `apps/website/public/changelog/`. Look at both. Only real pictures of Plain, and never code of Pro. Don't use a name again:
+  an older release still shows that picture.
+- **There is nothing to see,** such as a faster build or an MCP tool. Say `image: none`.
+
+A release also has a title, a picture and an introduction of its own. They wait in
+`.changes/next-release.md`: a `title`, an `image`, and one or two sentences as the text.
+
 ## Writing it
 
 - Say what the reader notices, not what the code does. One or two sentences,
@@ -66,4 +81,9 @@ the CLI installs, or a stricter type that only rejects code that never worked.
 - If your change undoes or replaces one that is still waiting, edit or delete
   that note instead of adding a second one that contradicts it.
 
-`pnpm check:consistency` fails when a note is not valid.
+## What checks it
+
+The Release note check fails when a pull request changes what people get, in the kit or in the website, without touching a note, and when a note is not
+valid, has no picture and doesn't say why, or names a picture that is not there. Run it on your commits with `node scripts/release.ts check` in `apps/website`.
+
+[RELEASING.md](../apps/website/docs/RELEASING.md) has the release itself.
