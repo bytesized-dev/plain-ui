@@ -63,8 +63,6 @@ const onWide = (tell: () => void) => {
 const useWide = () => useSyncExternalStore(onWide, () => window.matchMedia?.(WIDE).matches ?? false, () => false);
 type State = { person: Person } | { error: string } | "loading" | "deleted";
 
-const toSignIn = () => window.location.replace("/signin?next=/account");
-
 /** The link from the email that moves a purchase here: /account#claim=... */
 async function claimFromAddress() {
   const token = new URLSearchParams(window.location.hash.slice(1)).get("claim");
@@ -81,12 +79,20 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
   const [now, setNow] = useState<State>("loading");
   const [tab, setTab] = useState<Tab | null>(null);
 
+  const router = useRouter();
   const load = useCallback(async () => {
+    /* The window to sign in opens over the library. In place of this address, because Back would only lead here and there again. */
+    const signIn = (next: string) => {
+      forgetWho();
+      /* They went to another page before the answer came. */
+      if (window.location.pathname !== "/account") return;
+      router.replace(`/signin?next=${encodeURIComponent(next).replaceAll("%2F", "/")}`);
+    };
     const claimed = await claimFromAddress();
     /* Someone who isn't signed in here comes back with the link still in the address. */
-    if (claimed?.status === 401) return window.location.replace(`/signin?next=${encodeURIComponent(claimed.link)}`);
+    if (claimed?.status === 401) return signIn(claimed.link);
     const answer = await call<Person>("account");
-    if (answer.status === 401) return toSignIn();
+    if (answer.status === 401) return signIn(`/account${window.location.hash}`);
     if (!answer.ok) return setNow({ error: answer.error });
     setNow({ person: answer.data });
     keepFace(answer.data);
@@ -94,7 +100,7 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
     forgetWho();
     if (claimed?.ok) toast.success("Pro is on this account now", { id: "claim" });
     else if (claimed && !claimed.ok) toast.error(claimed.error, { id: "claim" });
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     /* The profile had a part of its own. A link to it from before still finds it. */

@@ -11,7 +11,7 @@ import { MEASURE_KEY, note } from "@/lib/note";
 import { call } from "./api";
 import { Box, BoxTitle, LINK, PAGE } from "./box";
 import { Connect, KeyRow } from "./key";
-import { askAgain, whoNow } from "./who";
+import { askAgain, join, TO_ACCOUNT, whoNow } from "./who";
 
 type Bought = { state: "elsewhere" } | { state: "checking" } | { state: "failed" } | { state: "ready"; key: string; plan?: "once" | "yearly"; email: string };
 type State = Bought | { state: "slow" } | { state: "unreachable"; error: string };
@@ -29,9 +29,24 @@ function Message({ title, children, actions }: { title: string; children: React.
   );
 }
 
+/** Leads to the account. A visitor signs in first, in a window over this page, so their key stays here behind it. */
+const AccountLink = (props: Omit<React.ComponentProps<typeof Link>, "href">) => (
+  <Link
+    {...props}
+    href="/account"
+    onClick={(e) => {
+      if (whoNow() !== "visitor" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      /* Safari does not focus a link that is pressed, and closing gives the focus back to it. */
+      e.currentTarget.focus();
+      join({ ...TO_ACCOUNT, wish: { next: "/account" } });
+    }}
+  />
+);
+
 const ToAccount = ({ variant }: { variant?: "secondary" }) => (
   <Button asChild size="lg" variant={variant}>
-    <Link href="/signin?next=/account">Sign in</Link>
+    <AccountLink>Sign in</AccountLink>
   </Button>
 );
 
@@ -134,9 +149,9 @@ export function Welcome({ product }: { product: { name: string; title: string } 
           <KeyRow value={now.key} open />
           <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">
             Treat it like a password. It is also in{" "}
-            <Link href="/signin?next=/account" className={LINK}>
+            <AccountLink className={LINK}>
               your account
-            </Link>
+            </AccountLink>
             , with the email you paid with.
           </p>
         </Box>

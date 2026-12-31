@@ -55,6 +55,8 @@ export const useAccounts = () => useWho() !== "visitor" || ACCOUNTS_ON;
 /** Opens the window to join, from anywhere under the header. */
 const JOIN = "plain:join";
 export type Join = { title?: string; text?: string; wish?: Wish };
+/** For someone who wants to see their account. */
+export const TO_ACCOUNT = { title: "Sign in to Plain UI", text: "Your saved items and your license key are in your account." };
 let waiting: Join | undefined;
 export function join(what: Join = {}) {
   note("join opened", { to: what.wish?.buy ? "buy" : what.wish?.save ? "save" : "join" });

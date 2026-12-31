@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Account } from "@/components/site/account/account";
+import { ACCOUNT_COLUMN } from "@/components/site/account/box";
 import { installCommand } from "@/lib/agent";
 import { PRO_PRODUCTS } from "@/lib/pro";
 import { PRODUCT_CARDS } from "@/lib/showcase";
@@ -13,10 +14,12 @@ const LATEST = [...PRODUCT_CARDS].sort((a, b) => Date.parse(b.added) - Date.pars
 
 export default function AccountPage() {
   return (
-    <Account
-      products={PRO_PRODUCTS.map(({ name, title }) => ({ name: `${name}-app`, title }))}
-      latest={LATEST}
-      downloads={{ icons: "/downloads/plain-icons.zip", install: installCommand(["button"]), mcp: `${SITE_URL}/mcp` }}
-    />
+    <div className={ACCOUNT_COLUMN}>
+      <Account
+        products={PRO_PRODUCTS.map(({ name, title }) => ({ name: `${name}-app`, title }))}
+        latest={LATEST}
+        downloads={{ icons: "/downloads/plain-icons.zip", install: installCommand(["button"]), mcp: `${SITE_URL}/mcp` }}
+      />
+    </div>
   );
 }
