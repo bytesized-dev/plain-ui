@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* One way becomes two. */
 const motion: IconMotion = {
-  trunk: nudge(-0.7, -0.7),
-  branch: nudge(1.2, -1.2, { delay: 60 }),
+  trunk: nudge(-1.2, -1.2),
+  branch: nudge(1.7, -1.7, { delay: 60 }),
 }
 
 function SplitIcon(props: IconProps) {

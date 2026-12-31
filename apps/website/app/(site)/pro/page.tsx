@@ -19,8 +19,7 @@ import { WhatIf, type Case } from "@/components/site/sales/what-if";
 import { NOTIFY } from "@/lib/accounts";
 import { ON_SALE, PRICE, SALE } from "@/lib/pricing";
 import { PAID_PRODUCTS, PRO_SCREENS, PRO_SETS, closeUp, findProScreen, findProduct, partsOfKind, pictureName, picturesOf, viewPictures, type ProProduct } from "@/lib/pro";
-import { inApp } from "@/lib/pro-live";
-import { PRODUCT_CARDS } from "@/lib/showcase";
+import { PRODUCT_CARDS, startOf } from "@/lib/showcase";
 import { thumbFile } from "@/lib/thumbs";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +45,7 @@ const APPS: App[] = PRODUCT_CARDS.filter(({ pro }) => pro)
   .sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST))
   .map(({ slug, title, line, pictures, screens }) => {
     const product = findProduct(slug)!;
-    return { slug, title, line, screens, live: inApp(product.href), logo: <ProductIcon slug={slug} />, wide: pictures.dark!, phone: pictures.phoneDark ?? pictures.phone!, pages: fullest(product) };
+    return { slug, title, line, screens, live: startOf(product).live, logo: <ProductIcon slug={slug} />, wide: pictures.dark!, phone: pictures.phoneDark ?? pictures.phone!, pages: fullest(product) };
   });
 
 const viewOf = (screen: string, view: string) => viewPictures(findProScreen(screen)!.screen).find(({ id }) => id === view)!.picture;

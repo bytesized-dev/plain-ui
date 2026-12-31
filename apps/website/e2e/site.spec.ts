@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import type { Locator, Page } from "@playwright/test";
 
+import { SCORES } from "@/components/icons/icon-scores";
 import { ON_SALE } from "@/lib/pricing";
 
 import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
@@ -845,31 +846,6 @@ test.describe("desktop", () => {
     go();
   });
 
-  test("View preview gives a product the whole window, at an address of its own", async ({ page }) => {
-    await open(page, "/products/booking-app#flows");
-    const whole = page.getByRole("dialog", { name: "Booking app, preview" });
-    const link = page.getByRole("link", { name: "View preview" });
-    await link.press("Enter");
-    await expect(whole).toBeFocused();
-    await expect(page).toHaveURL(/\/try\/booking-app$/);
-    /* Nothing behind it can be reached. */
-    await expect(page.locator("[inert]").filter({ has: link })).not.toHaveCount(0);
-    await page.keyboard.press("Tab");
-    await expect(whole.getByRole("button", { name: "Back to the page of the Booking app" })).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(whole).toHaveCount(0);
-    await expect(link).toBeFocused();
-    await expect(page).toHaveURL(/\/products\/booking-app$/);
-    /* Forward opens it from another tab too. */
-    await page.getByRole("tab", { name: /^Screens/ }).click();
-    await page.goForward();
-    await expect(whole).toBeVisible();
-    /* The same address on its own is a page. */
-    await page.reload();
-    await ready(page);
-    await expect(page.getByRole("heading", { level: 1, name: "Booking app" })).toBeVisible();
-  });
-
   test("a product is new for 14 days, and nothing says so after that", async ({ page }) => {
     const main = page.getByRole("main");
     const badge = main.locator(".new-badge");
@@ -996,21 +972,21 @@ test.describe("desktop", () => {
   });
 
   test("the pictures of a product can be clicked through like the app, at both sizes", async ({ page }) => {
-    /* Every product shows its video on its page, so its pictures are behind "View preview". */
+    /* Every product shows its video on its page, so its pictures are at /try where Plain Pro isn't open. */
     const through = async (inside: Locator) => {
       const now = inside.locator("p[role=status]");
       const first = (await now.textContent())!;
       const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-      await links.getByRole("button", { name: "Open Payments", exact: true }).first().click();
-      await expect(now).toHaveText("Payments");
+      await links.getByRole("button", { name: "Open Explore", exact: true }).first().click();
+      await expect(now).toHaveText("Explore");
       await inside.getByRole("button", { name: "Back to the page before" }).click();
       await expect(now).toHaveText(first);
     };
-    await open(page, "/try/payments-app");
+    await open(page, "/try/inspiration-gallery");
     const main = page.getByRole("main");
     await through(main);
     await page.getByRole("button", { name: "Phone" }).click();
-    await expect(main.getByRole("img", { name: /^Payments app, .+, on a phone$/ })).toBeVisible();
+    await expect(main.getByRole("img", { name: /^Inspiration gallery, .+, on a phone$/ })).toBeVisible();
     await through(main);
   });
 
@@ -1087,7 +1063,7 @@ test.describe("desktop", () => {
 
   test("a page of a product with no links on it has a button to the next one", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, "/try/product-analytics-app");
+    await open(page, "/try/payments-app");
     const now = page.getByRole("main").locator("p[role=status]");
     const first = await now.textContent();
     await page.getByRole("button", { name: "Go to the next page" }).click();
@@ -1105,27 +1081,21 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /Payments app/ })).toBeVisible();
   });
 
-  test("the whole window of a product goes through the pictures, and opens in a tab of its own", async ({ page: from, context }) => {
+  test("View preview opens a product in a new tab, and the page stays as it was", async ({ page: from, context }) => {
     await open(from, "/products/ai-assistant-app");
-    await from.getByRole("link", { name: "View preview" }).press("Enter");
-    const whole = from.getByRole("dialog", { name: "AI assistant app, preview" });
-    /* There is no live app next to the tests, so the window goes through the pictures. */
-    const through = async (inside: Locator) => {
-      const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-      await links.getByRole("button", { name: "Open All chats" }).first().click();
-      await expect(inside.getByRole("button", { name: "Back to the page before" })).toBeVisible();
-    };
-    await through(whole);
     const opened = context.waitForEvent("page");
-    await whole.getByRole("link", { name: "Open the AI assistant app in a new tab" }).press("Enter");
+    await from.getByRole("link", { name: "View preview" }).press("Enter");
     const page = await opened;
+    /* There is no live app next to the tests, so the tab has the pictures to click through. */
     await page.waitForURL("**/try/ai-assistant-app");
     await ready(page);
-    await through(page.getByRole("main"));
+    const main = page.getByRole("main");
+    await main.getByRole("group", { name: "Links on this page" }).filter({ visible: true }).getByRole("button", { name: "Open All chats" }).first().click();
+    await expect(main.getByRole("button", { name: "Back to the page before" })).toBeVisible();
     await page.getByRole("link", { name: "Back to the page of the AI assistant app" }).click();
     await page.waitForURL("**/products/ai-assistant-app");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(whole).toBeVisible();
+    await expect(from).toHaveURL(/\/products\/ai-assistant-app$/);
+    await expect(from.getByRole("dialog")).toHaveCount(0);
   });
 
   test("the old address of a set of screens opens its group", async ({ page }) => {
@@ -1663,7 +1633,8 @@ test("an icon sounds when it is picked, and stays quiet once someone turns the s
     await expect(cell.locator(`svg[data-sound=${name}]`)).toBeVisible();
     await cell.focus();
     await page.keyboard.press("Enter");
-    await expect.poll(played).toBe(before + 1);
+    /* An icon plays one recording for each of its movements, all of them at once. */
+    await expect.poll(played).toBe(before + SCORES[name].length);
   }
   /* A kind has an icon that can sound, and choosing it is no reason to. */
   const picked = await played();
@@ -2267,6 +2238,28 @@ for (const size of ["desktop", "phone"] as const)
     await tab.waitForURL("**/screens");
   });
 
+test("on a phone the menu of a screen comes without moving the buttons under it", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const name of ["pill-auth-screen", "stone-files-screen"]) {
+    /* The screen in the preview tells what is in its menu, so it is held back until the buttons are measured. */
+    let go = () => {};
+    const held = new Promise<void>((done) => (go = done));
+    await page.route(`**/view/${name}*`, async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(`/screens/${name}`);
+    const button = page.getByRole("link", { name: /^Open .+ in a new tab$/ });
+    await expect(button).toBeVisible();
+    const menu = page.getByRole("button", { name: /^(Step|State): / });
+    await expect(menu).toHaveCount(0);
+    const before = await button.boundingBox();
+    go();
+    await expect(menu).toBeVisible();
+    expect(await button.boundingBox()).toEqual(before);
+  }
+});
+
 test("the group of components is in the address, and a search finds one by another name", async ({ page }) => {
   await open(page, "/components#navigation");
   const main = page.getByRole("main");
@@ -2679,6 +2672,25 @@ for (const [size, viewport] of Object.entries(SIZES))
       await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
       await expect(card.locator("[data-item-link]")).toBeFocused();
     });
+
+for (const [size, viewport] of Object.entries(SIZES))
+  test(`the page of a Pro product has Install only for someone with Pro, on ${size}`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize(viewport);
+    await page.route("**/api/account", (route) => route.fulfill({ json: { email: "mara@example.com", name: "Mara Stone", saved: [], pro: true, bought: true } }));
+    const install = page.getByRole("heading", { name: "Install", exact: true });
+    const key = page.getByRole("link", { name: "Your key" });
+    const more = page.getByRole("heading", { name: "More products" });
+    for (const plan of [undefined, "free", "pro"]) {
+      await context.clearCookies();
+      if (plan) await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
+      await open(page, "/products/ai-assistant-app");
+      await expect(more).toBeVisible();
+      await expect(install).toBeVisible({ visible: plan === "pro" });
+      await expect(key).toBeVisible({ visible: plan === "pro" });
+      await open(page, "/products/forms-and-surveys-app");
+      await expect(install).toBeVisible();
+    }
+  });
 
 test("only someone with Pro sees that a Pro screen has a Code tab, and it has the command and no code", async ({ page }) => {
   await open(page, "/screens/till-checkout-screen");

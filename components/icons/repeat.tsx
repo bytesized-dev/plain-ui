@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The arrows run once round the loop. */
 const motion: IconMotion = {
-  top: nudge(1.3, 0),
-  bottom: nudge(-1.3, 0, { delay: 60 }),
+  top: nudge(1.9, 0),
+  bottom: nudge(-1.9, 0, { delay: 60 }),
 }
 
 function RepeatIcon(props: IconProps) {

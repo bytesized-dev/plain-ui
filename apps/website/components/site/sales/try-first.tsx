@@ -1,8 +1,7 @@
 import { PreviewLink } from "@/components/site/preview-link";
 import { ProductIcon } from "@/components/site/product-icon";
 import { findProduct } from "@/lib/pro";
-import { inApp } from "@/lib/pro-live";
-import { PRODUCT_CARDS } from "@/lib/showcase";
+import { PRODUCT_CARDS, startOf } from "@/lib/showcase";
 
 import { Desk } from "./desk";
 
@@ -13,7 +12,7 @@ export function TryFirst() {
       <ul role="list" className="sl-launch">
         {PRODUCT_CARDS.filter(({ pro }) => pro).map((one) => (
           <li key={one.slug}>
-            <PreviewLink slug={one.slug} live={inApp(findProduct(one.slug)!.href)} className="focus-ring">
+            <PreviewLink slug={one.slug} live={startOf(findProduct(one.slug)!).live} className="focus-ring">
               <ProductIcon slug={one.slug} />
               {one.title}
               <span className="sr-only">, live in a new tab</span>

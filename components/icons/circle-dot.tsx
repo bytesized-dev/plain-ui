@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The centre beats once and the ring feels it. */
 const motion: IconMotion = {
-  dot: pop(0.55),
-  ring: pop(0.95, "8px 8px", { delay: 60 }),
+  dot: pop(1.75),
+  ring: pop(0.78),
 }
 
 function CircleDotIcon(props: IconProps) {

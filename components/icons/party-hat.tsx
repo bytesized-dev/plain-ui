@@ -1,4 +1,4 @@
-import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, hop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "bobble", as: "dot", d: "M9.1 2.1a1.1 1.1 0 1 1 -2.2 0a1.1 1.1 0 1 1 2.2 0Z", stone: true },
@@ -6,11 +6,12 @@ const drawing: IconDrawing = [
   { part: "stripes", as: "line", d: "M6.25 7.6l4.1 2.4M4.6 11l4.5 3", cut: true },
 ]
 
-/* It is put on. */
+/* It is thrown up and lands, and its bobble wags. */
+const put = hop(1.8, "8px 14px")
 const motion: IconMotion = {
-  bobble: nudge(0, 0.8),
-  hat: nudge(0, 0.8),
-  stripes: nudge(0, 0.8),
+  bobble: [...put, swing(-14, "8px 14px", { delay: 40 })],
+  hat: put,
+  stripes: put,
 }
 
 function PartyHatIcon(props: IconProps) {
