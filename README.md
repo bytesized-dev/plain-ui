@@ -49,7 +49,7 @@ A few components bring one small library each: `input-otp`,
 `react-day-picker`, `vaul`, `react-resizable-panels`, `cmdk` and `sonner`.
 The data table and the carousel have none.
 
-## See all of it on your computer
+## See the website on your computer
 
 You need [Node 24](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
@@ -60,9 +60,18 @@ pnpm install
 pnpm dev
 ```
 
-Open http://localhost:3000. It lists every component, screen, icon and part of the forms app, with a
-search, and each one opens live. Change a file and the page follows, so you see your own work
-right away. To send it to us, see [Contributing](#contributing).
+Open http://localhost:3000. It is the website you see at https://plainui.dev, and it follows what you change in
+the kit. The first run takes longer: it installs the website's own packages and downloads a few pictures. You need
+no key and no account.
+
+Some things are different on your computer:
+
+- There is no sign in and no checkout. The server for them is not in this repository.
+- A Plain Pro app shows a video or pictures where the website runs a live demo.
+
+To work on one part of the kit alone, `pnpm dev:kit` is quicker. It is a plain list of every component, screen,
+icon and part of the forms app, with a search, and each one opens live. To send your work to us, see
+[Contributing](#contributing).
 
 ## Use it in a project
 
@@ -164,10 +173,11 @@ the few recordings an icon needs on demand, about 3 KB each.
 
 ## Work on the kit
 
-[Clone it first](#see-all-of-it-on-your-computer). The version of pnpm is pinned in `packageManager`.
+[Clone it first](#see-the-website-on-your-computer). The version of pnpm is pinned in `packageManager`.
 
 ```bash
-pnpm dev             # everything in the kit, at http://localhost:3000
+pnpm dev             # the website, at http://localhost:3000
+pnpm dev:kit         # only the kit, a plain list of every part, at the same address
 pnpm check           # lint, types, the lists, the tests and the build, the same as CI
 pnpm test:browsers   # opens the built preview in the engines of Chrome, Safari and Firefox
 pnpm test:install    # installs Plain into a fresh Next app and builds it
@@ -201,7 +211,7 @@ AGENTS.md              the rules for working here, for people and for coding age
 ## Contributing
 
 Bug reports, requests and pull requests are welcome. In short: fork, clone your fork, make a branch,
-change a part, look at it with `pnpm dev`, run `pnpm check` and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md)
+change a part, look at it with `pnpm dev:kit`, run `pnpm check` and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md)
 has the steps, and [SECURITY.md](SECURITY.md) says how to report a security problem
 privately.
 

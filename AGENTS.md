@@ -6,7 +6,7 @@ https://plainui.dev and its MCP server are in `apps/website/`, with packages, ch
 that one too before you change something there.
 
 Read `DESIGN.md` before building or restyling anything. `README.md` has the folders and
-the commands.
+the commands. At the root, `pnpm dev` starts the website and `pnpm dev:kit` starts the preview app of the kit.
 
 `preview/` runs on a version of Next.js that is newer than what you may know. Read the guide in
 `node_modules/next/dist/docs/` before you change how it works.
@@ -149,7 +149,7 @@ Then run `pnpm registry:build` and commit `public/r/`.
 ## Before calling work done
 
 1. Run `pnpm check`. While you are still fixing, run only the part that fails.
-2. Try to break what you changed in the preview app: light, dark, compact, 390 pixels wide, only
+2. Try to break what you changed in the preview app (`pnpm dev:kit`): light, dark, compact, 390 pixels wide, only
    the keyboard, no data, a very long name, a save that fails.
 3. Run the browser tests of it: `pnpm test:browsers --project=chromium -g <name>`. Never make a
    test pass with a retry, a fixed wait or a skip.
