@@ -22,6 +22,8 @@ type Film = {
   next?: HTMLVideoElement;
   /** Its last picture and moment, over it while it comes to another place. */
   held?: { at: number; last: HTMLCanvasElement };
+  /** Its connection was lost. It is asked for again when the place is next seen. */
+  lost?: boolean;
   /** It could not load. The still stays. */
   broken: Set<Size>;
 };
@@ -33,6 +35,10 @@ const PAUSED = "plain-films-paused";
 const RESTS = 150;
 /** How wide the picture is that stands there after a reload. It shows for a moment. */
 const KEPT_WIDTH = 640;
+/** How long a video that loads may be hidden, in milliseconds. */
+const HIDES = 1500;
+/** How often the large one tries to be at the picture of the small one. */
+const TRIES = 12;
 const FRAME = "pointer-events-none absolute inset-0 size-full object-cover";
 const LOOK = "pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-(--motion-base) data-shows:opacity-100";
 
@@ -75,6 +81,11 @@ export function filmsNow(): "play" | "pause" | "never" {
     }
   return paused ? "pause" : "play";
 }
+/** The same for one film. It is never there when it could not load. */
+export function filmNow(name: string) {
+  const film = films.get(name);
+  return film && (film.lost || !sizeFor(film)) ? "never" : filmsNow();
+}
 export function pauseFilms(next: boolean) {
   paused = next;
   try {
@@ -102,19 +113,21 @@ function make(film: Film, size: Size, shows: (video: HTMLVideoElement) => void) 
   video.ariaHidden = "true";
   video.dataset.film = film.name;
   video.className = LOOK;
-  const look = () => !video.seeking && !video.paused && video.readyState >= 2 && shows(video);
+  const look = () => !video.seeking && !video.hidden && !video.paused && video.readyState >= 2 && shows(video);
   for (const event of ["playing", "seeked", "timeupdate"]) video.addEventListener(event, look);
   /* Without `lost` the file is no good, and nobody asks for it again. A lost connection can be back when the card is next seen. */
   const fail = (lost = false) => {
     /* It was taken away while it loaded. */
     if (film.video !== video && film.next !== video) return;
     if (!lost) film.broken.add(size);
+    film.lost = lost && film.video === video;
     video.remove();
     if (film.next === video) film.next = undefined;
     if (film.video === video) {
       film.video = undefined;
       if (!lost) update(film);
     }
+    tell();
   };
   video.addEventListener("error", () => fail());
   const address = `${filmFile(film.name, size)}.mp4`;
@@ -162,17 +175,31 @@ function begin(film: Film, size: Size) {
       return;
     }
     film.goal = undefined;
-    el.hidden = false;
     el.dataset.shows = "";
+    if (film.lost) {
+      film.lost = false;
+      tell();
+    }
     update(film);
   });
-  /* Safari's engine can take seconds to go to another moment of a large film that is drawn, and the whole page waits. */
-  video.hidden = !!film.goal;
+  /* It loads and goes to its moment before it is drawn. Safari's engine can take seconds for that on a video that is drawn, with
+     the whole page, and stops for good when its page is left just then. It starts when it is drawn (take): one that was started
+     before can stand still, and an iPhone may not start it at all. */
+  video.hidden = true;
+  const appears = () => {
+    if (film.video !== video || !video.hidden) return;
+    video.hidden = false;
+    update(film);
+  };
+  video.addEventListener("seeked", appears);
+  setTimeout(appears, HIDES);
   video.addEventListener("loadedmetadata", () => {
-    if (!film.goal) return;
     /* Its last moment is as good as its beginning, because it goes round. */
-    if (film.goal.at < video.duration - 0.5) video.currentTime = film.goal.at;
-    else film.goal = undefined;
+    if (film.goal && film.goal.at < video.duration - 0.5) video.currentTime = film.goal.at;
+    else {
+      film.goal = undefined;
+      appears();
+    }
   });
   film.video = video;
   film.place!.append(video);
@@ -201,7 +228,10 @@ function sharpen(film: Film) {
   };
   const look = (now: number) => {
     if (film.next !== el) return;
-    if (film.video !== from) return el.remove();
+    if (film.video !== from) {
+      film.next = undefined;
+      return end(el);
+    }
     requestAnimationFrame(look);
     if (el.readyState < 3 || el.seeking || from.seeking || from.paused || film.held) return;
     const late = from.currentTime - el.currentTime;
@@ -220,7 +250,11 @@ function sharpen(film: Film) {
     if (Math.abs(late) > Math.min(0.025 + tries * 0.02, 0.1)) {
       tries++;
       if (Math.abs(late) < 0.4) lead = Math.max(0, lead + late);
-      return waits();
+      if (tries < TRIES) return waits();
+      /* This browser doesn't play it. The small one is good enough. */
+      film.broken.add("large");
+      film.next = undefined;
+      return end(el);
     }
     film.next = undefined;
     film.video = el;
@@ -228,11 +262,7 @@ function sharpen(film: Film) {
     el.hidden = false;
     el.dataset.shows = "";
     /* The large one is over it from the next picture on. */
-    setTimeout(() => {
-      from.remove();
-      from.removeAttribute("src");
-      from.load();
-    }, 100);
+    setTimeout(() => end(from), 100);
   };
   film.place!.append(el);
   play(el);
@@ -241,6 +271,9 @@ function sharpen(film: Film) {
 
 /* A browser that saves power can say no, and then the still stays. */
 const play = (video: HTMLVideoElement) => void video.play().catch(() => {});
+
+/** It is here and could play. */
+const stands = (video: HTMLVideoElement) => video.paused && !!video.src && !video.hidden;
 
 /** Which file it needs, when it has to play. */
 const wanted = (film: Film) => (film.place && film.seen && filmsNow() === "play" && document.readyState === "complete" ? sizeFor(film) : undefined);
@@ -262,8 +295,10 @@ function take() {
     const size = wanted(film);
     /* The large one comes over the small one, which is here sooner. */
     if (size && !film.video) begin(film, size === "large" && !film.broken.has("small") ? "small" : size);
-    else if (size && film.video!.paused && film.video!.src) play(film.video!);
-    else if (size && sharpens(film, size)) sharpen(film);
+    else if (size) {
+      if (stands(film.video!)) play(film.video!);
+      if (sharpens(film, size)) sharpen(film);
+    }
   }
   turn = setTimeout(take, APART);
 }
@@ -272,30 +307,40 @@ function update(film: Film) {
   const size = wanted(film);
   if (!size) {
     line.delete(film);
-    film.video?.pause();
-    film.next?.remove();
+    /* Safari's engine can stop for good, and the page with it, on a video that is stopped just as it starts. So that one comes here again when it plays (begin). */
+    if (film.video?.dataset.shows === "") film.video.pause();
+    const { next } = film;
     film.next = undefined;
+    end(next);
     if (film.video && filmsNow() === "never") delete film.video.dataset.shows;
     return;
   }
-  if (film.video && !(film.video.paused && film.video.src) && !sharpens(film, size)) return;
+  if (film.video && !stands(film.video) && !sharpens(film, size)) return;
   line.add(film);
   turn ??= setTimeout(take);
 }
 
+/** Takes a video away for good, so nothing of it is loaded any more. One that just starts goes when it is there (update), but for a page that is left. */
+function end(el?: HTMLVideoElement, leaves = false) {
+  if (!el) return;
+  if (!leaves && el.src && el.readyState < 3 && !el.error) {
+    delete el.dataset.shows;
+    return el.addEventListener("canplay", () => end(el), { once: true });
+  }
+  el.pause();
+  el.remove();
+  el.removeAttribute("src");
+  /* In Firefox the next page can wait forever for a video that just began to load. */
+  el.load();
+}
+
 /** Takes its video away. The next one goes on from the same moment. */
-function drop(film: Film) {
+function drop(film: Film, leaves?: boolean) {
   const { video, next } = film;
   film.video = film.next = undefined;
   if (video?.dataset.shows === "") film.goal = { at: video.currentTime, tries: 3 };
-  for (const el of [video, next]) {
-    if (!el) continue;
-    el.pause();
-    el.remove();
-    el.removeAttribute("src");
-    /* In Firefox the next page can wait forever for a video that just began to load. */
-    el.load();
-  }
+  end(video, leaves);
+  end(next, leaves);
 }
 
 /** The picture that shows now, for a place that has no video. */
@@ -348,6 +393,11 @@ function move(film: Film, place: HTMLElement) {
   requestAnimationFrame(look);
 }
 
+/** Its video comes to its place, if it is still in the one before. */
+function comes(film: Film) {
+  if (film.video && film.place && film.video.parentElement !== film.place) move(film, film.place);
+}
+
 function keep(film: Film) {
   if (film.video?.dataset.shows !== "") return;
   const saved = { at: film.video.currentTime, mode: "dark" };
@@ -372,6 +422,7 @@ function start() {
         const film = places.get(target);
         if (!film || film.place !== target) continue;
         film.seen = isIntersecting && intersectionRatio >= 0.25;
+        if (film.seen) comes(film);
         if (film.seen && !film.video) setTimeout(() => film.seen && update(film), RESTS);
         else update(film);
       }
@@ -400,7 +451,7 @@ function start() {
   window.addEventListener("pagehide", () =>
     films.forEach((film) => {
       keep(film);
-      drop(film);
+      drop(film, true);
     }),
   );
   /* The browser brought the page back as it was. */
@@ -417,11 +468,18 @@ export function filmFor(name: string) {
     show(place: HTMLElement, { sharp = false }: { sharp?: boolean } = {}) {
       const watch = start();
       if (film.place && film.place !== place) watch.unobserve(film.place);
+      /* Between a card and the preview it comes along at once. From card to card it waits until that one is seen (start): most are
+         far down the page, and Safari's engine can stop for good when several move together. */
+      const now = sharp || film.sharp;
       film.place = place;
       film.sharp = sharp;
       places.set(place, film);
-      if (film.video && film.video.parentElement !== place) move(film, place);
-      if (film.next && film.next.parentElement !== place) place.append(film.next);
+      if (now) comes(film);
+      else if (film.video && film.video.parentElement !== place) film.seen = false;
+      /* The place it was for is gone. */
+      const { next } = film;
+      film.next = undefined;
+      end(next);
       watch.observe(place);
       if (film.video) update(film);
     },
@@ -435,12 +493,6 @@ export function filmFor(name: string) {
         film.seen = false;
         update(film);
       });
-    },
-    /** What shows now as a canvas, for a copy of the page. Nothing while the still shows. */
-    frame() {
-      const canvas = picture(film, 1920);
-      canvas?.setAttribute("class", FRAME);
-      return canvas;
     },
   };
 }

@@ -813,7 +813,7 @@ test.describe("desktop", () => {
     const moves = () => page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
     const still = async () => {
       await expect(page.locator("[data-page-copy]")).toHaveCount(0);
-      await expect(page.locator('main [style*="visibility"]')).toHaveCount(0);
+      await expect(page.locator('main [data-item-box][style*="opacity"]')).toHaveCount(0);
     };
     const card = (name: string) => page.getByRole("main").getByRole("link", { name });
     await open(page, "/products");
@@ -3249,11 +3249,11 @@ for (const width of [1512, 3024])
 
 /* Zooming out makes the window wider for the page, and zooming in makes it narrower. */
 for (const width of [1008, 1512, 3024])
-  test(`the fallback video fills the product preview at ${width}`, async ({ page }) => {
+  test(`the preview of a product fills its place at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: Math.round((width * 860) / 1512) });
     await open(page, "/products/ai-assistant-app");
     const main = page.getByRole("main");
-    const picture = main.getByRole("tabpanel").getByRole("img").first();
+    const picture = main.getByRole("tabpanel").locator("img").filter({ visible: true }).first();
     const title = (await main.getByRole("heading", { level: 1 }).boundingBox())!;
     const size = (await picture.boundingBox())!;
     const card = (await main.getByRole("tabpanel").boundingBox())!;

@@ -11,7 +11,7 @@ import { FilmOf } from "./film-of";
 import { saves } from "./near";
 import { PagePicture } from "./page-picture";
 import { coverNow, noCover, onCover, setCover } from "./product-cover";
-import { filmsNow, onFilms, pauseFilms } from "./product-film";
+import { filmNow, onFilms, pauseFilms } from "./product-film";
 import { whenQuiet } from "./quiet";
 
 /* How wide the preview is beside the sidebar. */
@@ -73,14 +73,14 @@ export function ProductPreview({ slug, title, film, still, others }: Props) {
           <PagePicture pictures={still} film={film} Film={SharpFilm} sizes={SIZES} eager className="size-full rounded-none bg-transparent after:hidden sm:rounded-none" />
         </div>
       </div>
-      {film && <PressToPause />}
+      {film && <PressToPause film={film} />}
     </div>
   );
 }
 
 /** A press anywhere pauses the film and plays it again. While it plays the icon shows only under the mouse, for the keyboard and for a moment after a press. */
-function PressToPause() {
-  const now = useSyncExternalStore(onFilms, filmsNow, () => "never" as const);
+function PressToPause({ film }: { film: string }) {
+  const now = useSyncExternalStore(onFilms, () => filmNow(film), () => "never" as const);
   const [pressed, setPressed] = useState(0);
   useEffect(() => {
     if (!pressed) return;

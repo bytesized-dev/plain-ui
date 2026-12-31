@@ -76,34 +76,38 @@ function copyOf(page: HTMLElement) {
   body.className = page.className;
   body.style.cssText = `width:${width}px;height:${height}px`;
   const stands: (() => unknown)[] = [];
-  for (const child of page.children) {
-    if (!seen(child)) continue;
-    const clone = child.cloneNode(true) as Element;
-    const copies = clone.querySelectorAll("video");
-    child.querySelectorAll("video").forEach((film, i) => {
-      if (!film.matches("[data-film][data-shows]") || !inWindow(film)) return;
-      const canvas = document.createElement("canvas");
-      canvas.className = "absolute inset-0 size-full object-cover";
-      /* It just came here itself, with its last picture over it. */
-      const held = film.parentElement!.querySelector("canvas");
-      copies[i].parentElement!.querySelector("canvas")?.remove();
-      let last = 0;
-      const stand = () => (last = draw(film, canvas, last));
-      if (held) {
-        canvas.width = held.width;
-        canvas.height = held.height;
-        canvas.getContext("2d")!.drawImage(held, 0, 0);
-        last = Infinity;
-      } else stand();
-      stands.push(stand);
-      copies[i].replaceWith(canvas);
-    });
-    body.append(clone);
-  }
+  const film = (one: HTMLVideoElement) => {
+    /* Out of the window its still is enough. */
+    if (!one.matches("[data-film][data-shows]") || !inWindow(one)) return "";
+    const canvas = document.createElement("canvas");
+    canvas.className = "absolute inset-0 size-full object-cover";
+    /* It just came here itself, with its last picture over it. */
+    const held = one.parentElement!.querySelector("canvas");
+    let last = 0;
+    const stand = () => (last = draw(one, canvas, last));
+    if (held) {
+      canvas.width = held.width;
+      canvas.height = held.height;
+      canvas.getContext("2d")!.drawImage(held, 0, 0);
+      last = Infinity;
+    } else stand();
+    stands.push(stand);
+    return canvas;
+  };
+  /* A video is never cloned: the clone would load it once more, also when it is taken out at once, and Safari's engine can stop for good on that. */
+  const cloned = (node: Node): Node | string => {
+    if (node instanceof HTMLVideoElement) return film(node);
+    if (node instanceof HTMLCanvasElement && node.parentElement!.querySelector("video[data-film]")) return "";
+    if (!(node instanceof Element) || !node.querySelector("video")) return node.cloneNode(true);
+    const clone = node.cloneNode() as Element;
+    clone.append(...[...node.childNodes].map(cloned));
+    return clone;
+  };
+  for (const child of page.children) if (seen(child)) body.append(cloned(child));
   const films = () => stands.forEach((stand) => stand());
   /* An icon can point at a part of itself by its id. */
   for (const el of body.querySelectorAll("svg:has([id])")) for (const { id } of el.querySelectorAll("[id]")) el.innerHTML = el.innerHTML.replaceAll(id, `copy-${id}`);
-  for (const el of body.querySelectorAll("iframe, video, script, [role=status]")) el.remove();
+  for (const el of body.querySelectorAll("iframe, script, [role=status]")) el.remove();
   for (const el of body.querySelectorAll("*:not(svg *)")) for (const name of ["id", "name", "data-item", "data-product", "autofocus"]) el.removeAttribute(name);
   for (const img of body.querySelectorAll("img")) img.decoding = "sync";
   inner.append(body);
@@ -263,9 +267,10 @@ export function ProductMotion() {
           thing.append(cover);
         }
         motion = grow(copy, { box, thing: { rect, fills: true }, out: true, under: "itself" });
-        box.style.visibility = "hidden";
+        /* Not with visibility: Safari's engine can stop for good when a video that plays is hidden like that. */
+        box.style.opacity = "0";
         undo = () => {
-          box.style.visibility = "";
+          box.style.opacity = "";
         };
         void motion.done.then((whole) => {
           if (!whole) return;
