@@ -36,7 +36,7 @@ test("a file in a folder nobody named is tested", async () => {
 test("a change to the kit opens what the website makes of it", async () => {
   expect((await plan("/components/screens/wave-auth-screen.tsx")).screens.length).toBeGreaterThan(3);
   expect((await plan("/docs/demos/button.tsx")).components).toContain("/components/button");
-  expect((await plan("/preview/app/page.tsx", "/README.md")).visible).toBe(false);
+  expect((await plan("/tests/icons.test.ts", "/README.md")).visible).toBe(false);
 });
 
 test("a screen opens on every step, and nothing else opens", async () => {

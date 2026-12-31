@@ -6,10 +6,7 @@ https://plainui.dev and its MCP server are in `apps/website/`, with packages, ch
 that one too before you change something there.
 
 Read `DESIGN.md` before building or restyling anything. `README.md` has the folders and
-the commands. At the root, `pnpm dev` starts the website and `pnpm dev:kit` starts the preview app of the kit.
-
-`preview/` runs on a version of Next.js that is newer than what you may know. Read the guide in
-`node_modules/next/dist/docs/` before you change how it works.
+the commands. At the root, `pnpm dev` starts the website, which is where the kit is tried too.
 
 ## The kit and the website
 
@@ -28,9 +25,9 @@ the commands. At the root, `pnpm dev` starts the website and `pnpm dev:kit` star
   end in `-screen`, so they never clash with a component.
 - `components/blocks/`: what several screens share, which is the sign in buttons and the logo.
 - `components/parley/`: the free forms app, with its `ui/`, `blocks/`, `screens/` and `app/`. Its pages are in
-  `preview/app/parley/`, and an install puts them in `app/parley/`. `lib/form-*.ts` is what it knows about forms.
+  `routes/app/parley/`, and an install puts them in `app/parley/`. `lib/form-*.ts` is what it knows about forms.
 - `lib/product-parley.ts`: the flows and parts of that app, and `lib/free-products.ts` lists the free apps. The demos of
-  its parts are in `docs/product-demos/`, and the preview app shows each at `/parts/<name>`.
+  its parts are in `docs/product-demos/`, and the website on your computer shows each at `/parts/<name>`.
 - `components/icons/`: the animated icons, one file each. An icon is one list of shapes and a
   motion. `icon-frame.tsx` plays it, `icon-styles.tsx` paints it in every style, `icon-motion.ts`
   has the moves, and `icon.tsx` brings them together.
@@ -48,7 +45,6 @@ the commands. At the root, `pnpm dev` starts the website and `pnpm dev:kit` star
   each. `docs/screen-demos/`: the demo of each screen, with its sample data in `docs/samples/`.
 - `docs/icon-drawings.ts`: maps the name of each icon to its drawing.
 - `.changes/`: a note for each change since the last release, of the kit and of the website.
-- `preview/`: a small app to try the parts in. It has no design and is never deployed.
 
 ## Rules
 
@@ -149,7 +145,7 @@ Then run `pnpm registry:build` and commit `public/r/`.
 ## Before calling work done
 
 1. Run `pnpm check`. While you are still fixing, run only the part that fails.
-2. Try to break what you changed in the preview app (`pnpm dev:kit`): light, dark, compact, 390 pixels wide, only
+2. Try to break what you changed in the website on your computer (`pnpm dev`, a component at `/demo/<name>`): light, dark, compact, 390 pixels wide, only
    the keyboard, no data, a very long name, a save that fails.
 3. Run the browser tests of it: `pnpm test:browsers --project=chromium -g <name>`. Never make a
    test pass with a retry, a fixed wait or a skip.

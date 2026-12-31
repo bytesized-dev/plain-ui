@@ -26,16 +26,16 @@ describe("which half a change reaches", () => {
   it.each([
     [["apps/website/app/page.tsx"], "site"],
     [["apps/website/lib/site.ts", ".changes/unreleased/a.md"], "site"],
-    [["preview/app/page.tsx", "tests/icons.test.ts", "AGENTS.md"], "kit"],
+    [["e2e/open.spec.ts", "tests/icons.test.ts", "AGENTS.md"], "kit"],
     [["components/ui/button.tsx"], "kit site"],
     [["apps/website/app/(forms)/layout.local.tsx"], "kit site"],
     [["apps/website/app/view/[name]/page.tsx"], "kit site"],
-    [["preview/app/parley/page.tsx"], "kit site"],
+    [["routes/app/parley/page.tsx"], "kit site"],
     [["README.md"], "kit site"],
     [[".github/workflows/ci.yml"], "kit site"],
     [["pnpm-lock.yaml"], "kit site"],
     [["something/new.txt"], "kit site"],
-    [["preview/app/page.tsx", "apps/website/README.md"], "kit site"],
+    [["e2e/open.spec.ts", "apps/website/README.md"], "kit site"],
     [[], "kit site"],
   ])("%j: %s", (files, both) => {
     const { kit, site } = halves(files);

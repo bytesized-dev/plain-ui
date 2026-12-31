@@ -50,13 +50,13 @@ and installs with them.
 
 ## Not from anyone else
 
-The SVG portraits in `preview/public/people/` were drawn for this repo. They
+The SVG portraits in `public/people/` were drawn for this repo. They
 show nobody, and are MIT licensed like the rest of it. The photos in that folder were made with an AI
 image model. The people in them do not exist. No registry item brings them.
 
 ## The photos of the samples
 
-The files in `preview/public/photos/` are only for the demos. No registry item brings them.
+The files in `public/photos/` are only for the demos. No registry item brings them.
 
 Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner`, `throwing`,
 `harbour-dawn` (also in grey) and `spring-colours`, are stock photos under
@@ -64,6 +64,6 @@ Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner
 credit needed. The others were made for Plain with an AI image model. They show no real person,
 product or place.
 
-The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. `bottles`, `clay`, `dusk`, `jars`,
+The pictures in `public/samples/parley/` are for the sample data of the forms app. `bottles`, `clay`, `dusk`, `jars`,
 `lake`, `leaves`, `mugs`, `pier` and `wheel` are stock photos under CC0 1.0 too. The others were made with an AI
 image model.

@@ -69,8 +69,7 @@ Some things are different on your computer:
 - There is no sign in and no checkout. The server for them is not in this repository.
 - A Plain Pro app shows a video or pictures where the website runs a live demo.
 
-To work on one part of the kit alone, `pnpm dev:kit` is quicker. It is a plain list of every component, screen,
-icon and part of the forms app, with a search, and each one opens live. To send your work to us, see
+A change to a file of the kit shows in the website right away. To send your work to us, see
 [Contributing](#contributing).
 
 ## Use it in a project
@@ -177,14 +176,13 @@ the few recordings an icon needs on demand, about 3 KB each.
 
 ```bash
 pnpm dev             # the website, at http://localhost:3000
-pnpm dev:kit         # only the kit, a plain list of every part, at the same address
 pnpm check           # lint, types, the lists, the tests and the build, the same as CI
 pnpm test:browsers   # opens the built website (pnpm --dir apps/website build) in Chrome, Safari and Firefox
 pnpm test:install    # installs Plain into a fresh Next app and builds it
 ```
 
-The preview app shows each component at `/components/<name>`, each screen at
-`/view/<name>` and every icon at `/icons`, with their sounds at `/icons?sound=on`. It is only for working on the kit.
+To work on the kit, start the website (`pnpm dev`). It shows the demo and examples of a component at
+`/demo/<name>`, in light and dark, each screen at `/view/<name>` and every icon at `/icons`.
 
 The website has packages and commands of its own: see [apps/website](apps/website/README.md).
 
@@ -198,9 +196,9 @@ components/blocks/     what several screens share
 lib/                   small helpers that ship with the parts, and the lists of everything there is
 registry/plain/        tokens.css: every colour, corner and size
 registry.json          what each install brings. pnpm registry:build writes public/r/ from it
+routes/                the pages of the free forms app, laid out as an install puts them
 public/r/              the install files
 docs/                  a live demo and examples of each component, and the demos of the screens
-preview/               the preview app
 apps/website/          the website and its MCP server, with a license of its own
 tests/, e2e/           the tests, and the browser tests
 scripts/               the check of the lists, and the install test
@@ -211,7 +209,7 @@ AGENTS.md              the rules for working here, for people and for coding age
 ## Contributing
 
 Bug reports, requests and pull requests are welcome. In short: fork, clone your fork, make a branch,
-change a part, look at it with `pnpm dev:kit`, run `pnpm check` and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md)
+change a part, look at it with `pnpm dev`, run `pnpm check` and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md)
 has the steps, and [SECURITY.md](SECURITY.md) says how to report a security problem
 privately.
 

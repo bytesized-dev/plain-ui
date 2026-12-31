@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "preview/app/globals.css",
+    "css": "registry/plain/tokens.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""

@@ -22,7 +22,7 @@ const next = nextVitals.map(({ settings, ...rest }) => (settings ? { ...rest, se
 export default defineConfig([
   ...next,
   ...nextTs,
-  { settings: { next: { rootDir: "preview" }, "plain/packages": packages.digest("hex") } },
+  { settings: { next: { rootDir: "routes" }, "plain/packages": packages.digest("hex") } },
   globalIgnores([
     // The website has rules of its own.
     "apps/**","**/.next/**", "**/next-env.d.ts"]),

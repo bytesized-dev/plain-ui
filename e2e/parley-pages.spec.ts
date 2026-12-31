@@ -9,7 +9,7 @@ import { SIZES, expect, faults, pick, ready, settled, test } from "./test";
 /*
  * Opens every page of the forms app with someone signed in, and scans it in Chromium. A pull request
  * does a desktop in light and a phone in dark, and the night both sizes in both modes. The pages come
- * from the folders in preview/app/, so a new one can't be forgotten. A page about one thing, such as
+ * from the folders in routes/app/parley/, so a new one can't be forgotten. A page about one thing, such as
  * one form, is found by the links on the others.
  */
 
@@ -30,7 +30,7 @@ const ALONE: Record<string, string> = {
 /** These two are for someone without an account, or a new one. The flows open them. */
 const FIRST = ["/parley/sign-in", "/parley/welcome"];
 
-const routes = readdirSync("preview/app/parley", { recursive: true, encoding: "utf8" })
+const routes = readdirSync("routes/app/parley", { recursive: true, encoding: "utf8" })
   .map((file) => file.replaceAll("\\", "/"))
   .filter((file) => /(^|\/)page\.tsx$/.test(file))
   .map((file) => `/parley/${file}`.replace(/\/page\.tsx$/, "").replace(/\/\([^)]*\)/g, ""))

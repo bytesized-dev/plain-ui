@@ -9,7 +9,7 @@ test("the forms app has a file for every photo", () => {
   const asked = [...code.matchAll(/(?:\/samples\/parley|SAMPLE_FOLDER\})\/([\w-]+)\.webp/g)].map(([, name]) => `${name}.webp`);
   /* The list of photos to pick from makes its addresses from names. */
   asked.push(...PARLEY_ART.filter(({ id }) => id.endsWith(".webp")).map(({ id }) => id.split("/").at(-1)!));
-  expect([...new Set(asked)].toSorted()).toEqual(readdirSync("preview/public/samples/parley").toSorted());
+  expect([...new Set(asked)].toSorted()).toEqual(readdirSync("public/samples/parley").toSorted());
 });
 
 test("the only drawing of the forms app is its pattern", () => {

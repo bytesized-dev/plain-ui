@@ -214,7 +214,7 @@ for (const product of FREE_PRODUCTS) {
   const demos = areas.flatMap((file) => objectKeys(`docs/product-demos/${file}`, `export const ${file.slice(product.name.length + 1, -4).toUpperCase().replaceAll("-", "_")}_DEMOS`));
   same("products", `lib/product-${product.name}.ts`, parts, `docs/product-demos/${product.name}.tsx`, [...objectKeys(`docs/product-demos/${product.name}.tsx`, "const DEMOS"), ...demos]);
   same("products", "registry.json", own.map((name) => `@plain-ui/${name}`), product.app, (items.get(product.app)?.registryDependencies ?? []).filter((dep) => dep.startsWith(`@plain-ui/${product.name}-`)));
-  for (const dir of [`components/${product.name}`, `preview/app/${product.name}`])
+  for (const dir of [`components/${product.name}`, `routes/app/${product.name}`])
     for (const file of readdirSync(join(root, dir), { recursive: true, encoding: "utf8" })) {
       const path = `${dir}/${file.replaceAll("\\", "/")}`;
       if (!/\.tsx?$/.test(path)) continue;

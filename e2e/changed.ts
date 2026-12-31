@@ -111,8 +111,8 @@ export function touched(address: string) {
 export function touchedProduct(name: string) {
   if (all) return true;
   /* A removed file is in no folder any more, so the address says whose it was. */
-  if ([...changed].some((file) => [`preview/app/${name}/`, `components/${name}/`, `lib/product-${name}.ts`, `e2e/${name}`, "e2e/person."].some((start) => file.startsWith(start)))) return true;
-  const files = [...globSync(`preview/app/${name}/**/*.tsx`), `docs/product-demos/${name}.tsx`];
+  if ([...changed].some((file) => [`routes/app/${name}/`, `components/${name}/`, `lib/product-${name}.ts`, `e2e/${name}`, "e2e/person."].some((start) => file.startsWith(start)))) return true;
+  const files = [...globSync(`routes/app/${name}/**/*.tsx`), `docs/product-demos/${name}.tsx`];
   return files.some((file) => [...madeOf(file)].some((one) => changed.has(one)));
 }
 

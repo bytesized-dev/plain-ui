@@ -225,7 +225,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `public/shots/`: pictures of the free screens. The home page and the
   overviews show these, never a live frame: each frame is a whole page to load. After a change to how one looks, or a new one, run
   `pnpm screen:pictures <name>` with the site running (`pnpm dev` is enough).
-- `app/(forms)/`: the free forms app at `/parley` and one of its parts at `/parts/<name>`. The pages of the app are copies from
+- `app/(forms)/`: the free forms app at `/parley`, one of its parts at `/parts/<name>` and the demo of a component at `/demo/<name>`. The pages of the app are copies from
   the kit, renamed `page.local.tsx` and `layout.local.tsx`. Only the normal build takes files with that ending, so
   `pnpm dev` and the tests have them and Cloudflare does not: there the app runs in Plain Pro's demos. `app/forms.css` has its classes.
 - `app/(app)/(docs)/` and `components/docs/`: the docs (`/docs`) and the design system (`/design-system`), in the app shell.

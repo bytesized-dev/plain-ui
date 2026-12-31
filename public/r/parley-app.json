@@ -703,342 +703,342 @@
       "target": "@components/parley/app/workspace.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/[...lost]/page.tsx",
+      "path": "routes/app/parley/(app)/[...lost]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LostPage } from \"@/components/parley/app/lost-page\";\n\nexport const metadata: Metadata = { title: \"Not here\" };\n\nexport default function Page() {\n  return <LostPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/[...lost]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/answers/page.tsx",
+      "path": "routes/app/parley/(app)/answers/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LatestPage } from \"@/components/parley/app/latest-page\";\n\nexport const metadata: Metadata = { title: \"Answers\" };\n\nexport default function Page() {\n  return <LatestPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/answers/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/automations/a/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/automations/a/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AutomationPage } from \"@/components/parley/app/automation-page\";\n\nexport const metadata: Metadata = { title: \"Automation\" };\n\nexport default function Page() {\n  return <AutomationPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/automations/a/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/automations/new/page.tsx",
+      "path": "routes/app/parley/(app)/automations/new/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AutomationIdeasPage } from \"@/components/parley/app/automation-ideas-page\";\n\nexport const metadata: Metadata = { title: \"New automation\" };\n\nexport default function Page() {\n  return <AutomationIdeasPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/automations/new/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/automations/page.tsx",
+      "path": "routes/app/parley/(app)/automations/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AutomationsPage } from \"@/components/parley/app/automations-page\";\n\nexport const metadata: Metadata = { title: \"Automations\" };\n\nexport default function Page() {\n  return <AutomationsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/automations/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/bin/page.tsx",
+      "path": "routes/app/parley/(app)/bin/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { BinPage } from \"@/components/parley/app/bin-page\";\n\nexport const metadata: Metadata = { title: \"Bin\" };\n\nexport default function Page() {\n  return <BinPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/bin/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/brand/k/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/brand/k/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { KitPage } from \"@/components/parley/app/kit-page\";\n\nexport const metadata: Metadata = { title: \"Brand kit\" };\n\nexport default function Page() {\n  return <KitPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/brand/k/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/brand/new/page.tsx",
+      "path": "routes/app/parley/(app)/brand/new/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { KitStartPage } from \"@/components/parley/app/kit-start-page\";\n\nexport const metadata: Metadata = { title: \"New brand kit\" };\n\nexport default function Page() {\n  return <KitStartPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/brand/new/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/brand/page.tsx",
+      "path": "routes/app/parley/(app)/brand/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { KitsPage } from \"@/components/parley/app/kits-page\";\n\nexport const metadata: Metadata = { title: \"Brand kits\" };\n\nexport default function Page() {\n  return <KitsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/brand/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/connections/page.tsx",
+      "path": "routes/app/parley/(app)/connections/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ConnectionsPage } from \"@/components/parley/app/connections-page\";\n\nexport const metadata: Metadata = { title: \"Connections\" };\n\nexport default function Page() {\n  return <ConnectionsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/connections/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/contacts/fields/page.tsx",
+      "path": "routes/app/parley/(app)/contacts/fields/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ContactFieldsPage } from \"@/components/parley/app/contact-fields-page\";\n\nexport const metadata: Metadata = { title: \"Contact fields\" };\n\nexport default function Page() {\n  return <ContactFieldsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/contacts/fields/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/contacts/import/page.tsx",
+      "path": "routes/app/parley/(app)/contacts/import/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ContactImportPage } from \"@/components/parley/app/contact-import-page\";\n\nexport const metadata: Metadata = { title: \"Bring in people\" };\n\nexport default function Page() {\n  return <ContactImportPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/contacts/import/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/contacts/p/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/contacts/p/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { PersonPage } from \"@/components/parley/app/person-page\";\n\nexport const metadata: Metadata = { title: \"Person\" };\n\nexport default function Page() {\n  return <PersonPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/contacts/p/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/contacts/page.tsx",
+      "path": "routes/app/parley/(app)/contacts/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ContactsPage } from \"@/components/parley/app/contacts-page\";\n\nexport const metadata: Metadata = { title: \"Contacts\" };\n\nexport default function Page() {\n  return <ContactsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/contacts/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/help/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/help/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ArticlePage } from \"@/components/parley/app/help-page\";\n\nexport const metadata: Metadata = { title: \"Help\" };\n\nexport default function Page() {\n  return <ArticlePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/help/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/help/page.tsx",
+      "path": "routes/app/parley/(app)/help/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { HelpPage } from \"@/components/parley/app/help-page\";\n\nexport const metadata: Metadata = { title: \"Help\" };\n\nexport default function Page() {\n  return <HelpPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/help/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/layout.tsx",
+      "path": "routes/app/parley/(app)/layout.tsx",
       "content": "import { ParleyFrame } from \"@/components/parley/app/frame\";\n\nexport default function ParleyAppLayout({ children }: { children: React.ReactNode }) {\n  return <ParleyFrame>{children}</ParleyFrame>;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/layout.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/news/page.tsx",
+      "path": "routes/app/parley/(app)/news/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { NewsPage } from \"@/components/parley/app/help-page\";\n\nexport const metadata: Metadata = { title: \"What is new\" };\n\nexport default function Page() {\n  return <NewsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/news/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/overview/page.tsx",
+      "path": "routes/app/parley/(app)/overview/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { OverviewPage } from \"@/components/parley/app/overview-page\";\n\nexport const metadata: Metadata = { title: \"Overview\" };\n\nexport default function Page() {\n  return <OverviewPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/overview/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/page.tsx",
+      "path": "routes/app/parley/(app)/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { FormsPage } from \"@/components/parley/app/workspace\";\n\nexport const metadata: Metadata = { title: \"Forms\" };\n\nexport default function Page() {\n  return <FormsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/pages/new/page.tsx",
+      "path": "routes/app/parley/(app)/pages/new/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LandingStartPage } from \"@/components/parley/app/landing-start-page\";\n\nexport const metadata: Metadata = { title: \"New page\" };\n\nexport default function Page() {\n  return <LandingStartPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/pages/new/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/pages/p/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/pages/p/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LandingPage } from \"@/components/parley/app/landing-page\";\n\nexport const metadata: Metadata = { title: \"Page\" };\n\nexport default function Page() {\n  return <LandingPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/pages/p/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/pages/page.tsx",
+      "path": "routes/app/parley/(app)/pages/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LandingsPage } from \"@/components/parley/app/landings-page\";\n\nexport const metadata: Metadata = { title: \"Pages\" };\n\nexport default function Page() {\n  return <LandingsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/pages/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/search/page.tsx",
+      "path": "routes/app/parley/(app)/search/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SearchPage } from \"@/components/parley/app/search-page\";\n\nexport const metadata: Metadata = { title: \"Search\" };\n\nexport default function Page() {\n  return <SearchPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/search/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/settings/[section]/page.tsx",
+      "path": "routes/app/parley/(app)/settings/[section]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SettingsPage } from \"@/components/parley/app/settings-page\";\n\nexport const metadata: Metadata = { title: \"Settings\" };\n\nexport default function Page() {\n  return <SettingsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/settings/[section]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/settings/page.tsx",
+      "path": "routes/app/parley/(app)/settings/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SettingsPage } from \"@/components/parley/app/settings-page\";\n\nexport const metadata: Metadata = { title: \"Settings\" };\n\nexport default function Page() {\n  return <SettingsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/settings/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/spaces/[id]/page.tsx",
+      "path": "routes/app/parley/(app)/spaces/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SpacePage } from \"@/components/parley/app/space-page\";\n\nexport const metadata: Metadata = { title: \"Space\" };\n\nexport default function Page() {\n  return <SpacePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/spaces/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(app)/templates/page.tsx",
+      "path": "routes/app/parley/(app)/templates/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { TemplatesPage } from \"@/components/parley/app/new-form\";\n\nexport const metadata: Metadata = { title: \"Templates\" };\n\nexport default function Page() {\n  return <TemplatesPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(app)/templates/page.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/checkout/page.tsx",
+      "path": "routes/app/parley/(paying)/checkout/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AdminsOnly } from \"@/components/parley/app/admins-only\";\nimport { CheckoutPage } from \"@/components/parley/app/paying\";\n\nexport const metadata: Metadata = { title: \"Check out\" };\n\nexport default function Page() {\n  return (\n    <AdminsOnly>\n      <CheckoutPage />\n    </AdminsOnly>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/checkout/page.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/invoices/[id]/page.tsx",
+      "path": "routes/app/parley/(paying)/invoices/[id]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { InvoicePage } from \"@/components/parley/app/invoice-page\";\n\nexport const metadata: Metadata = { title: \"Invoice\" };\n\nexport default function Page() {\n  return <InvoicePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/invoices/[id]/page.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/layout.tsx",
+      "path": "routes/app/parley/(paying)/layout.tsx",
       "content": "import { ParleyGate } from \"@/components/parley/app/gate\";\n\nexport default function ParleyPayingLayout({ children }: { children: React.ReactNode }) {\n  return <ParleyGate>{children}</ParleyGate>;\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/layout.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/plans/cancel/page.tsx",
+      "path": "routes/app/parley/(paying)/plans/cancel/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AdminsOnly } from \"@/components/parley/app/admins-only\";\nimport { CancelPlanPage } from \"@/components/parley/app/cancel-plan-page\";\n\nexport const metadata: Metadata = { title: \"Cancel the plan\" };\n\nexport default function Page() {\n  return (\n    <AdminsOnly>\n      <CancelPlanPage />\n    </AdminsOnly>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/plans/cancel/page.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/plans/change/page.tsx",
+      "path": "routes/app/parley/(paying)/plans/change/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AdminsOnly } from \"@/components/parley/app/admins-only\";\nimport { ChangePlanPage } from \"@/components/parley/app/change-plan-page\";\n\nexport const metadata: Metadata = { title: \"Change your plan\" };\n\nexport default function Page() {\n  return (\n    <AdminsOnly>\n      <ChangePlanPage />\n    </AdminsOnly>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/plans/change/page.tsx"
     },
     {
-      "path": "preview/app/parley/(paying)/plans/page.tsx",
+      "path": "routes/app/parley/(paying)/plans/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AdminsOnly } from \"@/components/parley/app/admins-only\";\nimport { PlansPage } from \"@/components/parley/app/paying\";\n\nexport const metadata: Metadata = { title: \"Plans\" };\n\nexport default function Page() {\n  return (\n    <AdminsOnly>\n      <PlansPage />\n    </AdminsOnly>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/(paying)/plans/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/answers/page.tsx",
+      "path": "routes/app/parley/f/[id]/answers/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { AnswersPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Answers\" };\n\nexport default function Page() {\n  return <AnswersPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/answers/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/build/page.tsx",
+      "path": "routes/app/parley/f/[id]/build/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { BuildPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Questions\" };\n\nexport default function Page() {\n  return <BuildPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/build/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/check/page.tsx",
+      "path": "routes/app/parley/f/[id]/check/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { CheckPage } from \"@/components/parley/app/check-page\";\n\nexport const metadata: Metadata = { title: \"Check\" };\n\nexport default function Page() {\n  return <CheckPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/check/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/connect/page.tsx",
+      "path": "routes/app/parley/f/[id]/connect/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ConnectPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Connect\" };\n\nexport default function Page() {\n  return <ConnectPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/connect/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/layout.tsx",
+      "path": "routes/app/parley/f/[id]/layout.tsx",
       "content": "import { FormFrame } from \"@/components/parley/app/editor\";\nimport { ParleyGate } from \"@/components/parley/app/gate\";\n\nexport default function ParleyFormLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <ParleyGate>\n      <FormFrame>{children}</FormFrame>\n    </ParleyGate>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/layout.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/logic/page.tsx",
+      "path": "routes/app/parley/f/[id]/logic/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LogicPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Logic\" };\n\nexport default function Page() {\n  return <LogicPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/logic/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/look/page.tsx",
+      "path": "routes/app/parley/f/[id]/look/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { LookPage } from \"@/components/parley/app/look-page\";\n\nexport const metadata: Metadata = { title: \"Look\" };\n\nexport default function Page() {\n  return <LookPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/look/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/messages/page.tsx",
+      "path": "routes/app/parley/f/[id]/messages/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { MessagesPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Messages\" };\n\nexport default function Page() {\n  return <MessagesPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/messages/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/preview/page.tsx",
+      "path": "routes/app/parley/f/[id]/preview/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { PreviewPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Preview\" };\n\nexport default function Page() {\n  return <PreviewPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/preview/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/report/page.tsx",
+      "path": "routes/app/parley/f/[id]/report/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { ReportPage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Report\" };\n\nexport default function Page() {\n  return <ReportPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/report/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/share/page.tsx",
+      "path": "routes/app/parley/f/[id]/share/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SharePage } from \"@/components/parley/app/editor\";\n\nexport const metadata: Metadata = { title: \"Share\" };\n\nexport default function Page() {\n  return <SharePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/share/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/translate/page.tsx",
+      "path": "routes/app/parley/f/[id]/translate/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { TranslatePage } from \"@/components/parley/app/translate-page\";\n\nexport const metadata: Metadata = { title: \"Languages\" };\n\nexport default function Page() {\n  return <TranslatePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/translate/page.tsx"
     },
     {
-      "path": "preview/app/parley/f/[id]/versions/page.tsx",
+      "path": "routes/app/parley/f/[id]/versions/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { VersionsPage } from \"@/components/parley/app/versions-page\";\n\nexport const metadata: Metadata = { title: \"Versions\" };\n\nexport default function Page() {\n  return <VersionsPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/f/[id]/versions/page.tsx"
     },
     {
-      "path": "preview/app/parley/join/[code]/page.tsx",
+      "path": "routes/app/parley/join/[code]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { JoinPage } from \"@/components/parley/app/join-page\";\n\nexport const metadata: Metadata = { title: \"Join\", robots: { index: false } };\n\nexport default function Page() {\n  return <JoinPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/join/[code]/page.tsx"
     },
     {
-      "path": "preview/app/parley/layout.tsx",
+      "path": "routes/app/parley/layout.tsx",
       "content": "import type { Metadata } from \"next\";\nimport { Suspense } from \"react\";\n\nimport { APPEARANCE_SCRIPT } from \"@/components/parley/app/appearance-script\";\nimport { ParleyRoot } from \"@/components/parley/app/gate\";\n\nexport const metadata: Metadata = {\n  title: { default: \"Plain UI\", template: \"%s · Plain UI\" },\n  description: \"Forms and surveys that people finish.\",\n};\n\n/* The pages read who is signed in from the browser, so they fill in after the first paint. */\nexport default function ParleyLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <>\n      <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />\n      <ParleyRoot>\n        <Suspense>{children}</Suspense>\n      </ParleyRoot>\n    </>\n  );\n}\n",
       "type": "registry:page",
       "target": "app/parley/layout.tsx"
     },
     {
-      "path": "preview/app/parley/new/layout.tsx",
+      "path": "routes/app/parley/new/layout.tsx",
       "content": "import { ParleyGate } from \"@/components/parley/app/gate\";\n\nexport default function ParleyNewLayout({ children }: { children: React.ReactNode }) {\n  return <ParleyGate>{children}</ParleyGate>;\n}\n",
       "type": "registry:page",
       "target": "app/parley/new/layout.tsx"
     },
     {
-      "path": "preview/app/parley/new/page.tsx",
+      "path": "routes/app/parley/new/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { StartPage } from \"@/components/parley/app/new-form\";\n\nexport const metadata: Metadata = { title: \"New form\" };\n\nexport default function Page() {\n  return <StartPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/new/page.tsx"
     },
     {
-      "path": "preview/app/parley/page/[slug]/page.tsx",
+      "path": "routes/app/parley/page/[slug]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { OpenLandingPage } from \"@/components/parley/app/open-landing\";\n\nexport const metadata: Metadata = { title: \"Page\", robots: { index: false } };\n\nexport default function Page() {\n  return <OpenLandingPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/page/[slug]/page.tsx"
     },
     {
-      "path": "preview/app/parley/report/[slug]/page.tsx",
+      "path": "routes/app/parley/report/[slug]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { OpenReportPage } from \"@/components/parley/app/open-report\";\n\nexport const metadata: Metadata = { title: \"Report\" };\n\nexport default function Page() {\n  return <OpenReportPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/report/[slug]/page.tsx"
     },
     {
-      "path": "preview/app/parley/sign-in/page.tsx",
+      "path": "routes/app/parley/sign-in/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { SignInPage } from \"@/components/parley/app/entry\";\n\nexport const metadata: Metadata = { title: \"Log in\" };\n\nexport default function Page() {\n  return <SignInPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/sign-in/page.tsx"
     },
     {
-      "path": "preview/app/parley/to/[slug]/page.tsx",
+      "path": "routes/app/parley/to/[slug]/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { OpenFormPage } from \"@/components/parley/app/open\";\n\n/*\n * With a server of your own, write `generateMetadata` here: read the form by its slug,\n * and give what `cardOf` in lib/form-share.ts answers as the title, the description and\n * the picture (openGraph). It needs its whole address there. `listed: false` is robots { index: false }.\n */\nexport const metadata: Metadata = { title: \"Form\", robots: { index: false } };\n\nexport default function Page() {\n  return <OpenFormPage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/to/[slug]/page.tsx"
     },
     {
-      "path": "preview/app/parley/welcome/page.tsx",
+      "path": "routes/app/parley/welcome/page.tsx",
       "content": "import type { Metadata } from \"next\";\n\nimport { WelcomePage } from \"@/components/parley/app/entry\";\n\nexport const metadata: Metadata = { title: \"Welcome\" };\n\nexport default function Page() {\n  return <WelcomePage />;\n}\n",
       "type": "registry:page",
       "target": "app/parley/welcome/page.tsx"
     }
   ],
-  "docs": "The photos of the sample are files in preview/public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
+  "docs": "The photos of the sample are files in public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
   "type": "registry:block"
 }

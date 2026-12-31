@@ -41,7 +41,7 @@ next-env.d.ts
 /components/screens/
 /components/icons/
 /components/parley/
-/preview/app/parley/
+/routes/
 /app/(forms)/parley/
 /components/docs/demos/
 /components/docs/examples/
