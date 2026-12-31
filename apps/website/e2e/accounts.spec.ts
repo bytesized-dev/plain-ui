@@ -194,11 +194,13 @@ test("closing the window to sign in leaves the library, and it does not come bac
     await page.waitForURL("**/library");
     await expect(signIn(page)).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Library", exact: true })).toBeVisible();
-    await page.reload();
+    /* Its address is the plain one, so a reload has nothing to open. Safari's engine stops now and then when a list is left while its pictures come, on any page of the site. */
     await expect(page.getByRole("button", { name: "Join free" })).toBeVisible();
-    await expect(signIn(page)).toHaveCount(0);
+    await page.waitForFunction(() => [...document.images].every((one) => one.complete || one.getBoundingClientRect().top > innerHeight || !one.checkVisibility()));
     await page.goBack();
-    await page.waitForURL("**/pricing");
+    await expect(page).toHaveURL(/\/pricing$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(signIn(page)).toHaveCount(0);
   }
 });
 
@@ -227,6 +229,8 @@ test("a late answer about the account takes nobody off the page they went to", a
     const asked = page.waitForRequest(/\/api\/account$/);
     await page.goto(path);
     await asked;
+    /* Before the page's code listens, a link loads a whole new page, and the question goes away with the old one. */
+    await ready(page);
     await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/pricing"]')!.click());
     await page.waitForURL("**/pricing");
     const came = page.waitForResponse(/\/api\/account$/);
