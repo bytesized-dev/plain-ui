@@ -11,7 +11,7 @@ export function Types() {
     <div className="grid w-full max-w-sm gap-4">
       <div className="grid gap-1.5">
         <Label htmlFor="types-email">Work email</Label>
-        <Input id="types-email" type="email" autoComplete="email" placeholder="maya@acme.co" />
+        <Input id="types-email" type="email" autoComplete="email" placeholder="maya@plainui.dev" />
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="types-password">Password</Label>
@@ -66,7 +66,7 @@ export function BesideButton() {
     >
       <Label htmlFor="invite-email">Invite a teammate</Label>
       <div className="flex gap-2">
-        <Input id="invite-email" name="email" type="email" placeholder="sam@acme.co" required />
+        <Input id="invite-email" name="email" type="email" placeholder="sam@plainui.dev" required />
         <Button type="submit">Invite</Button>
       </div>
       <p role="status" className="text-[13px] text-ink-2">

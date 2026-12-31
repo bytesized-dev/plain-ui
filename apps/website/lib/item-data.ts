@@ -12,6 +12,7 @@ import type { InSheet } from "@/lib/pro-icon-pictures";
 import { SCREEN_CATEGORIES, findScreen } from "@/lib/screens";
 import { findProComponent, findProScreen, findProduct, picturesOf, piecesOf, viewsOf, type Pictures, type ProPiece, type ProProduct } from "@/lib/pro";
 import { liveOf } from "@/lib/pro-live";
+import { PRODUCT_LOGOS, type ProductLogo } from "@/lib/product-logos";
 import { productOf } from "@/lib/showcase";
 import { SKILLS } from "@/lib/skills";
 
@@ -51,7 +52,7 @@ export type ItemData = {
   keyboard?: [string, string][];
   related: { href: string; title: string }[];
   /** The group a screen is in, and the product it is the way in to. */
-  part?: { href: string; title: string; product?: { href: string; title: string } };
+  part?: { href: string; title: string; /** Of the product something is a part of. */ logo?: ProductLogo; product?: { href: string; title: string } };
   /** For an AI tool. `link` is short enough for an address. */
   prompt: { full: string; link: string };
 };
@@ -98,7 +99,7 @@ function partData(product: ProProduct, piece: ProPiece): ItemData {
     text: piece.description,
     lists: [],
     views: [{ id: piece.slug, label: piece.title, live: liveOf(piece), pictures: picturesOf(piece.picture) }],
-    part: { href: `/products/${product.slug}`, title: product.title },
+    part: { href: `/products/${product.slug}`, title: product.title, logo: PRODUCT_LOGOS[product.slug] },
   };
 }
 
@@ -108,10 +109,11 @@ export function partsData(slug: string): Record<string, ItemData> | undefined {
   return product && Object.fromEntries(piecesOf(product).map((piece) => [piece.slug, partData(product, piece)]));
 }
 
+/* One command brings all of them, because they send each other work. */
 function skillData(id: string): ItemData | undefined {
   const skill = SKILLS.find((one) => one.id === id);
   if (!skill) return;
-  return { ...ofPro(id), title: skill.title, text: skill.text, does: skill.does, lists: [{ title: "When your agent reads it", items: [skill.when] }] };
+  return { ...ofPro("skills"), title: skill.title, text: skill.text, does: skill.does, lists: [{ title: "When your agent reads it", items: [skill.when] }] };
 }
 
 async function componentData(name: string, paint: Paint): Promise<ItemData | undefined> {

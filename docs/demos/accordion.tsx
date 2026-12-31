@@ -7,7 +7,7 @@ export default function AccordionDemo() {
     <Accordion type="single" collapsible defaultValue="free" className="w-full max-w-[380px]">
       <AccordionItem value="free">
         <AccordionTrigger level={2}>Is it free?</AccordionTrigger>
-        <AccordionContent>Yes. Every component on this page installs at no cost.</AccordionContent>
+        <AccordionContent>Yes. Every part of Plain UI installs at no cost.</AccordionContent>
       </AccordionItem>
       <AccordionItem value="edit">
         <AccordionTrigger level={2}>Can I edit the code?</AccordionTrigger>

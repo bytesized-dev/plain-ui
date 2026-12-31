@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, Suspense, useEffect, useState } from "react";
+import { Fragment, Suspense, useEffect, useEffectEvent, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -41,10 +41,30 @@ export function Asked({ children }: { children: React.ReactNode }) {
   return <Suspense>{children}</Suspense>;
 }
 
-/* The menu of a demo. Not part of the screen. */
-function Picker<Value extends string>({ label, value, options, onPick, place, trigger }: { label: string; value: Value; options: readonly { value: Value; label: string }[]; onPick: (value: Value) => void; place: string; trigger?: string }) {
+/*
+ * The menu of a demo. Not part of the screen. A page around the demo can show it too: it hears what is in it as
+ * `plain:demo-menu`, asks again with `plain:demo-ask`, picks with `plain:demo-pick` and hides what has `data-demo-menu`.
+ */
+function Picker<Value extends string>({ name, label, value, options, onPick, place, trigger }: { /** What it picks, in a word. */ name: string; label: string; value: Value; options: readonly { value: Value; label: string }[]; onPick: (value: Value) => void; place: string; trigger?: string }) {
+  const tell = useEffectEvent(() => window.dispatchEvent(new CustomEvent("plain:demo-menu", { detail: { label: name, value, options } })));
+  const pick = useEffectEvent((e: Event) => {
+    const asked = options.find((one) => one.value === (e as CustomEvent).detail);
+    if (asked) onPick(asked.value);
+  });
+  useEffect(() => {
+    tell();
+  }, [value]);
+  useEffect(() => {
+    window.addEventListener("plain:demo-ask", tell);
+    window.addEventListener("plain:demo-pick", pick);
+    return () => {
+      window.removeEventListener("plain:demo-ask", tell);
+      window.removeEventListener("plain:demo-pick", pick);
+      window.dispatchEvent(new CustomEvent("plain:demo-menu", { detail: null }));
+    };
+  }, []);
   return (
-    <div className={place}>
+    <div data-demo-menu className={place}>
       <Select value={value} onValueChange={(next) => onPick(next as Value)}>
         <SelectTrigger aria-label={label} className={cn("shadow-float", trigger)}>
           <SelectValue />
@@ -88,6 +108,7 @@ export function useSteps<Step extends string>(steps: { value: Step; label: strin
   const past = (step: Step) => steps.findIndex((s) => s.value === from) > steps.findIndex((s) => s.value === step);
   const picker = (
     <Picker
+      name="Step"
       label="Step to show"
       value={at}
       options={steps.map((s, n) => ({ value: s.value, label: `${n + 1}. ${s.label}` }))}
@@ -112,6 +133,7 @@ export function useViews<View extends string>(
   const [picked, setPicked] = useState(0);
   const picker = (
     <Picker
+      name="State"
       label="View to show"
       value={view}
       options={views}

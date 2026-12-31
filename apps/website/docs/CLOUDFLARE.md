@@ -5,7 +5,7 @@ The site runs on Cloudflare, twice:
 | Address | Worker | What it is | When it changes |
 | --- | --- | --- | --- |
 | https://plainui.dev | `plain-live` | Production, for visitors | Only when the maintainer asks for a release |
-| https://staging.plainui.dev | `plain-site` | Staging, for trying things | Run Test website on `main` by hand |
+| https://staging.plainui.dev | `plain-site` | Staging, for trying things | Every push to `main`, by the workflow Test website |
 
 Staging has a "Staging" sign in the corner and in the title of its tab, and search engines stay away.
 Its accounts and buying are in test mode.
@@ -50,7 +50,7 @@ server, so `scripts/cloudflare.ts` does those parts:
 - Next writes the frame and the sidebar of each page as files next to it. Where all pages of
   a kind have the same ones, the script keeps one in `out/parts/` and `_redirects` sends the
   others to it. That saves about 2,800 files.
-- An icon makes seven files plus its MP3 preview where there is one, and a flow, a screen or a part of a product four. They are put into
+- An icon makes seven files plus its MP3 preview where there is one, and a flow, a screen or a part of a product four, and a gradient seven. They are put into
   packs in `out/packs/`, eight pages in one. The Worker takes a file out of its pack at the address
   it always had (`lib/packs.ts`). Such a page adds an eighth of a file, so thousands more fit. The
   headers are in the pack with each file.
@@ -60,6 +60,11 @@ server, so `scripts/cloudflare.ts` does those parts:
   first answer slower, so look at the size of `.cloudflare/worker.js` after such a change.
 - Cloudflare sends a file whole, and Safari plays a video only from a server that sends parts. So the
   Worker answers for the videos (`lib/ranges.ts`). A new folder with videos needs a line in `wrangler.jsonc`.
+- The free plan runs the Worker 100,000 times a day for all sites of the account together. After that, what runs code answers 429
+  until midnight UTC, the home page too. So what a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
+  that start with `!` in `wrangler.jsonc`. A new product with parts needs its line there, and a test says so.
+- A cloud machine whose network writes `!` as `%21` sees redirects that go round for those files. People don't get them (checked in
+  three browsers from another network), so count the requests of a visit from a machine of GitHub.
 - A page that doesn't exist answers 404 without `proxy.ts`, because there is no file.
 - Cache Components and Partial Prefetching are off, because an export doesn't
   support them. So a link that comes into view would load its whole page. The links of long lists
@@ -72,7 +77,7 @@ server, so `scripts/cloudflare.ts` does those parts:
 
 `.github/workflows/live-site.yml` does it, and never by itself after a merge.
 
-1. Run Test website on `main` and verify the deployed commit before reviewing https://staging.plainui.dev.
+1. Wait until Test website has published the commit on `main`, and verify it before reviewing https://staging.plainui.dev.
 2. The maintainer asks an agent for a release, which starts the workflow on `main`. By hand: on GitHub open Actions, Live website, and press "Run workflow".
 3. It builds the site and tries everything in three browsers. If one test fails, nothing goes live. A release with a
    version was tried on its branch already (`docs/RELEASING.md`), and goes live only if that passed on the same files.
@@ -124,7 +129,7 @@ checks of `ci.yml`, and never `Works in every browser`: that one runs before the
 
 ## How staging is published
 
-`.github/workflows/test-site.yml` does it, when someone starts it on `main`. GitHub builds the site (`build-site.yml`, the same for
+`.github/workflows/test-site.yml` does it after every push to `main`, or when someone starts it there. GitHub builds the site (`build-site.yml`, the same for
 both), and Cloudflare only keeps the files.
 
 The name `staging.plainui.dev` is set in Cloudflare by hand, in the Worker's Settings under
@@ -158,6 +163,6 @@ to protect this Worker. That covers its files too.
 
 ## Keep it small
 
-- Cloudflare takes 20,000 files for one site, each up to 25 MB. `pnpm build:cloudflare` counts them and stops above 19,000.
+- Cloudflare takes 20,000 files for one site, each up to 25 MB. `pnpm build:cloudflare` counts them and stops above 19,500, so there is time to put more pages into packs (`lib/packs.ts`) before a build is refused.
 - Keep what runs code short and rare. A page loads ahead only when someone rests on its link, and `@plain-ui/icons` holds every
   icon in one file. A new route that can be a file is a file.

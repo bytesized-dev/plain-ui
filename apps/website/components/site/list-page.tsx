@@ -6,13 +6,13 @@ import { mixed, type ListGroup } from "@/lib/list-groups";
 import { LibraryList } from "./library-list";
 import { CollectionPage } from "./page-top";
 
-const menuOf = (groups: ListGroup[]) => groups.map(({ id, label, href, pro, mixed }) => ({ id, label, href, pro, mixed }));
+export const menuOf = (groups: ListGroup[]) => groups.map(({ id, label, title, href, pro, mixed, logo }) => ({ id, label, title, href, pro, mixed, logo }));
 
 /** The page with every screen or every block. */
-export function ListPage({ kind, title, text, groups }: { kind: "screen" | "block"; title: string; text: string; groups: ListGroup[] }) {
+export function ListPage({ kind, title, text, groups, rows }: { kind: "screen" | "block"; title: string; text: string; groups: ListGroup[]; /** Shown in place of one long list. */ rows?: React.ReactNode }) {
   return (
     <CollectionPage title={title} text={text}>
-      <LibraryList kind={kind} cards={mixed(kind, groups)} groups={menuOf(groups)} />
+      <LibraryList kind={kind} cards={mixed(kind, groups)} groups={menuOf(groups)} rows={rows} />
     </CollectionPage>
   );
 }

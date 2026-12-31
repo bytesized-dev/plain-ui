@@ -14,7 +14,7 @@ import {
 export function UnderAList() {
   const invoices = [
     { id: "INV-2041", customer: "Northwind", amount: "$2,400" },
-    { id: "INV-2040", customer: "Acme", amount: "$960" },
+    { id: "INV-2040", customer: "Harbor Books", amount: "$960" },
     { id: "INV-2039", customer: "Globex", amount: "$5,120" },
     { id: "INV-2038", customer: "Initech", amount: "$340" },
     { id: "INV-2037", customer: "Umbrella", amount: "$1,280" },

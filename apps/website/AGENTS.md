@@ -25,7 +25,7 @@ Read `DESIGN.md` before building or restyling anything. `README.md` has the layo
 says who Plain is for and what wins when a task leaves you a choice.
 
 - Run every command of the website in this folder. It has packages of its own.
-- Run Test website on `main` only when the maintainer asks for staging. Never release, or prepare a release, until they ask.
+- Every merge into `main` goes to staging by itself. Never release, or prepare a release, until the maintainer asks.
 - A risky change gets a separate reviewer. That is signing in, the account, paying, or a part many
   pages use, as `docs/BROWSER-TESTS.md` says. Step 5 of the `verify` skill has how.
 
@@ -236,7 +236,7 @@ a fixed wait or a skip.
 
 ## Deploy
 
-`main` is staging, at staging.plainui.dev, and updates on manual dispatch. `production` is live, at plainui.dev,
+`main` is staging, at staging.plainui.dev, and updates by itself after each merge (the workflow Test website). `production` is live, at plainui.dev,
 and changes only by the workflow Live website (`docs/CLOUDFLARE.md`), site and docs
 fixes included. Both run on Cloudflare. Start that workflow only when the maintainer asks for a release, once for each time
 they ask, and never push to `production` yourself.

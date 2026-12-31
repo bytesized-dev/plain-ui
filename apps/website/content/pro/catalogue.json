@@ -3250,7 +3250,7 @@
     },
     {
      "id": "metric-streams",
-     "title": "Numbers sent elsewhere",
+     "title": "Metric streams",
      "text": "Send processor, memory and traffic numbers to your own dashboards.",
      "words": "metrics stream prometheus opentelemetry otlp remote write export monitoring",
      "parts": [
@@ -8972,7 +8972,7 @@
     {
      "id": "apply",
      "title": "Open an account",
-     "text": "The business, its owners, its papers, then the wait.",
+     "text": "Business details, owners and documents, then the review.",
      "words": "onboarding apply application kyb kyc verification company",
      "parts": [
       "coffer-apply-screen",
@@ -8982,8 +8982,8 @@
     },
     {
      "id": "questions",
-     "title": "Answer the check",
-     "text": "Two questions, one with a file, then the wait goes on.",
+     "title": "Answer the review",
+     "text": "Two questions, one with a file, then the review goes on.",
      "words": "kyb verification information request",
      "parts": [
       "coffer-questions-screen",
@@ -8993,8 +8993,8 @@
     },
     {
      "id": "set-up",
-     "title": "Get a new business going",
-     "text": "Eight steps that tick themselves off.",
+     "title": "Set up a new business",
+     "text": "Eight setup steps that check themselves off.",
      "words": "onboarding checklist getting started",
      "parts": [
       "coffer-setup-screen"
@@ -9003,8 +9003,8 @@
     },
     {
      "id": "overview",
-     "title": "See where you stand",
-     "text": "What there is, what is coming, and what waits for you.",
+     "title": "See your cash position",
+     "text": "Total balance, the next 30 days and what needs attention.",
      "words": "home dashboard overview balance cash flow",
      "parts": [
       "coffer-home-screen"
@@ -9013,8 +9013,8 @@
     },
     {
      "id": "inbox",
-     "title": "See what waits and what happened",
-     "text": "Tasks for each other, and news with links.",
+     "title": "Tasks and notifications",
+     "text": "Tasks for your team, and notifications with links.",
      "words": "notifications tasks inbox todo",
      "parts": [
       "coffer-tasks-screen",
@@ -9025,7 +9025,7 @@
     {
      "id": "help",
      "title": "Get help",
-     "text": "Search the answers, or write to a person.",
+     "text": "Search help articles, or message support.",
      "words": "support faq contact ticket",
      "parts": [
       "coffer-help-screen",
@@ -9037,8 +9037,8 @@
     },
     {
      "id": "accounts",
-     "title": "Keep money apart",
-     "text": "Open a savings account, and move money between your own.",
+     "title": "Separate your money",
+     "text": "Open a savings account, and transfer between your accounts.",
      "words": "accounts savings transfer balance routing",
      "parts": [
       "coffer-accounts-screen",
@@ -9049,7 +9049,7 @@
     {
      "id": "add-money",
      "title": "Add money",
-     "text": "Link an account elsewhere, prove it, and bring money in.",
+     "text": "Link an external account, verify it, and add money.",
      "words": "deposit fund external bank link micro deposits",
      "parts": [
       "coffer-add-money-screen",
@@ -9059,8 +9059,8 @@
     },
     {
      "id": "plans",
-     "title": "Let money move itself",
-     "text": "Set a part aside each time a customer pays.",
+     "title": "Automate transfers",
+     "text": "Set aside a percentage of every deposit.",
      "words": "auto transfer rules sweep save tax percent",
      "parts": [
       "coffer-plans-screen"
@@ -9070,7 +9070,7 @@
     {
      "id": "statements",
      "title": "Get a statement",
-     "text": "Pick a month, then print it or download it.",
+     "text": "Choose a month, then print or download it.",
      "words": "monthly statement pdf csv print",
      "parts": [
       "coffer-statements-screen",
@@ -9081,7 +9081,7 @@
     {
      "id": "send",
      "title": "Send money",
-     "text": "Pick who, how much and how often, and check it once.",
+     "text": "Choose the recipient, amount and frequency, and review it.",
      "words": "send money transfer payment wire pay recurring repeat standing order schedule",
      "parts": [
       "coffer-pay-screen"
@@ -9091,7 +9091,7 @@
     {
      "id": "approve",
      "title": "Approve a payment",
-     "text": "A large payment waits for someone else to say yes.",
+     "text": "A large payment needs a second approver.",
      "words": "approve approval review reject limits rules",
      "parts": [
       "coffer-payments-screen"
@@ -9100,8 +9100,8 @@
     },
     {
      "id": "payees",
-     "title": "Keep who you pay",
-     "text": "Names and numbers, with a warning when the numbers are new.",
+     "title": "Manage recipients",
+     "text": "Names and bank details, with a warning when they are new.",
      "words": "payees people recipients contacts vendors suppliers",
      "parts": [
       "coffer-people-screen",
@@ -9111,8 +9111,8 @@
     },
     {
      "id": "sort",
-     "title": "Find and sort payments",
-     "text": "Search and filter everything, then sort many at once.",
+     "title": "Find and categorize transactions",
+     "text": "Search and filter everything, then categorize in bulk.",
      "words": "transactions activity history filter search category",
      "parts": [
       "coffer-activity-screen",
@@ -9122,8 +9122,8 @@
     },
     {
      "id": "sort-alone",
-     "title": "Let payments sort themselves",
-     "text": "Say it once, and a shop always gets its category.",
+     "title": "Categorize automatically",
+     "text": "Create a rule, and matching transactions get their category.",
      "words": "category automatic rules",
      "parts": [
       "coffer-sorting-screen"
@@ -9133,7 +9133,7 @@
     {
      "id": "shops",
      "title": "See where the money goes",
-     "text": "Every name, half a year of it, and each payment.",
+     "text": "Every counterparty, with six months of transactions.",
      "words": "merchants vendors suppliers top",
      "parts": [
       "coffer-shops-screen",
@@ -9143,8 +9143,8 @@
     },
     {
      "id": "import",
-     "title": "Bring your history along",
-     "text": "Old payments from a file, without any twice.",
+     "title": "Import transactions",
+     "text": "Past transactions from a file, without duplicates.",
      "words": "csv import upload migrate",
      "parts": [
       "coffer-import-screen"
@@ -9154,7 +9154,7 @@
     {
      "id": "receipts",
      "title": "Collect receipts",
-     "text": "Every card payment that misses one, by who has to add it.",
+     "text": "Every card payment without a receipt, by cardholder.",
      "words": "receipts expenses upload files",
      "parts": [
       "coffer-receipts-screen"
@@ -9163,8 +9163,8 @@
     },
     {
      "id": "claims",
-     "title": "Pay people back",
-     "text": "Someone paid with their own money and asks for it back.",
+     "title": "Reimburse the team",
+     "text": "Someone paid with their own money and requests it back.",
      "words": "reimbursement reimburse expense claim money back out of pocket",
      "parts": [
       "coffer-claims-screen"
@@ -9184,8 +9184,8 @@
     },
     {
      "id": "bill-inbox",
-     "title": "Check bills that came in",
-     "text": "Forward or drop a bill, compare it, and add it.",
+     "title": "Review incoming bills",
+     "text": "Forward or upload a bill, review it, and add it.",
      "words": "scan ocr inbox supplier invoice",
      "parts": [
       "coffer-arrivals-screen",
@@ -9195,8 +9195,8 @@
     },
     {
      "id": "pay-many",
-     "title": "Pay several bills",
-     "text": "One look, one press, and see each payment.",
+     "title": "Pay multiple bills",
+     "text": "Review once, submit once, and track each payment.",
      "words": "batch bulk run approval",
      "parts": [
       "coffer-pay-many-screen",
@@ -9206,8 +9206,8 @@
     },
     {
      "id": "supplier-numbers",
-     "title": "Ask a supplier for their numbers",
-     "text": "They write them, and you check before you pay.",
+     "title": "Request bank details",
+     "text": "The vendor enters them, and you review them before you pay.",
      "words": "vendor bank details onboarding",
      "parts": [
       "coffer-shared-details-screen"
@@ -9217,7 +9217,7 @@
     {
      "id": "invoices",
      "title": "Send an invoice",
-     "text": "Write it, send it, and see it as the customer does.",
+     "text": "Create it, send it, and view it as the customer.",
      "words": "invoice invoicing billing get paid customer recurring repeat",
      "parts": [
       "coffer-invoices-screen",
@@ -9229,8 +9229,8 @@
     },
     {
      "id": "request",
-     "title": "Ask for a payment",
-     "text": "Send a link, and hear when somebody sent the money.",
+     "title": "Create a payment link",
+     "text": "Share a link, and know when a customer has paid.",
      "words": "request payment link ask",
      "parts": [
       "coffer-requests-screen",
@@ -9241,8 +9241,8 @@
     },
     {
      "id": "customers",
-     "title": "Look after your customers",
-     "text": "Who they are, what they owe, and how late.",
+     "title": "Manage customers",
+     "text": "Contact details, balances due, and how overdue they are.",
      "words": "client contact aging overdue",
      "parts": [
       "coffer-customers-screen",
@@ -9254,7 +9254,7 @@
     {
      "id": "invoice-setup",
      "title": "Set up your invoices",
-     "text": "Your prices and your look, ready on every new one.",
+     "text": "Your prices and your design, ready on every invoice.",
      "words": "product catalogue brand template",
      "parts": [
       "coffer-items-screen",
@@ -9264,8 +9264,8 @@
     },
     {
      "id": "cards",
-     "title": "Give out cards",
-     "text": "A card with a limit, frozen in one press.",
+     "title": "Issue cards",
+     "text": "A card with a limit, frozen in one click.",
      "words": "cards virtual debit limit freeze spending",
      "parts": [
       "coffer-cards-screen",
@@ -9275,8 +9275,8 @@
     },
     {
      "id": "ask-card",
-     "title": "Ask for a card",
-     "text": "Somebody asks, and an owner makes it in one press.",
+     "title": "Request a card",
+     "text": "A team member requests one, and an owner approves it.",
      "words": "request card approve employee",
      "parts": [
       "coffer-card-asks-screen"
@@ -9285,8 +9285,8 @@
     },
     {
      "id": "card-rules",
-     "title": "Lock a card down",
-     "text": "Only some shops, a top price, and a last day.",
+     "title": "Set card controls",
+     "text": "Merchant categories, a transaction limit and an expiration date.",
      "words": "merchant category restriction lock pin",
      "parts": [
       "coffer-card-rules-screen"
@@ -9296,7 +9296,7 @@
     {
      "id": "budgets",
      "title": "Give a team a budget",
-     "text": "An amount for one thing, and who may spend it.",
+     "text": "A set amount, and the members who can spend it.",
      "words": "budget limit project trip team",
      "parts": [
       "coffer-budgets-screen",
@@ -9307,8 +9307,8 @@
     },
     {
      "id": "team-spending",
-     "title": "See who spent what",
-     "text": "Card payments by person, with a guide for fair prices.",
+     "title": "See team spending",
+     "text": "Card spending by member, with a policy for each category.",
      "words": "expense policy employees people",
      "parts": [
       "coffer-team-spending-screen",
@@ -9318,8 +9318,8 @@
     },
     {
      "id": "reports",
-     "title": "Read the month",
-     "text": "What came in, what went out, and on what.",
+     "title": "Review the month",
+     "text": "Money in, money out, and spending by category.",
      "words": "reports analytics cash flow spending export csv",
      "parts": [
       "coffer-reports-screen"
@@ -9328,8 +9328,8 @@
     },
     {
      "id": "ahead",
-     "title": "See what is ahead",
-     "text": "Months to come, and what a big step would do.",
+     "title": "Forecast your cash",
+     "text": "The months ahead, and what a new scenario would change.",
      "words": "forecast cash flow runway scenario",
      "parts": [
       "coffer-ahead-screen"
@@ -9338,8 +9338,8 @@
     },
     {
      "id": "regular",
-     "title": "Find what you pay every month",
-     "text": "Subscriptions and rent, with a price that jumped.",
+     "title": "Find recurring payments",
+     "text": "Subscriptions and rent, with price increases flagged.",
      "words": "subscriptions recurring",
      "parts": [
       "coffer-regular-screen"
@@ -9348,8 +9348,8 @@
     },
     {
      "id": "plan",
-     "title": "Plan a month",
-     "text": "A plan for each category, and what changed since.",
+     "title": "Budget a month",
+     "text": "A budget for each category, and a comparison by month.",
      "words": "budget actual compare",
      "parts": [
       "coffer-targets-screen",
@@ -9359,8 +9359,8 @@
     },
     {
      "id": "books",
-     "title": "See if you make money",
-     "text": "What you earned, spent, have and owe.",
+     "title": "See your profit",
+     "text": "Profit and loss, and the balance sheet.",
      "words": "bookkeeping profit loss balance sheet",
      "parts": [
       "coffer-books-screen",
@@ -9371,8 +9371,8 @@
     },
     {
      "id": "ledger",
-     "title": "Look into the books",
-     "text": "Each sum opens the payments behind it.",
+     "title": "Review the general ledger",
+     "text": "Every total opens the transactions behind it.",
      "words": "ledger chart of accounts journal",
      "parts": [
       "coffer-ledgers-screen",
@@ -9385,7 +9385,7 @@
     {
      "id": "close",
      "title": "Close a month",
-     "text": "Match the accounts, finish the list, and lock it.",
+     "text": "Reconcile the accounts, complete the checklist, and lock it.",
      "words": "reconcile month end",
      "parts": [
       "coffer-match-screen",
@@ -9396,7 +9396,7 @@
     {
      "id": "team",
      "title": "Set up the team",
-     "text": "Roles, limits, who has to approve, and a safer sign in.",
+     "text": "Roles, limits, approvals and two-factor authentication.",
      "words": "settings team roles permissions limits security two factor",
      "parts": [
       "coffer-settings-screen",
@@ -9408,8 +9408,8 @@
     },
     {
      "id": "person",
-     "title": "Look after one person",
-     "text": "Their role, cards and history, from invite to leaving.",
+     "title": "Manage a team member",
+     "text": "Their role, cards and activity, from invite to removal.",
      "words": "member invite join leave",
      "parts": [
       "coffer-mate-screen",
@@ -9421,7 +9421,7 @@
     {
      "id": "businesses",
      "title": "Run two businesses",
-     "text": "Each has its own money, people and rules.",
+     "text": "Each has its own accounts, team and rules.",
      "words": "switch company multi entity",
      "parts": [
       "coffer-businesses-screen"
@@ -9430,8 +9430,8 @@
     },
     {
      "id": "developers",
-     "title": "Join your own tools",
-     "text": "Programs, keys for your code, and addresses to tell.",
+     "title": "Connect your tools",
+     "text": "Connections, API and webhooks.",
      "words": "api webhook integration connect",
      "parts": [
       "coffer-settings-screen"
@@ -9549,7 +9549,7 @@
        "name": "coffer-day",
        "slug": "day",
        "title": "Day",
-       "description": "A day in words, such as tomorrow or 3 days late.",
+       "description": "A date in words, such as tomorrow or 3 days overdue.",
        "words": "date time due"
       },
       {
@@ -9634,7 +9634,7 @@
        "name": "coffer-search",
        "slug": "search",
        "title": "Search",
-       "description": "Payments and pages from anywhere, with the keyboard.",
+       "description": "Transactions and pages from anywhere, with the keyboard.",
        "words": "command palette cmdk find"
       }
      ]
@@ -9642,125 +9642,125 @@
     {
      "id": "money",
      "title": "Money",
-     "text": "Accounts, payments and what is to come.",
+     "text": "Accounts, payments and the forecast.",
      "kind": "block",
      "parts": [
       {
        "name": "coffer-accounts",
        "slug": "accounts",
        "title": "Accounts",
-       "description": "Accounts in a list, their numbers, and a move between two.",
+       "description": "Accounts in a list, their details, and a transfer between two.",
        "words": "balance savings routing transfer"
       },
       {
        "name": "coffer-outside",
        "slug": "outside",
-       "title": "Accounts elsewhere",
-       "description": "An account at another bank, and two amounts that prove it.",
+       "title": "External accounts",
+       "description": "An account at another bank, verified with two small deposits.",
        "words": "link external bank micro deposits verify"
       },
       {
        "name": "coffer-plans",
        "slug": "plans",
-       "title": "Automatic moves",
-       "description": "A rule that moves money between your accounts by itself.",
+       "title": "Automatic transfers",
+       "description": "A rule that transfers money between your accounts.",
        "words": "auto transfer rules sweep recurring percent"
       },
       {
        "name": "coffer-statements",
        "slug": "statements",
        "title": "Statement",
-       "description": "A month of an account on paper, worked out from its payments.",
+       "description": "A monthly account statement, calculated from its transactions.",
        "words": "monthly statement pdf print"
       },
       {
        "name": "coffer-movements",
        "slug": "movements",
-       "title": "Payments in and out",
-       "description": "Every payment by day, to open or to pick many.",
+       "title": "Transactions",
+       "description": "Every transaction by date, to open or select in bulk.",
        "words": "transactions activity history list table"
       },
       {
        "name": "coffer-filters",
        "slug": "filters",
        "title": "Filters",
-       "description": "Account, category, direction and time, and a way to clear them.",
+       "description": "Account, category, type and date range, and a way to clear them.",
        "words": "filter search sort"
       },
       {
        "name": "coffer-views",
        "slug": "views",
-       "title": "Kept views",
-       "description": "Choices you come back to, under a name.",
+       "title": "Saved views",
+       "description": "Filters you come back to, under a name.",
        "words": "saved view filter segment"
       },
       {
        "name": "coffer-sorting",
        "slug": "sorting",
-       "title": "Sorting rule",
-       "description": "Gives the same shop the same category every time.",
+       "title": "Category rule",
+       "description": "Gives the same merchant the same category every time.",
        "words": "category automatic rule"
       },
       {
        "name": "coffer-split",
        "slug": "split",
-       "title": "Split a payment",
-       "description": "One payment over more than one category.",
+       "title": "Split a transaction",
+       "description": "One transaction across more than one category.",
        "words": "categories divide parts"
       },
       {
        "name": "coffer-talk",
        "slug": "talk",
        "title": "Comments",
-       "description": "Ask and answer beside a payment.",
+       "description": "Comments and replies on a transaction.",
        "words": "comment note thread discuss"
       },
       {
        "name": "coffer-shops",
        "slug": "shops",
-       "title": "Name with a sum",
-       "description": "What went to a shop, with a bar for its share.",
+       "title": "Counterparty",
+       "description": "The total for one name, with a bar for its share.",
        "words": "merchant vendor supplier top"
       },
       {
        "name": "coffer-import",
        "slug": "import",
        "title": "Read a file",
-       "description": "Say which column is what, and see the first lines.",
+       "description": "Map the columns, and preview the first rows.",
        "words": "csv upload columns mapping"
       },
       {
        "name": "coffer-receipts",
        "slug": "receipts",
        "title": "Receipt",
-       "description": "Add, change or take away the file that proves a payment.",
+       "description": "Add, replace or remove the receipt for a transaction.",
        "words": "upload file attachment expenses"
       },
       {
        "name": "coffer-payments",
        "slug": "payments",
        "title": "Payment to approve",
-       "description": "Who asked, and a yes or a no with a reason.",
+       "description": "Who requested it, with approve, and decline with a reason.",
        "words": "approve approval reject transfer"
       },
       {
        "name": "coffer-payees",
        "slug": "payees",
-       "title": "Payee form",
-       "description": "A name and the numbers, checked before they are saved.",
+       "title": "Recipient form",
+       "description": "A name and bank details, checked before they are saved.",
        "words": "recipient vendor supplier bank details"
       },
       {
        "name": "coffer-todo",
        "slug": "todo",
-       "title": "To do",
-       "description": "What waits for you, with how many.",
+       "title": "Needs your attention",
+       "description": "What needs action, with a count for each.",
        "words": "tasks inbox reminders"
       },
       {
        "name": "coffer-news",
        "slug": "news",
-       "title": "News",
+       "title": "Notification",
        "description": "Something that happened, with a dot while it is new.",
        "words": "notification alert"
       },
@@ -9768,91 +9768,91 @@
        "name": "coffer-tasks",
        "slug": "tasks",
        "title": "Tasks",
-       "description": "A task for somebody, with a day and a box.",
+       "description": "A task with an assignee, a due date and a checkbox.",
        "words": "todo checklist assign"
       },
       {
        "name": "coffer-help",
        "slug": "help",
-       "title": "Help answers",
-       "description": "Questions people have, with a search over them.",
+       "title": "Help articles",
+       "description": "Common questions, with a search over them.",
        "words": "faq support articles"
       },
       {
        "name": "coffer-letters",
        "slug": "letters",
-       "title": "Messages",
-       "description": "A question to the help team, with its state.",
+       "title": "Support messages",
+       "description": "A support request, with its status.",
        "words": "support ticket contact"
       },
       {
        "name": "coffer-outlook",
        "slug": "outlook",
-       "title": "Outlook",
-       "description": "What comes in and goes out in the next weeks.",
+       "title": "Cash flow outlook",
+       "description": "Money expected in and out in the next weeks.",
        "words": "forecast cash flow chart upcoming"
       },
       {
        "name": "coffer-reports",
        "slug": "reports",
        "title": "Month charts",
-       "description": "Money in and out by month, and what it was for.",
+       "description": "Money in and out by month, and spending by category.",
        "words": "charts graph analytics bar"
       },
       {
        "name": "coffer-ahead",
        "slug": "ahead",
-       "title": "The line ahead",
-       "description": "What will be left on each day, with guesses you switch on.",
+       "title": "Forecast chart",
+       "description": "The projected balance by day, with scenarios to switch on.",
        "words": "forecast cash flow scenario chart"
       },
       {
        "name": "coffer-regular",
        "slug": "regular",
-       "title": "Every month",
-       "description": "Something that comes back, and what a year costs.",
+       "title": "Recurring payment",
+       "description": "A recurring transaction, and its cost in a year.",
        "words": "subscription recurring"
       },
       {
        "name": "coffer-targets",
        "slug": "targets",
-       "title": "Plan and real",
-       "description": "A plan for a category, and how fast it is used.",
+       "title": "Budget vs actual",
+       "description": "A category budget, and how fast it is used.",
        "words": "budget actual target meter"
       },
       {
        "name": "coffer-changes",
        "slug": "changes",
-       "title": "What changed",
-       "description": "Two months beside each other, by category.",
+       "title": "Compare months",
+       "description": "Two months side by side, by category.",
        "words": "compare difference table"
       },
       {
        "name": "coffer-books",
        "slug": "books",
-       "title": "Sums of the books",
-       "description": "A part of a report, with two columns and a total.",
+       "title": "Report section",
+       "description": "One section of a report, with two columns and a total.",
        "words": "profit balance report table"
       },
       {
        "name": "coffer-ledger",
        "slug": "ledger",
        "title": "Ledger lines",
-       "description": "Every line, with what was in it after.",
+       "description": "Every line, with the running balance.",
        "words": "account register running balance"
       },
       {
        "name": "coffer-profit-bars",
        "slug": "profit-bars",
-       "title": "Kept each month",
+       "title": "Net profit by month",
        "description": "A profit goes up, a loss goes down.",
        "words": "chart bars profit loss"
       },
       {
        "name": "coffer-closing",
        "slug": "closing",
-       "title": "Before you close",
-       "description": "What a month still needs.",
+       "title": "Month-end checklist",
+       "description": "What a month still needs before it closes.",
        "words": "checklist month end"
       }
      ]
@@ -9860,14 +9860,14 @@
     {
      "id": "work",
      "title": "Bills, invoices and cards",
-     "text": "What a business pays, asks for and hands out.",
+     "text": "Bills to pay, invoices to send and cards to issue.",
      "kind": "block",
      "parts": [
       {
        "name": "coffer-claims",
        "slug": "claims",
-       "title": "Money back",
-       "description": "Ask for money back, and a yes or a no.",
+       "title": "Reimbursements",
+       "description": "Request a reimbursement, then approve or decline it.",
        "words": "reimbursement expense claim"
       },
       {
@@ -9880,57 +9880,57 @@
       {
        "name": "coffer-arrivals",
        "slug": "arrivals",
-       "title": "Bills that came in",
-       "description": "What was read from a bill, and the paper itself.",
+       "title": "Bill inbox",
+       "description": "What was read from a bill, beside the original.",
        "words": "scan ocr inbox supplier"
       },
       {
        "name": "coffer-detail-asks",
        "slug": "detail-asks",
-       "title": "Asked for numbers",
-       "description": "Someone who was asked where their money goes.",
+       "title": "Bank details request",
+       "description": "A vendor who was asked for bank details.",
        "words": "supplier vendor bank details"
       },
       {
        "name": "coffer-invoices",
        "slug": "invoices",
        "title": "Invoices",
-       "description": "An invoice in a list, and the paper the customer gets.",
+       "description": "An invoice in a list, and the one the customer gets.",
        "words": "invoice billing print customer"
       },
       {
        "name": "coffer-invoice-form",
        "slug": "invoice-form",
        "title": "Invoice form",
-       "description": "The customer, the lines, tax and the total as you write.",
+       "description": "The customer, line items, tax and a live total.",
        "words": "invoice create edit line items tax"
       },
       {
        "name": "coffer-invoice-look",
        "slug": "invoice-look",
-       "title": "Invoice look",
-       "description": "The colour, the mark and the words on every invoice.",
-       "words": "brand template footer colour logo"
+       "title": "Invoice design",
+       "description": "The color, the logo and the footer on every invoice.",
+       "words": "brand template footer color colour logo"
       },
       {
        "name": "coffer-customers",
        "slug": "customers",
        "title": "Customer",
-       "description": "Who pays you, and how much of it is late.",
+       "description": "Who pays you, and how much of it is overdue.",
        "words": "client contact buyer"
       },
       {
        "name": "coffer-items",
        "slug": "items",
-       "title": "Item",
-       "description": "What you sell, with its price.",
+       "title": "Product or service",
+       "description": "What you sell, with its unit price.",
        "words": "product service price catalogue"
       },
       {
        "name": "coffer-requests",
        "slug": "requests",
        "title": "Payment link",
-       "description": "A small sum somebody owes you, and where it stands.",
+       "description": "A small amount to collect, with its status.",
        "words": "request ask pay link"
       },
       {
@@ -9944,28 +9944,28 @@
        "name": "coffer-budgets",
        "slug": "budgets",
        "title": "Budget",
-       "description": "How much of a budget is used, and by how many.",
+       "description": "How much of a budget is used, and by how many members.",
        "words": "limit team money meter"
       },
       {
        "name": "coffer-card-asks",
        "slug": "card-asks",
        "title": "Card request",
-       "description": "Somebody asks for a card, and gets a yes or a no.",
+       "description": "A request for a card, to approve or decline.",
        "words": "ask request approve new card"
       },
       {
        "name": "coffer-card-rules",
        "slug": "card-rules",
-       "title": "Card rules",
-       "description": "Where a card works, until when, and a new PIN.",
+       "title": "Card controls",
+       "description": "Merchant categories, an expiration date, and a new PIN.",
        "words": "merchant category restriction lock pin expiry"
       },
       {
        "name": "coffer-guides",
        "slug": "guides",
-       "title": "Spending guide",
-       "description": "What one payment may cost, with a warning above it.",
+       "title": "Spending policy",
+       "description": "A limit per transaction, with a warning above it.",
        "words": "policy expense rules limit"
       }
      ]
@@ -9973,7 +9973,7 @@
     {
      "id": "setting-up",
      "title": "Settings",
-     "text": "Who may do what, and how safe it is.",
+     "text": "Permissions, limits and security.",
      "kind": "block",
      "parts": [
       {
@@ -9987,55 +9987,55 @@
        "name": "coffer-categories",
        "slug": "categories",
        "title": "Categories",
-       "description": "What payments are sorted as, with your own.",
+       "description": "Transaction categories, including your own.",
        "words": "tags sort"
       },
       {
        "name": "coffer-connections",
        "slug": "connections",
        "title": "Connections",
-       "description": "Other programs, and what each may do.",
+       "description": "Other apps, and the permissions of each.",
        "words": "integrations apps sync"
       },
       {
        "name": "coffer-keys",
        "slug": "keys",
-       "title": "Keys",
+       "title": "API keys",
        "description": "Keys for your own code, shown once.",
        "words": "api key token developer"
       },
       {
        "name": "coffer-hooks",
        "slug": "hooks",
-       "title": "Addresses to tell",
-       "description": "Your server hears about payments at once.",
+       "title": "Webhooks",
+       "description": "Your server is notified of events instantly.",
        "words": "webhook developer events"
       },
       {
        "name": "coffer-history",
        "slug": "history",
-       "title": "History",
-       "description": "Who did what, by day.",
+       "title": "Audit log",
+       "description": "Who did what, by date.",
        "words": "audit log activity"
       },
       {
        "name": "coffer-limits",
        "slug": "limits",
-       "title": "Limits and prices",
-       "description": "What can move, and what it costs.",
+       "title": "Limits and fees",
+       "description": "Transfer limits, and what each service costs.",
        "words": "fees caps plan"
       },
       {
        "name": "coffer-files",
        "slug": "files",
-       "title": "Papers",
-       "description": "What is here, missing, or runs out.",
+       "title": "Documents",
+       "description": "What is up to date, missing or expired.",
        "words": "documents upload compliance"
       },
       {
        "name": "coffer-setup",
        "slug": "setup",
-       "title": "Set up",
+       "title": "Setup guide",
        "description": "What a new business does first.",
        "words": "onboarding checklist progress"
       },
@@ -10043,21 +10043,21 @@
        "name": "coffer-members",
        "slug": "members",
        "title": "Team",
-       "description": "Who is in, their role and limit, and invites.",
+       "description": "Members, their role and limit, and invites.",
        "words": "members people invite roles permissions"
       },
       {
        "name": "coffer-rules",
        "slug": "rules",
-       "title": "Rules",
-       "description": "From which amount a payment needs a yes, or a receipt.",
+       "title": "Approval rules",
+       "description": "The amount above which a payment needs approval, or a receipt.",
        "words": "approval limit policy receipt"
       },
       {
        "name": "coffer-security",
        "slug": "security",
        "title": "Security",
-       "description": "The password, a second step, and the devices that are signed in.",
+       "description": "The password, two-factor authentication and active sessions.",
        "words": "two factor 2fa password sessions devices"
       }
      ]
@@ -10079,35 +10079,35 @@
        "name": "coffer-apply-screen",
        "slug": "apply-screen",
        "title": "Open an account",
-       "description": "Four steps: the business, its owners, its papers and a last look.",
+       "description": "Four steps: the business, its owners, documents and a review.",
        "words": "onboarding application kyb kyc wizard"
       },
       {
        "name": "coffer-review-screen",
        "slug": "review-screen",
-       "title": "Being checked",
-       "description": "The wait after applying, with a way to look again.",
+       "title": "Application in review",
+       "description": "The status after applying, with a way to check again.",
        "words": "pending verification waiting onboarding"
       },
       {
        "name": "coffer-home-screen",
        "slug": "home-screen",
        "title": "Home",
-       "description": "The total, what waits, what is coming and the last payments.",
+       "description": "Total balance, what needs attention, the forecast and recent transactions.",
        "words": "dashboard overview balance"
       },
       {
        "name": "coffer-tasks-screen",
        "slug": "tasks-screen",
-       "title": "To do",
-       "description": "What waits for you, and tasks people give each other.",
+       "title": "Tasks",
+       "description": "What needs your attention, and tasks for the team.",
        "words": "tasks approvals checklist"
       },
       {
        "name": "coffer-inbox-screen",
        "slug": "inbox-screen",
        "title": "Inbox",
-       "description": "What happened, new and old.",
+       "description": "Notifications, new and old.",
        "words": "notifications alerts news"
       },
       {
@@ -10120,56 +10120,56 @@
       {
        "name": "coffer-article-screen",
        "slug": "article-screen",
-       "title": "One answer",
-       "description": "The steps, and the page where it is done.",
+       "title": "Help article",
+       "description": "The steps, and a link to the page.",
        "words": "faq guide article"
       },
       {
        "name": "coffer-letters-screen",
        "slug": "letters-screen",
        "title": "Messages",
-       "description": "What you asked the help team.",
+       "description": "Your conversations with support.",
        "words": "support tickets contact"
       },
       {
        "name": "coffer-letter-screen",
        "slug": "letter-screen",
-       "title": "One message",
-       "description": "The talk with the help team, with files.",
+       "title": "Support conversation",
+       "description": "Messages with support, with attachments.",
        "words": "support chat ticket"
       },
       {
        "name": "coffer-accounts-screen",
        "slug": "accounts-screen",
        "title": "Accounts",
-       "description": "Every account and what is in all of them.",
+       "description": "Every account and the total balance.",
        "words": "accounts list balance savings"
       },
       {
        "name": "coffer-account-screen",
        "slug": "account-screen",
        "title": "Account",
-       "description": "One account with its numbers and last payments.",
+       "description": "One account with its details and recent transactions.",
        "words": "account detail routing number"
       },
       {
        "name": "coffer-add-money-screen",
        "slug": "add-money-screen",
        "title": "Add money",
-       "description": "From an account elsewhere, or with your numbers.",
+       "description": "From an external account, or with your account details.",
        "words": "deposit fund top up"
       },
       {
        "name": "coffer-outside-screen",
        "slug": "outside-screen",
-       "title": "Accounts elsewhere",
-       "description": "The accounts money can come in from.",
+       "title": "External accounts",
+       "description": "The accounts you can add money from.",
        "words": "link external bank"
       },
       {
        "name": "coffer-plans-screen",
        "slug": "plans-screen",
-       "title": "Automatic moves",
+       "title": "Automatic transfers",
        "description": "Every rule in a sentence, with a switch to pause it.",
        "words": "auto transfer rules sweep"
       },
@@ -10177,7 +10177,7 @@
        "name": "coffer-statements-screen",
        "slug": "statements-screen",
        "title": "Statements",
-       "description": "Every month that is over, for each account.",
+       "description": "Every completed month, for each account.",
        "words": "monthly statements list"
       },
       {
@@ -10190,92 +10190,92 @@
       {
        "name": "coffer-activity-screen",
        "slug": "activity-screen",
-       "title": "Activity",
-       "description": "Every payment, with filters and sorting for many at once.",
+       "title": "Transactions",
+       "description": "Every transaction, with filters and bulk categories.",
        "words": "transactions history list table"
       },
       {
        "name": "coffer-movement-screen",
        "slug": "movement-screen",
-       "title": "Payment in or out",
-       "description": "One payment: what it was for, its receipt and a note.",
+       "title": "Transaction",
+       "description": "One transaction: its category, receipt, note and comments.",
        "words": "transaction detail receipt"
       },
       {
        "name": "coffer-shops-screen",
        "slug": "shops-screen",
-       "title": "By name",
+       "title": "Counterparties",
        "description": "Everyone you paid, and everyone who paid you.",
        "words": "merchants vendors suppliers top"
       },
       {
        "name": "coffer-shop-screen",
        "slug": "shop-screen",
-       "title": "One name",
-       "description": "Half a year with one shop, and its category.",
+       "title": "Counterparty details",
+       "description": "Six months with one name, and its default category.",
        "words": "merchant vendor detail history"
       },
       {
        "name": "coffer-sorting-screen",
        "slug": "sorting-screen",
-       "title": "Sorting rules",
-       "description": "Payments get their category by themselves.",
+       "title": "Category rules",
+       "description": "Rules that categorize transactions automatically.",
        "words": "category automatic rules"
       },
       {
        "name": "coffer-import-screen",
        "slug": "import-screen",
-       "title": "Bring in old payments",
-       "description": "Pick a file, match its columns, and add what is new.",
+       "title": "Import transactions",
+       "description": "Upload a file, map its columns, and add what is new.",
        "words": "csv upload import migrate"
       },
       {
        "name": "coffer-receipts-screen",
        "slug": "receipts-screen",
        "title": "Missing receipts",
-       "description": "What still needs a file, by who paid.",
+       "description": "Transactions that need a receipt, by cardholder.",
        "words": "receipts expenses upload"
       },
       {
        "name": "coffer-claims-screen",
        "slug": "claims-screen",
-       "title": "Money back",
-       "description": "What people paid themselves: what waits and what is done.",
+       "title": "Reimbursements",
+       "description": "What to approve, and what is done.",
        "words": "reimbursement expense claims list"
       },
       {
        "name": "coffer-pay-screen",
        "slug": "pay-screen",
        "title": "Send money",
-       "description": "Who, how much, a last look, and where it is.",
+       "description": "The recipient, the amount, a review and the status.",
        "words": "transfer payment wire checkout wizard"
       },
       {
        "name": "coffer-payments-screen",
        "slug": "payments-screen",
        "title": "Payments",
-       "description": "What waits for a yes, what is planned and what is done.",
+       "description": "Payments to approve, scheduled and sent.",
        "words": "approval queue scheduled transfers"
       },
       {
        "name": "coffer-people-screen",
        "slug": "people-screen",
-       "title": "Who you pay",
+       "title": "Recipients",
        "description": "Everyone you pay, and how much this year.",
        "words": "payees recipients vendors list"
       },
       {
        "name": "coffer-person-screen",
        "slug": "person-screen",
-       "title": "One payee",
-       "description": "Their numbers and every payment to them.",
+       "title": "Recipient",
+       "description": "Their bank details and every payment to them.",
        "words": "payee recipient vendor detail"
       },
       {
        "name": "coffer-bills-screen",
        "slug": "bills-screen",
        "title": "Bills",
-       "description": "What is due, what is planned and what is paid.",
+       "description": "Bills to pay, processing and paid.",
        "words": "accounts payable list due"
       },
       {
@@ -10288,65 +10288,65 @@
       {
        "name": "coffer-arrivals-screen",
        "slug": "arrivals-screen",
-       "title": "Bills that came in",
-       "description": "New bills to check, and ways to send one.",
+       "title": "Bill inbox",
+       "description": "New bills to review, and ways to send one.",
        "words": "bill inbox forward email scan"
       },
       {
        "name": "coffer-arrival-screen",
        "slug": "arrival-screen",
-       "title": "Check a bill",
-       "description": "What was read, beside the paper.",
+       "title": "Review a bill",
+       "description": "What was read, beside the original.",
        "words": "scan ocr review supplier"
       },
       {
        "name": "coffer-pay-many-screen",
        "slug": "pay-many-screen",
-       "title": "Pay several bills",
-       "description": "Pick bills, one account and a day.",
+       "title": "Pay multiple bills",
+       "description": "Select bills, one account and a payment date.",
        "words": "batch bulk run"
       },
       {
        "name": "coffer-payment-screen",
        "slug": "payment-screen",
-       "title": "One payment",
-       "description": "Where it goes, who said yes, and what comes next.",
+       "title": "Payment details",
+       "description": "Where it goes, who approved it, and its status.",
        "words": "approval timeline detail"
       },
       {
        "name": "coffer-shared-details-screen",
        "slug": "shared-details-screen",
-       "title": "A supplier writes their numbers",
-       "description": "A page without an account, for where the money goes.",
+       "title": "Vendor bank details",
+       "description": "A page without an account, where a vendor enters them.",
        "words": "vendor bank details onboarding"
       },
       {
        "name": "coffer-invoices-screen",
        "slug": "invoices-screen",
        "title": "Invoices",
-       "description": "What customers owe you, and what is late.",
+       "description": "What customers owe you, and what is overdue.",
        "words": "invoice list overdue receivable"
       },
       {
        "name": "coffer-invoice-form-screen",
        "slug": "invoice-form-screen",
-       "title": "Write an invoice",
-       "description": "The form beside the paper it makes.",
+       "title": "New invoice",
+       "description": "The form beside a live preview.",
        "words": "invoice create editor preview"
       },
       {
        "name": "coffer-invoice-screen",
        "slug": "invoice-screen",
        "title": "Invoice",
-       "description": "One invoice, with its link, a reminder and paid or not.",
+       "description": "One invoice, with its link, a reminder and its status.",
        "words": "invoice detail share remind"
       },
       {
        "name": "coffer-invoice-look-screen",
        "slug": "invoice-look-screen",
-       "title": "Invoice look",
-       "description": "Change the look beside a real invoice.",
-       "words": "brand template footer colour logo"
+       "title": "Invoice design",
+       "description": "Change the design beside a real invoice.",
+       "words": "brand template footer color colour logo"
       },
       {
        "name": "coffer-customers-screen",
@@ -10365,71 +10365,71 @@
       {
        "name": "coffer-items-screen",
        "slug": "items-screen",
-       "title": "What you sell",
-       "description": "Prices you type once and pick on an invoice.",
+       "title": "Products and services",
+       "description": "Prices you save once and choose on an invoice.",
        "words": "product service catalogue"
       },
       {
        "name": "coffer-requests-screen",
        "slug": "requests-screen",
        "title": "Payment links",
-       "description": "Ask for a small sum without an invoice.",
+       "description": "Collect a small payment without an invoice.",
        "words": "request link list"
       },
       {
        "name": "coffer-request-screen",
        "slug": "request-screen",
        "title": "Payment link",
-       "description": "Copy it, close it, or say the money is here.",
+       "description": "Copy it, close it, or mark it as paid.",
        "words": "request detail share"
       },
       {
        "name": "coffer-shared-request-screen",
        "slug": "shared-request-screen",
-       "title": "Pay from a link",
-       "description": "What they open: where to pay, and a way to say so.",
+       "title": "Payment link for a customer",
+       "description": "What the customer opens: how to pay, and a confirmation.",
        "words": "public pay page"
       },
       {
        "name": "coffer-owed-screen",
        "slug": "owed-screen",
-       "title": "Who owes you",
-       "description": "Late money by customer and by how many days.",
+       "title": "Accounts receivable",
+       "description": "Overdue balances by customer and by age.",
        "words": "aging receivable overdue"
       },
       {
        "name": "coffer-shared-invoice-screen",
        "slug": "shared-invoice-screen",
        "title": "Invoice for a customer",
-       "description": "What the customer opens, with how to pay it.",
+       "description": "What the customer opens, with payment details.",
        "words": "public invoice link print"
       },
       {
        "name": "coffer-cards-screen",
        "slug": "cards-screen",
        "title": "Cards",
-       "description": "Every card, who has it and how much is used.",
+       "description": "Every card, its cardholder and its spending.",
        "words": "cards list virtual debit"
       },
       {
        "name": "coffer-card-screen",
        "slug": "card-screen",
        "title": "Card",
-       "description": "One card: freeze it, change its limit or end it.",
+       "description": "One card: freeze it, edit its limit or cancel it.",
        "words": "card detail freeze limit"
       },
       {
        "name": "coffer-card-asks-screen",
        "slug": "card-asks-screen",
        "title": "Card requests",
-       "description": "Who asks for a card, and what was answered.",
+       "description": "Requests for a card, and the decisions.",
        "words": "ask approve new card"
       },
       {
        "name": "coffer-card-rules-screen",
        "slug": "card-rules-screen",
-       "title": "Where a card works",
-       "description": "Kinds of shops, one payment, and the last day.",
+       "title": "Card controls",
+       "description": "Merchant categories, a transaction limit and an expiration date.",
        "words": "merchant lock restriction"
       },
       {
@@ -10442,127 +10442,127 @@
       {
        "name": "coffer-budget-form-screen",
        "slug": "budget-form-screen",
-       "title": "Make a budget",
-       "description": "What it is for, how much, and who may use it.",
+       "title": "New budget",
+       "description": "Its name, amount and members.",
        "words": "create edit budget people limit"
       },
       {
        "name": "coffer-budget-screen",
        "slug": "budget-screen",
        "title": "Budget",
-       "description": "What is left, its people, its cards and its payments.",
+       "description": "What is left, its members, cards and transactions.",
        "words": "budget detail spending"
       },
       {
        "name": "coffer-team-spending-screen",
        "slug": "team-spending-screen",
-       "title": "Who spent what",
-       "description": "A month of card payments, person by person.",
+       "title": "Team spending",
+       "description": "A month of card spending, member by member.",
        "words": "employees expenses people"
       },
       {
        "name": "coffer-guides-screen",
        "slug": "guides-screen",
-       "title": "Spending guide",
-       "description": "Fair prices by category, and who paid more.",
+       "title": "Spending policy",
+       "description": "Limits by category, and what went over.",
        "words": "expense policy rules"
       },
       {
        "name": "coffer-reports-screen",
        "slug": "reports-screen",
        "title": "Reports",
-       "description": "A month at a time: in, out and what it went on.",
+       "description": "Cash flow by month, and spending by category.",
        "words": "analytics cash flow spending export"
       },
       {
        "name": "coffer-ahead-screen",
        "slug": "ahead-screen",
-       "title": "What is ahead",
-       "description": "How much money there will be, and when it is low.",
+       "title": "Forecast",
+       "description": "Your projected balance, and when it is lowest.",
        "words": "forecast cash flow runway scenario"
       },
       {
        "name": "coffer-regular-screen",
        "slug": "regular-screen",
-       "title": "Every month",
-       "description": "What comes back by itself, found in your payments.",
+       "title": "Recurring",
+       "description": "Recurring transactions, found automatically.",
        "words": "subscriptions recurring"
       },
       {
        "name": "coffer-targets-screen",
        "slug": "targets-screen",
-       "title": "Plan and real",
-       "description": "What a month may cost, beside what it did.",
+       "title": "Budget vs actual",
+       "description": "A monthly budget beside actual spending.",
        "words": "budget actual forecast"
       },
       {
        "name": "coffer-changes-screen",
        "slug": "changes-screen",
-       "title": "What changed",
+       "title": "Compare months",
        "description": "What costs more than the month before.",
        "words": "compare insights months"
       },
       {
        "name": "coffer-books-screen",
        "slug": "books-screen",
-       "title": "How it goes",
-       "description": "What the last month left, and what the books need.",
+       "title": "Accounting overview",
+       "description": "Last month's profit, and what the books need.",
        "words": "bookkeeping dashboard"
       },
       {
        "name": "coffer-profit-screen",
        "slug": "profit-screen",
-       "title": "Earned and spent",
-       "description": "Profit and loss beside the time before.",
+       "title": "Profit and loss",
+       "description": "Income and expenses beside the previous period.",
        "words": "income statement report"
       },
       {
        "name": "coffer-balance-screen",
        "slug": "balance-screen",
-       "title": "What you have and owe",
-       "description": "The balance sheet on any day.",
+       "title": "Balance sheet",
+       "description": "Assets, liabilities and equity on any date.",
        "words": "assets liabilities equity"
       },
       {
        "name": "coffer-ledgers-screen",
        "slug": "ledgers-screen",
-       "title": "Ledger",
-       "description": "Every ledger account by kind.",
+       "title": "General ledger",
+       "description": "Every ledger account by type.",
        "words": "chart of accounts"
       },
       {
        "name": "coffer-ledger-screen",
        "slug": "ledger-screen",
-       "title": "One ledger account",
-       "description": "Every line in it, back to its payment.",
+       "title": "Ledger account",
+       "description": "Every line in it, linked to its transaction.",
        "words": "general ledger register"
       },
       {
        "name": "coffer-entries-screen",
        "slug": "entries-screen",
-       "title": "Entries",
-       "description": "What was written by hand.",
+       "title": "Journal entries",
+       "description": "Entries that were added by hand.",
        "words": "journal"
       },
       {
        "name": "coffer-entry-screen",
        "slug": "entry-screen",
-       "title": "Write an entry",
-       "description": "Two sides that have to be the same.",
+       "title": "New journal entry",
+       "description": "Debits and credits that have to be equal.",
        "words": "journal debit credit form"
       },
       {
        "name": "coffer-match-screen",
        "slug": "match-screen",
-       "title": "Match",
+       "title": "Reconcile",
        "description": "A statement beside the books.",
        "words": "reconcile reconciliation"
       },
       {
        "name": "coffer-close-screen",
        "slug": "close-screen",
-       "title": "Close a month",
-       "description": "What is left, then nothing changes any more.",
+       "title": "Month-end close",
+       "description": "A checklist, then the month is locked.",
        "words": "month end lock"
       },
       {
@@ -10575,43 +10575,43 @@
       {
        "name": "coffer-mate-screen",
        "slug": "mate-screen",
-       "title": "One person",
-       "description": "What they may do, their cards, what they did.",
+       "title": "Team member",
+       "description": "Their permissions, cards and recent activity.",
        "words": "team member profile"
       },
       {
        "name": "coffer-join-screen",
        "slug": "join-screen",
-       "title": "An invite",
-       "description": "Who asks, what they may do, and joining.",
+       "title": "Invite",
+       "description": "Who sent it, the role, and joining.",
        "words": "accept invitation"
       },
       {
        "name": "coffer-businesses-screen",
        "slug": "businesses-screen",
        "title": "Your businesses",
-       "description": "Go from one to the other.",
+       "description": "Switch from one to the other.",
        "words": "switch company workspace"
       },
       {
        "name": "coffer-leave-screen",
        "slug": "leave-screen",
        "title": "Leave or close",
-       "description": "Empty it first, then type its name.",
+       "description": "Transfer the balance first, then type its name.",
        "words": "close account delete"
       },
       {
        "name": "coffer-setup-screen",
        "slug": "setup-screen",
-       "title": "Set up",
-       "description": "What to do first, and what can wait.",
+       "title": "Setup guide",
+       "description": "Essentials first, then what is recommended.",
        "words": "onboarding checklist getting started"
       },
       {
        "name": "coffer-questions-screen",
        "slug": "questions-screen",
-       "title": "Questions",
-       "description": "What the check still wants to know.",
+       "title": "Follow-up questions",
+       "description": "What the review still needs to know.",
        "words": "verification request information"
       }
      ]
@@ -10674,7 +10674,7 @@
     },
     {
      "id": "import",
-     "title": "Bring users in",
+     "title": "Import users",
      "text": "A file, which column is what, and who was left out.",
      "words": "import csv json migrate upload bulk",
      "parts": [
@@ -10777,7 +10777,7 @@
     },
     {
      "id": "ways",
-     "title": "Choose the ways in",
+     "title": "Choose the sign-in methods",
      "text": "Passwords, codes, passkeys, a second step, and who may sign up.",
      "words": "sign in settings passkey mfa waitlist",
      "parts": [
@@ -11400,7 +11400,7 @@
       {
        "name": "latch-guide",
        "slug": "guide",
-       "title": "First steps",
+       "title": "Get started",
        "description": "Steps from an empty app to the first user.",
        "words": "onboarding checklist setup quickstart"
       }
@@ -11436,7 +11436,7 @@
       {
        "name": "latch-ways-in",
        "slug": "ways-in",
-       "title": "Ways in",
+       "title": "Sign-in methods",
        "description": "Someone's password, second step, passkeys and services.",
        "words": "security password passkey mfa two factor"
       },
@@ -11647,7 +11647,7 @@
       {
        "name": "latch-team-history",
        "slug": "team-history",
-       "title": "What the team did",
+       "title": "Audit log",
        "description": "Who changed what, by person and by app.",
        "words": "audit log activity"
       },
@@ -11697,14 +11697,14 @@
     },
     {
      "id": "code",
-     "title": "For your code",
+     "title": "Developers",
      "text": "What a developer needs.",
      "kind": "block",
      "parts": [
       {
        "name": "latch-keys",
        "slug": "keys",
-       "title": "Keys",
+       "title": "API keys",
        "description": "A public key, and secret keys that are shown once.",
        "words": "api key secret token"
       },
@@ -11732,7 +11732,7 @@
       {
        "name": "latch-server-links",
        "slug": "server-links",
-       "title": "Keys between servers",
+       "title": "Server keys",
        "description": "Your own servers, and which may talk to which.",
        "words": "machine to machine m2m service token"
       },
@@ -11838,7 +11838,7 @@
       {
        "name": "latch-income",
        "slug": "income",
-       "title": "Income",
+       "title": "Revenue",
        "description": "What comes in a month, and which plan brings it.",
        "words": "revenue mrr chart"
       },
@@ -11945,7 +11945,7 @@
       {
        "name": "latch-start-screen",
        "slug": "start-screen",
-       "title": "First steps",
+       "title": "Get started",
        "description": "Code for your framework, a text for your agent, the first user.",
        "words": "onboarding quickstart setup install agent"
       },
@@ -11974,7 +11974,7 @@
        "name": "latch-user-screen",
        "slug": "user-screen",
        "title": "User",
-       "description": "One user: details, ways in, devices, what happened, and notes.",
+       "description": "One user: details, sign-in methods, devices, what happened, and notes.",
        "words": "profile detail admin"
       },
       {
@@ -11987,7 +11987,7 @@
       {
        "name": "latch-organization-rules-screen",
        "slug": "organization-rules-screen",
-       "title": "Settings for organizations",
+       "title": "Organization settings",
        "description": "Who may make one, how many, and what fits in.",
        "words": "limits rules seats"
       },
@@ -12008,7 +12008,7 @@
       {
        "name": "latch-money-screen",
        "slug": "money-screen",
-       "title": "Income",
+       "title": "Revenue",
        "description": "What comes in, who came and left, and what waits for you.",
        "words": "revenue dashboard mrr churn"
       },
@@ -12036,14 +12036,14 @@
       {
        "name": "latch-money-settings-screen",
        "slug": "money-settings-screen",
-       "title": "Settings for money",
+       "title": "Billing settings",
        "description": "The payment service, the currency, and what a failed card does.",
        "words": "currency tax dunning trial"
       },
       {
        "name": "latch-sign-in-settings-screen",
        "slug": "sign-in-settings-screen",
-       "title": "Ways in",
+       "title": "Sign-in methods",
        "description": "How people sign in, with the page beside it.",
        "words": "auth settings login options"
       },
@@ -12078,14 +12078,14 @@
       {
        "name": "latch-safety-screen",
        "slug": "safety-screen",
-       "title": "Safety",
+       "title": "Protection",
        "description": "Too many tries, new accounts, and who never gets in.",
        "words": "security attack protection block"
       },
       {
        "name": "latch-stops-screen",
        "slug": "stops-screen",
-       "title": "Stops and robots",
+       "title": "Bots and blocked tries",
        "description": "What tried to get in, and how you check for robots.",
        "words": "bot captcha attack"
       },
@@ -12099,28 +12099,28 @@
       {
        "name": "latch-look-screen",
        "slug": "look-screen",
-       "title": "Look",
+       "title": "Branding",
        "description": "Change the sign in page and see it in light and dark.",
        "words": "branding theme customize"
       },
       {
        "name": "latch-pages-screen",
        "slug": "pages-screen",
-       "title": "Pages",
+       "title": "Hosted pages",
        "description": "Each page people see: the ready one, yours, or none.",
        "words": "hosted portal address sign in account"
       },
       {
        "name": "latch-words-screen",
        "slug": "words-screen",
-       "title": "Words",
+       "title": "Languages",
        "description": "The languages, and every word on the sign in pages.",
        "words": "translation localization language copy"
       },
       {
        "name": "latch-pictures-screen",
        "slug": "pictures-screen",
-       "title": "Pictures",
+       "title": "Avatars",
        "description": "What stands in for people who have no picture.",
        "words": "avatar placeholder initials pattern"
       },
@@ -12183,14 +12183,14 @@
       {
        "name": "latch-phone-apps-screen",
        "slug": "phone-apps-screen",
-       "title": "Phone apps",
+       "title": "Mobile apps",
        "description": "What proves that an app on a phone is yours.",
        "words": "ios android bundle fingerprint native"
       },
       {
        "name": "latch-tools-screen",
        "slug": "tools-screen",
-       "title": "Tools",
+       "title": "Integrations",
        "description": "Your database, support desk and others that know your users.",
        "words": "integrations analytics newsletter"
       },
@@ -12225,7 +12225,7 @@
       {
        "name": "latch-use-screen",
        "slug": "use-screen",
-       "title": "Use",
+       "title": "Usage",
        "description": "How full the plan is, app by app.",
        "words": "usage limits quota"
       },
@@ -12239,7 +12239,7 @@
       {
        "name": "latch-workspace-screen",
        "slug": "workspace-screen",
-       "title": "Workspace",
+       "title": "Workspace settings",
        "description": "Its name, picture, rules, domains, and how to leave.",
        "words": "team settings delete leave"
       },
@@ -14270,7 +14270,7 @@
       {
        "name": "weft-own-approval",
        "slug": "own-approval",
-       "title": "Approving alone",
+       "title": "Auto-approve",
        "description": "Limits for small changes, tried on the last ones.",
        "words": "auto approve risk ceiling score lines"
       },
@@ -14312,7 +14312,7 @@
       {
        "name": "weft-history",
        "slug": "history",
-       "title": "Who did what",
+       "title": "Audit log",
        "description": "What happened, with search, filters and a file.",
        "words": "audit log activity"
       },
@@ -14588,7 +14588,7 @@
       {
        "name": "weft-feedback-screen",
        "slug": "feedback-screen",
-       "title": "What people think",
+       "title": "Feedback",
        "description": "Liked or turned down, week by week and kind by kind.",
        "words": "feedback votes helpful quality"
       },
@@ -17495,7 +17495,7 @@
       {
        "name": "tender-todo",
        "slug": "todo",
-       "title": "Waits for you",
+       "title": "Needs attention",
        "description": "What needs an answer now, or a new business's first steps.",
        "words": "tasks checklist onboarding alerts"
       },
@@ -17688,7 +17688,7 @@
       {
        "name": "tender-home-cards",
        "slug": "home-cards",
-       "title": "What home shows",
+       "title": "Customize home",
        "description": "Parts to turn on or off and put in order.",
        "words": "dashboard customize reorder toggle"
       },
@@ -17709,7 +17709,7 @@
       {
        "name": "tender-verify-form",
        "slug": "verify-form",
-       "title": "Who owns the business",
+       "title": "Business verification",
        "description": "The business, the owner and a photo of a paper.",
        "words": "identity verification kyc upload form"
       },
@@ -17745,7 +17745,7 @@
       {
        "name": "tender-report-plans",
        "slug": "report-plans",
-       "title": "Reports by email",
+       "title": "Scheduled reports",
        "description": "What goes to whom, and when the next one leaves.",
        "words": "schedule email recurring dialog"
       },
@@ -17925,14 +17925,14 @@
       {
        "name": "tender-people-lists",
        "slug": "people-lists",
-       "title": "Always and never",
+       "title": "Block and allow lists",
        "description": "Emails, domains and countries that pass or never do.",
        "words": "allowlist blocklist fraud table form"
       },
       {
        "name": "tender-risk-settings",
        "slug": "risk-settings",
-       "title": "How careful",
+       "title": "Risk settings",
        "description": "Three levels, with what each would have stopped.",
        "words": "fraud threshold sensitivity security code"
       }
@@ -18190,7 +18190,7 @@
       {
        "name": "tender-ways",
        "slug": "ways",
-       "title": "Ways to pay",
+       "title": "Payment methods",
        "description": "Each way with its fee and a switch.",
        "words": "payment methods wallet bank"
       },
@@ -18218,7 +18218,7 @@
       {
        "name": "tender-trail",
        "slug": "trail",
-       "title": "What people did",
+       "title": "Activity log",
        "description": "Who did what, where and when.",
        "words": "audit log security history"
       },
@@ -18383,7 +18383,7 @@
       {
        "name": "tender-home-cards-screen",
        "slug": "home-cards-screen",
-       "title": "What home shows",
+       "title": "Customize home",
        "description": "Turn parts of the first page on or off.",
        "words": "dashboard customize layout"
       },
@@ -18397,7 +18397,7 @@
       {
        "name": "tender-verify-screen",
        "slug": "verify-screen",
-       "title": "Who owns the business",
+       "title": "Business verification",
        "description": "The form the law asks for, and where it stands.",
        "words": "verify identity kyc"
       },
@@ -18475,7 +18475,7 @@
       {
        "name": "tender-report-plans-screen",
        "slug": "report-plans-screen",
-       "title": "Reports by email",
+       "title": "Scheduled reports",
        "description": "Reports that come by themselves in the morning.",
        "words": "scheduled email reports"
       }
@@ -18511,7 +18511,7 @@
       {
        "name": "tender-transfers-screen",
        "slug": "transfers-screen",
-       "title": "To sellers",
+       "title": "Transfers",
        "description": "Every part of a sale that you sent.",
        "words": "transfers list split"
       },
@@ -18525,7 +18525,7 @@
       {
        "name": "tender-market-fees-screen",
        "slug": "market-fees-screen",
-       "title": "What you keep",
+       "title": "Marketplace fees",
        "description": "Your share of a sale, with an example to try.",
        "words": "commission platform fee settings"
       },
@@ -18591,7 +18591,7 @@
     {
      "id": "screens-automations",
      "title": "Automation screens",
-     "text": "Things that happen by themselves.",
+     "text": "Steps that run when something happens.",
      "kind": "screen",
      "parts": [
       {
@@ -18739,14 +18739,14 @@
       {
        "name": "tender-people-lists-screen",
        "slug": "people-lists-screen",
-       "title": "Always and never",
+       "title": "Block and allow lists",
        "description": "Who always passes, and who never does.",
        "words": "blocklist allowlist"
       },
       {
        "name": "tender-risk-screen",
        "slug": "risk-screen",
-       "title": "How careful",
+       "title": "Risk settings",
        "description": "How much is stopped before your rules look.",
        "words": "fraud settings threshold"
       }
@@ -19159,21 +19159,21 @@
       {
        "name": "tender-branding-screen",
        "slug": "branding-screen",
-       "title": "Your look",
+       "title": "Branding",
        "description": "A colour and a logo, with the page beside it.",
        "words": "brand theme logo color"
       },
       {
        "name": "tender-checkout-rules-screen",
        "slug": "checkout-rules-screen",
-       "title": "Page to pay on",
+       "title": "Checkout page",
        "description": "What the button says, a note, and your terms.",
        "words": "checkout settings terms"
       },
       {
        "name": "tender-ways-screen",
        "slug": "ways-screen",
-       "title": "Ways to pay",
+       "title": "Payment methods",
        "description": "Cards, wallets, banks and parts, with their fees.",
        "words": "payment methods"
       },
@@ -19201,7 +19201,7 @@
       {
        "name": "tender-documents-screen",
        "slug": "documents-screen",
-       "title": "Bills for fees",
+       "title": "Fee invoices",
        "description": "Your fees by month, to download.",
        "words": "documents accountant invoices"
       },
@@ -19222,21 +19222,21 @@
       {
        "name": "tender-two-step-screen",
        "slug": "two-step-screen",
-       "title": "Two steps",
+       "title": "Two-step sign-in",
        "description": "Turn a code from the phone on or off.",
        "words": "2fa totp authenticator"
       },
       {
        "name": "tender-sessions-screen",
        "slug": "sessions-screen",
-       "title": "Signed in",
+       "title": "Devices",
        "description": "Every device, and one button for the others.",
        "words": "sessions devices security"
       },
       {
        "name": "tender-trail-screen",
        "slug": "trail-screen",
-       "title": "What people did",
+       "title": "Activity log",
        "description": "Search it, narrow it and take it along.",
        "words": "audit log security history"
       },
@@ -21773,7 +21773,7 @@
        "name": "trellis-place-map",
        "slug": "place-map",
        "title": "Place map",
-       "description": "A drawn map with a rating on each pin.",
+       "description": "A street map with a rating on each pin.",
        "words": "location pins markers"
       },
       {
@@ -22238,7 +22238,7 @@
        "name": "trellis-product-art",
        "slug": "product-art",
        "title": "Product picture",
-       "description": "A photo, or a drawing when there is none.",
+       "description": "A photo, or a plain tile when there is none.",
        "words": "image illustration placeholder shop"
       },
       {

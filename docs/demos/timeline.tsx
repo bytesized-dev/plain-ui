@@ -13,7 +13,7 @@ export default function TimelineDemo() {
           <RocketIcon />
         </TimelineDot>
         <TimelineContent>
-          <TimelineTitle>Deployed to production</TimelineTitle>
+          <TimelineTitle>New version is live</TimelineTitle>
           <TimelineTime>Dec 22, 14:02</TimelineTime>
         </TimelineContent>
       </TimelineItem>
@@ -24,7 +24,7 @@ export default function TimelineDemo() {
         <TimelineContent>
           <TimelineTitle>Pull request merged</TimelineTitle>
           <TimelineTime>Dec 22, 13:48</TimelineTime>
-          <TimelineDescription>Fix the currency in CSV exports.</TimelineDescription>
+          <TimelineDescription>Select keeps its focus ring.</TimelineDescription>
         </TimelineContent>
       </TimelineItem>
       <TimelineItem>

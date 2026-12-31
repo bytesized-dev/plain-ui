@@ -20,7 +20,7 @@ export function Collapsed() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Acme</BreadcrumbLink>
+          <BreadcrumbLink href="#">Plain UI</BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>

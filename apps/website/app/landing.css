@@ -26,17 +26,17 @@ html:not([data-member]):has([data-landing]) {
   background: var(--page);
 }
 /* The offer stays at the top with the bar. It has one line, and two on a phone. */
-html:not([data-member], [data-offer-closed]):has([data-landing]) {
+html:not([data-member], [data-offer-closed], [data-sale-over]):has([data-landing]) {
   --offer: 56px;
 }
 /* And three on the smallest ones. */
-@media (max-width: 364px) {
-  html:not([data-member], [data-offer-closed]):has([data-landing]) {
+@media (max-width: 350px) {
+  html:not([data-member], [data-offer-closed], [data-sale-over]):has([data-landing]) {
     --offer: 76px;
   }
 }
 @media (min-width: 640px) {
-  html:not([data-member], [data-offer-closed]):has([data-landing]) {
+  html:not([data-member], [data-offer-closed], [data-sale-over]):has([data-landing]) {
     --offer: 36px;
   }
 }

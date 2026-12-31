@@ -230,7 +230,7 @@ const PRO: DocContent = {
       title: "Plain Pro",
       blocks: [
         `Pro is the paid part: whole [products](/products), their [blocks](/blocks), more [screens](/screens), animated components, ${PRO_ICONS.length.toLocaleString("en")} more [icons](/icons), more [gradients](/gradients) and [skills](/skills) for a coding agent. It has a Pro badge wherever you meet it.`,
-        `It costs $${PRICE.full} once or $${PRICE.yearly} a year. Both bring all of Pro. ${ON_SALE ? "" : "It is not on sale yet, and there is no date. "}[Pricing](/pricing) has the details.`,
+        `It costs $${PRICE.full} once or $${PRICE.yearly} a year. Both bring all of Pro. ${ON_SALE ? "" : "It is not on sale yet, and there is no date. "}[Pricing](/pricing) has the details, and any sale.`,
         "It is the interface only. There is no server with it: you connect your own accounts, database, payments and emails.",
         "The free MCP server names what is in Pro, but has none of its source and no command to install it.",
       ],
@@ -238,7 +238,7 @@ const PRO: DocContent = {
     {
       id: "skills",
       title: "Skills",
-      blocks: ["Skills are files that teach a coding agent. They come with Pro.", { list: SKILLS.map((s) => `[${s.title}](/skills/${s.id}): ${s.text}`) }],
+      blocks: ["Skills are files that teach a coding agent. They come with Pro.", ...(ACCOUNTS_ON ? ["One command brings them all, with your key in the project: `npx shadcn@latest add @plain-pro/skills` for Claude Code, or `@plain-pro/skills-for-agents` for agents that read `.agents/skills`."] : []), { list: SKILLS.map((s) => `[${s.title}](/skills/${s.id}): ${s.text}`) }],
     },
     {
       id: "license",

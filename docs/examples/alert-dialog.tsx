@@ -157,7 +157,7 @@ export function Pending() {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Acme?</AlertDialogTitle>
+          <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
           <AlertDialogDescription>This removes 12 projects and 3 members. It cannot be undone.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

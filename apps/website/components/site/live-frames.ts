@@ -1,6 +1,7 @@
 import type { Mode } from "@/lib/look";
 import { PRO_LOCAL, PRO_URL } from "@/lib/site";
 
+import { lookOf } from "./look-of";
 import { saves } from "./near";
 import { LIVE } from "./view-talk";
 
@@ -12,14 +13,18 @@ import { LIVE } from "./view-talk";
  * The page in the frame and this one talk (view-talk.tsx here, frame-talk.tsx in the demos of Plain Pro):
  *
  * - `{ hello: true }` comes once the page can hear.
- * - `{ open, mode }` asks for something. `open` is its address, such as /view/pill-auth-screen.
- * - `{ drawn: address }` comes once that can be used.
+ * - `{ open, mode, look }` asks for something. `open` is its address, such as /view/pill-auth-screen. `look` has the colours
+ *   of this site, for a component or a block of Plain Pro (look-of.ts).
+ * - `{ drawn: address, dressed }` comes once that can be used. `dressed` is false while it has no `look`.
  * - `{ failed: true }` comes when it broke.
  * - `{ height }` says how tall a part is.
+ * - `{ swipe }` is a finger that went sideways in it (swipe.ts).
+ * - `{ menu }` is the menu of a demo, which `outside` in the request asks it to leave out. `{ pick }` picks from it.
  */
 
 /** Something that runs. `live` is its address, on the site or in Plain Pro. */
-export type LiveItem = { live: string; pro?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode };
+export type LiveItem = { live: string; pro?: boolean; /** A component or a block, which stands on the ground of this site. */ part?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode; /** The menu of a demo is shown around the frame. */ outside?: boolean };
+export type DemoMenu = { label: string; value: string; options: { value: string; label: string }[] };
 
 /** What an app in a frame may use: its own Copy buttons, its own full screen, and a screen that stays on. */
 const ALLOWS = "clipboard-write; fullscreen; screen-wake-lock";
@@ -30,8 +35,11 @@ const LATE = 25_000;
 /** A page that says nothing this long after it loaded is not ours: the browser's own page for a lost connection. */
 const SILENT = 5000;
 
-export type Shown = { drawn: boolean; failed: boolean; /** How tall a part says it is. */ height: number };
+export type Shown = { drawn: boolean; failed: boolean; /** How tall a part says it is. */ height: number; menu?: DemoMenu };
 const NOTHING: Shown = { drawn: false, failed: false, height: 0 };
+
+/** What only one kind of thing says. A gradient of Pro has two: how each looks at the start, and which one is drawn (gradients/pro-live.tsx). */
+export type Heard = { gradients?: Parameters<typeof import("./gradients/editor").learn>[0]; gradient?: string };
 
 class LiveFrame {
   private frame: HTMLIFrameElement | undefined;
@@ -40,6 +48,8 @@ class LiveFrame {
   private shown = NOTHING;
   private place: HTMLElement | undefined;
   private tell: (() => void) | undefined;
+  /** What the page in the frame says that is not one of the above. */
+  private hear: ((data: Heard) => void) | undefined;
   private late: ReturnType<typeof setTimeout> | undefined;
   private leaves: ReturnType<typeof setTimeout> | undefined;
 
@@ -70,13 +80,16 @@ class LiveFrame {
       this.hears = true;
       if (!this.shown.drawn) this.ask();
     }
+    this.hear?.(data);
     if (typeof data.height === "number") this.change({ height: Math.min(1200, Math.ceil(data.height)) });
+    if (typeof data.swipe?.dx === "number") this.place?.dispatchEvent(new CustomEvent("plain:swipe", { bubbles: true, detail: data.swipe }));
+    if ("menu" in data) this.change({ menu: data.menu ?? undefined });
     /* The page broke. It hears the next thing all the same. */
     if (data.failed) {
       clearTimeout(this.late);
       this.change({ drawn: false, failed: true });
     }
-    if (data.drawn && data.drawn === this.item?.live) {
+    if (data.drawn && data.drawn === this.item?.live && !(this.item?.part && data.dressed === false)) {
       clearTimeout(this.late);
       this.change({ drawn: true, failed: false });
     }
@@ -85,7 +98,18 @@ class LiveFrame {
   };
 
   private ask() {
-    if (this.hears && this.item) this.frame?.contentWindow?.postMessage({ open: this.item.live, mode: this.item.mode ?? null }, this.origin());
+    if (!this.hears || !this.item) return;
+    const { live, mode, part, outside } = this.item;
+    this.frame?.contentWindow?.postMessage({ open: live, mode: mode ?? null, ...(outside !== undefined && { outside }), ...(part && { look: lookOf(this.place ?? document.documentElement) }) }, this.origin());
+  }
+
+  pick(value: string) {
+    this.frame?.contentWindow?.postMessage({ pick: value }, this.origin());
+  }
+
+  /** Something for the page that is there. One that is not there yet says when it can hear. */
+  say(what: object) {
+    if (this.hears) this.frame?.contentWindow?.postMessage(what, this.origin());
   }
 
   private wait() {
@@ -146,10 +170,10 @@ class LiveFrame {
 
   private open(item: LiveItem) {
     const same = this.item?.live === item.live;
-    if (same && this.item?.mode === item.mode) return;
+    if (same && this.item?.mode === item.mode && this.item?.outside === item.outside && !this.item?.part === !item.part) return;
     this.item = item;
     if (!same) {
-      this.shown = { ...this.shown, drawn: false, failed: false };
+      this.shown = { ...this.shown, drawn: false, failed: false, menu: undefined };
       this.wait();
     }
     /* Local pages have no message listener. The saved theme can arrive before the first load. */
@@ -158,8 +182,9 @@ class LiveFrame {
   }
 
   /** Gets something ready that is likely opened next. Never while someone looks at another one. */
-  warm(item: LiveItem) {
+  warm(item: LiveItem, hear?: (data: Heard) => void) {
     if (this.place || saves()) return;
+    this.hear = hear;
     this.leaveLater();
     if (this.frame) return this.open(item);
     this.item = item;
@@ -174,10 +199,11 @@ class LiveFrame {
   }
 
   /** Shows it in this place, until the answer is called. */
-  show(place: HTMLElement, item: LiveItem, tell: () => void) {
+  show(place: HTMLElement, item: LiveItem, tell: () => void, hear?: (data: Heard) => void) {
     clearTimeout(this.leaves);
     this.place = place;
     this.tell = tell;
+    this.hear = hear;
     /* What went wrong out of sight gets another try. */
     if (this.shown.failed) this.end();
     if (this.frame) {
@@ -195,6 +221,7 @@ class LiveFrame {
       if (this.place !== place) return;
       this.place = undefined;
       this.tell = undefined;
+      this.hear = undefined;
       /* The frame keeps the keyboard where it goes, and then nothing on the page would get it back. */
       if (document.activeElement === this.frame) this.frame?.blur();
       this.move(this.park());
@@ -230,6 +257,6 @@ const FREE = new LiveFrame(() => window.location.origin);
 export const frameFor = (pro = false) => (pro ? PRO : FREE);
 
 /** Call it when someone rests on something that opens a preview, or presses it. The preview then loads before the click. */
-export function warm(item: LiveItem) {
-  if (!item.pro || PRO_URL) frameFor(item.pro).warm(item);
+export function warm(item: LiveItem, hear?: (data: Heard) => void) {
+  if (!item.pro || PRO_URL) frameFor(item.pro).warm(item, hear);
 }

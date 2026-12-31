@@ -1,16 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { BookmarkIcon } from "@/components/icons/bookmark";
-import { UserIcon } from "@/components/icons/user";
 import { SparklesIcon } from "@/components/icons/sparkles";
 import { SettingsIcon } from "@/components/icons/settings";
 import { KeyIcon } from "@/components/icons/key";
 import { DownloadIcon } from "@/components/icons/download";
 import { CreditCardIcon } from "@/components/icons/credit-card";
+import { ItemCards } from "@/components/site/item/item-cards";
 import { ProBadge } from "@/components/site/pro-badge";
 import { ProPicture } from "@/components/site/pro-picture";
 import { Thumb } from "@/components/site/thumb";
@@ -24,8 +24,10 @@ import { toast } from "@/components/ui/toast";
 import { WHOLE_PAGES } from "@/lib/ahead";
 import { later } from "@/lib/later";
 import type { Entry } from "@/lib/library";
+import { itemOf } from "@/lib/list-item";
 import type { Mode } from "@/lib/look";
 import type { Pictures } from "@/lib/pro";
+import { useHeld } from "@/lib/use-list-params";
 import { cn } from "@/lib/utils";
 
 import { call, type Account as Person } from "./api";
@@ -42,13 +44,12 @@ const FindWindow = later(() => import("./windows").then((m) => m.FindWindow));
 const DeleteWindow = later(() => import("./windows").then((m) => m.DeleteWindow));
 
 const TABS = [
-  { id: "profile", label: "Profile", text: "Who you are here.", Drawn: UserIcon },
   { id: "news", label: "What's new", text: "The products added last.", Drawn: SparklesIcon },
   { id: "saved", label: "Saved", text: "What you bookmarked.", Drawn: BookmarkIcon },
   { id: "pro", label: "License", text: "Your key and how to install with it.", Drawn: KeyIcon },
   { id: "billing", label: "Billing", text: "Your plan and receipts.", Drawn: CreditCardIcon },
   { id: "downloads", label: "Downloads", text: "Files and addresses to take with you.", Drawn: DownloadIcon },
-  { id: "settings", label: "Settings", text: "Emails, privacy and your account.", Drawn: SettingsIcon },
+  { id: "settings", label: "Settings", text: "Who you are here, emails and privacy.", Drawn: SettingsIcon },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -96,7 +97,8 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
   }, []);
 
   useEffect(() => {
-    const read = () => setTab(TABS.find(({ id }) => `#${id}` === window.location.hash)?.id ?? null);
+    /* The profile had a part of its own. A link to it from before still finds it. */
+    const read = () => setTab(window.location.hash === "#profile" ? "settings" : (TABS.find(({ id }) => `#${id}` === window.location.hash)?.id ?? null));
     read();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- it asks the server, and the answer comes later
     void load();
@@ -175,9 +177,6 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
             <h2 className="text-[20px] font-medium tracking-[-0.02em]">{page.label}</h2>
             <p className="mt-0.5 text-[14px] text-ink-2">{page.text}</p>
           </div>
-          <TabsContent value="profile">
-            <Profile person={person} saved={savedNow(person.saved, chosen).length} />
-          </TabsContent>
           <TabsContent value="news">
             <News latest={latest} />
           </TabsContent>
@@ -195,7 +194,8 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
           <TabsContent value="downloads">
             <DownloadList downloads={downloads} bought={person.bought} />
           </TabsContent>
-          <TabsContent value="settings">
+          <TabsContent value="settings" className="grid gap-4">
+            <Profile person={person} saved={savedNow(person.saved, chosen).length} />
             <Settings
               person={person}
               onNews={(news) => change({ news })}
@@ -244,13 +244,15 @@ function Middle({ title, text, children }: { title: string; text: string; childr
   );
 }
 
-type Found = Pick<Entry, "title" | "from" | "href" | "pro" | "thumb"> & { pictures?: Pictures; mode?: Mode };
+type Found = Pick<Entry, "kind" | "title" | "from" | "href" | "pro" | "thumb"> & { pictures?: Pictures; mode?: Mode };
 
 function Saved({ person, onFound }: { person: Person; onFound: () => void }) {
   const [all, setAll] = useState<Found[] | "failed" | null>(null);
   /* Undefined until it is asked for the first time. */
   const [find, setFind] = useState<boolean>();
-  const saved = savedNow(person.saved, useChosen());
+  const chosen = useChosen();
+  const now = useMemo(() => savedNow(person.saved, chosen), [person.saved, chosen]);
+  const saved = useHeld(now, "/account");
   const some = saved.length > 0;
   useEffect(() => {
     if (!some) return;
@@ -268,6 +270,7 @@ function Saved({ person, onFound }: { person: Person; onFound: () => void }) {
 
   return (
     <>
+      <ItemCards items={items.flatMap((item) => itemOf(item) ?? [])} home="/account" busy={some && !all}>
       {!some ? (
         <EmptyState className="py-16">
           <EmptyStateIcon>
@@ -290,17 +293,17 @@ function Saved({ person, onFound }: { person: Person; onFound: () => void }) {
       ) : (
         <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
           {items.map((item) => (
-            <li key={item.href} className="relative min-w-0">
+            <li key={item.href} data-item={itemOf(item)?.name} className="relative min-w-0">
               {(item.pictures || item.thumb) && (
-                <div className="mb-3 overflow-hidden rounded-card border border-line">
+                <div data-item-box data-item-thing={item.kind === "block" ? undefined : ""} className="mb-3 overflow-hidden rounded-card border border-line">
                   {/* A flow of a product comes without its large pictures. The one from the search is there for everything. */}
-                  {item.pictures ? <ProPicture pictures={item.pictures} mode={item.mode} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="" /> : <div className="aspect-[1.6]">{item.thumb && <Thumb {...item.thumb} />}</div>}
+                  {item.pictures ? <ProPicture pictures={item.pictures} thing={item.kind === "block"} mode={item.mode} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" alt="" /> : <div className="aspect-[1.6]">{item.thumb && <Thumb {...item.thumb} />}</div>}
                 </div>
               )}
               <div className="flex items-start gap-2">
                 <div className="mr-auto min-w-0">
                   <h3 className="text-[15px] font-medium">
-                    <Link href={item.href} prefetch={WHOLE_PAGES ? false : undefined} className="flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
+                    <Link data-item-link={itemOf(item) && ""} href={item.href} prefetch={WHOLE_PAGES ? false : undefined} className="flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
                       {item.title}
                       {item.pro && <ProBadge small />}
                     </Link>
@@ -315,6 +318,7 @@ function Saved({ person, onFound }: { person: Person; onFound: () => void }) {
           ))}
         </ul>
       )}
+      </ItemCards>
       {!person.pro && (
         <Box className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <div className="mr-auto">

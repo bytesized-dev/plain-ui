@@ -53,7 +53,7 @@ test("a part that every page of a kind has is kept once, and one that differs st
   expect(existsSync(join(out, "docs", "faq", "__next._index.txt"))).toBe(true);
 });
 
-test("the files of an icon and of a part of a product are answered from a pack as they were", async () => {
+test("the files of an icon, of a part of a product and of a gradient are answered from a pack as they were", async () => {
   const out = mkdtempSync(join(tmpdir(), "plain-packs-"));
   const files: Record<string, [string, string]> = {
     "icons/bell.html": ["/icons/bell", "text/html; charset=utf-8"],
@@ -66,13 +66,20 @@ test("the files of an icon and of a part of a product are answered from a pack a
     "icon-sounds/abacus.mp3": ["/icon-sounds/abacus.mp3", "audio/mpeg"],
     "r/icon-bell.json": ["/r/icon-bell.json", "application/json"],
     "api/items/icon/bell": ["/api/items/icon/bell", "application/json"],
+    "gradients/abyss.html": ["/gradients/abyss", "text/html; charset=utf-8"],
+    "gradients/abyss/__next._tree.txt": ["/gradients/abyss/__next._tree.txt", "text/plain; charset=utf-8"],
+    "api/items/gradient/abyss": ["/api/items/gradient/abyss", "application/json"],
+    "thumbs/gradient-abyss-dark.avif": ["/thumbs/gradient-abyss-dark.avif", "image/avif"],
   };
   mkdirSync(join(out, "icons", "bell"), { recursive: true });
   mkdirSync(join(out, "icon-sounds"));
   mkdirSync(join(out, "r"));
   mkdirSync(join(out, "api", "items", "icon"), { recursive: true });
+  mkdirSync(join(out, "api", "items", "gradient"));
+  mkdirSync(join(out, "gradients", "abyss"), { recursive: true });
+  mkdirSync(join(out, "thumbs"));
   mkdirSync(join(out, "products", "ai-assistant-app", "chat-screen"), { recursive: true });
-  for (const file of [...Object.keys(files), "products/ai-assistant-app.html", "products/ai-assistant-app/__next._tree.txt", "r/icon.json", "r/icons.json"]) writeFileSync(join(out, file), `what is in ${file}`);
+  for (const file of [...Object.keys(files), "products/ai-assistant-app.html", "products/ai-assistant-app/__next._tree.txt", "r/icon.json", "r/icons.json", "thumbs/button-dark.avif"]) writeFileSync(join(out, file), `what is in ${file}`);
   await packPages(out, [{ key: "X-Frame-Options", value: "DENY" }]);
   expect(readdirSync(join(out, "r")).sort()).toEqual(["icon.json", "icons.json"]);
   /* The page of a whole product stays a file. */
@@ -87,14 +94,14 @@ test("the files of an icon and of a part of a product are answered from a pack a
     expect(answer.headers.get("Content-Type"), path).toBe(type);
     expect(answer.headers.get("X-Frame-Options"), path).toBe("DENY");
     const packed = (await ask(path, { headers: { "Accept-Encoding": "gzip, br" } }))!;
-    expect(packed.headers.get("Content-Encoding"), path).toBe(type === "image/png" || type === "audio/mpeg" ? null : "gzip");
+    expect(packed.headers.get("Content-Encoding"), path).toBe(["image/png", "image/avif", "audio/mpeg"].includes(type) ? null : "gzip");
     const again = (await ask(path, { headers: { "If-None-Match": `W/${answer.headers.get("ETag")}` } }))!;
     expect(again.status, path).toBe(304);
   }
   expect((await ask("/icons/bell.md"))!.headers.get("Link")).toMatch(/\/icons\/bell>; rel="canonical"$/);
   expect((await ask("/icons/bell/?style=solid"))!.headers.get("Location")).toBe("/icons/bell?style=solid");
   expect((await ask("/icons/bell", { method: "POST" }))!.status).toBe(405);
-  for (const none of ["/icons/nope", "/icons/bell/nope", "/icons/", "/products/ai-assistant-app", "/products/ai-assistant-app/nope", "/products/ai-assistant-app/__next._tree.txt", "/r/icon-nope.json", "/r/icons.json"]) expect(await ask(none), none).toBeUndefined();
+  for (const none of ["/icons/nope", "/icons/bell/nope", "/icons/", "/products/ai-assistant-app", "/products/ai-assistant-app/nope", "/products/ai-assistant-app/__next._tree.txt", "/r/icon-nope.json", "/r/icons.json", "/gradients/nope", "/thumbs/button-dark.avif"]) expect(await ask(none), none).toBeUndefined();
 });
 
 test("an icon alone in the registry is in a pack, and what all of them share is not", () => {
@@ -102,9 +109,25 @@ test("an icon alone in the registry is in a pack, and what all of them share is 
   for (const shared of ["/icons", "/r/icon.json", "/r/icons.json", "/r/bell.json"]) expect(packOf(shared)).toBeUndefined();
 });
 
+/* The products whose parts are in packs. */
+const PACKED = [...new Set(PAGES.filter((page) => page.startsWith("/products/")).map((page) => page.split("/").slice(0, 3).join("/")))];
+const AHEAD = ["/docs", "/docs/*", "/design-system", "/design-system/*", "/icons", "/gradients", ...PACKED].map((page) => `!${page}/__next.*`);
+
+test("what a page loads ahead costs none of the free requests of the day, unless it is in a pack", () => {
+  const rules: string[] = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "")).assets.run_worker_first;
+  const says = (rule: string, path: string) => new RegExp(`^${rule.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`).test(path);
+  /* As Cloudflare reads them: a rule with ! wins. */
+  const runs = (path: string) => rules.some((rule) => !rule.startsWith("!") && says(rule, path)) && !rules.some((rule) => rule.startsWith("!") && says(rule.slice(1), path));
+  const file = "__next.!KGFwcCk.$d$name.__PAGE__.txt";
+  for (const page of ["/docs", "/docs/mcp", "/design-system", "/design-system/colors", "/icons", "/gradients", ...PACKED]) expect(runs(`${page}/${file}`), page).toBe(false);
+  for (const page of PAGES) for (const path of [page, `${page}/${file}`]) expect(runs(path), path).toBe(true);
+  for (const page of ["/", "/docs", "/docs/mcp", "/icons", "/mcp"]) expect(runs(page), page).toBe(true);
+  expect(rules.length).toBeLessThanOrEqual(100);
+});
+
 test("Cloudflare runs the Worker for the MCP server, the pages in packs, the videos, the docs, the icons and what is passed on, and for nothing else", () => {
   const settings = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
-  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST]);
+  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/gradients/*", "/thumbs/gradient-*", "/api/items/gradient/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
   /* Every folder with a video has its line. */
   for (const { name, parentPath } of readdirSync("public", { recursive: true, withFileTypes: true })) if (name.endsWith(".mp4")) expect(["public/home", "public/pro"]).toContain(parentPath);
 });

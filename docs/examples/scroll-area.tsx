@@ -35,7 +35,7 @@ export function Horizontal() {
 
 export function BuildLog() {
   const lines = [
-    "12:04:11  Cloning acme/web at 8f3c2a1",
+    "12:04:11  Cloning plain/web at 8f3c2a1",
     "12:04:14  Installing dependencies with pnpm 9.12",
     "12:04:31  Dependencies installed in 17.2s",
     "12:04:32  Running next build",
@@ -65,7 +65,7 @@ export function Notifications() {
     { title: "Sam Okafor assigned you PLN-231", time: "14m" },
     { title: "Deploy a41f9c2 finished", time: "38m" },
     { title: "Invoice INV-2042 is overdue", time: "1h" },
-    { title: "Mia Andersson joined Acme Studio", time: "3h" },
+    { title: "Mia Andersson joined Plain UI", time: "3h" },
     { title: "Ana Costa closed PLN-198", time: "5h" },
     { title: "Your weekly digest is ready", time: "1d" },
     { title: "Your trial ends in 3 days", time: "1d" },

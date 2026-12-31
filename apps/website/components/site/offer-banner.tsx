@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { OFFER, OFFER_ID, OFFER_KEY } from "@/lib/offer";
-import { PRICE } from "@/lib/pricing";
+import { PRICE, SALE } from "@/lib/pricing";
+import { HAS_SALE } from "@/lib/sale";
 
 import { EarlyScript } from "./early-script";
 import { OfferClose } from "./offer-close";
@@ -14,20 +15,20 @@ export function OfferEarly() {
 
 /** The offer above the header of the landing page. The app shell has it in its sidebar (offer-card.tsx). */
 export function OfferBanner() {
+  if (!HAS_SALE) return null;
   return (
     <>
       <OfferEarly />
       {/* Someone with Pro has no use for it. */}
       {/* eslint-disable-next-line shadcn/no-arbitrary-values -- a light mix of two tokens, only for this banner */}
-      <aside aria-label="Offer" data-offer className="ld-offer relative z-41 bg-[color-mix(in_oklab,var(--brand)_12%,var(--page))] px-11 py-2 text-center text-[13px]/5 text-ink pro:hidden print:hidden [html[data-offer-closed]_&]:hidden">
+      <aside aria-label="Offer" data-offer className="ld-offer relative z-41 bg-[color-mix(in_oklab,var(--brand)_12%,var(--page))] px-11 py-2 text-center text-[13px]/5 text-ink pro:hidden sale-over:hidden print:hidden [html[data-offer-closed]_&]:hidden">
         <Link href={OFFER.href} className="rounded-sm focus-ring">
           <span className="font-medium">{OFFER.lead}</span>
           <span className="max-sm:hidden">: </span>
           <br className="sm:hidden" />
           <span className="text-ink-2">
-            ${PRICE.early} instead of ${PRICE.full}
-            <span className="max-sm:hidden"> for the</span>
-            <span className="sm:hidden">,</span> first {PRICE.earlyBuyers} buyers.
+            <span className="max-sm:hidden">Pro is </span>${SALE.price} instead of ${PRICE.full}, until <span className="max-sm:hidden">{SALE.day}</span>
+            <span className="sm:hidden">{SALE.shortDay}</span>.
           </span>{" "}
           <span className="font-medium whitespace-nowrap text-brand">
             {OFFER.go}

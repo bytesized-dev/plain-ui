@@ -21,29 +21,28 @@ async function signIn(page: Page, url: string) {
 test.describe("desktop", () => {
   test.use({ viewport: SIZES.desktop });
 
-  test("the links at the top open their pages", async ({ page }) => {
+  const LINKS = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
+  /* A link in the library has its count after its name. */
+  const linkTo = (page: Page, name: string) => page.getByRole("navigation", { name: "Main" }).getByRole("link", LINKS.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
+
+  /* open.spec.ts opens the page of each. */
+  test("the links at the top have the addresses of their pages", async ({ page }) => {
     await open(page, "/");
-    const nav = page.getByRole("navigation", { name: "Main" });
-    const library = nav.getByRole("button", { name: "Library" });
-    const names = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
-    /* A link in the library has its count after its name. */
-    const linkTo = (name: string) => nav.getByRole("link", names.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
-    await library.click();
-    for (const name of [...names.listed, ...names.bar]) await expect(linkTo(name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
-    /* open.spec.ts opens the page of each. */
-    await page.keyboard.press("Escape");
-    for (const name of ["Components", "Pricing", "Docs"]) {
-      if (names.listed.includes(name)) await library.click();
-      const link = linkTo(name);
-      const href = (await link.getAttribute("href"))!;
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+    for (const name of [...LINKS.listed, ...LINKS.bar]) await expect(linkTo(page, name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
+  });
+
+  for (const name of ["Components", "Pricing", "Docs"])
+    test(`the link ${name} at the top opens its page`, async ({ page }) => {
+      await open(page, "/");
+      if (LINKS.listed.includes(name)) await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+      const link = linkTo(page, name);
       /* It opens in the same tab. */
       await expect(link).not.toHaveAttribute("target");
       await link.click();
-      await page.waitForURL(`**${href}`);
+      await page.waitForURL(`**/${name.toLowerCase()}`);
       await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
-      await open(page, "/");
-    }
-  });
+    });
 
   /* Resting on a card loads its page ahead, unless it opens over the list. The copy on Cloudflare asks for that in a way of its own, so test-site.yml runs this there too. */
   const LISTS = { "/products": "/products/" };
@@ -88,7 +87,7 @@ test.describe("desktop", () => {
 
   test("the skills page shows a page without and with the skills, by keyboard and by mouse", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
     await expect(slider).toHaveValue("100");
@@ -100,24 +99,23 @@ test.describe("desktop", () => {
 
   test("a skill opens out of its card with its own slider, and closes into it", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
-    const card = page.getByRole("main").getByRole("link", { name: /^Kill AI slop/ });
+    const card = page.getByRole("main").getByRole("link", { name: /^Design system/ });
     await card.click();
-    await expect(page).toHaveURL(/\/skills\/kill-ai-slop$/);
-    const view = page.getByRole("region", { name: "Kill AI slop" });
+    await expect(page).toHaveURL(/\/skills\/design-system$/);
+    const view = page.getByRole("region", { name: "Design system" });
     await expect(view).toBeFocused();
-    await view.getByText("What the skill checks", { exact: true }).click();
-    await expect(view.getByText("Keeps every action, field and link that works.")).toBeVisible();
+    await expect(view.getByText("Keeps the look your project already has.")).toBeVisible();
     /* It is the one of the card, so it stands where someone left it. */
     await expect(view.getByRole("slider")).toHaveValue("100");
     await expect(view.getByRole("link", { name: UNLOCK })).toHaveAttribute("href", UNLOCK_AT);
     await view.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/skills\/design-rules$/);
+    await expect(page).toHaveURL(/\/skills\/app-screens$/);
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL(/\/skills$/);
-    await expect(page.getByRole("main").getByRole("link", { name: /^Design rules/ })).toBeFocused();
+    await expect(page.getByRole("main").getByRole("link", { name: /^App screens/ })).toBeFocused();
     await expect(slider).toHaveValue("100");
   });
 
@@ -507,10 +505,14 @@ test.describe("desktop", () => {
     await page.addInitScript(() => {
       const seen: number[] = [];
       const moves: string[] = [];
-      Object.assign(window, { seen, moves });
+      const ends: number[] = [];
+      Object.assign(window, { seen, moves, ends });
       const look = () => {
         const box = document.querySelector(".search-shell")?.getBoundingClientRect();
         if (box) seen.push(box.height);
+        const copy = document.querySelector(".search-face");
+        const button = [...document.querySelectorAll<HTMLElement>(".search-button")].find((one) => one.offsetWidth);
+        if (button) ends.push(Number(getComputedStyle(button).opacity) + (copy && getComputedStyle(copy).visibility === "visible" ? Number(getComputedStyle(copy).opacity) : 0));
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
@@ -538,15 +540,79 @@ test.describe("desktop", () => {
       return [left, top, width, height];
     });
     [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(small[n] - side), `${small}`).toBeLessThanOrEqual(2));
+    /* On its way the words of the field, what was found and the words of the button take turns, so no two are in one place. */
+    const seen = await search.evaluate((box: HTMLElement) => {
+      box.style.transition = "none";
+      const seen = [];
+      for (let step = 0; step <= 20; step++) {
+        box.style.setProperty("--grown", `${step / 20}`);
+        const of = (part: string) => Number(getComputedStyle(box.querySelector(part)!).opacity);
+        seen.push({ field: of(".search-field > input"), found: of(".search-card"), button: of(".search-face") });
+      }
+      box.style.removeProperty("--grown");
+      void box.offsetWidth;
+      box.style.removeProperty("transition");
+      return seen;
+    });
+    for (const { field, found, button } of seen) expect(button === 0 || field + found === 0, JSON.stringify({ field, found, button })).toBe(true);
+    expect(seen[0]).toEqual({ field: 0, found: 0, button: 1 });
+    expect(seen[20]).toEqual({ field: 1, found: 1, button: 0 });
     await page.keyboard.press("Escape");
     await expect(search).toHaveCount(0);
     expect(await moves()).toEqual(["open", "closed"]);
+    /* The button and its copy in the window look the same and can be seen through, so both at once would flash. */
+    expect(Math.max(...(await page.evaluate(() => (window as unknown as { ends: number[] }).ends)))).toBeLessThanOrEqual(1);
     await expect(button).toHaveCSS("opacity", "1");
     /* Closed while it still grows. */
     await page.keyboard.press("ControlOrMeta+k");
     await expect(search.getByRole("combobox")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(search).toHaveCount(0);
+    await expect(button).toHaveCSS("opacity", "1");
+  });
+
+  test("on a phone the search button becomes the field, and nothing in the window is cut at its sides", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width: 393, height: 852 });
+    await open(page, "/screens");
+    const button = page.getByRole("banner").getByRole("button", { name: /^Search/ });
+    const at = (await button.boundingBox())!;
+    const menu = (await page.getByRole("banner").getByRole("button", { name: "Menu" }).boundingBox())!;
+    await button.click();
+    const search = page.getByRole("dialog", { name: "Search" });
+    await expect(search.getByRole("group", { name: "Good places to start" }).getByRole("option").first()).toBeVisible();
+    await expect(search.getByRole("combobox")).toBeFocused();
+    await settled(page);
+    /* Every step is asked for, because a busy browser doesn't draw them all. */
+    const steps = await search.evaluate((whole: HTMLElement) => {
+      whole.style.transition = "none";
+      const steps = [];
+      for (let step = 0; step <= 20; step++) {
+        whole.style.setProperty("--grown", `${step / 20}`);
+        const { left, top, width, height } = whole.querySelector(".search-field")!.getBoundingClientRect();
+        const { clipPath } = getComputedStyle(whole.querySelector(".search-ground")!);
+        const [right, side] = [/^inset\(\S+ ([\d.]+)px/, /([\d.]+)px round/].map((part) => Number(part.exec(clipPath)?.[1] ?? 0));
+        steps.push({ field: [left, top, width, height], seen: Number(getComputedStyle(whole.querySelector(".search-card")!).opacity), cut: Math.max(right, side) });
+      }
+      whole.style.removeProperty("--grown");
+      void whole.offsetWidth;
+      whole.style.removeProperty("transition");
+      return steps;
+    });
+    [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(steps[0].field[n] - side), `${steps[0].field}`).toBeLessThanOrEqual(1));
+    for (const { seen, cut } of steps) expect(seen === 0 || cut < 8, `${seen} seen, ${cut} cut`).toBe(true);
+    expect(steps[20].seen).toBe(1);
+    /* Closing is where the menu was, right beside the field. What else stands in the bar depends on the accounts. */
+    const close = (await search.getByRole("button", { name: "Close", exact: true }).boundingBox())!;
+    expect(Math.abs(close.x - menu.x) + Math.abs(close.y - menu.y), `${close.x} ${close.y}`).toBeLessThanOrEqual(1);
+    expect(steps[20].field[0] + steps[20].field[2]).toBeLessThan(close.x);
+    /* The words are for this window alone: the list behind it can't be seen, so it is as it was. */
+    await page.keyboard.type("checkout");
+    await expect(search.getByRole("option", { name: /^Checkout/ }).first()).toBeVisible();
+    await search.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(search).toHaveCount(0);
+    await expect(page).toHaveURL(/\/screens$/);
+    await expect(button).toBeFocused();
     await expect(button).toHaveCSS("opacity", "1");
   });
 
@@ -717,6 +783,93 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /AI assistant app/ })).toBeVisible();
   });
 
+  test("a product grows out of its card and Back puts it into the same card", async ({ page }) => {
+    /* What moves, in the order it starts: into the page, or out of it and into a card. */
+    await page.addInitScript(() => {
+      const moves: string[] = ((window as unknown as { moves: string[] }).moves = []);
+      const { animate } = Element.prototype;
+      Element.prototype.animate = function (...how) {
+        if (this.matches("[data-item-stage]")) moves.push(this.closest("[data-page-copy]") ? "out" : "in");
+        return animate.apply(this, how);
+      };
+    });
+    const moves = () => page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
+    const still = async () => {
+      await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+      await expect(page.locator('main [style*="visibility"]')).toHaveCount(0);
+    };
+    const card = (name: string) => page.getByRole("main").getByRole("link", { name });
+    await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
+    /* Safari's engine scrolls to it a moment later. A card that nobody sees has nothing to grow out of. */
+    await card("Payments app").focus();
+    await expect(card("Payments app")).toBeInViewport({ ratio: 0.5 });
+    await card("Payments app").press("Enter");
+    await page.waitForURL("**/products/payments-app");
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    const more = page.getByRole("region", { name: "More products" }).getByRole("link");
+    const next = (await more.first().getAttribute("href"))!;
+    await more.first().click();
+    await page.waitForURL(`**${next}`);
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    /* Its card is in the row at the foot of the page before. */
+    await page.goBack();
+    await page.waitForURL("**/products/payments-app");
+    await expect(page.getByRole("region", { name: "More products" }).getByRole("link").first()).toBeFocused();
+    await page.evaluate(() => scrollTo(0, 0));
+    await moves();
+    await page.goBack();
+    await expect(card("Payments app")).toBeFocused();
+    await expect(card("Payments app")).toBeInViewport();
+    expect(await moves()).toEqual(["out"]);
+    await still();
+    /* A link from the side has no card, so the pages only fade. */
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Booking", exact: true }).click();
+    await page.waitForURL("**/products/booking-app");
+    await still();
+    expect(await moves()).toEqual([]);
+  });
+
+  test("a page someone goes to while a product is still coming is never covered", async ({ page }) => {
+    await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
+    let go = () => {};
+    const held = new Promise<void>((done) => (go = done));
+    await page.route(/\/products\/booking-app/, async (route) => { await held; await route.continue().catch(() => {}); });
+    await page.getByRole("main").getByRole("link", { name: "Booking app" }).click();
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Changelog", exact: true }).click();
+    await page.waitForURL("**/changelog");
+    await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+    go();
+  });
+
+  test("View preview gives a product the whole window, at an address of its own", async ({ page }) => {
+    await open(page, "/products/booking-app#flows");
+    const whole = page.getByRole("dialog", { name: "Booking app, preview" });
+    const link = page.getByRole("link", { name: "View preview" });
+    await link.press("Enter");
+    await expect(whole).toBeFocused();
+    await expect(page).toHaveURL(/\/try\/booking-app$/);
+    /* Nothing behind it can be reached. */
+    await expect(page.locator("[inert]").filter({ has: link })).not.toHaveCount(0);
+    await page.keyboard.press("Tab");
+    await expect(whole.getByRole("button", { name: "Back to the page of the Booking app" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(whole).toHaveCount(0);
+    await expect(link).toBeFocused();
+    await expect(page).toHaveURL(/\/products\/booking-app$/);
+    /* Forward opens it from another tab too. */
+    await page.getByRole("tab", { name: /^Screens/ }).click();
+    await page.goForward();
+    await expect(whole).toBeVisible();
+    /* The same address on its own is a page. */
+    await page.reload();
+    await ready(page);
+    await expect(page.getByRole("heading", { level: 1, name: "Booking app" })).toBeVisible();
+  });
+
   test("a product is new for 14 days, and nothing says so after that", async ({ page }) => {
     const main = page.getByRole("main");
     const badge = main.locator(".new-badge");
@@ -803,7 +956,7 @@ test.describe("desktop", () => {
     /* Far enough that the card is under the window. A second Escape while it closes doesn't leave the product. */
     await cards.first().click();
     for (let step = 0; step < 20; step++) await view.press("ArrowRight");
-    await expect(view.getByText(/^21 of/).first()).toBeVisible();
+    await expect(view.getByText(/^21 of/).filter({ visible: true })).toBeVisible();
     await view.getByRole("button", { name: "Back" }).click();
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
@@ -861,15 +1014,17 @@ test.describe("desktop", () => {
     await through(main);
   });
 
-  test("the tabs of a product share one row with View preview, which ends at the right edge", async ({ page }) => {
+  test("the tabs of a product share one row with the buttons, which end at the right edge", async ({ page }) => {
     await open(page, "/products/booking-app");
-    const tabs = page.getByRole("tab");
+    const tabs = page.getByRole("tablist").first().getByRole("tab");
     const preview = page.getByRole("link", { name: "View preview" });
+    /* From a tablet up the way to get it comes after View preview. */
+    const ends = preview.locator("xpath=..").locator("a, button").filter({ visible: true }).last();
     const boxOf = async (part: Locator) => (await part.boundingBox())!;
     for (const width of [360, 768, 980, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await settled(page);
-      const [row, button, card] = [await boxOf(tabs.first()), await boxOf(preview), await boxOf(page.getByRole("tabpanel", { name: "Preview" }))];
+      const [row, button, card] = [await boxOf(tabs.first()), await boxOf(ends), await boxOf(page.getByRole("tabpanel", { name: "Preview" }))];
       expect(Math.round(row.y + row.height / 2)).toBe(Math.round(button.y + button.height / 2));
       expect(Math.round(button.x + button.width)).toBe(Math.round(card.x + card.width));
       /* On a phone the last name is behind the buttons until someone scrolls to it. */
@@ -950,21 +1105,27 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /Payments app/ })).toBeVisible();
   });
 
-  test("View preview opens a product in a new tab, and its page stays", async ({ page: from, context }) => {
+  test("the whole window of a product goes through the pictures, and opens in a tab of its own", async ({ page: from, context }) => {
     await open(from, "/products/ai-assistant-app");
-    const opened = context.waitForEvent("page");
     await from.getByRole("link", { name: "View preview" }).press("Enter");
+    const whole = from.getByRole("dialog", { name: "AI assistant app, preview" });
+    /* There is no live app next to the tests, so the window goes through the pictures. */
+    const through = async (inside: Locator) => {
+      const links = inside.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
+      await links.getByRole("button", { name: "Open All chats" }).first().click();
+      await expect(inside.getByRole("button", { name: "Back to the page before" })).toBeVisible();
+    };
+    await through(whole);
+    const opened = context.waitForEvent("page");
+    await whole.getByRole("link", { name: "Open the AI assistant app in a new tab" }).press("Enter");
     const page = await opened;
     await page.waitForURL("**/try/ai-assistant-app");
     await ready(page);
-    expect(new URL(from.url()).pathname).toBe("/products/ai-assistant-app");
-    /* There is no live app next to the tests, so the window goes through the pictures. */
-    const links = page.getByRole("group", { name: "Links on this page" }).filter({ visible: true });
-    await links.getByRole("button", { name: "Open All chats" }).first().click();
-    await expect(page.getByRole("button", { name: "Back to the page before" })).toBeVisible();
+    await through(page.getByRole("main"));
     await page.getByRole("link", { name: "Back to the page of the AI assistant app" }).click();
     await page.waitForURL("**/products/ai-assistant-app");
-    await expect(page.getByRole("link", { name: "From $79 a year" })).toHaveAttribute("href", "/pricing");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(whole).toBeVisible();
   });
 
   test("the old address of a set of screens opens its group", async ({ page }) => {
@@ -1146,6 +1307,86 @@ test("the library keeps its row in sight, and picking what is shown starts at th
   await expect(library.getByRole("listitem").first()).toBeInViewport();
 });
 
+/* No engine sends a real finger from here, so the events are made where it would be. */
+const swipe = (page: Page, dx: number) =>
+  page.evaluate(async (dx) => {
+    const under = document.elementFromPoint(200, 120)!;
+    const send = (type: string, x: number) => {
+      const touch = { clientX: x, clientY: 120, screenX: x, screenY: 120 };
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperties(event, { touches: { value: type === "touchend" ? [] : [touch] }, changedTouches: { value: [touch] } });
+      under.dispatchEvent(event);
+    };
+    const from = dx < 0 ? 330 : 60;
+    send("touchstart", from);
+    for (let n = 1; n <= 8; n++) {
+      send("touchmove", from + (dx * n) / 8);
+      await new Promise(requestAnimationFrame);
+    }
+    send("touchend", from + dx);
+  }, dx);
+
+test("a card of the library opens in place, moves on through its list, and closes into the same place", async ({ page }) => {
+  for (const [size, tab] of [["desktop", "Latest"], ["phone", "Blocks"]] as const) {
+    await page.setViewportSize(SIZES[size]);
+    await open(page, "/library");
+    const library = page.getByRole("region", { name: "The library" });
+    const picked = library.getByRole("button", { name: tab, exact: true });
+    await picked.click();
+    await expect(picked).toHaveAttribute("aria-pressed", "true");
+    const marked = page.locator("[data-sidebar] [aria-current=page]");
+    const cards = library.locator("[data-item]");
+    const link = cards.nth(7).locator("[data-item-link]");
+    await link.scrollIntoViewIfNeeded();
+    const href = (await link.getAttribute("href"))!;
+    const at = () => page.evaluate(() => scrollY);
+    const y = await at();
+    const view = page.locator("[data-item-view=open]");
+
+    /* Escape, the Back button of the browser and the arrow in the view all lead to the card. */
+    for (const leave of [() => page.keyboard.press("Escape"), () => page.goBack(), () => view.getByRole("button", { name: "Back", exact: true }).filter({ visible: true }).click()]) {
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      await expect(view).toBeVisible();
+      /* The page of the library is still there under it. */
+      await expect(page.locator("main h1")).toHaveText("Library");
+      await expect(marked).toHaveCount(0);
+      await leave();
+      await expect(page).toHaveURL(/\/library$/);
+      await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+      await expect(link).toBeFocused();
+      await expect(picked).toHaveAttribute("aria-pressed", "true");
+      expect(Math.abs((await at()) - y)).toBeLessThan(2);
+    }
+
+    /* It goes on past the cards that are drawn, and closes into the one it got to. */
+    await link.press("Enter");
+    const steps = view.locator("[data-item-steps]").filter({ visible: true });
+    await settled(page);
+    for (let n = 9; n < 17; n++) {
+      const before = page.url();
+      /* On a phone a finger does it. */
+      if (size === "phone") await swipe(page, -220);
+      else await steps.getByRole("button", { name: "Next" }).click();
+      await expect(page).not.toHaveURL(before);
+      if (size === "phone") await expect(page.locator("[data-item-panel]").filter({ visible: true })).not.toHaveAttribute("data-sliding");
+      else await expect(steps).toContainText(new RegExp(`^${n} of [\\d,]{3,}$`));
+    }
+    const last = new URL(page.url()).pathname;
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/\/library$/);
+    await expect(library.locator(`a[href="${last}"]`)).toBeFocused();
+    await expect(library.locator(`a[href="${last}"]`)).toBeInViewport();
+  }
+});
+
+test("a whole product in the library leads to its own page", async ({ page }) => {
+  await open(page, "/library");
+  await page.getByRole("region", { name: "The library" }).getByRole("link", { name: /^AI assistant app/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^AI assistant app/ })).toBeVisible();
+  await expect(page.locator("[data-item-view]")).toHaveCount(0);
+});
+
 test("a button that is only an icon says its name, by mouse and by keyboard, and Escape still closes the view", async ({ page }) => {
   await open(page, "/components");
   await page.locator('a[href="/components/button"]').first().click();
@@ -1264,7 +1505,7 @@ test("the blocks can be only the free ones, and an old address and the menu open
   const { groups, cards, menu } = listOf(page);
   await expect(cards.first()).toBeVisible();
   await pickFrom(page, "Access", "Free");
-  await expect(cards.filter({ hasText: "Player" }).first()).toBeVisible();
+  await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([/^Forms/]);
   await expect(cards.getByText("Pro", { exact: true })).toHaveCount(0);
   await pickFrom(page, "Access", "All access");
   await expect(cards.getByText("Pro", { exact: true }).first()).toBeVisible();
@@ -1297,7 +1538,8 @@ test("the search of a list looks through all of it, and the open menu goes away 
 
 test("Back comes to the same card of a list that grew, and Shift and Tab never go behind the row", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
-  await open(page, "/blocks");
+  /* With all of them by name. By product the page has a few of each. */
+  await open(page, "/blocks?sort=name");
   const { search: field, cards } = listOf(page);
   await cards.last().scrollIntoViewIfNeeded();
   await page.mouse.move(SIZES.desktop.width / 2, SIZES.desktop.height / 2);
@@ -1309,7 +1551,7 @@ test("Back comes to the same card of a list that grew, and Shift and Tab never g
   await page.waitForURL("**/products/**");
   await expect(page.getByRole("region", { name, exact: true })).toBeVisible();
   await page.goBack();
-  await page.waitForURL("**/blocks");
+  await page.waitForURL(/\/blocks\?sort=name$/);
   await expect(card).toBeInViewport();
   /* Up the page with the keyboard, each name stands under the row. */
   await card.focus();
@@ -1360,7 +1602,7 @@ const cardIn = (page: Page) => async (name: string) => {
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`a component is only to look at in its card, and works once it is open, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await open(page, "/components");
+    await open(page, "/components#plain-ui");
     const card = cardIn(page);
     const view = page.locator("[data-item-view=open]");
     const setting = (await card("switch")).locator("[role=switch]").first();
@@ -1577,16 +1819,16 @@ test("a tab has an outline for the keyboard, and none after a press", async ({ p
   await open(page, "/components/tabs");
   const tab = (name: string) => page.getByRole("tab", { name, exact: true });
   const outline = (name: string) => tab(name).evaluate((node) => getComputedStyle(node).outlineStyle);
-  for (const name of ["Members", "General"]) {
+  for (const name of ["Code", "Preview"]) {
     await tab(name).click();
     await expect(tab(name)).toBeFocused();
     expect(await outline(name), name).toBe("none");
   }
   await page.keyboard.press("ArrowRight");
-  await expect(tab("Members")).toBeFocused();
-  expect(await outline("Members")).toBe("solid");
-  await tab("Members").click();
-  expect(await outline("Members")).toBe("none");
+  await expect(tab("Code")).toBeFocused();
+  expect(await outline("Code")).toBe("solid");
+  await tab("Code").click();
+  expect(await outline("Code")).toBe("none");
 });
 
 test("the code of a screen comes when its tab opens, and a dropped connection can be tried again", async ({ page, problems }) => {
@@ -1694,6 +1936,18 @@ test("the old address of an icon goes to its page, and one that does not exist i
   expect(await (await page.request.get("/icons/lock.md")).text()).toContain("@plain-ui/icon-lock");
 });
 
+/** Pastes the way a reader does, so the clipboard itself is what is checked. Only Chrome lets a test read it. */
+async function paste(page: Page) {
+  await page.evaluate(() => {
+    const field = document.createElement("textarea");
+    field.setAttribute("aria-label", "Paste here");
+    field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
+    document.body.append(field);
+    field.focus();
+  });
+  await page.keyboard.press("ControlOrMeta+v");
+}
+
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`the install command copies, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
@@ -1703,15 +1957,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     await box.getByRole("button", { name: /^Copy/ }).click();
     await expect(box.getByRole("button", { name: "Copied" })).toBeVisible();
 
-    /* Paste it the way a reader does, so the clipboard itself is what is checked. */
-    await page.evaluate(() => {
-      const field = document.createElement("textarea");
-      field.setAttribute("aria-label", "Paste here");
-      field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
-      document.body.append(field);
-      field.focus();
-    });
-    await page.keyboard.press("ControlOrMeta+v");
+    await paste(page);
     await expect(page.getByLabel("Paste here")).toHaveValue(/shadcn@latest add @plain-ui\/button$/);
   });
 }
@@ -1730,6 +1976,29 @@ test("the menu on a phone opens a page", async ({ page }) => {
   await page.waitForURL("**/components");
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
+});
+
+/* The bar's logo and the menu's are one to the eye: the same place and size, over the dark and the menu. */
+test("the logo stays where it is while the menu of a phone is open", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const path of ["/", "/screens"]) {
+    await open(page, path);
+    const logo = page.getByRole("link", { name: "Plain UI", exact: true }).filter({ visible: true }).and(page.locator("[data-logo]"));
+    const before = await logo.first().boundingBox();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    const held = page.getByRole("dialog").locator("[data-logo]");
+    await expect(held).toBeVisible();
+    expect(await held.boundingBox()).toEqual(before);
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeVisible();
+  }
+  /* A tablet turned on its side grows wide: no button, so no menu and no held logo. */
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.setViewportSize(SIZES.desktop);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 /* How far the row of screens on the home page has moved to the left of where it ends. */
@@ -2005,6 +2274,8 @@ test("the group of components is in the address, and a search finds one by anoth
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
   await main.getByRole("button", { name: /^Category: / }).click();
   await page.getByRole("menuitemradio", { name: "All categories" }).click();
+  await expect(page).toHaveURL(/\/components#plain-ui$/);
+  await main.getByRole("button", { name: /^All\b/ }).or(main.getByRole("radio", { name: /^All\b/ })).first().click();
   await expect(page).toHaveURL(/\/components$/);
   await main.getByRole("textbox", { name: "Search components" }).or(main.getByRole("searchbox", { name: "Search components" })).fill("modal");
   await expect(main.locator("[data-item=dialog]")).toBeVisible();
@@ -2018,6 +2289,149 @@ test("the group of components is in the address, and a search finds one by anoth
   await page.reload();
   await expect(main.locator("[data-item=dialog]")).toBeVisible();
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
+});
+
+test("the components stand in three groups, and See all, Back and an old address open the right one", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  const heading = (name: RegExp) => main.getByRole("heading", { level: 2, name });
+  const total = main.getByRole("status").filter({ hasText: /^\d+ components?$/ });
+  const count = async () => parseInt(await total.innerText());
+  const all = await count();
+  await expect(heading(/^Plain UI/)).toBeVisible();
+  await expect(heading(/^Animated/)).toBeVisible();
+  await expect(heading(/^From products/)).toBeVisible();
+
+  /* The three groups are all there is. */
+  let sum = 0;
+  for (const name of ["Plain UI", "Animated", "From products"]) {
+    await main.getByRole("link", { name: `See all of ${name}` }).click();
+    await expect(page).toHaveURL(/#/);
+    await expect(total).not.toHaveText(`${all} components`);
+    sum += await count();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/components$/);
+    await expect(total).toHaveText(`${all} components`);
+  }
+  expect(sum).toBe(all);
+
+  /* A product has all of its parts, and the way to its app. */
+  await main.getByRole("link", { name: /^AI assistant/ }).press("Enter");
+  await expect(page).toHaveURL(/#ai-assistant-app$/);
+  await expect(main.getByRole("link", { name: "See the app" })).toHaveAttribute("href", "/products/ai-assistant-app");
+  await main.locator("[data-item-link]").first().press("Enter");
+  const view = page.locator("[data-item-view=open]");
+  await expect(view.getByRole("link", { name: /AI assistant/ }).first()).toHaveAttribute("href", "/products/ai-assistant-app");
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveCount(0);
+
+  /* Links from before there were groups. */
+  await open(page, "/components?type=animated");
+  await expect(main.locator("[data-item=quiet-dial]")).toBeVisible();
+  await expect(main.locator("[data-item=button]")).toHaveCount(0);
+});
+
+test("a Back right after See all stays in the overview", async ({ page }) => {
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  /* A slow machine: the address of the group is due to be written at the very moment Back is on its way. */
+  await page.evaluate(() => {
+    const busy = () => {
+      for (const until = performance.now() + 300; performance.now() < until; );
+    };
+    window.addEventListener("popstate", busy, true);
+  });
+  await main.getByRole("link", { name: "See all of Animated" }).click();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toHaveCount(0);
+  await page.goBack();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toBeVisible();
+  await settled(page);
+  await expect(page).toHaveURL(/\/components$/);
+});
+
+test("a press on See all by keyboard goes on in the new list, and no card is behind the row on a phone", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "See all of Animated" }).press("Enter");
+  await expect(main.getByRole("button", { name: /^Animated/ })).toBeFocused();
+  const card = main.locator("[data-item-link]").nth(8);
+  await card.scrollIntoViewIfNeeded();
+  await card.focus();
+  for (let n = 0; n < 5; n++) {
+    await page.keyboard.press("Shift+Tab");
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement!.getBoundingClientRect().top - document.querySelector("main [data-row-stays]")!.getBoundingClientRect().bottom))
+      .toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("a phone picks a category of the components behind the filter button, and the row stays two lines high", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components#plain-ui");
+  const main = page.getByRole("main");
+  await main.getByRole("button", { name: "Filter" }).click();
+  await page.getByRole("menuitemradio", { name: "Forms" }).click();
+  await expect(page).toHaveURL(/#forms$/);
+  await expect(main.locator("[data-item=input]")).toBeVisible();
+  await expect(main.locator("[data-item=button]")).toHaveCount(0);
+  for (const width of [390, 640, 820, 1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("main [data-row-stays]").evaluate((row) => row.clientHeight), `${width}`).toBeLessThanOrEqual(104);
+  }
+});
+
+test("a component stays open when the window turns and its list has other rows", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await open(page, "/components");
+  const view = page.locator("[data-item-view=open]");
+  const fourth = page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").nth(3);
+  await expect(fourth).toBeVisible();
+  await fourth.press("Enter");
+  await expect(view).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await settled(page);
+  await expect(view).toBeVisible();
+  await page.goBack();
+  await expect(view).toHaveCount(0);
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]")).toHaveCount(3);
+  /* Its card is gone, so the one before it has the focus. */
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").last()).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+});
+
+test("Forward opens a block again after the blocks were sorted another way", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/blocks?sort=name");
+  const { cards } = listOf(page);
+  const link = cards.nth(5).getByRole("link");
+  const href = (await link.getAttribute("href"))!;
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator("[data-item-view=open]")).toBeFocused();
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await pickFrom(page, "Sort", "By product");
+  await expect(page).toHaveURL(/\/blocks$/);
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.getByRole("link", { name: "See all blocks of the AI assistant app" })).toHaveCount(0);
+});
+
+test("the blocks have a row for each product, with the way to all of its blocks", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/blocks");
+  const { main, search } = listOf(page);
+  const rows = main.getByRole("heading", { level: 2 });
+  expect(await rows.count()).toBeGreaterThan(5);
+  await main.getByRole("link", { name: "See all blocks of the AI assistant app" }).click();
+  await page.waitForURL("**/blocks/ai-assistant-app");
+  await page.goBack();
+  /* A search is one list again. */
+  await search.fill("sidebar");
+  await expect(page).toHaveURL(/\?q=sidebar$/);
+  await expect(rows).toHaveCount(0);
 });
 
 test("what is in the preview of a component keeps its links, its keys and its popups to itself", async ({ page }) => {
@@ -2057,7 +2471,7 @@ test("what is in the preview of a component keeps its links, its keys and its po
 
 test("the arrows go on to a component further down than the list was drawn, and closing leads to its card", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
-  await open(page, "/components");
+  await open(page, "/components#plain-ui");
   const main = page.getByRole("main");
   const view = page.locator("[data-item-view=open]");
   const drawn = main.locator("[data-item] [data-item-link]");
@@ -2413,7 +2827,7 @@ for (const width of [1024, 768, 375, 320])
     boxes.forEach((box, n) => expect(box.left, `part ${n}`).toBeGreaterThanOrEqual(n ? boxes[n - 1].right - 1 : 0));
     expect(boxes.at(-1)!.right).toBeLessThanOrEqual(width);
     expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(800);
-    await bar.getByRole("button", { name: "Go to the options" }).press("Enter");
+    await bar.getByRole("button", { name: "Options", exact: true }).press("Enter");
     await expect(page.getByRole("group", { name: "Theme" }).getByRole("button", { name: "Dark" }).filter({ visible: true })).toBeInViewport();
     await expect(bar).toBeInViewport();
     /* The code comes into view, also when the preview was scrolled away. */
@@ -2426,7 +2840,7 @@ for (const height of [844, 667])
     await page.setViewportSize({ width: 390, height });
     await open(page, "/products/booking-app/calendar-bar");
     const button = (await page.locator("[data-item-panel] aside").getByRole("link", { name: "Unlock Pro" }).boundingBox())!;
-    const bar = (await page.locator("[data-item-bar] > div").boundingBox())!;
+    const bar = (await page.locator("[data-item-bar] > div").last().boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(bar.y);
   });
 
@@ -2777,24 +3191,54 @@ test("the screen fills its side from edge to edge and keeps its input in phone v
   await fills();
 });
 
-test("every skill comes with Pro, and the checkout example of one works", async ({ page }) => {
+test("every skill comes with Pro, shows two real pages, and an old address still works", async ({ page }) => {
   await page.setViewportSize(SIZES.phone);
-  await open(page, "/skills/test-like-a-real-user");
+  await open(page, "/skills/kill-ai-slop");
+  await expect(page).toHaveURL(/\/skills\/design-review$/);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
-  await button("Keyboard checkout").click();
-  await button("Continue").press("Enter");
-  await button("Continue").press("Enter");
-  await button("Place order").press("Enter");
-  await expect(page.getByText(/Order placed/)).toBeVisible();
+  for (const picture of await page.getByRole("main").locator("img").all()) {
+    /* The ones further down load when they are near. */
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(100);
+  }
+  await expect(page.getByText("We asked", { exact: true })).toBeVisible();
   await expect(page.getByText("npx skills add")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Unlock Pro" }).first()).toBeVisible();
+  await expect(button("Copy command")).toHaveCount(0);
+  await page.evaluate(() => (document.documentElement.dataset.member = "pro"));
+  await button("Copy command").click();
+  await expect(button("Copied")).toBeVisible();
+  await paste(page);
+  await expect(page.getByLabel("Paste here")).toHaveValue("npx shadcn@latest add @plain-pro/skills");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(SIZES.phone.width);
 });
 
+test("the sale leaves every page when it ends, also one that is open", async ({ page }) => {
+  const words = () => page.evaluate(() => document.body.innerText);
+  const sums = async () => (await words()).match(/\$(99|149)\b/g) ?? [];
+  await page.clock.install({ time: new Date("2027-01-16T11:59:00Z") });
+  await open(page, "/pricing");
+  expect(await sums()).toContain("$99");
+  await expect(page.getByText("Until January 15.", { exact: true })).toBeVisible();
+  await page.clock.fastForward(61_000);
+  await expect(page.getByRole("complementary", { name: "Offer" })).toBeHidden();
+  await expect.poll(sums).not.toContain("$99");
+  expect(await sums()).toContain("$149");
+  for (const path of ["/", "/pro", "/pricing", "/products"]) {
+    await open(page, path);
+    expect(await words(), path).not.toMatch(/\$99\b|New Year|January 15/);
+  }
+  await expect(page.getByRole("complementary", { name: "Offer" })).toBeHidden();
+});
+
+/** The offer is gone after its sale, and these look at it. */
+const DURING_SALE = new Date("2027-01-05T10:00:00Z");
+
 test("the offer above the header closes with the keyboard and stays closed", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await open(page, "/");
   const offer = page.getByRole("complementary", { name: "Offer" });
-  await expect(offer).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(offer).toContainText("New Year sale: Pro is $99 instead of $149, until January 15.", { useInnerText: true });
   await page.setViewportSize(SIZES.phone);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.getByRole("button", { name: "Close the offer" }).press("Enter");
@@ -2805,6 +3249,7 @@ test("the offer above the header closes with the keyboard and stays closed", asy
 });
 
 test("the offer of the app shell is in the sidebar, and closing it there closes it everywhere", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await page.setViewportSize({ width: 1366, height: 600 });
   await open(page, "/products");
   const offer = page.getByRole("complementary", { name: "Offer" });
@@ -2814,7 +3259,7 @@ test("the offer of the app shell is in the sidebar, and closing it there closes 
   /* A low window has one line of it, so the list keeps its room. */
   expect((await inSidebar.boundingBox())!.height).toBeLessThan(40);
   await page.setViewportSize(SIZES.desktop);
-  await expect(inSidebar).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(inSidebar).toContainText("$99 instead of $149 for Pro, until January 15", { useInnerText: true });
   await inSidebar.getByRole("button", { name: "Close the offer" }).press("Enter");
   await expect(offer).toBeHidden();
   expect(await page.evaluate(() => Boolean(document.activeElement!.closest("[data-sidebar-foot]")))).toBe(true);
@@ -2823,13 +3268,14 @@ test("the offer of the app shell is in the sidebar, and closing it there closes 
 });
 
 test("a phone has the offer in the menu, and the keyboard stays there once it is closed", async ({ page }) => {
+  await page.clock.setFixedTime(DURING_SALE);
   await page.setViewportSize(SIZES.phone);
   await open(page, "/screens");
   const offer = page.getByRole("complementary", { name: "Offer" });
   await expect(offer).toBeHidden();
   await page.getByRole("button", { name: "Menu", exact: true }).press("Enter");
   const menu = page.getByRole("dialog", { name: "Menu" });
-  await expect(menu.getByRole("complementary", { name: "Offer" })).toContainText("$99 instead of $149 for the first 25 buyers", { useInnerText: true });
+  await expect(menu.getByRole("complementary", { name: "Offer" })).toContainText("$99 instead of $149 for Pro, until January 15", { useInnerText: true });
   await menu.getByRole("button", { name: "Close the offer" }).press("Enter");
   await expect(offer).toBeHidden();
   await expect(menu).toBeFocused();
@@ -2850,4 +3296,35 @@ test("on a phone the search of the app shell is one button, and the bar fits", a
     expect((await button.boundingBox())!.width).toBeLessThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
+});
+
+test("on a phone the options button opens and closes, and a swipe goes on to the next one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await open(page, "/gradients");
+  await page.getByRole("link", { name: "Deep water" }).first().click();
+  await settled(page);
+  const bar = page.locator("[data-item-bar]");
+  /* The bar has what changes the view, and the way back stands beside it. */
+  await expect(bar.getByRole("button", { name: "Previous" })).toBeHidden();
+  const options = bar.getByRole("button", { name: "Options", exact: true });
+  const top = () => page.locator("[data-item-view=open]").evaluate((el) => el.scrollTop);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(top).toBeGreaterThan(200);
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(top).toBe(0);
+  await options.click();
+  await expect.poll(top).toBeGreaterThan(200);
+  await page.keyboard.press("Escape");
+  await expect.poll(top).toBe(0);
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+
+  /* The first one springs back. */
+  await swipe(page, 220);
+  /* It has sprung back once it no longer says that it slides. */
+  await expect(page.locator("[data-item-panel]")).not.toHaveAttribute("data-sliding");
+  await expect(page).toHaveURL(/\/gradients\/deep-water/);
+  await swipe(page, -220);
+  await expect(page).toHaveURL(/\/gradients\/sunrise/);
 });

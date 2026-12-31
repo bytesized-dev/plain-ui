@@ -33,6 +33,9 @@
 /* Who has Pro, and everyone else. Nobody who has it is asked to buy it. */
 @custom-variant pro (html[data-member="pro"] &);
 @custom-variant not-pro (html:not([data-member="pro"]) &);
+/* The sale is over, or there is none (lib/sale.ts). */
+@custom-variant sale-over (html[data-sale-over] &);
+@custom-variant not-sale-over (html:not([data-sale-over]) &);
 /* The header knows what to show of someone. */
 @custom-variant faced (html[data-face] &);
 
@@ -96,6 +99,15 @@ body > :is([role="dialog"], [role="alertdialog"], [data-radix-popper-content-wra
   /* What is in that row is in sight already. Without this, a menu that gives its button the focus back scrolls to the top. */
   [data-row-stays] :is(button, a, input) {
     scroll-margin-top: -7.5rem;
+  }
+  /* With the large groups on a line of their own, where the row has no room for all. */
+  @media (width < 90rem) {
+    html:has([data-site-bar]):has(main [data-row-stays="two"]) {
+      scroll-padding-top: 10.25rem;
+    }
+    [data-row-stays="two"] :is(button, a, input) {
+      scroll-margin-top: -10.25rem;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -261,4 +273,9 @@ body > :is([role="dialog"], [role="alertdialog"], [data-radix-popper-content-wra
 }
 .shiki .l {
   color: var(--brand);
+}
+
+/* On a phone the window around a screen shows the menu of its demo (view-talk.tsx). */
+html[data-menu-around] [data-demo-menu] {
+  display: none;
 }

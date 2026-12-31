@@ -4,7 +4,7 @@
  * The app shell of every page but the landing page: the sidebar, and the panel set beside it with its bar at
  * the top. It has no footer, so a short page and a long one end alike. The legal pages are in the sidebar.
  */
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -16,10 +16,11 @@ import { CONTENT_ID } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { NavAccount } from "./account/nav-account";
-import { AppMenu } from "./app-menu";
+import { AppMenu, MARK } from "./app-menu";
 import { AppSidebar, under } from "./app-sidebar";
 import { Logo } from "./logo";
 import { PanelFrame } from "./panel-frame";
+import { whenQuiet } from "./quiet";
 import { Search } from "./search";
 import { SidebarToggle } from "./sidebar-toggle";
 import { ThemeButton } from "./theme-button";
@@ -39,7 +40,7 @@ function Bar({ nav }: { nav: AppNav }) {
     <header data-site-bar data-silent className="sticky top-0 z-40 bg-page/90 backdrop-blur-md lg:top-2 print:static">
       <div className="flex h-14 items-center gap-x-2 px-4 [--control:36px] sm:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-3 lg:px-3">
         <div className="shrink-0 lg:min-w-0">
-          <Logo mark="size-5" href={home} className="lg:hidden" />
+          <Logo mark={MARK} href={home} className="lg:hidden" />
           <SidebarToggle />
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:justify-end lg:w-auto lg:justify-center print:hidden">
@@ -62,6 +63,9 @@ function Bar({ nav }: { nav: AppNav }) {
 }
 
 export function AppShell({ nav, children }: { nav: AppNav; children: React.ReactNode }) {
+  const [motion, setMotion] = useState<React.ReactNode>();
+  /* How a product opens. It comes after the page, so no page waits for it. */
+  useEffect(() => whenQuiet(() => void import("./product-motion").then((m) => setMotion(<m.ProductMotion />), () => {})), []);
   return (
       <div data-shell className="relative min-h-dvh bg-canvas text-ink [--bar-room:3.5rem] lg:[--bar-room:4rem]">
         <Suspense fallback={<div className="fixed inset-y-0 left-0 hidden w-(--rail) bg-canvas lg:block" />}>
@@ -77,6 +81,7 @@ export function AppShell({ nav, children }: { nav: AppNav; children: React.React
             </main>
           </div>
         </PanelFrame>
+        {motion}
       </div>
   );
 }

@@ -20,7 +20,7 @@ export default function ContextMenuDemo() {
   return (
     <ContextMenu>
       <ContextMenuTrigger className="grid h-[150px] w-full max-w-[280px] place-items-center rounded-(--card-radius) border border-dashed border-line-strong text-[13.5px] text-ink-2 select-none">
-        Right click here
+        Right click this preview
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>

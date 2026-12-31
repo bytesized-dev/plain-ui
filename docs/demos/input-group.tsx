@@ -11,7 +11,7 @@ export default function InputGroupDemo() {
     <div className="grid w-full max-w-[300px] gap-3">
       <InputGroup>
         <InputGroupAddon>https://</InputGroupAddon>
-        <InputGroupInput className="pl-0.5" defaultValue="acme.co" aria-label="Website" />
+        <InputGroupInput className="pl-0.5" defaultValue="plainui.dev" aria-label="Website" />
       </InputGroup>
       <InputGroup>
         <InputGroupAddon>

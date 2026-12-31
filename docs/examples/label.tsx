@@ -42,7 +42,7 @@ export function Dimmed() {
       </div>
       <Field disabled>
         <FieldLabel htmlFor="dimmed-domain">Custom domain</FieldLabel>
-        <Input id="dimmed-domain" placeholder="app.acme.co" disabled />
+        <Input id="dimmed-domain" placeholder="app.plainui.dev" disabled />
       </Field>
     </div>
   )

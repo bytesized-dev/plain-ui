@@ -892,7 +892,7 @@ function RailOnboardingScreen({
         <p className={cn(lead, "mt-[15px] text-center")}>{count < minPhotos && count > 0 ? `${count} of ${minPhotos} photos added.` : `It takes ${minPhotos} photos or more.`}</p>
         {count === 0 ? (
           <>
-            <PhotoRow />
+            <PhotoRow photos={samplePhotos} />
             <Button type="button" data-ask aria-haspopup="dialog" className={cn(dark, "mx-auto mt-10 h-10 w-[96px] px-4 text-[14px] md:mt-[94px]")} onClick={() => setOpen("photos")}>
               Add
             </Button>
@@ -2249,38 +2249,16 @@ function ProfilePage() {
   )
 }
 
-/** Three drawn pictures in a row, where their own will be. The middle one stands in front. */
-function PhotoRow() {
-  const side = "absolute top-8 size-[136px] overflow-hidden rounded-[18px] motion-safe:animate-[rail-fan_798ms_var(--bounce)_90ms_backwards]"
+/** Three photos in a row, where their own will be. The middle one stands in front. Without samples each is an empty frame. */
+function PhotoRow({ photos = [] }: { photos?: RailPhoto[] }) {
+  const side = "absolute top-8 size-[136px] rounded-[18px] motion-safe:animate-[rail-fan_798ms_var(--bounce)_90ms_backwards]"
   return (
     <div aria-hidden className="relative mx-auto mt-10 h-[200px] w-[318px] max-w-full md:mt-[86px]">
-      <span className={cn(side, "start-0")}>
-        <svg viewBox="0 0 136 136" className="size-full">
-          <path d="M0 0h136v136H0Z" fill="var(--art-green)" fillOpacity="0.45" />
-          <path d="M0 100h136v36H0Z" fill="var(--art-green)" />
-          <path d="M18 100V58h40v42Z" fill="var(--art-cream)" />
-          <path d="M12 60 38 36l26 24Z" fill="var(--art-red)" />
-          <path d="M32 100V78h12v22Z" fill="var(--art-wood)" />
-        </svg>
-      </span>
-      <span className={cn(side, "end-0")}>
-        <svg viewBox="0 0 136 136" className="size-full">
-          <path d="M0 0h136v136H0Z" fill="var(--art-gold)" fillOpacity="0.55" />
-          <path d="M0 98h136v38H0Z" fill="var(--art-wood)" />
-          <path d="M72 62h36v26a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14Z" fill="var(--art-blue)" />
-          <path d="M108 68h5a8 8 0 0 1 0 16h-5" fill="none" stroke="var(--art-blue)" strokeWidth="5" />
-          <path d="M83 52c-4-6 4-8 0-15M97 52c-4-6 4-8 0-15" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="absolute inset-x-0 top-0 mx-auto size-[200px] overflow-hidden rounded-[24px] shadow-[0_0_0_5px_var(--page),0_10px_28px_rgb(0_0_0/0.22)] motion-safe:animate-[rail-fan_798ms_var(--bounce)_backwards]">
-        <svg viewBox="0 0 166 166" className="size-full">
-          <path d="M0 0h166v166H0Z" fill="var(--art-pink)" />
-          <circle cx="112" cy="62" r="22" fill="var(--art-gold)" />
-          <path d="M0 98c28-22 48-24 76-6s54 10 90-14v88H0Z" fill="var(--art-blue)" fillOpacity="0.55" />
-          <path d="M0 122c40-20 70-10 98 2s46 8 68-4v46H0Z" fill="var(--art-blue)" />
-          <path d="M0 146c50-12 100 6 166-8v28H0Z" fill="var(--art-dark)" fillOpacity="0.6" />
-        </svg>
-      </span>
+      {[cn(side, "start-0"), cn(side, "end-0"), "absolute inset-x-0 top-0 mx-auto size-[200px] rounded-[24px] shadow-[0_0_0_5px_var(--page),0_10px_28px_rgb(0_0_0/0.22)] motion-safe:animate-[rail-fan_798ms_var(--bounce)_backwards]"].map((place, n) => (
+        <span key={place} className={cn("grid place-items-center overflow-hidden bg-(--art-mat) text-(--paper-ink-2)", place)}>
+          {photos[n] ? <Picture photo={photos[n]} /> : <ImageIcon size={n === 2 ? 44 : 30} />}
+        </span>
+      ))}
     </div>
   )
 }

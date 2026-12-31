@@ -4,16 +4,19 @@ import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { CheckIcon } from "@/components/icons/check";
 import { BuyForm } from "@/components/site/account/buy";
 import { ProBadge } from "@/components/site/pro-badge";
+import { BySale } from "@/components/site/sale";
 import { Button } from "@/components/ui/button";
 import { ACCOUNTS_ON, NOTIFY } from "@/lib/accounts";
 import { PRO_ICONS } from "@/lib/all-icons";
 import { COUNT } from "@/lib/catalog";
 import { FREE_GRADIENTS, PRO_GRADIENTS } from "@/lib/gradients";
+import { SKILLS_IN_WORDS } from "@/lib/skills";
 import { ICONS } from "@/lib/icons";
 import { MARK } from "@/components/blocks/plain-mark";
-import { ON_SALE, PRICE } from "@/lib/pricing";
+import { ON_SALE, PRICE, SALE } from "@/lib/pricing";
 import { IS_PREVIEW } from "@/lib/site";
 import { FREE_APPS, FREE_APP_COUNT, PAID_PRODUCTS, PRO_COUNT } from "@/lib/pro";
+import { HAS_SALE } from "@/lib/sale";
 import { SCREEN_COUNT } from "@/lib/screens";
 import { cn } from "@/lib/utils";
 
@@ -25,17 +28,17 @@ const PRO = [
   `${PRO_COUNT.blocks} blocks and ${PRO_COUNT.components} components`,
   `${PRO_ICONS.length.toLocaleString("en")} more icons`,
   `${PRO_GRADIENTS.length} more gradients`,
-  "Four skills for your agent",
+  `${SKILLS_IN_WORDS} skills for your agent`,
 ];
 
-function Plan({ name, was, price, per, note, points, children, className, checks = "text-ink-2", short }: { name: React.ReactNode; /** The price after this one, crossed out. */ was?: number; price: number; per?: string; note: string; points: string[]; children: React.ReactNode; className?: string; checks?: string; /** On the home page: under a heading of its own, and in its lighter type. */ short?: boolean }) {
+function Plan({ name, was, price, per, note, points, children, className, checks = "text-ink-2", short }: { name: React.ReactNode; /** The price without the sale, crossed out. */ was?: number; price: React.ReactNode; per?: string; note: React.ReactNode; points: string[]; children: React.ReactNode; className?: string; checks?: string; /** On the home page: under a heading of its own, and in its lighter type. */ short?: boolean }) {
   const Name = short ? "h3" : "h2";
   return (
     <li className={cn("relative flex flex-col overflow-hidden rounded-composer border p-7", !short && "lg:min-h-[500px]", className)}>
       <Name className={cn("flex h-7 items-center gap-2 text-[17px]", short ? "font-medium" : "font-semibold")}>{name}</Name>
       <p className="mt-6 flex h-[60px] items-baseline gap-2.5 tabular-nums">
         {was && (
-          <s className="text-[26px] font-medium tracking-[-0.02em] opacity-75">
+          <s className="text-[26px] font-medium tracking-[-0.02em] opacity-75 sale-over:hidden">
             <span className="sr-only">Full price </span>${was}
           </s>
         )}
@@ -103,13 +106,13 @@ export function PricingCards({ short }: { short?: boolean }) {
         short={short}
         name={
           <>
-            Pro, once <span className="rounded-pill border border-current px-2.5 py-0.5 text-[12.5px] font-medium">First {PRICE.earlyBuyers} buyers</span>
+            Pro, once {HAS_SALE && <span className="rounded-pill border border-current px-2.5 py-0.5 text-[12.5px] font-medium sale-over:hidden">{SALE.name}</span>}
           </>
         }
-        was={PRICE.full}
-        price={PRICE.early}
+        was={HAS_SALE ? PRICE.full : undefined}
+        price={<BySale sale={SALE.price} normal={PRICE.full} />}
         per="once"
-        note={`Then $${PRICE.full}. Nothing renews.`}
+        note={<><BySale sale={`Until ${SALE.day}. `} />Nothing renews.</>}
         points={short ? [`${PAID_PRODUCTS.length} whole apps`, `${PRO_COUNT.screens} more screens`, "Every future update"] : [...PRO, "Every future update"]}
         checks="text-brand-ink"
         className="light isolate border-transparent bg-brand text-brand-ink [--focus:var(--brand-ink)]!"

@@ -1,5 +1,6 @@
 import type { Entry } from "@/lib/library";
 import { blockCards, latestCards, type LibraryCard } from "@/lib/latest";
+import { itemOf } from "@/lib/list-item";
 
 /*
  * The lists of the library home, cut into small files. The home page carries the first cards of
@@ -8,8 +9,8 @@ import { blockCards, latestCards, type LibraryCard } from "@/lib/latest";
  */
 export const CARDS_IN_FILE = 48;
 
-/** A file of a list, and how many cards the whole list has. */
-export type CardFile = { total: number; cards: LibraryCard[] };
+/** A file of a list, how many cards the whole list has, and how many of those open in place. */
+export type CardFile = { total: number; opens: number; cards: LibraryCard[] };
 
 const KINDS = {
   latest: latestCards,
@@ -26,8 +27,9 @@ export function cardFiles(entries: Entry[]): Map<string, CardFile> {
     const all = cardsOf(entries);
     for (const [price, fits] of Object.entries(PRICES)) {
       const cards = all.filter(fits);
+      const opens = cards.filter(itemOf).length;
       for (let at = 0; at === 0 || at * CARDS_IN_FILE < cards.length; at++)
-        files.set(`${kind}-${price}-${at}`, { total: cards.length, cards: cards.slice(at * CARDS_IN_FILE, (at + 1) * CARDS_IN_FILE) });
+        files.set(`${kind}-${price}-${at}`, { total: cards.length, opens, cards: cards.slice(at * CARDS_IN_FILE, (at + 1) * CARDS_IN_FILE) });
     }
   }
   return files;

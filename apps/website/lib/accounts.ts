@@ -26,7 +26,7 @@ export const WHO_COOKIE = /(?:^|; )plain_account=(free|pro)(?:;|$)/;
 
 /*
  * Someone who is signed in has the library for a home page, so "/" leads them there: in cloudflare-worker.ts before anything
- * is sent, and else in MEMBER_SCRIPT. The menu of their picture has the landing page itself, at an address that stays.
+ * is sent, and else in MEMBER_SCRIPT. The main menu of the app shell has the landing page itself for them, at an address that stays.
  */
 export const MEMBER_HOME = "/library";
 export const LANDING = "/?landing";

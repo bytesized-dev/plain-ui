@@ -24,7 +24,10 @@ import { SlidersIcon } from "@/components/icons/sliders";
 import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
+import type { DemoMenu } from "@/components/site/live-frames";
+import { LogoTile } from "@/components/site/logo-tile";
 import { Seg, useLook } from "@/components/site/look";
+import { gradientParts } from "@/components/site/gradients/ready-parts";
 import { ProBadge } from "@/components/site/pro-badge";
 import { UnlockPro } from "@/components/site/unlock-pro";
 import { Button } from "@/components/ui/button";
@@ -40,6 +43,8 @@ import { cn } from "@/lib/utils";
 
 import { ItemFrame } from "./item-frame";
 import { ItemMore } from "./item-more";
+import { glide, useOptions } from "./use-options";
+import { useSlide, type Beside } from "./use-slide";
 
 const code = () => import("./item-code");
 const CodeParts = later(code, () => <Skeleton className="h-12" />);
@@ -48,13 +53,24 @@ const ItemDemo = later(demo, undefined, dynamic(demo));
 const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
-const GradientStage = dynamic(stage);
+/* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
+// eslint-disable-next-line shadcn/no-inline-styles -- the picture is another one for each gradient
+const LaterStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
+/** Drawn at once where a list has brought it, because the card grows into it. Its own page has it in the HTML. */
+function GradientStage(props: React.ComponentProps<typeof LaterStage>) {
+  const [Stage] = useState(() => gradientParts()?.Stage ?? LaterStage);
+  return <Stage {...props} />;
+}
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
-const GradientDownload = dynamic(saves);
+const GradientDownload = later(saves, undefined, dynamic(saves));
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const GradientControls = dynamic(controls);
+const LaterControls = later(controls, undefined, dynamic(controls));
+function GradientControls(props: React.ComponentProps<typeof LaterControls>) {
+  const [Controls] = useState(() => gradientParts()?.Controls ?? LaterControls);
+  return <Controls {...props} />;
+}
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
-const GradientCopies = dynamic(copies);
+const GradientCopies = later(copies, undefined, dynamic(copies));
 /** What the view needs at once, before the rest has come. */
 export type ViewItem = {
   name: string;
@@ -69,7 +85,7 @@ export type ViewItem = {
   /** What it is of a whole product, which runs in the live demos. Its name starts with that product then. */
   of?: ProPiece["kind"];
   /** For a component or a block of a product: how large it is. */
-  size?: { width: number; height: number };
+  size?: { width: number; height: number; room?: boolean };
 };
 
 type Props = {
@@ -91,13 +107,13 @@ type Props = {
   /** What is around the preview did not load. */
   onAgain?: () => void;
   onBack?: () => void;
-  place?: { at: number; count: number; onStep: (by: 1 | -1) => void };
+  place?: { at: number; count: number; onStep: (by: 1 | -1) => void; /** What a step would lead to. */ peek: (by: 1 | -1) => Beside | undefined };
   /** A press on a link inside. It answers whether the thing it leads to opened in place. */
   onGo?: (link: HTMLAnchorElement) => boolean;
 };
 
 /* These have use for more room than their card gives them. The others keep the width they have there, so they only move. */
-const ROOMY = new Set(["kill-ai-slop", "table", "data-table", "data-grid", "code-editor", "log-view", "diff-view", "sidebar", "resizable", "carousel", "menubar", "navigation-menu", "stepper", "pagination"]);
+const ROOMY = new Set(["table", "data-table", "data-grid", "code-editor", "log-view", "diff-view", "sidebar", "resizable", "carousel", "menubar", "navigation-menu", "stepper", "pagination"]);
 
 /* A quiet round control, in the inspector and in the bar at the bottom. */
 const ROUND = "size-8 shrink-0 rounded-full text-ink-2 hover:bg-hover hover:text-ink aria-expanded:not-hover:bg-transparent aria-pressed:bg-hover aria-pressed:text-ink";
@@ -123,6 +139,20 @@ function Page({ children }: { children: React.ReactNode }) {
   );
 }
 
+/* Where a screen is as narrow as on a phone. */
+const PHONE_WIDE = "(max-width: 639px)";
+const watchPhone = (tell: () => void) => {
+  const query = matchMedia(PHONE_WIDE);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+};
+
+/* How tall the preview is on a phone. The part of a Pro app leaves room for the button to get it, over the bar at the foot of the window. */
+const PAGE_TALL = "h-[min(100svh-4.25rem,200cqw)]";
+const PART_TALL = "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]";
+const THING_TALL = "h-[min(64svh,540px)]";
+const GRADIENT_TALL = "h-[62.5cqw]";
+
 /**
  * One thing of the library: a preview that fills its side, with nothing of ours on it, and beside it the inspector with every
  * control, which is as tall and as round. Where that is hidden or has no room beside it, a bar at the bottom of the window has what is
@@ -132,14 +162,17 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const over = state !== undefined;
   const inspectorId = useId();
   const inspectorRef = useRef<HTMLElement>(null);
-  /* Whether the page was last sent to the options. It may still be on its way there. */
-  const toOptions = useRef(false);
   const hideRef = useRef<HTMLButtonElement>(null);
   const showRef = useRef<HTMLButtonElement>(null);
   const fullRef = useRef<HTMLButtonElement>(null);
   const look = useLook();
   const [density, setDensity] = useState<Density>();
   const stageRef = useRef<HTMLDivElement>(null);
+  const { ref: optionsRef, open: optionsOpen, toggle: toggleOptions, leave: leaveOptions } = useOptions(inspectorRef, state);
+  const barRef = useRef<HTMLDivElement>(null);
+  /* On a phone the menu of a demo is in the options, so it covers nothing of the preview. */
+  const phoneWide = useSyncExternalStore(watchPhone, () => matchMedia(PHONE_WIDE).matches, () => false);
+  const [menu, setMenu] = useState<DemoMenu & { of: string; pick: (value: string) => void }>();
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [example, setExample] = useState("");
   const [name, setName] = useState(item.name);
@@ -149,6 +182,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const [mode, setMode] = useState(item.mode);
   /* The page or state of a screen of Plain Pro. */
   const [asked, setAsked] = useState("");
+  const { beside: next, counting } = useSlide(stageRef, barRef, place, phoneWide && state === "open");
   /* Another one starts with its preview. */
   if (name !== item.name) {
     setName(item.name);
@@ -194,6 +228,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   });
   const keys = useEffectEvent((e: KeyboardEvent) => {
     if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    /* Open options have a use for it first (useOptions). */
     if (e.key === "Escape") return spared.current ? undefined : onBack?.();
     const at = e.target as Element;
     /* In the preview and in a control the arrows belong to what is there, and so they do in a popup of the preview, which is drawn outside of the view. */
@@ -266,7 +301,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         failedLabel="Not copied"
         onCopyError={() => toast.error("Could not reach the clipboard")}
         disabled={installPending}
-        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden", /* The files of a skill are copied by hand. */ kind === "skill" && "hidden")}
+        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden")}
       >
         Copy command
       </CopyButton>
@@ -302,9 +337,9 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const showTheme = !demos || !closed || !!product || !!(view?.pictures?.light && view.pictures.dark);
   const inspectorBody =
     kind === "skill" ? (
-      <SkillOptions name={item.name} example={example} onChange={setExample} />
+      <ItemSkill name={item.name} asked />
     ) : isGradient ? (
-      !item.pro && <GradientControls key={item.name} name={item.name} />
+      <GradientControls key={item.name} name={item.name} />
     ) : screen ? (
       <ScreenOptions
         views={views}
@@ -315,6 +350,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         showTheme={showTheme}
         viewport={isWholePage && (!closed || !demos || product || view?.pictures?.phone) ? viewport : undefined}
         onViewport={isWholePage ? setViewport : undefined}
+        menu={phoneWide && menu?.of === item.name ? menu : undefined}
       />
     ) : (
       <ComponentOptions
@@ -358,13 +394,11 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   /* The bar stays while the page scrolls, so there the preview may be out of sight. */
   const pickTab = (next: "preview" | "code") => {
     setTab(next);
-    /* On its way to the options the page would go on there. Get there first, and come back a frame later: Safari drops a scroll back in the same one. */
-    if (toOptions.current) inspectorRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    leaveOptions();
     requestAnimationFrame(() => {
       const stage = stageRef.current;
-      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: glide() });
     });
-    toOptions.current = false;
   };
   const tabs = (className?: string) => canCode && (
     <div onPointerEnter={near} onFocus={near} className={cn(forPro, className)}>
@@ -397,14 +431,17 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       <div
         data-item-panel
         className={cn(
-          "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height] duration-(--motion-base) ease-plain motion-reduce:transition-none",
-          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot. */
+          /* While a finger moves it, what is beside stays out of sight. */
+          "data-sliding:max-sm:overflow-x-clip",
+          "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height,max-width] duration-(--motion-base) ease-plain motion-reduce:transition-none",
+          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot, but a gradient gets smaller there, so it is always the picture of its card. */
+          isGradient && ["@5xl/viewer:mx-auto", inspectorOpen ? "@5xl/viewer:max-w-[min(100%,max(440px,100dvh-5rem)*1.6+316px)]" : "@5xl/viewer:max-w-[min(100%,max(320px,100dvh-6rem)*1.6)]"],
           inspectorOpen
             ? "@5xl/viewer:h-[max(440px,min(100dvh-5rem,(100cqw-316px)*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_304px] @5xl/viewer:gap-x-3"
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
+        <div ref={stageRef} data-item-stage className={cn("max-sm:touch-pan-y max-sm:touch-pinch-zoom in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? [PAGE_TALL, /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : isGradient ? /* It covers its stage. A background would show around it when the movement drops a frame. */ [GRADIENT_TALL, "bg-transparent dark:bg-transparent"] : framed ? PART_TALL : THING_TALL)}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -421,20 +458,20 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           >
             {(kind === "component" || kind === "skill") && !framed && (
               <>
-                <div key={`slot ${item.name}`} data-item-slot hidden={!lent || !!example} className={cn("grid w-full grid-cols-1 place-items-center", ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-(--card-thing,420px)")} />
+                <div key={`slot ${item.name}`} data-item-slot hidden={!lent || !!example} className={cn("grid w-full grid-cols-1 place-items-center", kind === "skill" || ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-(--card-thing,420px)")} />
                 {!lent && state !== "ready" && (
-                  <div data-item-thing hidden={!!example} key={`own ${item.name}`} className={cn("grid w-full grid-cols-1 place-items-center", ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-[420px]")}>
+                  <div data-item-thing hidden={!!example} key={`own ${item.name}`} className={cn("grid w-full grid-cols-1 place-items-center", kind === "skill" || ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-[420px]")}>
                     {kind === "skill" ? <ItemSkill name={item.name} /> : <ItemDemo name={item.name} />}
                   </div>
                 )}
                 {example && (
                   <div key={example} data-item-thing className="grid w-full max-w-[640px] animate-in grid-cols-1 place-items-center duration-(--motion-slow) fade-in-0">
-                    {kind === "skill" ? <SkillExample name={item.name} example={example} /> : <ItemDemo name={item.name} example={example} />}
+                    <ItemDemo name={item.name} example={example} />
                   </div>
                 )}
               </>
             )}
-            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} />}
+            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} leaving={state === "leaving"} />}
             {product && closed ? (
               <div data-item-thing className="size-full overflow-auto pb-16">
                 <p className="py-5 text-center text-[13px] text-ink-2">Linked screenshots</p>
@@ -451,6 +488,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
                 there={!over || !!there}
                 leaving={state === "leaving"}
                 onReady={screen ? early : undefined}
+                outside={phoneWide}
+                onMenu={screen ? (next, pick) => setMenu(next && { ...next, of: item.name, pick }) : undefined}
               />
             )}
           </div>
@@ -466,6 +505,16 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             <MinimizeIcon play="none" />
           </Button>
         </div>
+
+        {next && <BesideOne next={next} page={isWholePage} className={isWholePage ? PAGE_TALL : isGradient ? GRADIENT_TALL : framed ? PART_TALL : THING_TALL} />}
+        {/* Where it is in the list, over the preview while a finger moves it. */}
+        {place && counting && (
+          <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 top-0 z-10 flex items-end justify-center pb-3 sm:hidden", isWholePage ? PAGE_TALL : isGradient ? GRADIENT_TALL : framed ? PART_TALL : THING_TALL)}>
+            <p className="rounded-full bg-raised px-3 py-1 text-[12.5px] font-medium text-ink tabular-nums shadow-float">
+              {place.at + 1} of {place.count.toLocaleString("en")}
+            </p>
+          </div>
+        )}
 
         <aside
           ref={inspectorRef}
@@ -487,11 +536,24 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             <div className="flex min-w-0 items-center gap-2">
               <Title className="truncate text-[17px] font-medium tracking-[-0.02em] text-ink">{item.title}</Title>
               {item.pro && <ProBadge small />}
+              {/* Where the bar has no room for it. It is also the way for someone who can't swipe. */}
+              <div className="ms-auto shrink-0 sm:hidden">{steps}</div>
             </div>
             {tabs("hidden @5xl/viewer:block")}
           </div>
 
           <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-5 overflow-y-auto px-5 py-3 empty:py-0">
+            {/* What is in a product says which one, and leads to it. */}
+            {kind === "part" && (
+              <Row label="From" className="-mb-2">
+                {data?.part?.logo && (
+                  <Link href={data.part.href} className="flex min-w-0 items-center gap-2 rounded-md text-ink hover:underline focus-ring">
+                    <LogoTile logo={data.part.logo} className="size-5" />
+                    <span className="truncate">{data.part.title}</span>
+                  </Link>
+                )}
+              </Row>
+            )}
             {inspectorBody}
           </div>
 
@@ -509,15 +571,36 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       {!product && <AboutPanel item={item} data={data} screen={screen} onAgain={onAgain} className={inspectorOpen ? undefined : "@5xl/viewer:mt-18"} />}
 
       {/* It stands under the preview and never on it. Further down the page it stays in sight. */}
-      <div data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center px-3 *:pointer-events-auto", inspectorOpen && "@5xl/viewer:hidden")}>
-        <div className="flex items-center gap-0.5 rounded-full bg-raised p-1 shadow-float">
-          {goBack}
-          {steps}
-          {tabs()}
-          <Button type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "@5xl/viewer:hidden")} aria-label="Go to the options" data-tip="Options" onClick={() => {
-            toOptions.current = true;
-            inspectorRef.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-          }}>
+      <div ref={barRef} data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center max-sm:touch-pan-y max-sm:touch-pinch-zoom px-3 *:pointer-events-auto max-sm:gap-2", inspectorOpen && "@5xl/viewer:hidden")}>
+        {/* On a phone the way back stands alone, so that the bar has only what changes the view. */}
+        <div className="self-center rounded-full bg-raised p-1 shadow-float sm:hidden">{goBack}</div>
+        <div className="flex items-center gap-0.5 rounded-full bg-raised p-1 shadow-float max-sm:gap-1.5">
+          <div className="flex items-center gap-0.5 max-sm:hidden">
+            {goBack}
+            {steps}
+          </div>
+          {item.pro ? (
+            <>
+              {tabs("max-sm:hidden")}
+              {/* A phone has the preview and the way to get it. Someone who has Pro copies the command, which is all its Code tab has. */}
+              <Seg label="View" value={tab} onChange={pickTab} options={[{ value: "preview", label: "Preview" }]} className="sm:hidden" />
+              <UnlockPro className="h-8 px-4 text-[13px] sm:hidden" />
+              {product ? (
+                <Button asChild size="sm" className="hidden h-8 px-4 pro:max-sm:inline-flex">
+                  <Link href={`${product.home}#get-it`}>Get the code</Link>
+                </Button>
+              ) : (
+                kind !== "skill" && (
+                  <CopyButton size="sm" variant="default" value={install} copiedLabel="Copied" failedLabel="Not copied" onCopyError={() => toast.error("Could not reach the clipboard")} disabled={installPending} className="hidden h-8 px-4 text-primary-foreground pro:max-sm:inline-flex">
+                    Copy command
+                  </CopyButton>
+                )
+              )}
+            </>
+          ) : (
+            tabs()
+          )}
+          <Button ref={optionsRef} type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "aria-expanded:bg-hover aria-expanded:text-ink aria-expanded:not-hover:bg-hover @5xl/viewer:hidden")} aria-expanded={optionsOpen} aria-controls={inspectorId} aria-label="Options" data-tip="Options" onClick={toggleOptions}>
             <SlidersIcon />
           </Button>
           <Button ref={showRef} type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "hidden @5xl/viewer:inline-flex")} aria-expanded={inspectorOpen} aria-controls={inspectorId} aria-label="Show inspector" data-tip="Show inspector" onClick={() => showInspector(true)}>
@@ -558,6 +641,26 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
     >
       <div data-item-behind className="fixed inset-0 bg-page" />
       <div className="relative">{body}</div>
+    </div>
+  );
+}
+
+/** What a swipe brings in, as it will look when it has opened. */
+function BesideOne({ next, page, className }: { next: Beside & { by: 1 | -1 }; /** It fills the preview from edge to edge. */ page: boolean; /** As tall as the preview. */ className: string }) {
+  return (
+    <div aria-hidden inert data-item-beside className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden bg-canvas in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none sm:hidden dark:bg-surface", className, next.by > 0 ? "translate-x-[calc(var(--slide)+100%+12px)]" : "translate-x-[calc(var(--slide)-100%-12px)]")}>
+      {next.gradient ? (
+        <GradientStage name={next.name} title={next.title} />
+      ) : next.demo ? (
+        <div className="grid size-full place-items-center px-6">
+          <ItemDemo name={next.name} />
+        </div>
+      ) : next.picture ? (
+        /* eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already */
+        <img src={next.picture} alt="" className={page ? "absolute inset-x-0 top-0 w-full" : "absolute inset-0 m-auto max-h-full max-w-full object-contain"} />
+      ) : (
+        <p className="grid size-full place-items-center px-6 text-center text-[15px] font-medium text-ink-2">{next.title}</p>
+      )}
     </div>
   );
 }
@@ -657,6 +760,7 @@ function ScreenOptions({
   showTheme,
   viewport,
   onViewport,
+  menu,
 }: {
   views: NonNullable<ItemData["views"]>;
   pickedView?: string;
@@ -666,6 +770,7 @@ function ScreenOptions({
   onMode: (mode: Mode) => void;
   viewport?: "desktop" | "phone";
   onViewport?: (viewport: "desktop" | "phone") => void;
+  menu?: DemoMenu & { pick: (value: string) => void };
 }) {
   return (
     <div className="grid gap-4">
@@ -692,35 +797,14 @@ function ScreenOptions({
           <FilterMenu label="Page or state" picked={pickedView} choices={views} onPick={onView} className="w-full justify-between" />
         </div>
       )}
+      {menu && (
+        <div role="group" aria-label={menu.label} className="grid gap-1.5">
+          <span className="text-[12.5px] text-ink-2">{menu.label}</span>
+          <FilterMenu label={menu.label} picked={menu.value} choices={menu.options.map((one) => ({ id: one.value, label: one.label }))} onPick={menu.pick} className="w-full justify-between" />
+        </div>
+      )}
     </div>
   );
-}
-
-/* Examples already shipped with the kit illustrate the checks in each skill. */
-const CHECKS: Record<string, { title: string; component: string; id: string }[]> = {
-  "design-rules": [{ title: "Form layout", component: "field", id: "BillingDetails" }],
-  "build-a-screen": [
-    { title: "Loading", component: "skeleton", id: "LoadedSwap" },
-    { title: "Validation", component: "field", id: "ErrorOnBlur" },
-  ],
-  "test-like-a-real-user": [{ title: "Keyboard checkout", component: "stepper", id: "CheckoutFlow" }],
-};
-
-function SkillOptions({ name, example, onChange }: { name: string; example: string; onChange: (id: string) => void }) {
-  const checks = CHECKS[name];
-  if (!checks) return null;
-  return (
-    <div role="group" aria-label="Examples" className="-mx-2.5 grid gap-0.5">
-      {[{ title: "Illustration", id: "" }, ...checks].map(({ title, id }) => (
-        <button key={id} type="button" className={PICK} aria-pressed={id === example} onClick={() => onChange(id)}>{title}</button>
-      ))}
-    </div>
-  );
-}
-
-function SkillExample({ name, example }: { name: string; example: string }) {
-  const check = CHECKS[name]?.find(({ id }) => id === example);
-  return check && <ItemDemo name={check.component} example={check.id} />;
 }
 
 function ComponentOptions({ mode, setMode, density, setDensity, showTheme, demos, data, example, onExample }: {
@@ -859,8 +943,6 @@ function About({ item, data, screen, onAgain }: { item: ViewItem; data?: ItemDat
         )}
       </div>
 
-      {data.does && <DocRow title="What the skill checks"><List items={data.does} /><ItemSkill className="text-ink" /></DocRow>}
-
       {/* API reference stays directly scannable at a comfortable width for long types */}
       {(!!data.props?.length || data.takes) && (
         <section className="min-w-0 text-[14px] text-ink-2 [&_td]:align-top [&_td]:[overflow-wrap:anywhere]">
@@ -901,6 +983,12 @@ function About({ item, data, screen, onAgain }: { item: ViewItem; data?: ItemDat
       {/* Progressive disclosure rows in a clean, readable single column */}
       {hasDisclosures && (
         <div className="grid grid-cols-1">
+          {data.does && (
+            <DocRow title="What the skill does" open>
+              <List items={data.does} />
+              <ItemSkill className="mt-8 text-ink" />
+            </DocRow>
+          )}
           {usageLists.length > 0 && (
             <DocRow title={usageLists.length === 1 ? usageLists[0].title : "Usage guidance"}>
               {usageLists.map(({ title, items }) => (

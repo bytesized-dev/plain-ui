@@ -4,7 +4,7 @@
  * 1. next build, with PLAIN_STATIC=1, writes every page to out/.
  * 2. This adds what the Next.js server does elsewhere: the markdown pages, the
  *    search list, llms.txt, the redirects and the headers.
- * 3. The files of the icons and of the parts of a product are put into packs, so thousands fit.
+ * 3. The files of the icons, of the parts of a product and of the gradients are put into packs, so thousands fit.
  * 4. The MCP server is bundled into .cloudflare/, with the sources it prints.
  *
  * docs/CLOUDFLARE.md says how to run and publish it.
@@ -57,7 +57,7 @@ const WORKER = ".cloudflare";
 /** What Cloudflare allows on the free plan. */
 const MAX_FILES = 20_000;
 /** The build stops here, so there is time to act before Cloudflare refuses one. */
-const FILE_LIMIT = 19_000;
+const FILE_LIMIT = 19_500;
 const MAX_FILE_MB = 25;
 
 type Redirect = { source: string; destination: string; permanent?: boolean };
@@ -143,13 +143,13 @@ async function everyHeader(): Promise<Header[]> {
 const canonical = (section: string, name: string) => ({ key: "Link", value: `<${addressOf(`/${section}/${name}`)}>; rel="canonical"` });
 
 /* What a file is, by its ending. The pictures of shared links have none. */
-const TYPES = { mp3: "audio/mpeg", html: "text/html; charset=utf-8", txt: "text/plain; charset=utf-8", md: "text/markdown; charset=utf-8", json: "application/json" };
+const TYPES = { mp3: "audio/mpeg", avif: "image/avif", html: "text/html; charset=utf-8", txt: "text/plain; charset=utf-8", md: "text/markdown; charset=utf-8", json: "application/json" };
 const PICTURE = /(^|\/)opengraph-image[^/.]*$/;
 
 /* Moves the files of the pages there are thousands of into packs. The headers go in with each file, because _headers is only for files that are sent as they are. */
 export async function packPages(out: string, everywhere: Header[]) {
   const packs = new Map<string, { path: string; file: string }[]>();
-  for (const folder of ["icons", "products", "r", "api/items/icon", "icon-sounds"]) {
+  for (const folder of ["icons", "products", "r", "api/items/icon", "icon-sounds", "gradients", "api/items/gradient", "thumbs"]) {
     for (const entry of readdirSync(join(out, folder), { recursive: true, withFileTypes: true })) {
       if (!entry.isFile()) continue;
       const file = join(entry.parentPath, entry.name);
@@ -169,7 +169,7 @@ export async function packPages(out: string, everywhere: Header[]) {
         const headers = Object.fromEntries(everywhere.map(({ key, value }) => [key, value]));
         Object.assign(headers, { "Content-Type": type, "Cache-Control": "public, max-age=0, must-revalidate", ETag: `"${createHash("sha256").update(bytes).digest("hex").slice(0, 32)}"` });
         if (path.endsWith(".md")) headers.Link = canonical("icons", path.slice("/icons/".length, -".md".length)).value;
-        const zipped = type !== "image/png" && type !== TYPES.mp3;
+        const zipped = type !== "image/png" && type !== TYPES.mp3 && type !== TYPES.avif;
         return { path, bytes: zipped ? await gzip(bytes) : bytes, gzip: zipped, headers };
       }),
     );

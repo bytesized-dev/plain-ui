@@ -36,16 +36,46 @@ test("a gradient opens over the list, goes to the next one, and Back closes it",
   await expect(stage(page)).toHaveCount(0);
 });
 
-test("the list can be narrowed to a surface and a price", async ({ page }) => {
+/** What a canvas shows, small enough to compare two of any size. */
+const seen = (page: Page, of: string) =>
+  page.locator(of).evaluate((canvas) => {
+    const small = Object.assign(document.createElement("canvas"), { width: 160, height: 100 });
+    const paint = small.getContext("2d")!;
+    paint.drawImage(canvas as HTMLCanvasElement, 0, 0, 160, 100);
+    return [...paint.getImageData(0, 0, 160, 100).data];
+  });
+
+for (const [name, title] of [["deep-water", "Deep water"], ["orchid", "Orchid"]])
+  test(`${title} is the same picture on its card and opened, however large`, async ({ page }) => {
+    /* Nothing moves then. */
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/gradients");
+    const card = await seen(page, `[data-item="${name}"] canvas`);
+    expect(Math.max(...card)).toBeGreaterThan(0);
+    await page.getByRole("link", { name: title }).click();
+    const difference = async () => {
+      const large = await seen(page, "[data-stage] > canvas:not([data-from-card])");
+      return large.reduce((sum, value, at) => sum + Math.abs(value - card[at]), 0) / large.length;
+    };
+    await expect.poll(difference).toBeLessThan(6);
+    const box = await boxOf(page, "[data-stage]");
+    expect(Math.abs(box.width / box.height - 1.6)).toBeLessThan(0.01);
+  });
+
+test("the list can be narrowed to a kind and a price", async ({ page }) => {
   await open(page, "/gradients");
   const cards = page.locator("[data-item]");
-  await expect(cards).toHaveCount(32);
+  await expect(cards).toHaveCount(115);
   await page.getByRole("button", { name: /^Access: / }).click();
   await page.getByRole("menuitemradio", { name: "Free", exact: true }).click();
   await expect(cards).toHaveCount(8);
-  await page.getByRole("button", { name: /^Surface/ }).click();
-  await page.getByRole("menuitemradio", { name: "Grain" }).click();
-  await expect(cards).toHaveCount(2);
+  await page.getByRole("button", { name: /^Kind/ }).click();
+  await page.getByRole("menuitemradio", { name: "Print" }).click();
+  await expect(cards).toHaveCount(4);
+  await expect(page).toHaveURL(/kind=Print/);
+  /* A link from before the kinds has the name of a surface. */
+  await open(page, "/gradients?surface=Halftone");
+  await expect(page.getByRole("button", { name: /^Kind/ })).toContainText("Print");
 });
 
 test("what someone sets is in the code they copy, and Reset takes it back", async ({ page, browserName }) => {
@@ -152,10 +182,11 @@ test("it is saved as a picture, with the words or without them", async ({ page }
   expect(files[0].equals(files[1])).toBe(false);
 });
 
-test("one of Pro is a picture, with nothing to set and no code", async ({ page }) => {
+test("one of Pro is a picture where the live demos are not there, with no code", async ({ page }) => {
   await open(page, "/gradients/tangerine");
   const picture = page.getByRole("img", { name: "The Tangerine gradient" });
   await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1600);
+  await expect(page.getByText("A still picture of it.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy code" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Code", exact: true })).toHaveCount(0);
   await expect(stage(page)).toHaveCount(0);

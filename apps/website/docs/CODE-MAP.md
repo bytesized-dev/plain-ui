@@ -19,9 +19,14 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   a component. Each is a `registry:block` item in `registry.json`.
 - `app/view/[name]/` shows a screen alone for the preview frames. `app/try/[name]/` is
   where people use one: that frame as large as the window, under a thin bar
-  (`components/site/try-window.tsx`). "View preview" on the page of a product opens the live app in a
-  new tab, at the address of that product (`components/site/preview-link.tsx`). Where Plain Pro doesn't run it opens
-  `/try/<product>`, which uses the shared item viewer with linked pictures or a live app (`components/site/product-window.tsx`).
+  (`components/site/try-window.tsx`). "View preview" on the page of a product (`view-preview.tsx`) grows its
+  preview to the whole window in place, at `/try/<product>`. That address on its own is a page, which uses the shared item viewer
+  with linked pictures or a live app (`components/site/product-window.tsx`). `components/site/preview-link.tsx` opens the app in a new tab.
+- `components/site/product-motion.tsx`: how a product opens. Its card grows into the preview on the page of the product, and Back puts it into
+  its card again, with the movement of the library (`item/grow.ts`). A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
+  the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview, on the page and in the whole window,
+  and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
+- `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview", the same for a free product and one of Pro.
 - `components/site/product-video.tsx`: the fallback video in the Preview tab of a product. When demos are open, the active tab uses ItemFrame. `video` in
   `lib/showcase.ts` turns it on and says which files it needs.
 - `components/site/film-place.tsx`: why a film that goes round carries on after a reload. Every such video uses it.
@@ -78,10 +83,11 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   of `components/site/item/`, as the kind `gradient`. That view shows `stage.tsx`, the large one with its bar, and `controls.tsx`, what can be
   set beside it. `editor.ts` holds what someone made of the open one, so those parts share it. `words.tsx` is the text to drag and to
   write in, and `picture.ts` saves it all as a PNG. `lib/gradients.ts` has the free looks, where words go and the code to copy, which the preview uses too.
-  Of the ones of Pro it has only names, and `public/pro/gradients/` two pictures of each. `pnpm pro:gradients` writes both from Plain Pro, which has to run.
+  `KINDS` in it sorts the surfaces, and a new surface goes there. `drawnAt` keeps a card and its preview the same picture at any size, and `ready.ts` loads the view before a card grows into it, and `ready-parts.ts` keeps it.
+  Of the ones of Pro it has only names, and what draws them never comes here: `pro-live.tsx` lays the live one from the demos of Plain Pro over its picture and tells it what is set. `public/pro/gradients/` has two pictures of each. `pnpm pro:gradients` writes both from Plain Pro, which has to run. Names after it take only those again.
 - `app/(app)/`: every page but the home page, `/pro` and `/pricing`, in one app shell (`app-shell.tsx` in `components/site/`). It has the sidebar
   (`app-sidebar.tsx`, listing what `lib/app-nav.ts` says), the panel set beside it (`panel-frame.tsx`), and a bar with the toggle,
-  the search, and at its end the account (`account/nav-account.tsx`): Join free, or the picture with its menu. It is nowhere else, so it keeps one place. There is no footer: the legal pages are a line at the foot of the sidebar and of the phone menu
+  the search, and at its end the account (`account/nav-account.tsx`): Join free, or the picture with its menu. That is `me-menu.tsx`, and on a phone a sheet from the bottom, `me-sheet.tsx`. Both list `me-rows.tsx`, which has only what is about the account. It is nowhere else, so it keeps one place. There is no footer: the legal pages are a line at the foot of the sidebar and of the phone menu
   (`legal-line.tsx`). The sidebar only goes to addresses, so what is on comes from the address. `lib/address.ts` tells it when a page rewrites what is after ? or #. What
   narrows a list is in the row on its page. `sidebar-toggle.tsx` in the bar slides it out and back, and `app-menu.tsx` is the same list
   on a small window.
@@ -94,15 +100,24 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   scrolls uses it.
 - `components/site/tips.tsx`, with what it does in `tips-run.ts`: the names of buttons that are only an icon, for the whole page. Give the button `data-tip` and an `aria-label`, never a `title`.
 - `components/site/list-note.tsx`: what a list says when nothing fits or it did not load. `round.ts` gives a segmented switch of the kit the round ends of `Seg`.
-- `components/site/component-list.tsx`: every component on `/components`, with what narrows them. `component-preview.tsx` is what
-  stands on a card. The one in a card moves into the view and back, and is never drawn twice. The category is in the address
-  (`/components#forms`), and so are the type (`#animated`, or `?type=animated` beside a category), `?show=` and `?q=`.
+- `components/site/component-list.tsx`: every component on `/components`, in three groups: Plain UI, Animated and From products. With no
+  group picked it shows a few of each and a card for each product. `lib/component-groups.ts` names the groups, for the page, its search
+  and the sidebar. What is picked is in the address, a group (`#plain-ui`), a category (`#forms`) or a product (`#ai-assistant-app`), beside
+  `?show=` and `?q=`. Older links have `?type=animated`, which still works. `component-preview.tsx` is what
+  stands on a card. The one in a card moves into the view and back, and is never drawn twice. `component-cards.tsx` has what is drawn for a
+  card instead, where the demo shows only a button that opens something. Keep it in step with the demo.
+- `components/site/list-heading.tsx`: the name over a group in a list, with its number, the logo of a product and a link to all of it.
+  `use-columns.ts` says how many cards fit in a row, so the first rows are whole.
+- `lib/use-small.ts`: whether the window is as narrow as a phone, for a part that is another one there.
 - `lib/use-list-params.ts`: what the address asks of a list, also while something of the list is open over it.
+  `useHeld` there keeps what someone saved as it was, until what is open is closed.
+- `lib/list-item.ts`: what a card opens in place, by its address, for a list of more than one kind: the library and what someone saved. Whole products are not in it.
 - `components/site/library-card.tsx`: a picture with its name under it, on the home page and on the pages with
   every screen or block.
 - `components/site/list-page.tsx`: the page with every screen or block, and the page
   of one group (`/screens/auth`, `/blocks/ai-assistant-app`), which is a line in the menu of the first. 
   `library-list.tsx` is the list on them, 24 cards at a time, and keeps what it shows in the address (`?show=`, `?sort=` and `?q=`).
+  `/blocks` has a row for each product instead (`block-rows.tsx`), until someone searches or sorts it by name.
   `lib/list-groups.ts` says what the groups
   hold. A group never has the name of a screen, because they share one
   address. A product's screens are only on its own page.
@@ -119,15 +134,15 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   product are, so its preview can be clicked through.
 - `lib/skills.ts`: the agent skills of Plain Pro, for `/skills`, the menu, the search and the counts, and what
   our test of them measured. Each opens at `/skills/<id>`. The skills are paid, so only their names and our own words about them are here.
-  `components/site/skill-art.tsx` has a picture for each one, and `compare.tsx` the slider over two pictures.
+  `components/site/skill-art.tsx` has two real pages of our test for each one, without the skills and with them, and `compare.tsx` the slider over two pictures.
 - `components/site/frame.tsx`: how wide the site is. `WIDTH` is where it stops growing (1440px), `GUTTER` the same with the room at the sides,
   `COLUMN` the column in the middle for prices and text, and `PICTURES` the grid of whole pages, three in a row at most. Use
   these and never a width of your own on a page.
 - `components/site/main-nav.tsx`: the links in the middle of the nav, and the panel the bar
   grows into. A new kind of thing is a line in `library-pages.tsx`, a drawing in
   `library-art.tsx` and its number in `lib/nav-counts.ts`. Those three run on the server,
-  so they add no JavaScript. `phone-menu.tsx` shows the same. What shows beside the list is `library-preview.tsx`, with the
-  drawings of the skills in `library-skill-art.tsx`. It loads with the first hover.
+  so they add no JavaScript. `phone-menu.tsx` shows the same. What shows beside the list is `library-preview.tsx`, with small
+  pictures of the skills from `public/skill-pictures/`. It loads with the first hover.
 - `components/site/bar-away.ts`: moves the bar at the top with the page, away on the way down and back on the way
   up, and `filter-row.tsx` follows it. The box around the bar in `nav.tsx` keeps it still beside a sidebar.
 - `components/site/page-picture.tsx`: the picture of a whole page, from edge to edge, on
@@ -138,7 +153,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   of each product (`useOwnTab`), which it reads from Plain Pro. Every link to a live app uses that and opens a new tab.
 - `components/site/live-frame.tsx`: every preview that runs, free or Pro. There is one frame for each of the two, and it stays: the next
   thing opens in it, and `live-frames.ts` says how the page and the frame talk. Mount it without a `key`, and call `warm` when someone
-  rests on a card. No preview shows a picture first, and what is around it can wait for `onReady` or `data-ready`.
+  rests on a card. No preview shows a picture first, and what is around it can wait for `onReady` or `data-ready`. A part of Pro stands on the ground of this site: `look-of.ts` sends the site's colours to the demos, and `room` in
+  `content/pro/pictures.json` marks the pictures that are clear around the part.
 - `lib/page-size.ts`: the window a picture of a screen is taken in. `item-frame.tsx` runs the screen in a window of that same size, made
   smaller to fit, so the card, its picture and the preview are one page at one scale. A part goes by `partScale` there. Keep them in step.
 - `components/site/page-top.tsx`: `CollectionPage`, the top and the room of every page of the library. `collection-bar.tsx`
@@ -157,10 +173,12 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   before anyone types. The website searches everything and the docs only the docs. A page can also hand the window a
   scope of its own, as the icons do. `lib/docs-search.ts` has every page
   and heading of the docs with what it says, at `/api/docs-search`.
-- `components/site/search-dialog.tsx`: the window of every search. `lib/find.ts` ranks the list
+- `components/site/search-dialog.tsx`: the window of every search. How it grows out of its button is in `app/search.css`, which loads with it. On a phone it fills the window, its button becomes the field, and the list behind doesn't follow the words. `lib/find.ts` ranks the list
   and reads typing mistakes, `lib/recent.ts` keeps what was opened and searched for last in the
   browser, and `lib/list-query.ts` lets the Screens and Blocks pages follow the words
   through `?q=`. The words, `/api/library` and the pictures load when it opens.
+- `public/skills-edition.json`: the date of the newest skills. The skills someone bought read it once a week, to say when there are newer ones. Copy it from
+  `skills/design-memory/edition.json` in Plain Pro when the skills change.
 - `public/thumbs/`: the small pictures in the search. After new pictures in
   `public/shots/` or `public/pro/`, or a new component, run `pnpm search:pictures`
   with the site running. A name takes that one again.
@@ -169,6 +187,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `lib/showcase.ts`: the line and the cover of each product. Its first lines
   say how to add a product. `ORDER` in it has the order and the pictures of the products page, and
   "More products" on the page of a product. A product that is not there comes last.
+- `lib/sale.ts`: takes the sale of `SALE` in `lib/pricing.ts` off by itself when it ends, before the first paint and on an
+  open page. `lib/sale-shown.ts` is what the browser asks. `components/site/sale.tsx` shows one thing during a sale and another after it. Never write the price of a sale without it.
 - `lib/pricing.ts`: what Pro costs, once and yearly, and whether it is on sale. The maintainer
   decides both. `components/site/landing/price.tsx` has the price cards, on the landing page and on `/pricing`, with the
   buttons (`Get`) of `components/site/pricing.tsx`.
@@ -179,14 +199,14 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/use-home.ts`: the address of the home page, which is `/library` for someone who is signed in. The logo of every bar takes it.
 - `app/(site)/page.tsx`: the landing page. Someone who is signed in has the library for a home page, at `/library` in the app
   shell. `MEMBER_SCRIPT` in `lib/member-script.ts` sets `data-member` on `<html>` before the first paint and sends them there,
-  `cloudflare-worker.ts` does it before the page is sent, and `components/site/member-home.tsx` for a link inside the site. The menu of their picture opens the landing page itself, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
+  `cloudflare-worker.ts` does it before the page is sent, and `components/site/member-home.tsx` for a link inside the site. The sidebar and the phone menu have a row for the landing page itself then, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
 - `app/(app)/library/`, `components/site/library-grid.tsx`, `member-library.tsx` and `library-home.tsx`: that library, with its tabs and
   pictures. The last one has the columns of names that the window on the landing page shows. `lib/latest.ts` has the order
   of "Latest" and what the other tabs show. Add a new set of
   screens there. The page carries the first
   cards, and `lib/cards.ts` cuts the rest into small files that `lib/use-cards.ts` asks for.
-- `components/site/offer-banner.tsx`: the offer for the first buyers of Pro, above the header of the landing page, Pro and Pricing. In the app shell it is
-  a card in the sidebar and in the menu of a small window (`offer-card.tsx`). What both call it and where they lead is in `lib/offer.ts` and follows `ON_SALE`.
+- `components/site/offer-banner.tsx`: the sale of Pro, above the header of the landing page, Pro and Pricing. In the app shell it is
+  a card in the sidebar and in the menu of a small window (`offer-card.tsx`). What both call it and where they lead is in `lib/offer.ts`.
   `offer-close.tsx` closes both at once and the browser remembers that.
 - `components/site/more-on-scroll.tsx`: the end of a list that grows while someone scrolls. Use it for every such list.
 - `components/site/landing/`: the landing page, from the top. `too-slow.ts` tells when no graphics card draws its lights, which then stand still, `when-near.ts` starts a light and `rest-away.tsx` rests what is out of the window. `hero.tsx` with the beam (`beam.ts`) that falls from Join free onto a
