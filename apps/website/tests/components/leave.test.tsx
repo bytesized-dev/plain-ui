@@ -30,3 +30,14 @@ test("Back and Forward close it", async () => {
   act(() => void window.dispatchEvent(new PopStateEvent("popstate")));
   await waitFor(() => expect(joining()).toBeNull());
 });
+
+test("closing it by hand is not the same as leaving, so /signin leads to the library only then", async () => {
+  const onOpenChange = vi.fn();
+  const onDismiss = vi.fn();
+  render(<JoinWindow open onOpenChange={onOpenChange} onDismiss={onDismiss} />);
+  await userEvent.click(screen.getByRole("link", { name: "What we keep about you" }));
+  expect(onOpenChange).toHaveBeenCalledWith(false);
+  expect(onDismiss).not.toHaveBeenCalled();
+  await userEvent.keyboard("{Escape}");
+  expect(onDismiss).toHaveBeenCalledOnce();
+});
