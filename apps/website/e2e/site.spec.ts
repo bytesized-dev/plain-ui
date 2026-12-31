@@ -6,7 +6,7 @@ import { SCORES } from "@/components/icons/icon-scores";
 import { REPO_URL } from "@/lib/install";
 import { ON_SALE } from "@/lib/pricing";
 
-import { SIZES, expect, filmsPaused, open, pick, ready, settled, test, wheel } from "./test";
+import { SIZES, expect, filmsStill, open, pick, ready, settled, test, wheel } from "./test";
 
 /* What people come to the site for: to find a part and copy its command. */
 
@@ -2204,7 +2204,7 @@ for (const path of ["/products/ai-assistant-app", "/pro", "/pricing"]) {
   });
 }
 
-test("the video of a product goes on from where it was after a reload", async ({ page }) => {
+test("the video of a product goes on from where it was after a reload", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/products/ai-assistant-app");
   if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
@@ -2235,7 +2235,7 @@ test("the video of a product goes on from where it was after a reload", async ({
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
-test("someone can leave the page of a product just as its video starts", async ({ page }) => {
+test("someone can leave the page of a product just as its video starts", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   /* Firefox never finished the next page when a video had just begun to load, which takes about a tenth of a second. */
   for (let wait = 70; wait <= 130; wait += 6) {
@@ -2247,7 +2247,7 @@ test("someone can leave the page of a product just as its video starts", async (
 
 /* The films of the products on their cards (lib/films.ts). */
 for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
-  test(`the films on the cards play where someone looks, on ${size}`, async ({ page }) => {
+  test(`the films on the cards play where someone looks, on ${size}`, { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/products");
@@ -2294,7 +2294,7 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
   });
 }
 
-test("the cards show only stills for less motion", async ({ page }) => {
+test("the cards show only stills for less motion", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/products");
   await expect(page.locator("main [data-item-box] img").first()).toBeVisible();
@@ -3171,7 +3171,7 @@ const CARDS = [
 
 test("a card stands still under the mouse", async ({ page }) => {
   /* A film that begins while the mouse is on its card is no answer to the mouse. */
-  await filmsPaused(page);
+  await filmsStill(page);
   await page.setViewportSize(SIZES.desktop);
   for (const [path, href] of CARDS) {
     await open(page, path);

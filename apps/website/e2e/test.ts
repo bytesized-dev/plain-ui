@@ -21,8 +21,10 @@ export const wheel = async (page: Page, y: number) => {
 /** Every test fails when the page logs an error, throws, or asks our server for something that is not there. */
 export const test = base.extend<{ problems: string[] }>({
   problems: [
-    async ({ page, baseURL, browserName }, use) => {
+    async ({ page, baseURL, browserName }, use, { tags }) => {
       const problems: string[] = [];
+      /* Safari's engine on Linux draws films with the processor alone, and four tests at once then take twice as long. So there they play only in a test with the tag @films. */
+      if (browserName === "webkit" && !tags.includes("@films")) await filmsStill(page);
       page.on("pageerror", (error) => {
         /* Safari's engine reports a page Next was fetching ahead as an error when the reader leaves first. */
         if (browserName === "webkit" && /[?&]_rsc=\S+ due to access control checks\.$/.test(error.message)) return;
@@ -101,10 +103,12 @@ export function pick(page: Page, mode: string) {
   }, JSON.stringify({ mode, density: "comfortable" }));
 }
 
-/** Opens the page as someone who paused the films of the products, for a test that is about something else on a page with many. */
-export function filmsPaused(page: Page) {
+/** Opens the page as someone who asked for less data, so the films of the products stay stills. For a test about something else on a page with many. */
+export function filmsStill(page: Page) {
   return page.addInitScript(() => {
-    if (origin !== "null") localStorage.setItem("plain-films-paused", "yes");
+    /* Only the films ask for this one. `navigator.connection` would also stop pages from being fetched ahead. */
+    const ask = window.matchMedia.bind(window);
+    window.matchMedia = (query) => ask(query === "(prefers-reduced-data: reduce)" ? "all" : query);
   });
 }
 

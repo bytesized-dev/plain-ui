@@ -72,6 +72,10 @@ in the same image, in the version of `@playwright/test` that is installed.
 "WebKit" is Safari's engine on Linux. It finds most of what breaks in Safari, but it
 is not Safari on a Mac or an iPhone. Say "Safari's engine" when you report it.
 
+That engine draws the films of the products with the processor alone, which made every test take
+twice as long. So they are stills there, except in a test with `{ tag: "@films" }`. Give a test
+that needs a film to play that tag. In Chromium and Firefox they play in all of them.
+
 ## What is covered
 
 - **Opening** (`open.spec.ts`): the site's pages, blocks, screens and component pages
