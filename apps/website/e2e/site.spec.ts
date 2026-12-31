@@ -507,10 +507,14 @@ test.describe("desktop", () => {
     await page.addInitScript(() => {
       const seen: number[] = [];
       const moves: string[] = [];
-      Object.assign(window, { seen, moves });
+      const ends: number[] = [];
+      Object.assign(window, { seen, moves, ends });
       const look = () => {
         const box = document.querySelector(".search-shell")?.getBoundingClientRect();
         if (box) seen.push(box.height);
+        const copy = document.querySelector(".search-face");
+        const button = [...document.querySelectorAll<HTMLElement>(".search-button")].find((one) => one.offsetWidth);
+        if (button) ends.push(Number(getComputedStyle(button).opacity) + (copy && getComputedStyle(copy).visibility === "visible" ? Number(getComputedStyle(copy).opacity) : 0));
         requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
@@ -538,9 +542,28 @@ test.describe("desktop", () => {
       return [left, top, width, height];
     });
     [at.x, at.y, at.width, at.height].forEach((side, n) => expect(Math.abs(small[n] - side), `${small}`).toBeLessThanOrEqual(2));
+    /* On its way the words of the field, what was found and the words of the button take turns, so no two are in one place. */
+    const seen = await search.evaluate((box: HTMLElement) => {
+      box.style.transition = "none";
+      const seen = [];
+      for (let step = 0; step <= 20; step++) {
+        box.style.setProperty("--grown", `${step / 20}`);
+        const of = (part: string) => Number(getComputedStyle(box.querySelector(part)!).opacity);
+        seen.push({ field: of(".search-field > input"), found: of(".search-card"), button: of(".search-face") });
+      }
+      box.style.removeProperty("--grown");
+      void box.offsetWidth;
+      box.style.removeProperty("transition");
+      return seen;
+    });
+    for (const { field, found, button } of seen) expect(button === 0 || field + found === 0, JSON.stringify({ field, found, button })).toBe(true);
+    expect(seen[0]).toEqual({ field: 0, found: 0, button: 1 });
+    expect(seen[20]).toEqual({ field: 1, found: 1, button: 0 });
     await page.keyboard.press("Escape");
     await expect(search).toHaveCount(0);
     expect(await moves()).toEqual(["open", "closed"]);
+    /* The button and its copy in the window look the same and can be seen through, so both at once would flash. */
+    expect(Math.max(...(await page.evaluate(() => (window as unknown as { ends: number[] }).ends)))).toBeLessThanOrEqual(1);
     await expect(button).toHaveCSS("opacity", "1");
     /* Closed while it still grows. */
     await page.keyboard.press("ControlOrMeta+k");

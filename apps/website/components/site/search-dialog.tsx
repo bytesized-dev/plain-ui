@@ -28,6 +28,7 @@ import { useCloseOnLeave } from "./leave";
 import { useLook } from "./look";
 import { ProIconSmall } from "@/components/docs/pro-icon";
 import { ProBadge } from "./pro-badge";
+import type { Place } from "./search";
 import { SEARCH_ALL, SEARCH_SCOPES, type ScopeId, type SearchScope } from "./search-scopes";
 import { Thumb } from "./thumb";
 
@@ -38,7 +39,9 @@ type Props = {
   query: string;
   onQueryChange: (query: string) => void;
   /** Where the button in the bar is. The window grows out of it and goes back into it. */
-  from?: DOMRect;
+  from?: Place;
+  /** That button once more, to look at. The window turns into it on its way back. */
+  face?: React.ReactNode;
   /** Enter was pressed while this was on its way. */
   entered?: boolean;
 };
@@ -105,7 +108,7 @@ function useTiming(open: boolean) {
 
 /** What the site search opens. search.tsx loads it when it is needed. */
 export function SearchDialog(props: Props) {
-  const { open, from, scope = "all" } = props;
+  const { open, from, face, scope = "all" } = props;
   const list = useListPage();
   useCloseOnLeave(open, props.onOpenChange);
   useTiming(open);
@@ -117,11 +120,11 @@ export function SearchDialog(props: Props) {
     <Dialog open={open} onOpenChange={props.onOpenChange}>
       <DialogPortal>
         {/* A soft blur. A list page changes behind the search, so it stays sharp there. */}
-        <DialogOverlay className={cn("duration-400 data-[state=closed]:duration-280", list ? "bg-overlay/50" : cn("bg-overlay backdrop-brightness-75", !heavy && "backdrop-blur-[6px]"))} />
+        <DialogOverlay className={cn("search-shade", list ? "bg-overlay/50" : cn("bg-overlay backdrop-brightness-75", !heavy && "backdrop-blur-[6px]"))} />
         <DialogPrimitive.Content
           data-search
           data-grows={from ? "" : undefined}
-          style={from && ({ "--from-left": `${from.left}px`, "--from-top": `${from.top}px`, "--from-width": `${from.width}px`, "--from-height": `${from.height}px` } as React.CSSProperties)}
+          style={from && ({ "--from-left": `${from.left}px`, "--from-top": `${from.top}px`, "--from-width": `${from.width}px`, "--from-height": `${from.height}px`, "--from-icon": `${from.icon}px`, "--from-fill": from.fill, "--from-edge": from.edge, "--from-ink": from.ink, "--from-size": Math.min(0.2, from.width / Math.min(640, window.innerWidth - 32)) } as React.CSSProperties)}
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
@@ -144,8 +147,13 @@ export function SearchDialog(props: Props) {
             list ? "sm:[--most:440px]" : "sm:[--most:520px]",
           )}
         >
+            {from && (
+              <div aria-hidden inert className="search-face absolute top-0 left-0 z-1 max-sm:hidden">
+                {face}
+              </div>
+            )}
             {/* Its ground, line and shadow are a layer of their own, so they stay whole while the rest is cut to size. */}
-            <div aria-hidden className="search-shell absolute top-0 left-0 size-full rounded-3xl bg-surface shadow-[0_0_0_1px_var(--line-strong),var(--elev-pop)] max-sm:hidden" />
+            <div aria-hidden className="search-shell absolute top-0 left-0 size-full rounded-3xl bg-surface shadow-[inset_0_0_0_1px_var(--line-strong),var(--elev-pop)] max-sm:hidden" />
             <DialogPrimitive.Title className="sr-only">{scopeOf(scope).label}</DialogPrimitive.Title>
             <div className="search-inside relative flex min-h-0 flex-1 flex-col sm:flex-none sm:overflow-clip sm:rounded-3xl">
               <Body {...props} onHand={(then) => void (handed.current = then)} />
@@ -444,14 +452,14 @@ function Body({ open, entered, scope: home = "all", onOpenChange, query, onQuery
     <IconShapes value={shapes}>
       <div
         ref={box}
-        className="search-field flex h-14 shrink-0 items-center gap-3 border-b border-line pr-2 pl-5 sm:pr-3"
+        className="search-field flex h-14 shrink-0 items-center gap-3 border-b border-(--divide,var(--line)) pr-2 pl-5 sm:pr-3"
         onMouseDown={(e) => {
           if (e.target === input.current || (e.target as HTMLElement).closest("button")) return;
           e.preventDefault();
           input.current?.focus();
         }}
       >
-        <SearchIcon className="size-[18px] shrink-0 text-ink-2" />
+        <SearchIcon className="search-glass size-[18px] shrink-0 text-ink-2" />
         <input
           ref={input}
           role="combobox"

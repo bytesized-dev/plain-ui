@@ -17,6 +17,30 @@ import type { ScopeId, SearchScope } from "./search-scopes";
 /** Opens the search from somewhere else, with the words already typed there. */
 export const OPEN_SEARCH = "plain:open-search";
 
+/** Where the button is on the window, how far into it the middle of its icon is, and the colours it has just then, because a pointer may be on it. */
+export type Place = { left: number; top: number; width: number; height: number; icon: number; fill: string; edge: string; ink: string };
+
+/* A button that is pressed is a little smaller around its middle, and the window has to start from its real size. */
+function placeOf(button: HTMLButtonElement | null): Place | undefined {
+  const box = button?.getBoundingClientRect();
+  if (!button || !box || box.width <= 0 || box.top < 0) return;
+  const { width: wide, height: tall, backgroundColor: fill, borderTopColor: edge, color: ink } = getComputedStyle(button);
+  const [width, height] = [parseFloat(wide), parseFloat(tall)];
+  const icon = button.querySelector("svg")?.getBoundingClientRect();
+  /* The browser draws a button on whole pixels of the screen. What moves is drawn between them, and would jump the rest of the way at the end. */
+  const whole = (at: number) => Math.round(at * window.devicePixelRatio) / window.devicePixelRatio;
+  return {
+    left: whole(box.left + (box.width - width) / 2),
+    top: whole(box.top + (box.height - height) / 2),
+    width,
+    height,
+    icon: icon ? ((icon.left + icon.width / 2 - box.left) * width) / box.width : width / 2,
+    fill,
+    edge,
+    ink,
+  };
+}
+
 /* The dialog, and the list with it, come with the first search and not with every page. */
 const loadDialog = () => import("./search-dialog").then((m) => m.SearchDialog);
 
@@ -39,10 +63,9 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
   }, []);
   const button = useRef<HTMLButtonElement>(null);
   /* Where the button is, for the window to grow out of. One that nobody sees has no place, and the window then only rises. */
-  const [from, setFrom] = useState<DOMRect>();
+  const [from, setFrom] = useState<Place>();
   const turn = useCallback((next: boolean) => {
-    const box = button.current?.getBoundingClientRect();
-    setFrom(box && box.width > 0 && box.top >= 0 ? box : undefined);
+    setFrom(placeOf(button.current));
     setOpen(next);
   }, []);
   const close = useCallback(() => turn(false), [turn]);
@@ -93,23 +116,48 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
     return () => window.removeEventListener("keydown", onKey, true);
   }, [open, close, change]);
 
+  /* A field looks like the search above a list. */
+  const look = cn(BAR, field && SEARCH_LOOK_IN_BAR[field === "full" ? "full" : "wide"], field === true && "lg:w-56 lg:justify-start lg:gap-2.5 lg:ps-3 lg:pe-2 xl:w-96", field === "full" && "sm:w-auto sm:min-w-0 sm:flex-1 sm:justify-start sm:gap-2.5 sm:ps-3 sm:pe-2 lg:max-w-md");
+  const inside = (
+    <>
+      <SearchIcon />
+      {field && (
+        <>
+          <span aria-hidden={field === "full" ? undefined : true} className={cn("flex-1 truncate text-start font-normal text-ink-2", field === "full" ? "max-sm:sr-only" : "hidden lg:block")}>
+            {name}
+          </span>
+          <Kbd aria-hidden="true" className="hidden gap-0.5 border border-line bg-transparent lg:inline-flex">
+            <ModKey />K
+          </Kbd>
+        </>
+      )}
+    </>
+  );
+
   return (
     <>
-      <Button ref={button} variant="ghost" size="icon" /* A field on every window is named by the words in it. */ aria-label={field === "full" ? undefined : name} className={cn(BAR, /* A field looks like the search above a list. */ field && SEARCH_LOOK_IN_BAR[field === "full" ? "full" : "wide"], /* It is the window while that is open, and comes back as the window lands on it. */ open && Dialog ? "sm:opacity-0" : "sm:transition-opacity sm:delay-[240ms] sm:duration-80 sm:motion-reduce:transition-none", field === true && "lg:w-56 lg:justify-start lg:gap-2.5 lg:ps-3 lg:pe-2 xl:w-96", field === "full" && "sm:w-auto sm:min-w-0 sm:flex-1 sm:justify-start sm:gap-2.5 sm:ps-3 sm:pe-2 lg:max-w-md", className)} onPointerEnter={want} onFocus={want} onClick={() => show()}>
-        <SearchIcon />
-        {field && (
-          <>
-            <span aria-hidden={field === "full" ? undefined : true} className={cn("flex-1 truncate text-start font-normal text-ink-2", field === "full" ? "max-sm:sr-only" : "hidden lg:block")}>
-              {name}
-            </span>
-            <Kbd aria-hidden="true" className="hidden gap-0.5 border border-line bg-transparent lg:inline-flex">
-              <ModKey />K
-            </Kbd>
-          </>
-        )}
+      {/* It is the window while that is open (data-away), and is back when the window has landed on it (app/site.css). A field on every window is named by the words in it. */}
+      <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => show()}>
+        {inside}
       </Button>
 
-      {Dialog && <Dialog scope={scope} open={open} from={from} onOpenChange={turn} query={query} onQueryChange={change} entered={entered} />}
+      {Dialog && (
+        <Dialog
+          scope={scope}
+          open={open}
+          from={from}
+          /* What the window looks like where it starts and ends: this button. */
+          face={
+            <Button asChild variant="ghost" size="icon" className={cn(look, "size-full! max-w-none!")}>
+              <span>{inside}</span>
+            </Button>
+          }
+          onOpenChange={turn}
+          query={query}
+          onQueryChange={change}
+          entered={entered}
+        />
+      )}
     </>
   );
 }
