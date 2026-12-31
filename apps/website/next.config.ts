@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
   ...(STATIC
     ? { output: "export", pageExtensions: ["tsx", "ts"], experimental: { useCache: true, cpus: WORKERS }, env: { NEXT_PUBLIC_STATIC: "1" } }
-    : { cacheComponents: true, partialPrefetching: true, pageExtensions: ["server.ts", "tsx", "ts"], experimental: { turbopackSeedCacheFromWorktree: DEV, cpus: CAREFUL_WORKERS } }),
+    : { cacheComponents: true, partialPrefetching: true, pageExtensions: ["server.ts", "local.tsx", "tsx", "ts"], experimental: { turbopackSeedCacheFromWorktree: DEV, cpus: CAREFUL_WORKERS } }),
   outputFileTracingRoot: import.meta.dirname,
   /*
    * The component pages, the MCP server and the markdown routes print files

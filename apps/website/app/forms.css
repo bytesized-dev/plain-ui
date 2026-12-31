@@ -1,0 +1,5 @@
+/* The free forms app, at /parley and /parts. All the styles of /view, with the classes of the app. */
+@import "./globals.css";
+
+@source "../components/parley";
+@source "./(forms)";

@@ -10,10 +10,10 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { FILES, FOLDERS, inKit } from "./kit-files.mjs";
+import { FILES, FOLDERS, inKit, local } from "./kit-files.mjs";
 
 const KIT = "../..";
-const DOCS = /(?<![\w/-])(@\/)?docs\/(?=(?:demos|examples|screen-demos|samples)["/]|example\b|icon-(?:drawings|outlines)\b)/g;
+const DOCS = /(?<![\w/-])(@\/)?docs\/(?=(?:demos|examples|screen-demos|product-demos|samples)["/]|example\b|icon-(?:drawings|outlines)\b)/g;
 /** What ships stays as it is, to the byte. */
 const SHIPS = /^(\.changes|components\/(ui|blocks|screens|icons|parley)|preview|registry|public)\/|^registry\.json$/;
 
@@ -27,7 +27,7 @@ const under = (folder: string) =>
 function sync() {
   let changed = 0;
   const kept = new Set<string>(FILES);
-  for (const folder of FOLDERS) for (const file of under(join(KIT, inKit(folder)))) kept.add(`${folder}/${file}`);
+  for (const folder of FOLDERS) for (const file of under(join(KIT, inKit(folder)))) kept.add(local(`${folder}/${file}`));
   for (const file of kept) {
     const raw = readFileSync(join(KIT, inKit(file)));
     const is = SHIPS.test(file) ? raw : Buffer.from(raw.toString("utf8").replace(DOCS, "$1components/docs/"));

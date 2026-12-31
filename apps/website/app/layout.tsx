@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Addresses } from "@/components/site/addresses";
 import { Grab } from "@/components/site/grab";
@@ -51,10 +52,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full">
         {children}
-        <LoadNear />
-        <Addresses />
-        {MEASURE_KEY && <Measure />}
-        {WHOLE_PAGES && <LoadFirst />}
+        {/* They read the address. A page whose address is only known in the browser, as in the free forms app, waits for it. */}
+        <Suspense>
+          <LoadNear />
+          <Addresses />
+          {MEASURE_KEY && <Measure />}
+          {WHOLE_PAGES && <LoadFirst />}
+        </Suspense>
         {process.env.NODE_ENV === "development" && <Grab />}
       </body>
     </html>
