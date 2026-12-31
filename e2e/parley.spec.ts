@@ -1271,7 +1271,7 @@ walk({
     await open(page, "/parley");
     await signIn();
     await title(page, "Write the code");
-    await type(box(page, "Code from the app"), "111111");
+    await type(box(page, "Code from the app"), "404404");
     await press(button(page, "Log in"));
     await expect(page.getByText(/^That code is not right/)).toBeVisible();
     await open(page, "/parley");

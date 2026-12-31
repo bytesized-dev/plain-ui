@@ -141,8 +141,10 @@ function enterOrAsk(account: ParleyAccount) {
 }
 const spareCode = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (n, at) => (at === 4 ? "-" : "") + "abcdefghjkmnpqrstuvwxyz23456789"[n % 31]).join("")
 
-/* Who the last link went to. */
-let linked = SAMPLE_ACCOUNT.email
+/* Who the last link went to. The link can open in a new page, so it is kept. */
+const LINKED = "parley-sample-linked"
+let linked = ""
+const linkedTo = () => linked || localStorage.getItem(LINKED) || SAMPLE_ACCOUNT.email
 /* When the link to a new account opens by itself, or 0 when nobody waits for one. */
 let opensAt = 0
 /* What each key was answered. The same key is the same payment, so a second try charges nothing. */
@@ -381,11 +383,12 @@ const answers: ParleyApi = {
   async sendLink(email, reason) {
     await wait(500)
     linked = email
+    localStorage.setItem(LINKED, email)
     opensAt = reason === "sign-up" ? Date.now() + LINK_OPENS : 0
   },
   async newPassword() {
     await wait(500)
-    if (!opensAt) return enterOrAsk(whoHas(linked))
+    if (!opensAt) return enterOrAsk(whoHas(linkedTo()))
     keepSignUp("parley", linked)
     return enter(accountOf(linked, false))
   },
