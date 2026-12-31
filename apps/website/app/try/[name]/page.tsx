@@ -39,7 +39,10 @@ export default function TryPage({ params }: Props) {
 async function Content({ params }: Props) {
   const { name } = await params;
   const product = findProduct(name);
-  if (product) return <ProductWindow free={product.free} home={`/products/${name}`} {...stageOf(product)} live={startOf(product).live} />;
+  if (product) {
+    const start = startOf(product);
+    return <ProductWindow free={product.free} home={`/products/${name}`} {...stageOf(product)} start={start.id} live={start.live} />;
+  }
   const screen = findScreen(name);
   if (!screen) notFound();
   return <TryWindow name={name} title={screen.title} mode={screen.mode} />;

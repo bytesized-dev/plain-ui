@@ -79,6 +79,7 @@ async function Content({ params }: Props) {
                 <PreviewLink slug={slug} live={start.live}>
                   <EyeIcon />
                   <span className="@max-[700px]:sr-only">View preview</span>
+                  <span className="sr-only">, in a new tab</span>
                 </PreviewLink>
               </Button>
               <ProductAction item={item} title={product.title} free={!!product.free} quiet className="max-sm:hidden" />
