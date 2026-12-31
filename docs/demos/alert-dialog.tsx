@@ -21,18 +21,18 @@ export default function AlertDialogDemo() {
       <AlertDialogTrigger asChild>
         <Button variant="destructive">
           <TrashIcon />
-          Delete workspace
+          Delete account
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Acme?</AlertDialogTitle>
-          <AlertDialogDescription>This removes 12 projects and 3 members. It cannot be undone.</AlertDialogDescription>
+          <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+          <AlertDialogDescription>This removes your saved parts and your key. It cannot be undone.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={() => toast("Workspace deleted")}>
-            Delete workspace
+          <AlertDialogAction variant="destructive" onClick={() => toast("Account deleted")}>
+            Delete account
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

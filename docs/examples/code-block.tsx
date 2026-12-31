@@ -45,8 +45,8 @@ export function PackageManagers() {
 
 export function LongLines() {
   const code = [
-    "curl -X POST https://api.acme.co/v1/invoices/inv_2041/send \\",
-    '  -H "Authorization: Bearer $ACME_API_KEY" \\',
+    "curl -X POST https://api.plainui.dev/v1/invoices/inv_2041/send \\",
+    '  -H "Authorization: Bearer $PLAIN_API_KEY" \\',
     '  -H "Idempotency-Key: 6f1d7a52-3c0b-4e28-9d1a-b7c4e5f20a91"',
   ].join("\n")
 

@@ -35,3 +35,11 @@ test("another page of the docs is marked under Docs", async () => {
 test("there is no link to it where the site has no changelog", async () => {
   expect((await draw("/pricing", false)).map((link) => link.textContent)).not.toContain("Changelog");
 });
+
+test("the components are in the same three groups as on their page", async () => {
+  await draw("/components");
+  const at = (name: RegExp) => screen.getByRole("link", { name }).getAttribute("href");
+  expect(at(/^Plain UI ?\d+$/)).toBe("/components#plain-ui");
+  expect(at(/^Animated ?\d+$/)).toBe("/components#animated");
+  expect(at(/^From products ?\d+$/)).toBe("/components#products");
+});

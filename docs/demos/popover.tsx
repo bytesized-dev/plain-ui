@@ -12,12 +12,12 @@ export default function PopoverDemo() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline">Rename view</Button>
+        <Button variant="outline">Rename collection</Button>
       </PopoverTrigger>
-      <PopoverContent align="start" aria-label="Rename view" className="grid gap-3">
+      <PopoverContent align="start" aria-label="Rename collection" className="grid gap-3">
         <div className="grid gap-1.5">
-          <Label htmlFor={id}>View name</Label>
-          <Input id={id} defaultValue="Active issues" />
+          <Label htmlFor={id}>Name</Label>
+          <Input id={id} defaultValue="Sign in parts" />
         </div>
         <Button size="sm" className="justify-self-end">
           Save

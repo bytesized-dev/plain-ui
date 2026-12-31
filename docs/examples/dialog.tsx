@@ -26,7 +26,7 @@ export function InviteForm() {
     event.preventDefault()
     const email = new FormData(event.currentTarget).get("email")
     setOpen(false)
-    toast.success("Invite sent", { description: `${email} can join Acme now.` })
+    toast.success("Invite sent", { description: `${email} can join Plain UI now.` })
   }
 
   return (
@@ -43,7 +43,7 @@ export function InviteForm() {
           <DialogBody className="grid gap-4">
             <div className="grid gap-1.5">
               <Label htmlFor="invite-email">Email</Label>
-              <Input id="invite-email" name="email" type="email" placeholder="name@acme.co" required />
+              <Input id="invite-email" name="email" type="email" placeholder="name@plainui.dev" required />
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="invite-role">Role</Label>

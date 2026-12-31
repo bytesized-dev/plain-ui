@@ -1,29 +1,25 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { stageOf } from "@/components/docs/pro-page";
 import { EyeIcon } from "@/components/icons/eye";
 import { SaveButton } from "@/components/site/account/save-button";
 import { GUTTER } from "@/components/site/frame";
-import { InstallCommand } from "@/components/site/install";
 import { ItemCards } from "@/components/site/item/item-cards";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
-import { PreviewLink } from "@/components/site/preview-link";
 import { ProBadge } from "@/components/site/pro-badge";
-import { ProInstall } from "@/components/site/pro-install";
 import { PieceCard } from "@/components/site/piece-card";
+import { ProductAction, ProductInstall } from "@/components/site/product-install";
 import { ProductPreview } from "@/components/site/product-preview";
 import { ProductIcon } from "@/components/site/product-icon";
 import { ProductTabs } from "@/components/site/product-tabs";
 import { Showcase } from "@/components/site/showcase";
+import { ViewPreview } from "@/components/site/view-preview";
 import { Button } from "@/components/ui/button";
 import { newUntil } from "@/lib/new";
-import { PRICE } from "@/lib/pricing";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
-import { inApp } from "@/lib/pro-live";
-import { SHOWCASE, moreLike } from "@/lib/showcase";
+import { SHOWCASE, moreLike, startOf } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ product: string }> };
@@ -56,36 +52,20 @@ async function Content({ params }: Props) {
   const home = `/products/${slug}`;
   const { line, video, added } = SHOWCASE[slug];
   const until = newUntil(added);
+  const start = startOf(product);
+  const item = `@${product.free ? "plain-ui" : "plain-pro"}/${product.name}-app`;
 
   return (
-    <>
+    <div data-product={slug}>
       <NewScript untils={[until]} />
-      <header>
+      <header data-item-around>
         <ProductIcon slug={slug} className="mb-4 size-16 sm:mb-5 sm:size-20" />
         <h1 className="text-[min(7vw,32px)] leading-[1.15] font-medium tracking-[-0.03em] text-balance">
           {product.title} {!product.free && <ProBadge className="relative -top-0.5 ms-1.5 align-middle" />} <NewBadge until={until} className="relative -top-0.5 align-middle" />
         </h1>
-        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
-          <p className="text-[16px] text-balance text-ink-2 sm:text-[17px]">{line}</p>
-          {!product.free && (
-            <Link href="/pricing" className="rounded-[4px] text-[14px] text-ink-2 underline decoration-line underline-offset-4 transition-colors hover:text-ink focus-ring pro:hidden">
-              From ${PRICE.yearly} a year
-            </Link>
-          )}
-        </div>
-        {product.free ? (
-          <div id="get-it" className="mt-5 grid max-w-[640px] scroll-mt-20 gap-2 *:min-w-0">
-            <InstallCommand items={`@plain-ui/${product.name}-app`} />
-            <p className="text-[13px] text-ink-2">
-              All of it is free, for Next.js.{" "}
-              <Link href="/docs/installation" className="rounded-[4px] underline decoration-line underline-offset-4 transition-colors hover:text-ink focus-ring">
-                Add the registry first
-              </Link>
-            </p>
-          </div>
-        ) : (
-          <ProInstall id="get-it" names={[`${product.name}-app`]} className="mt-5 scroll-mt-20" />
-        )}
+        <p className="mt-2 text-[16px] text-balance text-ink-2 sm:text-[17px]">{line}</p>
+        {/* On a phone the row above the preview has no room for it. */}
+        <ProductAction item={item} title={product.title} free={!!product.free} className="mt-4 flex sm:hidden" />
       </header>
 
       <div className="mt-6 lg:mt-4">
@@ -96,29 +76,34 @@ async function Content({ params }: Props) {
             <>
               <SaveButton icon name={home.slice(1)} title={product.title} />
               <Button asChild size="md" variant="outline" className="@max-[700px]:w-9 @max-[700px]:px-0!">
-                <PreviewLink slug={slug} live={inApp(product.href)} title="View preview in a new tab">
+                <ViewPreview slug={slug}>
                   <EyeIcon />
                   <span className="@max-[700px]:sr-only">View preview</span>
-                </PreviewLink>
+                </ViewPreview>
               </Button>
+              <ProductAction item={item} title={product.title} free={!!product.free} quiet className="max-sm:hidden" />
             </>
           }
           tabs={[
-            { id: "preview", label: "Preview", content: <ProductPreview live={inApp(product.href)} {...stageOf(product)} video={video} /> },
+            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} /> },
             { id: "flows", label: "Flows", count: product.flows.length, content: <Flows product={product} /> },
             ...(["screen", "block", "component"] as const).map((kind) => ({ id: `${kind}s`, label: { screen: "Screens", block: "Blocks", component: "Components" }[kind], count: partsOfKind(product, kind).length, content: <Parts product={product} kind={kind} /> })),
           ]}
         />
       </div>
 
-      <section aria-labelledby="more" className="mt-20 sm:mt-28">
+      <div data-item-around>
+        <ProductInstall item={item} free={!!product.free} />
+      </div>
+
+      <section data-item-around aria-labelledby="more" className="mt-20 sm:mt-28">
         <h2 id="more" className="mb-5 text-[22px] font-medium tracking-[-0.025em] sm:mb-6">
           More products
         </h2>
         {/* There are six, so every row is full. */}
         <Showcase products={moreLike(slug)} />
       </section>
-    </>
+    </div>
   );
 }
 

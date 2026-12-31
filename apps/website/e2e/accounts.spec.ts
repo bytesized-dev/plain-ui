@@ -408,6 +408,72 @@ test("a gradient is saved from its view, and waits in the account", async ({ pag
   await expect(page.getByRole("link", { name: "Sunrise" })).toBeVisible();
 });
 
+test("what is saved opens in place in the library and in the account, and one that is taken away there leaves the list after it", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  const view = page.locator("[data-item-view=open]");
+  const steps = view.locator("[data-item-steps]").filter({ visible: true });
+  for (const [path, home] of [["/library", /\/library$/], ["/account#saved", /\/account#saved$/]] as const) {
+    const now = await server(page, { email: "mara@example.com", saved: ["screens/pill-auth-screen", "components/button", "products/ai-assistant-app", "gradients/sunrise", "products/ai-assistant-app/flow-sign-up"] });
+    await page.goto("about:blank");
+    await open(page, path);
+    if (path === "/library") await page.getByRole("button", { name: "Saved", exact: true }).click();
+    const main = page.getByRole("main");
+    await main.getByRole("link", { name: "Pill auth" }).click();
+    await expect(page).toHaveURL(/\/screens\/pill-auth-screen$/);
+    /* The whole product has a page of its own, so the arrows leave it out. */
+    await expect(steps).toContainText("1 of 4");
+    for (const at of [/\/components\/button$/, /\/gradients\/sunrise$/, /\/products\/ai-assistant-app\/flow-sign-up$/]) {
+      await steps.getByRole("button", { name: "Next" }).click();
+      await expect(page).toHaveURL(at);
+    }
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(home);
+    await expect(main.getByRole("link", { name: /^Sign up/ })).toBeFocused();
+
+    await main.getByRole("link", { name: "Button" }).click();
+    await view.getByRole("button", { name: "Save Button" }).click();
+    await expect.poll(() => now.saved).not.toContain("components/button");
+    await expect(steps).toContainText("2 of 4");
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(home);
+    await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Button" })).toHaveCount(0);
+    /* The card before it, or the one that moved up, has the focus now. */
+    await expect(main.locator("a[data-item-link]:focus")).toHaveCount(1);
+  }
+});
+
+test("Back to what was opened from a saved list opens it again, also after so many pages that the list is made anew", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  await server(page, { email: "mara@example.com", saved: ["screens/feed-images-screen", "components/button"] });
+  const view = page.locator("[data-item-view=open]");
+  for (const path of ["/library", "/account#saved"]) {
+    await page.goto("about:blank");
+    await open(page, path);
+    if (path === "/library") await page.getByRole("button", { name: "Saved", exact: true }).click();
+    await page.getByRole("main").getByRole("link", { name: "Feed images" }).click();
+    await view.getByRole("link", { name: "Pricing" }).or(view.locator('a[href="/pricing"]')).filter({ visible: true }).first().click();
+    await expect(page).toHaveURL(/\/pricing$/);
+    const trip = ["/docs", "/skills", "/gradients", "/components"];
+    for (const to of trip) {
+      await page.locator(`a[href="${to}"]`).filter({ visible: true }).first().click();
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+      await settled(page);
+    }
+    for (const to of [...trip.slice(0, -1).reverse(), "/pricing"]) {
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(/\/screens\/feed-images-screen$/);
+    await expect(view).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(view).toHaveCount(0);
+    await expect(page.getByRole("main").getByRole("link", { name: "Feed images" })).toBeVisible();
+  }
+});
+
 test("Save changes before the server answers, says nothing when it worked, and goes back when it didn't", async ({ page, context, baseURL }) => {
   const now = await server(page, { email: "mara@example.com" });
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
@@ -1058,6 +1124,11 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
   await expect(sidebar).toBeInViewport({ ratio: 1 });
   const card = page.getByRole("region", { name: "The library" }).getByRole("listitem").filter({ has: page.locator("img") }).nth(3).getByRole("link");
   const { width } = (await card.boundingBox())!;
+  /* A result of the search has a page of its own, where a card of the library opens over the list. */
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(page.getByRole("dialog", { name: "Search" }).getByRole("option").first()).toBeVisible();
+  await page.keyboard.type("popup membership offer");
+  await expect(page.getByRole("dialog", { name: "Search" }).getByRole("option").first()).toContainText("Popup membership");
   /* The code of the next page comes when the test says so, which is after the Back. */
   let send = () => {};
   const asked = new Promise<void>((resolve) => (send = resolve));
@@ -1065,7 +1136,7 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
     await asked;
     await route.continue();
   });
-  await card.click();
+  await page.keyboard.press("Enter");
   await expect(page).not.toHaveURL(/\/library$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/library$/);
@@ -1075,6 +1146,29 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
   await expect(sidebar).toBeInViewport({ ratio: 1 });
   await expect(page.locator("[data-site-bar]")).toBeVisible();
   await expect.poll(async () => (await card.boundingBox())!.width).toBe(width);
+});
+
+test("a Back before the view of a card is here leaves the library as it was", async ({ page }) => {
+  let send = () => {};
+  const asked = new Promise<void>((resolve) => (send = resolve));
+  await open(page, "/library");
+  const library = page.getByRole("region", { name: "The library" });
+  await expect(library.locator("[data-item]").first()).toBeVisible();
+  await page.route("**/api/items/**", async (route) => {
+    await asked;
+    await route.continue();
+  });
+  const link = library.locator("[data-item-link]").nth(5);
+  await link.click();
+  await expect(page).not.toHaveURL(/\/library$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/library$/);
+  send();
+  await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+  await expect(page.locator("[data-sidebar]")).toBeInViewport({ ratio: 1 });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page.locator("[data-item-view=open]")).toBeVisible();
 });
 
 test("the library gets to its end, and says so", async ({ page, context, baseURL }) => {
@@ -1176,11 +1270,15 @@ test("someone who has Pro is never asked to buy it, from the first paint", async
     });
 });
 
-test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL }) => {
+test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL, browserName }) => {
   await server(page, { email: "mara@example.com", purchase: YEARLY });
   await plan(context, "pro", baseURL!);
   await open(page, "/products/ai-assistant-app");
-  await expect(command(page, "npx shadcn@latest add @plain-pro/loft-app")).toBeVisible();
+  await expect(command(page, "pnpm dlx shadcn@latest add @plain-pro/loft-app")).toBeVisible();
+  await expect(page.getByText("Included in your Pro.")).toBeVisible();
+  await page.getByRole("button", { name: "Copy command" }).filter({ visible: true }).click();
+  /* Only Chromium lets a page read it back. */
+  if (browserName === "chromium") await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("pnpm dlx shadcn@latest add @plain-pro/loft-app");
   await page.getByRole("tab", { name: /^Flows/ }).click();
   await page.getByRole("link", { name: "Sign up", exact: true }).click();
   const view = page.getByRole("region", { name: "Sign up", exact: true });
@@ -1204,6 +1302,6 @@ test("badges and prices come back when a plan has ended", async ({ page, context
   await page.evaluate(() => localStorage.setItem("plain-face", JSON.stringify({ ...JSON.parse(localStorage.getItem("plain-face")!), at: Date.now() - 13 * 3_600_000 })));
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 }).getByText("Pro", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "From $79 a year" })).toBeVisible();
-  await expect(command(page, "npx shadcn@latest add @plain-pro/loft-app")).toBeHidden();
+  await expect(page.getByRole("main").getByRole("link", { name: "Unlock Pro" }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("Included in your Pro.")).toBeHidden();
 });

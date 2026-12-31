@@ -3,49 +3,51 @@
 import { useState } from "react";
 
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
+import { ChevronLeftIcon } from "@/components/icons/chevron-left";
+import { ChevronRightIcon } from "@/components/icons/chevron-right";
 import { MinusIcon } from "@/components/icons/minus";
 import { PlusIcon } from "@/components/icons/plus";
-import { RedoIcon } from "@/components/icons/redo";
-import { UndoIcon } from "@/components/icons/undo";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function ButtonGroupDemo() {
-  const [zoom, setZoom] = useState(100);
+  const [size, setSize] = useState(24);
   return (
     <div className="flex flex-col items-center gap-4">
       <ButtonGroup>
-        <Button variant="outline" aria-label="Undo">
-          <UndoIcon />
-        </Button>
-        <Button variant="outline" aria-label="Redo">
-          <RedoIcon />
-        </Button>
-      </ButtonGroup>
-      <ButtonGroup>
-        <Button variant="outline" size="icon" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(25, z - 25))}>
-          <MinusIcon />
-        </Button>
-        <ButtonGroupText className="w-16 justify-center bg-surface font-mono text-[12.5px] text-ink">{zoom}%</ButtonGroupText>
-        <Button variant="outline" size="icon" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(400, z + 25))}>
-          <PlusIcon />
-        </Button>
-      </ButtonGroup>
-      <ButtonGroup>
-        <Button>Merge pull request</Button>
+        <Button size="lg">Copy code</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="icon" aria-label="More ways to merge" className="border-l-page/25">
+            <Button size="icon-lg" aria-label="More to copy" className="border-l-page/25">
               <ChevronDownIcon />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Squash and merge</DropdownMenuItem>
-            <DropdownMenuItem>Rebase and merge</DropdownMenuItem>
+            <DropdownMenuItem>Copy prompt</DropdownMenuItem>
+            <DropdownMenuItem>Copy link</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </ButtonGroup>
+      <div className="flex flex-wrap justify-center gap-3">
+        <ButtonGroup>
+          <Button variant="outline" size="icon" aria-label="Smaller" onClick={() => setSize((now) => Math.max(12, now - 4))}>
+            <MinusIcon />
+          </Button>
+          <ButtonGroupText className="w-16 justify-center bg-surface font-mono text-[12.5px] text-ink">{size} px</ButtonGroupText>
+          <Button variant="outline" size="icon" aria-label="Larger" onClick={() => setSize((now) => Math.min(64, now + 4))}>
+            <PlusIcon />
+          </Button>
+        </ButtonGroup>
+        <ButtonGroup>
+          <Button variant="outline" size="icon" aria-label="Previous">
+            <ChevronLeftIcon />
+          </Button>
+          <Button variant="outline" size="icon" aria-label="Next">
+            <ChevronRightIcon />
+          </Button>
+        </ButtonGroup>
+      </div>
     </div>
   );
 }

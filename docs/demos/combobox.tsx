@@ -20,9 +20,9 @@ const TEAM: Person[] = [
 export default function ComboboxDemo() {
   return (
     <div className="grid w-full max-w-[260px] gap-1.5">
-      <Label htmlFor="combobox-assignee">Assignee</Label>
+      <Label htmlFor="combobox-person">Share with</Label>
       <Combobox items={TEAM} defaultValue={TEAM[2]}>
-        <ComboboxInput id="combobox-assignee" placeholder="Pick a person" />
+        <ComboboxInput id="combobox-person" placeholder="Pick a person" />
         <ComboboxContent>
           <ComboboxEmpty>No one by that name.</ComboboxEmpty>
           <ComboboxList>

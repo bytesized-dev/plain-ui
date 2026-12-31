@@ -31,7 +31,7 @@ export function Placement() {
 
 export function ShareLink() {
   const [open, setOpen] = useState(false)
-  const link = "https://acme.co/reports/q4-2026"
+  const link = "https://plainui.dev/reports/q4-2026"
 
   function copy() {
     void navigator.clipboard.writeText(link)

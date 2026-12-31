@@ -85,7 +85,7 @@ export function SizeAndColour() {
       </div>
       <p className="flex items-center gap-2 text-[13px] text-ink-2">
         <Spinner label="Checking domain" className="size-3.5" />
-        <span className="font-mono">dns.acme.dev</span>
+        <span className="font-mono">dns.plainui.dev</span>
       </p>
       <p className="flex items-center gap-2 text-[13px] text-brand">
         <Spinner aria-hidden className="size-3.5" />

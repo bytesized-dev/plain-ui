@@ -31,15 +31,21 @@ type Category = { /** What it chooses, for screen readers. */ label: string; cho
  * behind one button. A page passes only what it has. A change starts the list at its top again.
  */
 export function CollectionBar({
+  groups: pills,
   category,
   search,
   filters = [],
+  onPhone = [],
   end,
 }: {
+  /** The large groups of the list, which show at every size. On a phone they take the place of the category. */
+  groups?: { label: string; choices: readonly { id: string; label: string; count?: number }[]; picked: string; onPick: (id: string) => void };
   /** The first choice is all of them. */
   category?: Category;
   search?: { value: string; onChange: (words: string) => void; /** What it looks in, as "Search screens". */ label: string };
   filters?: FilterGroup[];
+  /** More for the button of a phone, such as the category where the groups take its place. */
+  onPhone?: FilterGroup[];
   end?: React.ReactNode;
 }) {
   const mark = useRef<HTMLDivElement>(null);
@@ -50,22 +56,24 @@ export function CollectionBar({
     if (mark.current && mark.current.getBoundingClientRect().top < 0) mark.current.scrollIntoView({ behavior: "instant" });
   };
   const groups = filters.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
+  const more = onPhone.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
   return (
     <>
       <div ref={mark} className="scroll-mt-[-4rem]" />
       <FilterRow
         stays
         wraps
+        pills={pills && { ...pills, onPick: (id) => (pills.onPick(id), toTop()) }}
         before={
           <>
-            {category && <FilterMenu label={category.label} choices={category.choices} picked={category.picked} usual={category.choices[0]?.id} onPick={category.onPick && ((id) => (category.onPick!(id), toTop()))} className="max-w-40 sm:max-w-none" />}
+            {category && <FilterMenu label={category.label} choices={category.choices} picked={category.picked} usual={category.choices[0]?.id} onPick={category.onPick && ((id) => (category.onPick!(id), toTop()))} className={cn("max-w-40 sm:max-w-none", pills && "max-sm:hidden")} />}
             {search && (
-              <SearchField ref={input} value={search.value} onValueChange={(words) => (search.onChange(words), toTop())} placeholder="Search" aria-label={search.label} aria-keyshortcuts="/" shortcut="/" className={cn(SEARCH_LOOK, IN_ROW, "min-w-0 flex-1 ps-3 sm:ps-3.5 [--control:36px] sm:max-w-64 sm:basis-36 max-lg:[&_kbd]:hidden")} />
+              <SearchField ref={input} value={search.value} onValueChange={(words) => (search.onChange(words), toTop())} placeholder="Search" aria-label={search.label} aria-keyshortcuts="/" shortcut="/" className={cn(SEARCH_LOOK, IN_ROW, "min-w-0 flex-1 ps-3 sm:ps-3.5 [--control:36px] sm:max-w-64 sm:basis-36 max-lg:[&_kbd]:hidden", pills && "ms-auto")} />
             )}
           </>
         }
         after={groups.map(({ label, choices, picked, usual, onPick }) => <FilterMenu key={label} label={label} align="end" choices={choices} picked={picked} usual={usual} onPick={onPick} />)}
-        phone={groups.length > 0 && <FilterButton groups={groups} />}
+        phone={groups.length > 0 && <FilterButton groups={[...more, ...groups]} />}
         end={end}
       />
     </>

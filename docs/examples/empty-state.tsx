@@ -37,7 +37,7 @@ export function InCard() {
     <Card className="w-full max-w-md">
       <CardHeader>
         <CardTitle>Deploys</CardTitle>
-        <CardDescription>Production and preview builds for acme-web.</CardDescription>
+        <CardDescription>Production and preview builds for plain-web.</CardDescription>
       </CardHeader>
       <CardContent>
         <EmptyState className="rounded-xl border border-dashed border-line-strong py-8">
