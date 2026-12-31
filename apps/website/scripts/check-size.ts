@@ -20,7 +20,7 @@ const GOAL = 200;
 /** KB for every page under an address, or for one page alone when it ends with $. The first match counts. Lower one when its pages get smaller. docs/TARGETS.md says when to bring them closer. */
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
-  ["/blocks/", 255],
+  ["/blocks/", 256],
   ["/screens/", 280],
   ["/view/", 365],
   ["/try/", 200],

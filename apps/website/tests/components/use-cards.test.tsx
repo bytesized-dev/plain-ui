@@ -12,7 +12,7 @@ afterEach(() => vi.unstubAllGlobals());
 /* What came is kept outside the page, so every test has a list of its own. */
 
 test("asking twice brings a file once, and a card that comes again is left out", async () => {
-  const get = vi.fn().mockReturnValueOnce(answer({ total: 5, cards: cards(0, 3) })).mockReturnValueOnce(answer({ total: 5, cards: cards(2, 5) }));
+  const get = vi.fn().mockReturnValueOnce(answer({ total: 5, opens: 5, cards: cards(0, 3) })).mockReturnValueOnce(answer({ total: 5, opens: 5, cards: cards(2, 5) }));
   vi.stubGlobal("fetch", get);
   const { result } = renderHook(() => useCards("twice"));
   act(() => {
@@ -28,7 +28,7 @@ test("asking twice brings a file once, and a card that comes again is left out",
 });
 
 test("a list that got shorter ends where it is, also after a failure", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(answer({ total: 9, cards: cards(0, 3) })).mockRejectedValueOnce(new TypeError("lost")).mockReturnValueOnce(answer({}, 404)));
+  vi.stubGlobal("fetch", vi.fn().mockReturnValueOnce(answer({ total: 9, opens: 9, cards: cards(0, 3) })).mockRejectedValueOnce(new TypeError("lost")).mockReturnValueOnce(answer({}, 404)));
   const { result } = renderHook(() => useCards("shorter"));
   act(() => result.current.want());
   await waitFor(() => expect(result.current.total).toBe(9));
@@ -50,11 +50,11 @@ test("a late answer stays with its own list, and a list that failed is asked for
   rerender({ list: "other" });
   act(() => result.current.want());
   await waitFor(() => expect(result.current.failed).toBe(true));
-  await act(async () => send(Response.json({ total: 2, cards: cards(0, 2) })));
+  await act(async () => send(Response.json({ total: 2, opens: 2, cards: cards(0, 2) })));
   expect(result.current.cards).toHaveLength(0);
   rerender({ list: "slow" });
   expect(result.current.cards).toHaveLength(2);
-  vi.stubGlobal("fetch", vi.fn(() => answer({ total: 1, cards: cards(0, 1) })));
+  vi.stubGlobal("fetch", vi.fn(() => answer({ total: 1, opens: 1, cards: cards(0, 1) })));
   rerender({ list: "other" });
   await waitFor(() => expect(result.current.cards).toHaveLength(1));
 });

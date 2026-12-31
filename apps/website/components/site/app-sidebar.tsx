@@ -23,7 +23,7 @@ import { ShapesIcon } from "@/components/icons/shapes";
 import { SparklesIcon } from "@/components/icons/sparkles";
 import { TagIcon } from "@/components/icons/tag";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
-import { onAddress, stay } from "@/lib/address";
+import { listNow, onAddress, stay } from "@/lib/address";
 import { WHOLE_PAGES } from "@/lib/ahead";
 import type { AppNav, NavIcon, NavLink, NavSection } from "@/lib/app-nav";
 import { IS_PREVIEW } from "@/lib/site";
@@ -119,9 +119,15 @@ function Section({ section, here, path, asked, open, onToggle }: { section: NavS
   );
 }
 
+/** The page someone is on, which is the list while something of it is open. */
+function useListPath() {
+  const path = usePathname();
+  return useSyncExternalStore(onAddress, listNow, () => undefined) ?? path;
+}
+
 /** The two lists. It is the sidebar of a wide window and part of the menu of a small one. */
 export function AppNavList({ nav }: { nav: AppNav }) {
-  const path = usePathname();
+  const path = useListPath();
   const asked = useSyncExternalStore(onAddress, () => window.location.search + window.location.hash, () => "");
   /* One list is open at a time: the one of where you are, or the one opened by hand since. "" is all shut. */
   const [opened, setOpened] = useState<string>();
@@ -150,7 +156,7 @@ export function AppNavList({ nav }: { nav: AppNav }) {
 }
 
 export function AppSidebar({ nav }: { nav: AppNav }) {
-  const path = usePathname();
+  const path = useListPath();
   const home = useHome();
   const scroller = useRef<HTMLDivElement>(null);
 

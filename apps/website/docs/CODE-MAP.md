@@ -110,6 +110,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   `use-columns.ts` says how many cards fit in a row, so the first rows are whole.
 - `lib/use-small.ts`: whether the window is as narrow as a phone, for a part that is another one there.
 - `lib/use-list-params.ts`: what the address asks of a list, also while something of the list is open over it.
+  `useHeld` there keeps what someone saved as it was, until what is open is closed.
+- `lib/list-item.ts`: what a card opens in place, by its address, for a list of more than one kind: the library and what someone saved. Whole products are not in it.
 - `components/site/library-card.tsx`: a picture with its name under it, on the home page and on the pages with
   every screen or block.
 - `components/site/list-page.tsx`: the page with every screen or block, and the page

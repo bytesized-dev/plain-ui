@@ -5,6 +5,7 @@ import { MemberLibrary } from "@/components/site/member-library";
 import { CollectionPage } from "@/components/site/page-top";
 import { latestCards } from "@/lib/latest";
 import { library } from "@/lib/library";
+import { itemOf } from "@/lib/list-item";
 
 export const metadata: Metadata = { title: "Library", description: "The newest products, screens and blocks of Plain UI, and what you saved.", robots: { index: false }, alternates: { canonical: null } };
 
@@ -14,7 +15,7 @@ export default function LibraryPage() {
   return (
     <CollectionPage title="Library" text="Products, screens and blocks, newest first.">
       <section aria-label="The library">
-        <MemberLibrary first={latest.slice(0, FIRST)} total={latest.length} />
+        <MemberLibrary first={latest.slice(0, FIRST)} total={latest.length} opens={latest.filter(itemOf).length} />
       </section>
     </CollectionPage>
   );
