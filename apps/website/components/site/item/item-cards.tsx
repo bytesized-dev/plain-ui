@@ -392,7 +392,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
         if (one.pro) warmGradient();
       } else if (one.pro || one.of)
         void ask(kind, name).then(
-          ({ views }) => views && warm({ live: views[0].live, pro: true, mode: one.mode ?? mode }),
+          ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!one.size, mode: one.mode ?? mode }),
           () => {},
         );
       else if (kind === "screen") warm({ live: `/view/${name}`, mode: one.mode ?? mode });

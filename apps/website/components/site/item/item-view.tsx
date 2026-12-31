@@ -79,7 +79,7 @@ export type ViewItem = {
   /** What it is of a whole product, which runs in the live demos. Its name starts with that product then. */
   of?: ProPiece["kind"];
   /** For a component or a block of a product: how large it is. */
-  size?: { width: number; height: number };
+  size?: { width: number; height: number; room?: boolean };
 };
 
 type Props = {

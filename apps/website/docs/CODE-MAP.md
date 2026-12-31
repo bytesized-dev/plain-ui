@@ -139,7 +139,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   of each product (`useOwnTab`), which it reads from Plain Pro. Every link to a live app uses that and opens a new tab.
 - `components/site/live-frame.tsx`: every preview that runs, free or Pro. There is one frame for each of the two, and it stays: the next
   thing opens in it, and `live-frames.ts` says how the page and the frame talk. Mount it without a `key`, and call `warm` when someone
-  rests on a card. No preview shows a picture first, and what is around it can wait for `onReady` or `data-ready`.
+  rests on a card. No preview shows a picture first, and what is around it can wait for `onReady` or `data-ready`. A part of Pro stands on the ground of this site: `look-of.ts` sends the site's colours to the demos, and `room` in
+  `content/pro/pictures.json` marks the pictures that are clear around the part.
 - `lib/page-size.ts`: the window a picture of a screen is taken in. `item-frame.tsx` runs the screen in a window of that same size, made
   smaller to fit, so the card, its picture and the preview are one page at one scale. A part goes by `partScale` there. Keep them in step.
 - `components/site/page-top.tsx`: `CollectionPage`, the top and the room of every page of the library. `collection-bar.tsx`
