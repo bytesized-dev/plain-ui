@@ -157,6 +157,7 @@ function BuildPage() {
   return (
     <main className="flex min-h-0 flex-1">
       <ParleyBuilderScreen
+        onUpload={store.api.sendPicture}
         notes={Array.isArray(said) ? countOpen(said) : undefined}
         comments={
           said === "failed" ? (
@@ -289,6 +290,7 @@ function SharePage() {
   return (
     <ShareScreen
       form={form}
+      onUpload={store.api.sendPicture}
       view={view}
       onViewChange={(next) => router.replace(paths.share(form.id, next), { scroll: false })}
       link={own ? `https://${own.host}/${form.slug}` : here}

@@ -230,7 +230,7 @@ export const TEMPLATES: ParleyTemplate[] = [
     id: "picture-vote", name: "Pick a picture", about: "One round of pictures, and you know what people like.", group: "Have fun", words: "vote poll image design taste choose", minutes: 1,
     content: form("cobalt", {
       questions: [
-        ask("first", "picture", "Which one would you hang up?", { required: true, options: [{ id: "hills", label: "Hills", picture: "art:hills" }, { id: "waves", label: "Waves", picture: "art:waves" }, { id: "sun", label: "Sun", picture: "art:sun" }] }),
+        ask("first", "picture", "Which one would you hang up?", { required: true, options: [{ id: "lake", label: "The lake", picture: "/samples/parley/lake.webp" }, { id: "pier", label: "The sea", picture: "/samples/parley/pier.webp" }, { id: "dusk", label: "The beach at dusk", picture: "/samples/parley/dusk.webp" }] }),
         ask("why", "text", "What made you pick it?"),
         ask("size", "scale", "How big should it be?", { min: 1, max: 5, low: "A postcard", high: "The whole wall" }),
       ],

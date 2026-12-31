@@ -1,0 +1,903 @@
+/*
+ * The machine on the landing page: a console with a screen in the middle and controls on both sides. --u is a pixel of
+ * it when it is 1100 wide, so it is the same picture at every size. The shell is a metal in one of five finishes: --shell
+ * is its colour, --cap the one of what can be pressed on it, --mark the words there and --hue the colour on the screen.
+ */
+.ld-con {
+  --u: calc(min(920px, 100vw - 64px) / 1100);
+  --shell: #c9cbd0;
+  --cap: #ecedef;
+  --mark: #17181c;
+  --hue: var(--brand);
+  --on-hue: var(--brand-ink);
+  --low: color-mix(in oklab, var(--shell) 66%, black);
+  --well: color-mix(in oklab, var(--shell) 62%, black);
+  position: relative;
+  width: calc(1100 * var(--u));
+  margin-inline: auto;
+  color: var(--mark);
+  font-size: calc(17 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  perspective: 1700px;
+}
+.ld-con[data-tone="1"] {
+  --shell: #45474d;
+  --cap: #5a5d64;
+  --mark: #f4f4f6;
+  --hue: var(--ink);
+  --on-hue: var(--page);
+}
+.ld-con[data-tone="2"] {
+  --shell: #33415a;
+  --cap: #485873;
+  --mark: #eef2f8;
+  --hue: #8fb0dc;
+  --on-hue: #0f1a2b;
+}
+.ld-con[data-tone="3"] {
+  --shell: #37493f;
+  --cap: #4c6156;
+  --mark: #eef4f0;
+  --hue: #8fbfa3;
+  --on-hue: #0f2117;
+}
+.ld-con[data-tone="4"] {
+  --shell: #a96f52;
+  --cap: #c38a6c;
+  --mark: #1d0f08;
+  --hue: #dc9a76;
+  --on-hue: #2a1409;
+}
+@property --shell {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c9cbd0;
+}
+@property --cap {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #eceff1;
+}
+.ld-con {
+  transition:
+    --shell 520ms,
+    --cap 520ms;
+}
+.ld-con-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr calc(490 * var(--u)) 1fr;
+  gap: calc(26 * var(--u));
+  height: calc(620 * var(--u));
+  padding: calc(28 * var(--u)) calc(32 * var(--u));
+  border-radius: calc(104 * var(--u));
+  background:
+    linear-gradient(105deg, transparent 18%, rgb(255 255 255 / 0.1) 34%, transparent 47%, transparent 62%, rgb(255 255 255 / 0.07) 74%, transparent 88%),
+    linear-gradient(180deg, color-mix(in oklab, var(--shell), white 14%), var(--shell) 40%, color-mix(in oklab, var(--shell), black 16%));
+  box-shadow:
+    inset 0 calc(1.5 * var(--u)) calc(1 * var(--u)) rgb(255 255 255 / 0.55),
+    inset 0 calc(-2 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.3),
+    inset 0 0 0 calc(1 * var(--u)) rgb(255 255 255 / 0.08),
+    0 calc(10 * var(--u)) 0 calc(-3 * var(--u)) var(--low),
+    0 calc(50 * var(--u)) calc(70 * var(--u)) calc(-26 * var(--u)) rgb(0 0 0 / 0.55);
+  transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.ld-grip {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+}
+.ld-grip[data-side="left"] {
+  padding: calc(20 * var(--u)) 0 calc(24 * var(--u)) calc(14 * var(--u));
+}
+.ld-grip[data-side="right"] {
+  padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(24 * var(--u)) 0;
+}
+
+/* The face */
+.ld-face {
+  display: flex;
+  height: calc(82 * var(--u));
+  align-items: center;
+  gap: calc(16 * var(--u));
+  padding-left: calc(10 * var(--u));
+}
+.ld-eyes {
+  --ex: 0;
+  --ey: 0.3;
+  display: flex;
+  width: calc(108 * var(--u));
+  height: calc(60 * var(--u));
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  border-radius: 99px;
+  background: linear-gradient(#0a0a12, #1c1b2a);
+  box-shadow:
+    inset 0 calc(4 * var(--u)) calc(7 * var(--u)) black,
+    0 calc(1 * var(--u)) 0 rgb(255 255 255 / 0.22);
+}
+.ld-eyes i {
+  width: calc(21 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 99px;
+  background: white;
+  box-shadow: 0 0 calc(12 * var(--u)) rgb(255 255 255 / 0.4);
+  translate: calc(var(--ex) * 14 * var(--u)) calc(var(--ey) * 10 * var(--u));
+  transition: translate 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  animation: ld-blink 5.4s infinite;
+}
+@keyframes ld-blink {
+  0%,
+  46%,
+  49.5%,
+  91%,
+  94%,
+  100% {
+    transform: none;
+  }
+  47.7%,
+  92.5% {
+    transform: scaleY(0.08);
+  }
+}
+.ld-name {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  font-size: calc(21 * var(--u));
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* What the controls lie in, pressed into the shell. */
+.ld-tray {
+  border-radius: calc(34 * var(--u));
+  background: var(--well);
+  box-shadow:
+    inset 0 calc(3 * var(--u)) calc(7 * var(--u)) rgb(0 0 0 / 0.45),
+    0 calc(1 * var(--u)) 0 rgb(255 255 255 / 0.22);
+}
+.ld-keys {
+  display: grid;
+  flex: 1;
+  gap: calc(9 * var(--u));
+  padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(19 * var(--u));
+}
+.ld-key {
+  position: relative;
+  border-radius: calc(24 * var(--u));
+  background: color-mix(in oklab, var(--cap) 62%, black);
+  cursor: pointer;
+}
+.ld-key > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  padding: 0 calc(20 * var(--u));
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cap), white 12%), var(--cap));
+  box-shadow: inset 0 calc(1 * var(--u)) calc(1 * var(--u)) rgb(255 255 255 / 0.5);
+  translate: 0 calc(-3 * var(--u));
+  transition: translate 150ms cubic-bezier(0.3, 0, 0.2, 1.4);
+}
+.ld-key svg {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+.ld-key i {
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  margin-left: auto;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--cap) 72%, black);
+  box-shadow: inset 0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / 0.35);
+  transition: background 200ms;
+}
+.ld-key[aria-pressed="true"] > span,
+.ld-key:active > span {
+  translate: 0 calc(3 * var(--u));
+}
+.ld-key[aria-pressed="true"] i {
+  background: var(--brand);
+  box-shadow: 0 0 calc(9 * var(--u)) calc(1 * var(--u)) var(--brand);
+}
+.ld-holes {
+  height: calc(30 * var(--u));
+  margin: 0 calc(46 * var(--u)) 0 calc(56 * var(--u));
+  background: radial-gradient(circle, color-mix(in oklab, var(--shell) 50%, black) 42%, transparent 48%) 0 0 / calc(15 * var(--u)) calc(15 * var(--u));
+}
+:is(.ld-key, .ld-jewel, .ld-rocker, .ld-dial):focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 3px;
+}
+
+/* The screen */
+.ld-bezel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: calc(14 * var(--u));
+  border-radius: calc(46 * var(--u));
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 calc(1.5 * var(--u)) rgb(255 255 255 / 0.09),
+    0 0 0 calc(4 * var(--u)) color-mix(in oklab, var(--shell) 58%, black),
+    0 calc(5 * var(--u)) 0 calc(4 * var(--u)) rgb(255 255 255 / 0.2);
+}
+/* A rim over the edge of the glass: while the machine tilts, a cut round corner shows its steps and a drawn line doesn't. */
+.ld-bezel::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: calc(14 * var(--u) - 1.5px);
+  border: 3px solid #0b0b0d;
+  border-radius: calc(33 * var(--u) + 1.5px);
+  pointer-events: none;
+}
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+/* How far down the light has come. The edge of the dark copy and the line on it both read this one number, so they can't come apart. */
+.ld-glass {
+  --cut: 100%;
+  transition: --cut 780ms var(--ld-move);
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: calc(33 * var(--u));
+}
+.ld-copy {
+  /* The accent goes to every part of the screen, as it does in an app. */
+  --brand: var(--hue);
+  --brand-ink: var(--on-hue);
+  --focus: var(--ink);
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  background: var(--page);
+}
+.ld-copy.dark {
+  --page: #101113;
+  --surface: #1a1b1e;
+  --fill: #232428;
+  clip-path: inset(var(--cut) 0 0);
+}
+.ld-copy.light {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --fill: #f1f1f3;
+  --ink-2: #5c5c66;
+}
+.ld-glass[data-dark] {
+  --cut: 0%;
+}
+.ld-view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(14 * var(--u)));
+  transition:
+    opacity 160ms,
+    transform 0s 160ms,
+    visibility 0s 160ms;
+}
+.ld-view[data-show] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms 110ms,
+    transform 520ms 110ms var(--motion-out);
+}
+/* The line between the two: thin, and right on the edge. At both ends it is out of the glass. */
+.ld-sweep {
+  position: absolute;
+  inset: calc(var(--cut) - 1px) 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--hue) 18%, color-mix(in oklab, var(--hue), white 55%) 50%, var(--hue) 82%, transparent);
+  pointer-events: none;
+}
+.ld-glass:not([data-dark]) .ld-sweep {
+  translate: 0 2px;
+}
+.ld-glass[data-dark] .ld-sweep {
+  translate: 0 -2px;
+}
+
+/* The dial, with its ring of lamps */
+.ld-round-tray {
+  position: relative;
+  display: grid;
+  height: calc(268 * var(--u));
+  justify-items: center;
+}
+.ld-dial {
+  display: grid;
+  width: calc(236 * var(--u));
+  height: calc(236 * var(--u));
+  place-items: center;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.ld-dial > * {
+  grid-area: 1 / 1;
+}
+.ld-dial:active {
+  cursor: grabbing;
+}
+.ld-lamps {
+  width: 100%;
+}
+.ld-lamps circle {
+  fill: color-mix(in oklab, var(--shell) 56%, black);
+  transition: fill 160ms;
+}
+.ld-lamps circle[data-on] {
+  fill: var(--lamp, white);
+}
+.ld-con[data-tone="0"] {
+  --lamp: var(--brand);
+}
+/* Turned metal: a rim that is milled, and a flat top that takes the light in two places. */
+.ld-knob {
+  position: relative;
+  width: calc(164 * var(--u));
+  height: calc(164 * var(--u));
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in oklab, var(--cap), black 30%) 0 1.5deg, color-mix(in oklab, var(--cap), white 16%) 1.5deg 3deg);
+  box-shadow:
+    0 calc(5 * var(--u)) 0 color-mix(in oklab, var(--cap) 56%, black),
+    0 calc(20 * var(--u)) calc(24 * var(--u)) rgb(0 0 0 / 0.42);
+}
+.ld-knob::before {
+  content: "";
+  position: absolute;
+  inset: calc(9 * var(--u));
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    var(--cap),
+    color-mix(in oklab, var(--cap), white 42%) 9%,
+    var(--cap) 20%,
+    color-mix(in oklab, var(--cap), black 13%) 36%,
+    var(--cap) 48%,
+    color-mix(in oklab, var(--cap), white 30%) 59%,
+    var(--cap) 70%,
+    color-mix(in oklab, var(--cap), black 13%) 86%,
+    var(--cap)
+  );
+  box-shadow: 0 0 0 calc(1 * var(--u)) rgb(0 0 0 / 0.16);
+}
+.ld-knob i {
+  position: absolute;
+  inset: 0;
+  rotate: var(--turn);
+  transition: rotate 380ms cubic-bezier(0.3, 0, 0.2, 1.15);
+}
+.ld-dial:active .ld-knob i {
+  transition-duration: 70ms;
+}
+.ld-knob i::after {
+  content: "";
+  position: absolute;
+  top: calc(18 * var(--u));
+  left: 50%;
+  width: calc(6 * var(--u));
+  height: calc(34 * var(--u));
+  margin-left: calc(-3 * var(--u));
+  border-radius: 9px;
+  background: var(--mark);
+}
+.ld-tag {
+  position: absolute;
+  bottom: calc(10 * var(--u));
+  display: flex;
+  gap: calc(7 * var(--u));
+  font-size: calc(16 * var(--u));
+  pointer-events: none;
+}
+.ld-tag b {
+  min-width: 2ch;
+}
+
+/* The jewels */
+.ld-jewels {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  padding: calc(15 * var(--u)) calc(15 * var(--u)) calc(19 * var(--u));
+}
+.ld-jewel {
+  width: calc(33 * var(--u));
+  height: calc(33 * var(--u));
+  border-radius: 50%;
+  cursor: pointer;
+}
+.ld-jewel i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--chip), white 34%), var(--chip) 52%, color-mix(in oklab, var(--chip), black 26%));
+  box-shadow:
+    inset 0 calc(1 * var(--u)) calc(1 * var(--u)) rgb(255 255 255 / 0.4),
+    0 calc(2 * var(--u)) calc(4 * var(--u)) rgb(0 0 0 / 0.4);
+  transition: box-shadow 200ms;
+}
+:is(.ld-jewel[aria-pressed="true"], .ld-jewel:active) i {
+  box-shadow:
+    inset 0 calc(1 * var(--u)) calc(1 * var(--u)) rgb(255 255 255 / 0.4),
+    0 0 0 calc(3 * var(--u)) var(--well),
+    0 0 0 calc(5 * var(--u)) white;
+}
+.ld-jewel[data-tone="0"] {
+  --chip: #d3d5da;
+}
+.ld-jewel[data-tone="1"] {
+  --chip: #4b4d54;
+}
+.ld-jewel[data-tone="2"] {
+  --chip: #3c4f70;
+}
+.ld-jewel[data-tone="3"] {
+  --chip: #436052;
+}
+.ld-jewel[data-tone="4"] {
+  --chip: #b57859;
+}
+
+/* Day and night */
+.ld-rocker {
+  flex: 1;
+  padding: calc(9 * var(--u));
+  cursor: pointer;
+}
+.ld-rocker > span {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+}
+.ld-rocker svg {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  color: rgb(255 255 255 / 0.75);
+  transition: color 240ms;
+}
+.ld-rocker[aria-checked="false"] svg:first-child,
+.ld-rocker[aria-checked="true"] svg:nth-child(2) {
+  color: var(--mark);
+}
+.ld-rocker i {
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: -1;
+  border-radius: calc(26 * var(--u));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cap), white 12%), var(--cap));
+  box-shadow:
+    inset 0 calc(1 * var(--u)) calc(1 * var(--u)) rgb(255 255 255 / 0.5),
+    0 calc(3 * var(--u)) 0 color-mix(in oklab, var(--cap) 62%, black),
+    0 calc(8 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / 0.3);
+  transition: translate 300ms cubic-bezier(0.4, 0, 0.2, 1.2);
+}
+.ld-rocker[aria-checked="true"] i {
+  translate: 100% 0;
+}
+
+/* Drawn at 340 wide and scaled with the console, so it is the same picture at every size. */
+.ld-ui {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  scale: tan(atan2(var(--u), 1px));
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ld-field,
+.ld-press,
+.ld-line {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: min(var(--corner), 22px);
+  transition: border-radius 260ms var(--motion-out);
+}
+.ld-field {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  color: var(--ink);
+  background: transparent;
+}
+.ld-field::placeholder {
+  color: var(--ink-2);
+}
+.ld-field[aria-invalid] {
+  border-color: var(--danger);
+}
+.ld-ui :is(button, input) {
+  outline: none;
+}
+.ld-ui button:not(:disabled) {
+  cursor: pointer;
+}
+.ld-ui button:not(:disabled):active {
+  scale: 0.98;
+}
+.ld-ui :is(button, input):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.ld-ui :is(.ld-field, .ld-day, .ld-time):hover:not(:disabled, [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.ld-press:disabled {
+  opacity: 0.6;
+}
+.ld-done > * {
+  animation: ld-done 520ms var(--motion-out) backwards;
+}
+@keyframes ld-done {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.ld-press {
+  justify-content: center;
+  color: var(--brand-ink);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--brand);
+}
+.ld-line {
+  justify-content: space-between;
+  margin-top: 6px;
+  background: var(--fill);
+}
+.ld-chip {
+  padding: 3px 8px;
+  border-radius: min(var(--corner), 11px);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--brand) 32%, transparent);
+}
+.ld-day,
+.ld-time {
+  display: grid;
+  height: 31px;
+  place-items: center;
+  border-radius: min(var(--corner), 17px);
+  transition: border-radius 260ms var(--motion-out);
+}
+.ld-day:disabled,
+.ld-time:disabled {
+  color: var(--ink-3);
+}
+.ld-day[aria-pressed="true"] {
+  color: var(--brand-ink);
+  background: var(--brand);
+}
+.ld-time {
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.ld-time[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: color-mix(in oklab, var(--brand) 26%, transparent);
+  font-weight: 600;
+}
+.ld-column {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  align-items: flex-end;
+  border-radius: min(var(--corner), 13px);
+}
+.ld-column i {
+  width: 100%;
+  border-radius: min(var(--corner), 13px) min(var(--corner), 13px) 2px 2px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  transition:
+    background 200ms,
+    border-radius 260ms var(--motion-out);
+}
+.ld-column:hover i {
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.ld-column[aria-pressed="true"] i {
+  background: var(--brand);
+}
+.ld-mark {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: min(var(--corner), 27px);
+  color: var(--brand-ink);
+  background: var(--brand);
+  font-size: 32px;
+  transition: border-radius 260ms var(--motion-out);
+}
+.ld-plan {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  height: 68px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: min(var(--corner), 28px);
+  line-height: 1.35;
+  transition: border-radius 260ms var(--motion-out);
+}
+.ld-plan i {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.ld-plan[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+}
+.ld-plan[aria-pressed="true"] i {
+  border: 5.5px solid var(--brand);
+}
+
+/* On a phone it is held upright: the screen on top and the controls under it. */
+@media (max-width: 760px) {
+  .ld-con {
+    --u: calc((100vw - 32px) / 520);
+    width: calc(520 * var(--u));
+  }
+  .ld-con-body {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    gap: calc(18 * var(--u));
+    padding: calc(22 * var(--u)) calc(22 * var(--u)) calc(34 * var(--u));
+    border-radius: calc(62 * var(--u));
+  }
+  .ld-grip,
+  .ld-grip[data-side] {
+    display: contents;
+  }
+  .ld-face {
+    order: 0;
+    height: calc(66 * var(--u));
+    padding-left: calc(8 * var(--u));
+  }
+  .ld-name {
+    margin-left: auto;
+    padding-right: calc(16 * var(--u));
+    font-size: calc(26 * var(--u));
+  }
+  .ld-bezel {
+    order: 1;
+    height: calc(560 * var(--u));
+  }
+  .ld-keys {
+    order: 2;
+    height: calc(210 * var(--u));
+    flex: none;
+    grid-template-columns: 1fr 1fr;
+    font-size: calc(21 * var(--u));
+  }
+  .ld-round-tray {
+    order: 3;
+    width: 50%;
+  }
+  .ld-jewels {
+    order: 4;
+    position: absolute;
+    right: calc(22 * var(--u));
+    bottom: calc(176 * var(--u));
+    width: calc(228 * var(--u));
+    gap: calc(4 * var(--u));
+    padding-inline: calc(10 * var(--u));
+  }
+  .ld-rocker {
+    order: 5;
+    position: absolute;
+    right: calc(22 * var(--u));
+    bottom: calc(50 * var(--u));
+    width: calc(228 * var(--u));
+    height: calc(104 * var(--u));
+  }
+  .ld-tag {
+    font-size: calc(21 * var(--u));
+  }
+  .ld-holes {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-eyes i,
+  .ld-done > * {
+    animation: none;
+  }
+  .ld-con,
+  .ld-con-body,
+  .ld-glass,
+  .ld-view,
+  .ld-view[data-show] {
+    transition: none;
+  }
+}
+
+/* The cards of Pro (pro-cards.tsx). They are here and not in landing.css because only the landing page loads this file. */
+/* The pile */
+.ld-stacked {
+  position: sticky;
+  top: calc(var(--bar) + var(--offer) + 14px + var(--n) * 16px);
+}
+.ld-sheet {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 400px;
+  padding: 36px;
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--on);
+  background: radial-gradient(70% 110% at 4% 0%, color-mix(in oklab, var(--tone), white 42%), transparent 70%), linear-gradient(120deg, var(--tone) 30%, oklch(from var(--tone) calc(l - 0.1) calc(c * 1.35) calc(h - 14)));
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.5),
+    0 -18px 50px -22px rgb(0 0 0 / var(--deep, 0.24));
+  transform-origin: 50% 0;
+  scale: calc(1 - var(--covered, 0) * 0.035);
+}
+.dark .ld-sheet {
+  --deep: 0.5;
+}
+.ld-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: black;
+  opacity: calc(var(--covered, 0) * 0.2);
+  pointer-events: none;
+}
+/* Columns side by side, each a little higher or lower than the last. They go out of the card, and no picture covers another. */
+.ld-pro-art {
+  position: absolute;
+  inset: 0 0 0 42%;
+  display: flex;
+  gap: 16px;
+}
+.ld-pro-art > div:not([class]) {
+  display: grid;
+  flex: none;
+  align-content: start;
+  gap: 16px;
+  width: var(--w);
+  translate: 0 var(--y);
+}
+.ld-pro-art img {
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 24px 40px -28px rgb(20 10 50 / 0.55);
+}
+.ld-pro-art[data-art="apps"] {
+  --w: 250px;
+  --y: -52px;
+}
+.ld-pro-art[data-art="apps"] > :nth-child(2) {
+  --y: -108px;
+}
+.ld-pro-art[data-art="apps"] > :nth-child(3) {
+  --y: -20px;
+}
+.ld-pro-art[data-art="apps"] img {
+  border-radius: 16px;
+}
+.ld-pro-art[data-art="screens"] {
+  --w: 172px;
+  --y: 82px;
+  gap: 20px;
+}
+.ld-pro-art[data-art="screens"] > :nth-child(even) {
+  --y: 34px;
+}
+.ld-pro-art[data-art="screens"] img {
+  border-radius: 25px;
+  box-shadow:
+    0 0 0 5px #14141a,
+    0 30px 50px -26px rgb(0 40 30 / 0.7);
+}
+.ld-pro-art[data-art="parts"] {
+  --w: 216px;
+  --y: -52px;
+}
+.ld-pro-art[data-art="parts"] > :nth-child(2) {
+  --y: 36px;
+}
+.ld-pro-art[data-art="parts"] > :nth-child(3) {
+  --y: -20px;
+}
+.ld-pro-art[data-art="parts"] img {
+  border-radius: 28px;
+}
+/* This one can be used: the line between the two pages moves. */
+.ld-pro-art[data-art="skills"] {
+  inset: 36px 36px auto 46%;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 34px 60px -26px rgb(0 40 80 / 0.6);
+}
+.ld-pro-art[data-art="skills"] > div {
+  width: 100%;
+}
+.ld-pro-art[data-art="skills"] img {
+  box-shadow: none;
+}
+@media (max-width: 1023px) {
+  .ld-stacked {
+    top: calc(var(--bar) + var(--offer) + 8px + var(--n) * 10px);
+  }
+  .ld-sheet {
+    height: 440px;
+    padding: 26px 24px;
+    border-radius: 28px;
+  }
+  .ld-pro-art {
+    inset: 236px 0 0 26px;
+    gap: 12px;
+  }
+  .ld-pro-art > div:not([class]) {
+    gap: 12px;
+  }
+  .ld-pro-art[data-art] {
+    --y: 0px;
+  }
+  .ld-pro-art[data-art] > :nth-child(even) {
+    --y: 34px;
+  }
+  .ld-pro-art[data-art] > :nth-child(3) {
+    --y: 12px;
+  }
+  .ld-pro-art[data-art="apps"] {
+    --w: 270px;
+  }
+  .ld-pro-art[data-art="screens"] {
+    --w: 148px;
+    --y: 8px;
+    gap: 18px;
+  }
+  .ld-pro-art[data-art="screens"] img {
+    border-radius: 16px;
+  }
+  .ld-pro-art[data-art="parts"] {
+    --w: 184px;
+  }
+  .ld-pro-art[data-art="parts"] img {
+    border-radius: 24px;
+  }
+  .ld-pro-art[data-art="skills"] {
+    inset: 196px 20px auto;
+  }
+}

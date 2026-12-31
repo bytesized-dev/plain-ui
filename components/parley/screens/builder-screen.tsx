@@ -8,6 +8,7 @@ import { ParleyCanvas } from "@/components/parley/blocks/canvas"
 import { ParleyInspector } from "@/components/parley/blocks/inspector"
 import { ParleyKindPicker } from "@/components/parley/blocks/kind-picker"
 import { ParleyOutline } from "@/components/parley/blocks/outline"
+import type { ParleyUpload } from "@/components/parley/blocks/pictures"
 import { ParleyPaths } from "@/components/parley/blocks/rules"
 import { ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
@@ -23,7 +24,7 @@ type Pane = "parts" | "page" | "settings"
  * three at a time. Every change goes to `onEdit` with a key, so what belongs to
  * one text can be undone in one step.
  */
-function ParleyBuilderScreen({ content, selected: asked, onSelect, onEdit, onUndo, onMap, comments, notes, className }: { content: FormContent; /** "welcome", or the id of a question or an ending. */ selected?: string; onSelect: (id: string) => void; onEdit: (content: FormContent, key?: string) => void; /** Offered after a delete. */ onUndo?: () => void; /** Shows all paths as a map. */ onMap?: () => void; /** Beside the settings, such as `ParleyComments`. Without it nobody can comment. */ comments?: React.ReactNode; /** How many open comments each part has. */ notes?: Record<string, number>; className?: string }) {
+function ParleyBuilderScreen({ content, selected: asked, onSelect, onEdit, onUndo, onMap, onUpload, comments, notes, className }: { /** Keeps a picture, and answers its address. */ onUpload?: ParleyUpload; content: FormContent; /** "welcome", or the id of a question or an ending. */ selected?: string; onSelect: (id: string) => void; onEdit: (content: FormContent, key?: string) => void; /** Offered after a delete. */ onUndo?: () => void; /** Shows all paths as a map. */ onMap?: () => void; /** Beside the settings, such as `ParleyComments`. Without it nobody can comment. */ comments?: React.ReactNode; /** How many open comments each part has. */ notes?: Record<string, number>; className?: string }) {
   const { questions, endings } = content
   const ids = [...(content.welcome ? ["welcome"] : []), ...questions.map((one) => one.id), ...endings.map((one) => one.id)]
   const selected = asked && ids.includes(asked) ? asked : (questions[0]?.id ?? "")
@@ -107,7 +108,7 @@ function ParleyBuilderScreen({ content, selected: asked, onSelect, onEdit, onUnd
               Ask what you can’t guess. Three good questions tell more than ten.
             </ParleyEmpty>
           ) : (
-            <ParleyCanvas content={content} selected={selected} onEdit={onEdit} className="my-auto w-full max-w-[880px] self-center" />
+            <ParleyCanvas onUpload={onUpload} content={content} selected={selected} onEdit={onEdit} className="my-auto w-full max-w-[880px] self-center" />
           )}
           {at >= 0 && (
             <div className="flex justify-center gap-2 pt-4 lg:hidden">

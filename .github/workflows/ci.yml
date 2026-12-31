@@ -1,24 +1,46 @@
 name: CI
 
+# Checks the kit at the root and the website in apps/website, each only when a change can reach it
+# (apps/website/scripts/ci-plan.ts). A change to the kit reaches the website too, which uses its files. The last two jobs are
+# the checks that main and production require, whatever ran before them.
+#
+# The merge of a release has the files its pull request was checked with, so there only the two last jobs run again.
+#
+# Everything runs on GitHub's own machines, which are free for a public repository. Never connect a machine of our own:
+# a stranger's pull request could run on it.
 on:
   workflow_dispatch:
   push:
     branches: [main, production]
   pull_request:
     branches: [main, production]
+    # Edited, because a pull request can get another base.
+    types: [opened, synchronize, reopened, edited]
 
+# A new push to a pull request cancels its older run. Every push to main or
+# production has a group of its own, so each commit there gets a result.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  check:
-    name: Lint, types, lists, tests and build
+  plan:
+    name: What to check
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      kit: ${{ steps.plan.outputs.kit }}
+      site: ${{ steps.plan.outputs.site }}
+      release: ${{ steps.plan.outputs.release }}
+      ref: ${{ steps.plan.outputs.ref }}
+      reuse: ${{ steps.plan.outputs.reuse }}
     steps:
       # Only a branch of this repository: what a fork calls its own is its business.
       - name: Check the branch name
@@ -29,14 +51,62 @@ jobs:
           echo "::error::Please rename $HEAD_REF. A branch never starts with claude/. Push the same commits as fix/a-few-words or feat/a-few-words with git push origin HEAD:refs/heads/<new name>, then open the pull request from that branch. AGENTS.md has the rule."
           exit 1
 
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: actions/cache@v6
+          package-manager-cache: false
+
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        # With this shell a script that fails is not hidden by the pipe.
+        shell: bash
+        run: node --no-warnings apps/website/scripts/ci-plan.ts | tee -a "$GITHUB_OUTPUT"
+
+  note:
+    name: Change note
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Check the note and the version
+        run: node --no-warnings apps/website/scripts/release.ts check
+        env:
+          # The checkout is the pull request merged into its base. The first
+          # parent is the base it was merged with.
+          BASE_SHA: HEAD^1
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+
+  kit:
+    name: Kit
+    needs: plan
+    if: needs.plan.outputs.kit && !needs.plan.outputs.reuse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/kit
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: preview/.next/cache
           key: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -54,24 +124,115 @@ jobs:
             exit 1
           fi
 
-  install:
-    name: Install every item into a fresh Next app
+  # The website's jobs don't need each other, so each has a machine of its own and they run at once.
+  lint:
+    name: Website, lint
+    needs: plan
+    if: needs.plan.outputs.site && !needs.plan.outputs.reuse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/website
+        with:
+          pictures: false
+      - run: pnpm lint
+
+  types:
+    name: Website, types and consistency
+    needs: plan
+    if: needs.plan.outputs.site && !needs.plan.outputs.reuse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/website
+      - run: pnpm typecheck
+      - run: pnpm check:consistency
+
+  test:
+    name: Website, test
+    needs: plan
+    if: needs.plan.outputs.site && !needs.plan.outputs.reuse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/website
+      - run: pnpm test
+
+  build:
+    name: Website, build
+    needs: plan
+    if: needs.plan.outputs.site && !needs.plan.outputs.reuse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/website
+    env:
+      # Making every page of every icon takes longer than all the other jobs. A pull request makes
+      # a few of each kind (lib/ahead.ts), and main and a release make them all.
+      PLAIN_QUICK_BUILD: ${{ (github.event_name == 'pull_request' && !needs.plan.outputs.release) && '1' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/website
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: apps/website/.next/cache
+          key: next-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}-
+
+      - name: Build
+        run: pnpm build
+
+      - name: Page size
+        run: pnpm check:size
+
+      - name: Committed files match the build
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The build changed committed files. Run pnpm build in apps/website and commit the result."
+            git status --short
+            git diff --stat
+            exit 1
+          fi
+
+  # What the website serves for an install is what the kit has in public/r, so this is once for both.
+  add:
+    name: Kit, install every item
+    needs: plan
+    if: needs.plan.outputs.kit && !needs.plan.outputs.reuse
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          ref: ${{ needs.plan.outputs.ref }}
+      - uses: ./.github/actions/kit
       - run: pnpm test:install
         env:
           PLAIN_E2E_DIR: ${{ runner.temp }}/plain-e2e
       - name: Upload the app and the logs
         if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: plain-e2e-next
           path: |
@@ -80,3 +241,49 @@ jobs:
             !${{ runner.temp }}/plain-e2e/**/.next
           include-hidden-files: true
           retention-days: 7
+
+  # One name for all of them, so the check that main requires stays the same when
+  # a job is split or added. A job may be skipped only when the plan left it out.
+  check:
+    name: Lint, types, lists, tests and build
+    needs: [plan, note, kit, lint, types, test, build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PLAN: ${{ needs.plan.result }}
+      REUSE: ${{ needs.plan.outputs.reuse }}
+      KIT: ${{ needs.plan.outputs.kit }}
+      SITE: ${{ needs.plan.outputs.site }}
+      NOTE: ${{ needs.note.result }}
+      KIT_JOBS: ${{ needs.kit.result }}
+      SITE_JOBS: ${{ needs.lint.result }} ${{ needs.types.result }} ${{ needs.test.result }} ${{ needs.build.result }}
+    steps:
+      - run: |
+          echo "Plan: $PLAN, kit: ${KIT:-no}, website: ${SITE:-no}, already checked: ${REUSE:-no}. Note: $NOTE. Kit: $KIT_JOBS. Website: $SITE_JOBS."
+          [ "$PLAN" = success ] || exit 1
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then [ "$NOTE" = success ] || exit 1; fi
+          if [ "$REUSE" = 1 ]; then exit 0; fi
+          [ -n "$KIT$SITE" ] || exit 1
+          if [ -n "$KIT" ]; then [ "$KIT_JOBS" = success ] || exit 1; fi
+          if [ -n "$SITE" ]; then [ "$SITE_JOBS" = "success success success success" ] || exit 1; fi
+
+  install:
+    name: Install every item into a fresh Next app
+    needs: [plan, add]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PLAN: ${{ needs.plan.result }}
+      REUSE: ${{ needs.plan.outputs.reuse }}
+      KIT: ${{ needs.plan.outputs.kit }}
+      SITE: ${{ needs.plan.outputs.site }}
+      RESULT: ${{ needs.add.result }}
+    steps:
+      - run: |
+          echo "Plan: $PLAN, kit: ${KIT:-no}, already checked: ${REUSE:-no}. Install: $RESULT."
+          [ "$PLAN" = success ] || exit 1
+          [ -n "$KIT$SITE" ] || exit 1
+          if [ "$REUSE" = 1 ] || [ -z "$KIT" ]; then exit 0; fi
+          [ "$RESULT" = success ]

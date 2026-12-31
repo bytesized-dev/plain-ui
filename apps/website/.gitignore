@@ -1,0 +1,112 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+
+# next.js
+/.next/
+/out/
+
+# cloudflare
+/.cloudflare/
+/.wrangler/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# the free kit, copied from the root of this repository (scripts/kit-files.mjs)
+/.changes/
+/components/ui/
+/components/blocks/
+/components/screens/
+/components/icons/
+/components/parley/
+/preview/app/parley/
+/components/docs/demos/
+/components/docs/examples/
+/components/docs/screen-demos/
+/components/docs/samples/
+/lib/details/
+/registry/plain/
+/public/r/
+/public/people/
+/public/photos/
+/registry.json
+/scripts/registry-build.ts
+/components/docs/example.tsx
+/components/docs/icon-drawings.ts
+/components/docs/icon-outlines.ts
+/lib/block-hooks.ts
+/lib/block-utils.ts
+/lib/catalog.ts
+/lib/code-tokens.ts
+/lib/design-tokens.ts
+/lib/drawing-svg.ts
+/lib/event-time.ts
+/lib/examples.ts
+/lib/form-answers.ts
+/lib/form-automation.ts
+/lib/form-check.ts
+/lib/form-contacts.ts
+/lib/form-help.ts
+/lib/form-home.ts
+/lib/form-kit.ts
+/lib/form-landing.ts
+/lib/form-mail.ts
+/lib/form-map.ts
+/lib/form-model.ts
+/lib/form-review.ts
+/lib/form-share.ts
+/lib/form-team.ts
+/lib/form-translate.ts
+/lib/form-words.ts
+/lib/free-products.ts
+/lib/fresh-start.tsx
+/lib/icon-nav.ts
+/lib/icon-search.ts
+/lib/icon-svg.ts
+/lib/icons.ts
+/lib/install.ts
+/lib/late.ts
+/lib/later.tsx
+/lib/less-motion.ts
+/lib/look.ts
+/lib/money-tools.ts
+/lib/motion-parts.tsx
+/lib/product-parley.ts
+/lib/product-tools.ts
+/lib/product.ts
+/lib/read-number.ts
+/lib/registry.ts
+/lib/sample-store.ts
+/lib/screens.ts
+/lib/use-ahead.ts
+/lib/use-drag.ts
+/lib/use-saved.ts
+/lib/use-saved-list.ts
+/lib/utils.ts
+/lib/whole-screen.ts
+
+# the pictures of Plain Pro, which pnpm pro:files brings (pictures.json)
+/public/pro/
+/content/pro/icon-pictures/

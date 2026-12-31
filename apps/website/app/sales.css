@@ -1,0 +1,798 @@
+/*
+ * The Pro and Pricing pages. They have the look of the landing page (landing.css), and here is only what classes can't say well.
+ * Every colour comes from the tokens or is mixed from them.
+ */
+
+/* Someone who is signed in gets the footer here too. The home page has none for them, because it leads them to the library. */
+html[data-member]:has([data-sales]) [data-footer="site"] {
+  display: block;
+}
+
+
+/*
+ * The desk: a computer with one window and a dock. --pane is the width of the window, and the height of everything follows from it, so the window can
+ * grow without a jump. The wallpaper is mixed from the tone of the open app and changes with it.
+ */
+.sl-desk-room {
+  container-type: inline-size;
+}
+.sl-desk {
+  /* Which way round the colours the nearer hills go: to the cooler or the warmer ones. */
+  --turn: -1;
+  --menu: 30px;
+  --icon: 46px;
+  --step: 54px;
+  --pane: min(820px, 100cqw - 64px);
+  --pane-high: calc(var(--pane) * 0.5875 + 38px);
+  --room: calc(var(--menu) + 22px + var(--pane-high) + 98px);
+  position: relative;
+  isolation: isolate;
+  height: var(--room);
+  overflow: hidden;
+  border-radius: 20px;
+  color: var(--on);
+  background: linear-gradient(170deg, oklch(from var(--tone) calc(l + 0.1) calc(c * 0.5) h), oklch(from var(--tone) calc(l + 0.03) c calc(h - 16 * var(--turn))) 60%);
+}
+.sl-desk:is([data-tone="1"], [data-tone="4"]) {
+  --turn: 1;
+}
+.sl-hills {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.sl-hills path {
+  transition: fill 700ms;
+}
+.sl-hills :nth-child(1) {
+  fill: oklch(from var(--tone) l calc(c * 1.05) calc(h - 8 * var(--turn)));
+}
+.sl-hills :nth-child(2) {
+  fill: oklch(from var(--tone) calc(l - 0.09) calc(c * 1.25) calc(h + 6 * var(--turn)));
+}
+.sl-hills :nth-child(3) {
+  fill: oklch(from var(--tone) calc(l - 0.2) calc(c * 1.35) calc(h + 16 * var(--turn)));
+}
+.sl-hills :nth-child(4) {
+  fill: oklch(from var(--tone) calc(l - 0.33) calc(c * 1.2) calc(h + 24 * var(--turn)));
+}
+.sl-menu {
+  display: flex;
+  height: var(--menu);
+  align-items: center;
+  gap: 10px;
+  padding-inline: 14px;
+  font-size: 12.5px;
+  background: rgb(255 255 255 / 0.22);
+}
+.sl-window {
+  position: absolute;
+  top: calc(var(--menu) + 22px);
+  left: calc((100cqw - var(--pane)) / 2);
+  display: flex;
+  width: var(--pane);
+  height: var(--pane-high);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 34px 60px -22px rgb(0 0 0 / 0.6);
+  transition:
+    top 380ms var(--ld-move),
+    left 380ms var(--ld-move),
+    width 380ms var(--ld-move),
+    height 380ms var(--ld-move),
+    translate 380ms var(--ld-move),
+    scale 380ms var(--ld-move),
+    opacity 380ms,
+    visibility 380ms;
+}
+.sl-desk[data-size="large"] .sl-window {
+  top: var(--menu);
+  left: 0;
+  width: 100cqw;
+  height: calc(var(--room) - var(--menu));
+  border-radius: 0;
+}
+.sl-desk[data-size="closed"] .sl-window {
+  visibility: hidden;
+  opacity: 0;
+  translate: var(--to-x) var(--to-y);
+  scale: 0.05;
+}
+.sl-bar {
+  display: grid;
+  height: 38px;
+  flex: none;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-inline: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.sl-lights {
+  display: flex;
+}
+.sl-lights button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  place-items: center;
+  border-radius: 50%;
+}
+.sl-lights button::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.sl-lights button:nth-child(2)::before {
+  background: var(--warn);
+}
+.sl-lights button:nth-child(3)::before {
+  background: var(--ok);
+}
+/* What each one does, while someone is near them. */
+.sl-lights button::after {
+  z-index: 1;
+  grid-area: 1 / 1;
+  color: rgb(0 0 0 / 0.65);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  content: "\d7" / "";
+}
+.sl-lights button:nth-child(2)::after {
+  content: "\2212" / "";
+}
+.sl-lights button:nth-child(3)::after {
+  content: "+" / "";
+}
+.sl-lights:is(:hover, :focus-within) button::after {
+  opacity: 1;
+}
+.sl-view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.sl-view picture {
+  position: absolute;
+  inset: 0;
+}
+.sl-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+/* The one before stays under the new one until that is there. */
+.sl-view [data-show="next"] {
+  visibility: hidden;
+}
+.sl-view [data-show="come"] {
+  z-index: 1;
+  animation: sl-come 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes sl-come {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The dock. An icon is --icon wide and takes --step of the row, times --grow near the pointer (desk.tsx). It grows from its foot. */
+.sl-dock {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  height: calc(var(--icon) + 20px);
+  align-items: flex-end;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.3);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.32),
+    0 14px 34px -14px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  translate: -50% 0;
+}
+.sl-app {
+  --grow: 1;
+  position: relative;
+  display: flex;
+  width: calc(var(--step) * var(--grow));
+  height: 100%;
+  flex: none;
+  cursor: pointer;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 11px;
+  outline: none;
+  transition: width 130ms ease-out;
+}
+.sl-icon {
+  display: block;
+  flex: none;
+}
+.sl-icon > span {
+  width: calc(var(--icon) * var(--grow));
+  height: calc(var(--icon) * var(--grow));
+  box-shadow: 0 5px 12px -5px rgb(0 0 0 / 0.5);
+  transition:
+    width 130ms ease-out,
+    height 130ms ease-out;
+}
+.sl-app:active .sl-icon {
+  filter: brightness(0.72);
+}
+.sl-app:focus-visible .sl-icon > span {
+  outline: 2px solid var(--on);
+  outline-offset: 2px;
+}
+.sl-icon[data-hop] {
+  animation: sl-hop 620ms;
+}
+@keyframes sl-hop {
+  0%,
+  62%,
+  100% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  28% {
+    translate: 0 -20px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+  78% {
+    translate: 0 -6px;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+}
+/* The app that is open. */
+.sl-app::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--on);
+  opacity: 0;
+}
+.sl-app[aria-pressed="true"]::after {
+  opacity: 1;
+}
+.sl-name {
+  position: absolute;
+  bottom: calc(var(--icon) * var(--grow) + 22px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.6);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0;
+}
+.sl-app:is(:hover, :focus-visible) .sl-name {
+  opacity: 1;
+}
+
+/* The screens of one app: three columns of them that climb past, as on the card of the screens on the landing page. */
+.sl-screens {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 400px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.sl-wall {
+  position: absolute;
+  top: -34%;
+  right: -7%;
+  display: flex;
+  width: 760px;
+  gap: 14px;
+  rotate: 11deg;
+}
+.sl-wall > div {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 14px;
+  height: max-content;
+  padding-bottom: 14px;
+  animation:
+    ld-climb 60s linear infinite,
+    sl-come 500ms backwards;
+}
+.sl-wall > div:nth-child(2) {
+  animation-direction: reverse, normal;
+  animation-duration: 72s, 500ms;
+}
+.sl-screens[data-still] .sl-wall > div {
+  animation-play-state: paused;
+}
+.sl-wall img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 18px 30px -20px rgb(20 10 50 / 0.55);
+}
+
+/* The question that changes, and its answer. */
+.sl-ends {
+  display: block;
+  animation: sl-ends 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes sl-ends {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-0.1em -0.1em -0.2em);
+  }
+}
+/* The screen stands on the lower edge of the card and goes out at the right. */
+.sl-what {
+  position: relative;
+  display: flex;
+  height: 420px;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.sl-case {
+  position: absolute;
+  inset: 40px -1px -1px 45%;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px 0 0;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -24px rgb(60 10 0 / 0.55);
+}
+.sl-case img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  transition: opacity 500ms;
+}
+.sl-case [data-on] {
+  z-index: 1;
+  opacity: 1;
+}
+.sl-case-go {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: #101522;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+/* One long shelf of phones. It starts where the column starts and runs out of the window. */
+.sl-column,
+.sl-shelf {
+  --side: max(16px, calc((100vw - 1184px) / 2));
+  padding-inline: var(--side);
+}
+@media (min-width: 640px) {
+  .sl-column,
+  .sl-shelf {
+    --side: max(32px, calc((100vw - 1184px) / 2));
+  }
+}
+.sl-shelf {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+  padding-block: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--side);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.sl-shelf li {
+  flex: none;
+  width: clamp(168px, 14.5vw, 204px);
+  scroll-snap-align: start;
+}
+/* A little more room before another kind. */
+.sl-shelf [data-set]:not(:first-child) {
+  margin-left: 30px;
+}
+.sl-shelf a {
+  display: block;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 4px solid var(--canvas);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sl-shelf img {
+  width: 100%;
+  height: auto;
+}
+
+.sl-blocks {
+  position: absolute;
+  inset: 84px 28px auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.sl-blocks > div {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.sl-blocks > :nth-child(2) {
+  translate: 0 34px;
+}
+.sl-blocks > :nth-child(3) {
+  translate: 0 14px;
+}
+.sl-blocks img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 30px -22px rgb(0 30 60 / 0.5);
+}
+.sl-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.sl-tiles > div {
+  display: grid;
+  height: 54px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.36);
+}
+
+/* The same desk with only the apps on it. */
+/* The names are dark, so the darkest hill is not there. */
+.sl-desk[data-size="icons"] {
+  height: auto;
+}
+.sl-desk[data-size="icons"] .sl-hills :last-child {
+  display: none;
+}
+.sl-launch {
+  display: grid;
+  max-width: 860px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 34px 12px;
+  margin: 0 auto;
+  padding: 52px 24px 56px;
+}
+.sl-launch a {
+  display: flex;
+  width: fit-content;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-inline: auto;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  text-align: center;
+}
+.sl-launch a > :first-child {
+  width: 68px;
+  height: 68px;
+  box-shadow: 0 10px 20px -10px rgb(0 0 0 / 0.5);
+}
+
+/* Free next to Pro. The switch says which one is on, and what comes only with Pro goes pale while it is off. */
+.sl-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 28px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--fill);
+}
+.sl-switch label {
+  position: relative;
+  padding: 9px 18px;
+  border-radius: 99px;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  transition:
+    color 200ms,
+    background-color 200ms;
+}
+.sl-switch label:has(:checked) {
+  color: var(--ink);
+  background: var(--raised);
+  box-shadow: var(--elev-raised);
+}
+.sl-switch label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sl-switch input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.sl-compare [data-pro] {
+  transition:
+    opacity 420ms,
+    filter 420ms,
+    scale 420ms var(--ld-move);
+}
+.sl-compare:has([value="free"]:checked) [data-pro] {
+  opacity: 0.16;
+  filter: grayscale(1);
+  scale: 0.94;
+}
+.sl-compare:has([value="free"]:checked) .sl-with,
+.sl-compare:has([value="pro"]:checked) .sl-without {
+  display: none;
+}
+.sl-row {
+  position: absolute;
+  top: 118px;
+  left: 28px;
+  display: flex;
+  gap: 14px;
+}
+.sl-row span {
+  flex: none;
+  width: 144px;
+}
+.sl-row span:nth-child(even) {
+  translate: 0 -34px;
+}
+.sl-row img {
+  width: 100%;
+  height: auto;
+  border: 3px solid #14141a;
+  border-radius: 22px;
+  box-shadow: 0 24px 40px -22px rgb(20 10 50 / 0.6);
+}
+.sl-logos {
+  position: absolute;
+  inset: auto 28px 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 14px;
+}
+.sl-logos > span > span {
+  width: 60px;
+  height: 60px;
+  box-shadow: 0 12px 22px -12px rgb(60 10 0 / 0.6);
+}
+.sl-parts {
+  position: absolute;
+  inset: 116px 28px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.sl-parts > div {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.sl-parts > :nth-child(even) {
+  translate: 0 -30px;
+}
+.sl-parts img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 18px 30px -22px rgb(0 30 60 / 0.5);
+}
+
+/* Four screens that stand on the lower edge, each with what goes behind it on a tag at its head. */
+.sl-backend {
+  position: relative;
+  display: grid;
+  height: 420px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 24px;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 32px 32px 0;
+}
+.sl-backend ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.sl-backend li {
+  position: relative;
+}
+.sl-backend li:nth-child(even) {
+  translate: 0 44px;
+}
+.sl-backend li p {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 26px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  color: white;
+  background: var(--on);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.sl-backend li p svg {
+  width: 16px;
+  height: 16px;
+}
+/* The line from the tag into the screen. */
+.sl-backend li p::after {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 27px;
+  background: var(--on);
+}
+.sl-backend img {
+  width: 100%;
+  height: auto;
+  border: 4px solid #14141a;
+  border-radius: 26px;
+  box-shadow: 0 28px 44px -20px rgb(60 10 40 / 0.55);
+}
+
+/* Where the icons have no room to grow they are a row to swipe. The title of the window has the name. */
+@media (max-width: 860px) {
+  .sl-dock {
+    width: max-content;
+    max-width: calc(100% - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sl-name {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .sl-desk {
+    --pane: calc(100cqw - 24px);
+    --pane-high: calc(var(--pane) * 1.2 + 38px);
+    --room: calc(var(--menu) + 12px + var(--pane-high) + 90px);
+  }
+  .sl-window {
+    top: calc(var(--menu) + 12px);
+  }
+  .sl-screens {
+    height: 440px;
+    padding: 24px;
+  }
+  .sl-wall {
+    top: 40%;
+    right: -30%;
+    width: 560px;
+  }
+  .sl-launch {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 8px;
+    padding: 32px 12px 36px;
+  }
+  .sl-launch a > :first-child {
+    width: 56px;
+    height: 56px;
+  }
+  .sl-tiles > div {
+    height: 46px;
+  }
+  .sl-row {
+    left: 24px;
+  }
+  .sl-logos {
+    inset: auto 24px 24px;
+  }
+  .sl-logos > span > span {
+    width: 54px;
+    height: 54px;
+  }
+  /* Under two lines of text, also in the columns that stand 30px higher. */
+  .sl-parts {
+    inset: 162px 24px auto;
+    width: 560px;
+  }
+  /* Two and two. The first two are whole enough to read. */
+  .sl-backend {
+    height: 640px;
+  }
+  .sl-backend ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+  }
+  .sl-backend li {
+    height: 236px;
+    overflow: hidden;
+    translate: none !important;
+  }
+  .sl-backend li p {
+    margin-bottom: 18px;
+  }
+  .sl-backend li p::after {
+    height: 19px;
+  }
+  .sl-blocks {
+    inset: 96px 24px auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sl-blocks > :nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .sl-what {
+    height: 620px;
+    padding: 24px;
+  }
+  .sl-case {
+    inset: 280px -1px -1px 24px;
+  }
+  .sl-backend {
+    height: 480px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding: 24px 24px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-view [data-show="come"],
+  .sl-wall > div,
+  .sl-icon[data-hop],
+  .sl-ends {
+    animation: none;
+  }
+  .sl-window,
+  .sl-hills path,
+  .sl-app,
+  .sl-icon > span,
+  .sl-compare [data-pro],
+  .sl-case img {
+    transition: none;
+  }
+}

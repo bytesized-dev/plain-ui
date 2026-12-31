@@ -59,7 +59,7 @@ function ParleyLatestScreen({ answers, more, loadingMore, forms, filter, onFilte
         ) : narrowed ? (
           <ParleyEmpty title="No answer fits" action={<ParleyButton kind="outline" onClick={() => (setText(""), onFilter({}))}>Show all answers</ParleyButton>}>Try other words, or look at all of them.</ParleyEmpty>
         ) : (
-          <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:waves" />}>Share a form, and they show up here.</ParleyEmpty>
+          <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:tiles" />}>Share a form, and they show up here.</ParleyEmpty>
         )}
       </div>
     </ParleyPage>

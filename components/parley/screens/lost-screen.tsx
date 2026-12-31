@@ -9,7 +9,7 @@ import { FieldError } from "@/components/ui/field"
 
 const SAYS = {
   missing: { title: "There is no page here", text: "The link is not complete, or the page moved.", art: "art:tiles" },
-  closed: { title: "You can't open this", text: "It was deleted, or it is in a space that is not shared with you.", art: "art:cup" },
+  closed: { title: "You can't open this", text: "It was deleted, or it is in a space that is not shared with you.", art: "art:tiles" },
 }
 
 /** For a link that leads nowhere, and for something that is not shared with this person. It never says which of the two it is, because that alone tells something. */

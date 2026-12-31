@@ -1,7 +1,8 @@
 # Third party notices
 
-Plain UI is MIT licensed (see [LICENSE](LICENSE)). These parts of the repo come
-from other projects and keep their own terms.
+The kit, which is everything outside `apps/website`, is MIT licensed (see [LICENSE](LICENSE)). The website has a
+license of its own: [apps/website/LICENSE](apps/website/LICENSE). The parts below come from other projects and keep
+their own terms.
 
 ## Provider logos
 
@@ -62,5 +63,6 @@ Most of the ones that start with `pin-`, `gallery-` or `wall-`, and `cosy-corner
 credit needed. The others were made for Plain with an AI image model. They show no real person,
 product or place.
 
-The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. They were made with an AI
-image model too.
+The pictures in `preview/public/samples/parley/` are for the sample data of the forms app. `bottles`, `clay`, `dusk`, `jars`,
+`lake`, `leaves`, `mugs`, `pier` and `wheel` are stock photos under CC0 1.0 too. The others were made with an AI
+image model.

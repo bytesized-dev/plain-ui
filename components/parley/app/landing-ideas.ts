@@ -12,7 +12,7 @@ export const LANDING_IDEAS: Idea[] = [
     about: "A class, an event or a course, with what to expect.",
     content: {
       sections: [
-        part("top", { kind: "top", title: "Spend an evening making something", text: "Two hours, a small group, and everything you need on the table.", button: "Save your place", picture: "art:vase", alt: "" }),
+        part("top", { kind: "top", title: "Spend an evening making something", text: "Two hours, a small group, and everything you need on the table.", button: "Save your place", picture: "/samples/parley/clay.webp", alt: "Hands shaping clay" }),
         part("points", { kind: "points", title: "What you get", items: items(["A small group", "Eight places, so there is time for you."], ["All materials", "Tools, clay and an apron are here."], ["Something to keep", "Pick up what you made two weeks later."]) }),
         part("form", { kind: "form", title: "Save your place" }),
         part("questions", { kind: "questions", title: "Good to know", items: items(["Do I need to know anything?", "No. Most people come for the first time."], ["What if I can't come?", "Tell us two days before, and you come another day."]) }),
@@ -38,7 +38,7 @@ export const LANDING_IDEAS: Idea[] = [
     about: "Why you ask and what you do with it. Short.",
     content: {
       sections: [
-        part("top", { kind: "top", title: "Help us make it better", text: "Three minutes of your time change what we do next.", button: "Start", picture: "art:leaves", alt: "" }),
+        part("top", { kind: "top", title: "Help us make it better", text: "Three minutes of your time change what we do next.", button: "Start", picture: "/samples/parley/jars.webp", alt: "Clay jars beside each other" }),
         part("words", { kind: "words", title: "What happens with your answers", text: "We read every one. Nobody outside our team sees your name, and we tell you what we changed." }),
         part("form", { kind: "form" }),
       ],
@@ -51,7 +51,7 @@ export const LANDING_IDEAS: Idea[] = [
     content: {
       sections: [
         part("top", { kind: "top", title: "Our new shop opens soon", text: "Leave your address, and be the first to know when.", button: "Tell me when" }),
-        part("picture", { kind: "picture", picture: "art:hills", alt: "Hills in the evening sun" }),
+        part("picture", { kind: "picture", picture: "/samples/parley/mugs.webp", alt: "Cups on a table" }),
         part("form", { kind: "form", title: "Get on the list" }),
       ],
     },

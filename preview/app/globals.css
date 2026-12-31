@@ -6,6 +6,8 @@
 /* The install files and the tests hold class names as text. */
 @source not "../../public";
 @source not "../../tests";
+/* The website has styles of its own. */
+@source not "../../apps";
 
 @custom-variant dark (&:is(.dark *));
 

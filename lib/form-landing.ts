@@ -6,7 +6,7 @@ import { stateOf, type FormAnswer, type FormCard, type FormRecord } from "@/lib/
 type Item = { id: string; title: string; text?: string }
 export type FormLandingSection = { id: string } & (
   /** What people read first. The button goes to the form. */
-  | { kind: "top"; title: string; text?: string; button?: string; /** A drawing, or the address of a picture. */ picture?: string; /** What the picture shows, for someone who can't see it. */ alt?: string }
+  | { kind: "top"; title: string; text?: string; button?: string; /** The address of a picture. */ picture?: string; /** What the picture shows, for someone who can't see it. */ alt?: string }
   | { kind: "points"; title?: string; items: Item[] }
   | { kind: "words"; title?: string; text: string }
   | { kind: "picture"; picture: string; alt?: string; /** Under it. */ text?: string }
@@ -42,7 +42,7 @@ export function newLandingSection(kind: FormLandingKind): FormLandingSection {
   const id = newId("part")
   if (kind === "top") return { id, kind, title: "", text: "", button: "Start" }
   if (kind === "points" || kind === "questions") return { id, kind, items: [newLandingItem()] }
-  if (kind === "picture") return { id, kind, picture: "art:hills", alt: "" }
+  if (kind === "picture") return { id, kind, picture: "", alt: "" }
   if (kind === "form") return { id, kind }
   return { id, kind, text: "" }
 }

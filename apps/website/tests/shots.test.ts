@@ -1,0 +1,27 @@
+/*
+ * The pictures of the free screens. The pages show these in
+ * place of the live thing, so a missing one is a hole in a card.
+ */
+import { readFileSync, readdirSync } from "node:fs";
+
+import { expect, test } from "vitest";
+
+import { SCREENS } from "@/lib/screens";
+import { shotFile, shotModes, smallFile } from "@/lib/shots";
+
+test("only the page of a thing, the window to try it in and a card of a part of Pro run it live", () => {
+  const live = ["app", "components"].flatMap((folder) =>
+    readdirSync(folder, { recursive: true, encoding: "utf8" })
+      .map((file) => `${folder}/${file.replaceAll("\\", "/")}`)
+      .filter((file) => file.endsWith(".tsx") && !/^components\/(screens|parley)\//.test(file) && /<iframe|<LiveFrame/.test(readFileSync(file, "utf8"))),
+  );
+  /* Each frame is a whole page to load and run. */
+  const known = ["components/site/item/item-frame.tsx", "components/site/try-window.tsx", /* Only the ones near the window. */ "components/site/live-part.tsx"];
+  expect(live.filter((file) => !known.includes(file))).toEqual([]);
+});
+
+test("every free screen has its picture, and no picture is left over", () => {
+  const wanted = SCREENS.flatMap(({ name, mode }) => shotModes(mode).flatMap((look) => [shotFile(name, look, "wide"), smallFile(shotFile(name, look, "wide")), shotFile(name, look, "phone")]));
+  expect(readdirSync("public/shots").map((file) => `/shots/${file}`).sort(), "Run pnpm screen:pictures with the site running").toEqual(wanted.sort());
+  for (const file of wanted) expect(readFileSync(`public${file}`).subarray(4, 12).toString(), file).toBe("ftypavif");
+});

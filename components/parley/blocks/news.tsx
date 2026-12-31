@@ -1,6 +1,7 @@
 import { followLink } from "@/lib/block-utils"
 import { newsByMonth, type FormNews } from "@/lib/form-help"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { cn } from "@/lib/utils"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyTag } from "@/components/parley/ui/tag"
 
 const monthName = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
@@ -26,7 +27,7 @@ function ParleyNews({ news, fresh = [], today, onNavigate }: { news: FormNews[];
                   <p className="max-w-[60ch] text-pretty text-ink-2">{text}</p>
                   {go && <a href={go.href} onClick={(event) => followLink(event, go.href, onNavigate)} className="mt-1 inline-flex min-h-8 items-center rounded-[4px] font-medium underline underline-offset-4 focus-ring">{go.label}</a>}
                 </div>
-                {picture && <div aria-hidden className="h-28 overflow-hidden max-sm:order-first sm:h-full sm:min-h-36 sm:w-48"><ParleyArt src={picture} /></div>}
+                {picture && <div aria-hidden className={cn("h-28 overflow-hidden max-sm:order-first sm:h-full sm:min-h-36 sm:w-48", lostBox)}><ParleyArt src={picture} /></div>}
               </li>
             ))}
           </ul>

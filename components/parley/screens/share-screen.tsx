@@ -7,6 +7,7 @@ import { ParleyEmbed } from "@/components/parley/blocks/embed"
 import { ParleyFormSettings } from "@/components/parley/blocks/form-settings"
 import { ParleyInvites } from "@/components/parley/blocks/invites"
 import { ParleyLinkCard } from "@/components/parley/blocks/link-card"
+import type { ParleyUpload } from "@/components/parley/blocks/pictures"
 import { ParleyShareLink } from "@/components/parley/blocks/share-link"
 import { ParleySources } from "@/components/parley/blocks/sources"
 import { ParleyNotice } from "@/components/parley/ui/notice"
@@ -24,7 +25,7 @@ const VIEWS: { value: ParleyShareView; label: string; title: string; text: strin
 ]
 
 /** Everything about getting a form to people: its link, emails, your own site, who can answer, and how the link looks. */
-function ParleyShareScreen({ form, view, onViewChange, link, openHref, today, addresses, addressesHref, onSlug, onInvite, onSettings, onCard, onSources, messagesHref, pageHref, onNavigate, className }: {
+function ParleyShareScreen({ form, view, onViewChange, link, openHref, today, addresses, addressesHref, onSlug, onInvite, onSettings, onCard, onUpload, onSources, messagesHref, pageHref, onNavigate, className }: {
   form: FormRecord
   view: ParleyShareView
   onViewChange: (view: ParleyShareView) => void
@@ -43,6 +44,8 @@ function ParleyShareScreen({ form, view, onViewChange, link, openHref, today, ad
   onSettings: (settings: FormSettings) => SaveAnswer
   /** Called with every letter, so save it a moment later. */
   onCard: (card: FormCard) => void
+  /** Keeps a picture, and answers its address. */
+  onUpload?: ParleyUpload
   onSources: (sources: FormSource[]) => SaveAnswer
   /** Where the emails are written. */
   messagesHref?: string
@@ -103,7 +106,7 @@ function ParleyShareScreen({ form, view, onViewChange, link, openHref, today, ad
             />
           )}
           {view === "who" && <ParleyFormSettings settings={settings} answers={form.answers} asksEmail={mailQuestions(content).length > 0} today={today} onChange={onSettings} messagesHref={messagesHref} onNavigate={onNavigate} />}
-          {view === "card" && <ParleyLinkCard name={form.name} content={content} link={link} card={settings.card} onChange={onCard} />}
+          {view === "card" && <ParleyLinkCard name={form.name} content={content} link={link} card={settings.card} onUpload={onUpload} onChange={onCard} />}
         </div>
       </div>
     </main>

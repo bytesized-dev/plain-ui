@@ -1477,7 +1477,7 @@
       "name": "gradient",
       "type": "registry:ui",
       "title": "Gradient",
-      "description": "A background of colour in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colours and keeps words on it easy to read.",
+      "description": "A background of color in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colors and keeps words on it easy to read.",
       "registryDependencies": [
         "utils",
         "@plain-ui/tokens"
@@ -14748,7 +14748,8 @@
         "@plain-ui/parley-outline",
         "@plain-ui/parley-rules",
         "@plain-ui/parley-segment",
-        "@plain-ui/toast"
+        "@plain-ui/toast",
+        "@plain-ui/parley-pictures"
       ],
       "files": [
         {
@@ -15015,7 +15016,8 @@
         "@plain-ui/form-share",
         "@plain-ui/parley-link-card",
         "@plain-ui/parley-sources",
-        "@plain-ui/parley-views"
+        "@plain-ui/parley-views",
+        "@plain-ui/parley-pictures"
       ],
       "files": [
         {
@@ -15732,7 +15734,8 @@
         "@plain-ui/parley-views",
         "@plain-ui/toast",
         "@plain-ui/tokens",
-        "utils"
+        "utils",
+        "@plain-ui/parley-pictures"
       ],
       "files": [
         {
@@ -17081,7 +17084,11 @@
         "@plain-ui/parley-look",
         "@plain-ui/popover",
         "@plain-ui/tokens",
-        "utils"
+        "utils",
+        "@plain-ui/block-hooks",
+        "@plain-ui/icon-upload",
+        "@plain-ui/field",
+        "@plain-ui/spinner"
       ],
       "files": [
         {

@@ -12,7 +12,7 @@ import { ParleyLanguagePicker } from "@/components/parley/blocks/language-picker
 import { ParleyQuestion, optionsOf, type ParleyQuestionProps, type ParleyUpload } from "@/components/parley/blocks/question"
 import { ParleyQuizMark, ParleyReview } from "@/components/parley/blocks/quiz-marks"
 import { ParleyLogo } from "@/components/parley/ui/logo"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { themeStyle } from "@/components/parley/ui/theme"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -361,9 +361,9 @@ function ParleyPlayer({
           </button>
         </p>
       )}
-      <div className={cn("grid min-h-0 flex-1", theme.picture && "grid-rows-[88px_minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @4xl:grid-rows-1")}>
+      <div className={cn("grid min-h-0 flex-1", theme.picture && "grid-rows-[88px_minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] @4xl:grid-rows-1 has-[>div>[data-lost]]:grid-cols-1 has-[>div>[data-lost]]:grid-rows-1")}>
         {theme.picture && (
-          <div className="overflow-hidden @4xl:order-2 @4xl:m-4 @4xl:rounded-[max(var(--corner),12px)]">
+          <div className={cn("overflow-hidden @4xl:order-2 @4xl:m-4 @4xl:rounded-[max(var(--corner),12px)]", lostBox)}>
             <ParleyArt src={theme.picture} />
           </div>
         )}

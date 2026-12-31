@@ -1,0 +1,41 @@
+name: The website
+description: Node, pnpm, the packages of the website, the files of the kit it uses, and the pictures of Plain Pro.
+
+inputs:
+  pictures:
+    description: Lint and publishing don't need the pictures
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      with:
+        package_json_file: apps/website/package.json
+
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      with:
+        node-version: 24
+        cache: pnpm
+        cache-dependency-path: apps/website/pnpm-lock.yaml
+
+    # This brings the files of the kit too (postinstall).
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+      working-directory: apps/website
+
+    # About 360 MB. After a change only the packs that are new are downloaded.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      if: inputs.pictures == 'true'
+      with:
+        path: |
+          apps/website/public/pro
+          apps/website/content/pro/icon-pictures
+          apps/website/node_modules/.cache/pro-files.json
+        key: pictures-${{ hashFiles('apps/website/pictures.json') }}
+        restore-keys: pictures-
+
+    - run: pnpm pro:files
+      if: inputs.pictures == 'true'
+      shell: bash
+      working-directory: apps/website
