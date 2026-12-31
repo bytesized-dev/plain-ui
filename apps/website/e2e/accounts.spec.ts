@@ -195,6 +195,54 @@ test("the part of the account someone asked for opens after signing in", async (
   await expect(page.getByRole("tab", { name: "Billing" })).toHaveAttribute("aria-selected", "true");
 });
 
+test("a late answer about the account takes nobody off the page they went to", async ({ page, context, baseURL }) => {
+  const now = await server(page, { email: "mara@example.com" });
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  for (const [path, email] of [["/signin?next=/account", "mara@example.com"], ["/signin?next=/account", undefined], ["/account", undefined]] as const) {
+    now.email = email;
+    let answer = () => {};
+    const held = new Promise<void>((go) => (answer = go));
+    await page.route(/\/api\/account$/, async (route) => {
+      await held;
+      await route.fallback();
+    });
+    const asked = page.waitForRequest(/\/api\/account$/);
+    await page.goto(path);
+    await asked;
+    await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/pricing"]')!.click());
+    await page.waitForURL("**/pricing");
+    const came = page.waitForResponse(/\/api\/account$/);
+    answer();
+    await came;
+    /* Anything that still moves people does it before the next page has been drawn twice. */
+    await page.evaluate(() => new Promise((go) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go)))));
+    await expect(page).toHaveURL(/\/pricing$/);
+    await expect(signIn(page)).toHaveCount(0);
+    await page.unroute(/\/api\/account$/);
+  }
+});
+
+test("nothing in the library opens before the window to sign in is there", async ({ page, context, baseURL }) => {
+  await server(page);
+  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
+  let answer = () => {};
+  const held = new Promise<void>((go) => (answer = go));
+  await page.route(/\/api\/account$/, async (route) => {
+    await held;
+    await route.fallback();
+  });
+  const asked = page.waitForRequest(/\/api\/account$/);
+  await page.goto("/signin");
+  await asked;
+  const card = (await page.locator("[data-item-link]").first().boundingBox())!;
+  await page.mouse.click(card.x + card.width / 2, card.y + card.height / 2);
+  answer();
+  await expect(signIn(page)).toBeVisible();
+  await expect(page).toHaveURL(/\/signin$/);
+  await page.keyboard.press("Escape");
+  await page.waitForURL("**/library");
+});
+
 test("a link in the window to sign in leads there, and Back opens it again", async ({ page }) => {
   await server(page);
   await open(page, "/signin?next=/account");

@@ -35,6 +35,10 @@ export function SignInArrival() {
   const [from, setFrom] = useState<Arrival | null>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    /* Someone can leave before the account has answered. Then they stay where they went. */
+    let left = false;
+    /* Closing leads there, and then it is here already. */
+    router.prefetch(MEMBER_HOME);
     const show = (arrival: Arrival) => {
       setFrom(arrival);
       setOpen(true);
@@ -43,7 +47,11 @@ export function SignInArrival() {
       const arrival = readAddress();
       /* Someone who is signed in has no use for the form. The account is asked first, so an old cookie can't send them round in circles. */
       if (arrival.kind === "form" && !arrival.failed && !arrival.wish.save && whoNow() !== "visitor") {
-        void accountOnce().then((account) => (account ? window.location.replace(arrival.wish.next || "/account") : show(arrival)));
+        void accountOnce().then((account) => {
+          if (left) return;
+          if (account) window.location.replace(arrival.wish.next || "/account");
+          else show(arrival);
+        });
         return;
       }
       show(arrival);
@@ -53,8 +61,11 @@ export function SignInArrival() {
     /* A second email, opened in the tab that is here already. */
     const onHash = () => window.location.hash.includes("code=") && read();
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+    return () => {
+      left = true;
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, [router]);
 
   if (!from) return null;
   const dismiss = () => {

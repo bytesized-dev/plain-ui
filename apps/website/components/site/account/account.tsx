@@ -84,6 +84,8 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
     /* The window to sign in opens over the library. In place of this address, because Back would only lead here and there again. */
     const signIn = (next: string) => {
       forgetWho();
+      /* They went to another page before the answer came. */
+      if (window.location.pathname !== "/account") return;
       router.replace(`/signin?next=${encodeURIComponent(next).replaceAll("%2F", "/")}`);
     };
     const claimed = await claimFromAddress();

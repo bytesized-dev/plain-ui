@@ -9,7 +9,10 @@ export const metadata: Metadata = { title: "Sign in", description: "Join Plain U
 export default function SignInPage() {
   return (
     <>
-      <LibraryPage home="/signin" />
+      {/* Nothing in it opens here, also while the window is on its way or /library is. */}
+      <div inert>
+        <LibraryPage home="/signin" />
+      </div>
       <SignInArrival />
     </>
   );
