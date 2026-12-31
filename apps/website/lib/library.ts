@@ -1,5 +1,6 @@
 import { ALL_ICONS, isPro } from "@/lib/all-icons";
 import { CATEGORIES, COMPONENTS } from "@/lib/catalog";
+import { filmOf } from "@/lib/films";
 import { CATEGORY_WORDS } from "@/lib/find-words";
 import { GRADIENTS } from "@/lib/gradients";
 import { ALIASES } from "@/lib/kit-search";
@@ -45,6 +46,8 @@ export type Entry = {
   thumb?: Thumb;
   /** For the cards of a list page. */
   pictures?: Pictures;
+  /** The film of a product (lib/films.ts). */
+  film?: string;
   /** For a block of Plain Pro: where it runs in its card. */
   live?: string;
   mode?: Mode;
@@ -84,7 +87,7 @@ export function library(): Entry[] {
     ...PRO_PRODUCTS.flatMap((product): Entry[] => {
       const home = `/products/${product.slug}`;
       return [
-        { kind: "product", title: product.title, text: SHOWCASE[product.slug]?.line ?? product.description, from: "", href: home, pro: !product.free, words: "app product whole complete template", thumb: { name: coverOf(product) }, pictures: picturesOf(coverOf(product)), logo: PRODUCT_LOGOS[product.slug] },
+        { kind: "product", title: product.title, text: SHOWCASE[product.slug]?.line ?? product.description, from: "", href: home, pro: !product.free, words: "app product whole complete template", thumb: { name: coverOf(product) }, pictures: picturesOf(coverOf(product)), film: filmOf(product.name), logo: PRODUCT_LOGOS[product.slug] },
         ...piecesOf(product).map((piece): Entry => ({ kind: piece.kind, title: piece.title, text: piece.description, from: product.title, href: `${home}/${piece.slug}`, pro: !product.free, words: piece.words, thumb: { name: piece.picture }, pictures: piece.kind === "block" ? picturesOf(piece.picture) : undefined, live: piece.kind === "block" ? `/view/${piece.part.name}` : undefined })),
       ];
     }),

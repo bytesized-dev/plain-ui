@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import type { Account } from "./account/api";
 import { savedNow, useChosen } from "./account/saves";
 import { accountOnce, useWho } from "./account/who";
+import { PauseFilms, useFilmChoice } from "./film-of";
 import { FilterButton, type FilterGroup } from "./filter-button";
 import type { FilterMenu } from "./filter-menu";
 import { FilterRow, PILL } from "./filter-row";
@@ -112,7 +113,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
   const shown = cards && cards.length > 0 ? (
     <ul key={sample && `cards ${tab} ${price}`} role="list" className={PICTURES}>
       {cards.map((card, n) => (
-        <LibraryCardItem key={card.href} card={card} late={!home || n >= first.length} />
+        <LibraryCardItem key={card.href} card={card} still={!!sample} late={!home || n >= first.length} />
       ))}
     </ul>
   ) : empty ? (
@@ -142,6 +143,8 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
   );
 
   const access: FilterGroup = { label: "Access", choices: PRICES, picked: price, usual: "all", onPick: (id) => pick({ price: id as Price }) };
+  const videos = useFilmChoice();
+  const films = !sample && !!cards?.some(({ film }) => film);
   return (
     <div className="[overflow-anchor:none]">
       <div ref={mark} className="scroll-mt-[-4rem]" />
@@ -157,7 +160,8 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { 
             </span>
           )
         }
-        phone={<FilterButton groups={[access]} />}
+        phone={<FilterButton groups={films ? [access, ...videos] : [access]} />}
+        end={films && <PauseFilms />}
       />
 
       <div inert={sample ? true : undefined} className={sample ? "pt-6" : cn(GUTTER, "pt-4")}>

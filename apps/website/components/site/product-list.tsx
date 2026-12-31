@@ -8,6 +8,7 @@ import { WHOLE_PAGES } from "@/lib/ahead";
 import { cn } from "@/lib/utils";
 
 import { CollectionBar } from "./collection-bar";
+import { PauseFilms, useFilmChoice } from "./film-of";
 import { GALLERY, GUTTER } from "./frame";
 import { LogoTile } from "./logo-tile";
 import { NewBadge } from "./new-badge";
@@ -49,6 +50,9 @@ function FromAddress({ onRead }: { onRead: (kind: string | null, sort: string | 
 export function ProductList({ products, kinds }: { products: ListedProduct[]; kinds: readonly { id: string; label: string }[] }) {
   const [{ kind, sort }, setAsked] = useState<Asked>({ kind: "all", sort: "picks" });
 
+  const videos = useFilmChoice();
+  const films = products.some(({ film }) => film);
+
   function pick(change: Partial<Asked>) {
     const next = { kind, sort, ...change };
     setAsked(next);
@@ -72,6 +76,8 @@ export function ProductList({ products, kinds }: { products: ListedProduct[]; ki
       <CollectionBar
         category={{ label: "Category", picked: kind, choices: [{ id: "all", label: "All categories" }, ...kinds], onPick: (kind) => pick({ kind }) }}
         filters={[{ label: "Sort", picked: sort, usual: "picks", choices: SORTS, onPick: (sort) => pick({ sort: sort as Sort }) }]}
+        onPhone={films ? videos : undefined}
+        end={films && <PauseFilms />}
       />
       <p role="status" className="sr-only">
         {shown.length} {shown.length === 1 ? "app" : "apps"}
@@ -88,12 +94,12 @@ export function ProductList({ products, kinds }: { products: ListedProduct[]; ki
 }
 
 /** The whole card is one link. The picture is most of it, and it does not move. */
-function Card({ product: { href, title, logo, pictures, pro, line, screens, newUntil }, eager }: { product: ListedProduct; eager: boolean }) {
+function Card({ product: { href, title, logo, pictures, film, pro, line, screens, newUntil }, eager }: { product: ListedProduct; eager: boolean }) {
   return (
     <li className="min-w-0">
       <Link href={href} prefetch={WHOLE_PAGES ? false : undefined} className="group/card relative block rounded-xl focus-ring sm:rounded-card">
         <span data-item-box className="block rounded-xl sm:rounded-card">
-          <PagePicture pictures={pictures} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
+          <PagePicture pictures={pictures} film={film} sizes="(min-width: 1440px) 453px, (min-width: 1200px) 32vw, 46vw" eager={eager} className="group-active/card:opacity-85" />
         </span>
         <span className="mt-3 flex items-start gap-2.5">
           <LogoTile logo={logo} className="size-8 shrink-0 max-sm:size-6" />
