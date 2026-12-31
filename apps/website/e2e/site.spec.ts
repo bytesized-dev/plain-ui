@@ -590,8 +590,9 @@ test.describe("desktop", () => {
       for (let step = 0; step <= 20; step++) {
         whole.style.setProperty("--grown", `${step / 20}`);
         const { left, top, width, height } = whole.querySelector(".search-field")!.getBoundingClientRect();
-        const [, right, , side] = getComputedStyle(whole.querySelector(".search-ground")!).clipPath.match(/-?[\d.]+(?=px|%| |\))/g)!.map(Number);
-        steps.push({ field: [left, top, width, height], seen: Number(getComputedStyle(whole.querySelector(".search-card")!).opacity), cut: Math.max(right, side ?? right) });
+        const { clipPath } = getComputedStyle(whole.querySelector(".search-ground")!);
+        const [right, side] = [/^inset\(\S+ ([\d.]+)px/, /([\d.]+)px round/].map((part) => Number(part.exec(clipPath)?.[1] ?? 0));
+        steps.push({ field: [left, top, width, height], seen: Number(getComputedStyle(whole.querySelector(".search-card")!).opacity), cut: Math.max(right, side) });
       }
       whole.style.removeProperty("--grown");
       void whole.offsetWidth;

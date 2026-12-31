@@ -118,12 +118,14 @@ function useBack(open: boolean, close: () => void) {
 /** How far a finger has to pull the list down to close the search. */
 const FAR = 96;
 /** On a phone a finger that moves over the list puts the keyboard away, and one that pulls it down from its top closes the search. */
-function usePull(panel: React.RefObject<HTMLElement | null>, close: () => void) {
+function usePull(open: boolean, panel: React.RefObject<HTMLElement | null>, close: () => void) {
   const done = useEffectEvent(close);
   useEffect(() => {
     const list = panel.current;
     const whole = list?.closest<HTMLElement>("[data-search]");
-    if (!list || !whole) return;
+    if (!open || !list || !whole) return;
+    /* Pulled away and opened again before it was gone. */
+    whole.style.removeProperty("--pulled");
     let from: { x: number; y: number; pulls: boolean } | undefined;
     let far = 0;
     const start = ({ touches }: TouchEvent) => {
@@ -160,7 +162,7 @@ function usePull(panel: React.RefObject<HTMLElement | null>, close: () => void) 
       list.removeEventListener("touchend", end);
       list.removeEventListener("touchcancel", end);
     };
-  }, [panel]);
+  }, [open, panel]);
 }
 
 const useListPage = () => useSyncExternalStore(subscribeListPage, getListPage, () => null);
@@ -284,7 +286,7 @@ function Body({ open, entered, scope: home = "all", onOpenChange, query, onQuery
   const early = useRef<Held | undefined>(undefined);
   const options = useRef<HTMLDivElement>(null);
 
-  usePull(panel, () => onOpenChange(false));
+  usePull(open, panel, () => onOpenChange(false));
   useEffect(want, [want]);
   useEffect(() => (entries ? readAhead(entries) : undefined), [entries]);
   /* Every icon has its name and its place from the start, so nothing moves when its drawing comes. */
@@ -733,7 +735,7 @@ function Body({ open, entered, scope: home = "all", onOpenChange, query, onQuery
                           prefetch={false}
                           onClick={(e) => onOpen(e, one.entry)}
                           {...optionProps(optionId(group.key, hrefOf(one)))}
-                          className={cn(OPTION, "block", CROPPED.includes(group.layout) && "max-sm:aria-selected:bg-transparent", CROPPED.includes(group.layout) && isWide(one) && "max-sm:col-span-2")}
+                          className={cn(OPTION, "block", CROPPED.includes(group.layout) && "max-sm:pointer-coarse:aria-selected:bg-transparent", CROPPED.includes(group.layout) && isWide(one) && "max-sm:col-span-2")}
                         >
                           <Result hit={one} small={small} tall={!isWide(one)} phone={small ? phoneOf(one) : undefined} layout={group.layout} query={typed ? (found.fixed ?? query) : ""} />
                         </Link>
