@@ -25,6 +25,7 @@ import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
 import type { DemoMenu } from "@/components/site/live-frames";
+import { LogoTile } from "@/components/site/logo-tile";
 import { Seg, useLook } from "@/components/site/look";
 import { gradientParts } from "@/components/site/gradients/ready-parts";
 import { ProBadge } from "@/components/site/pro-badge";
@@ -52,22 +53,24 @@ const ItemDemo = later(demo, undefined, dynamic(demo));
 const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
-const LaterStage = dynamic(stage);
+/* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
+// eslint-disable-next-line shadcn/no-inline-styles -- the picture is another one for each gradient
+const LaterStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
 /** Drawn at once where a list has brought it, because the card grows into it. Its own page has it in the HTML. */
 function GradientStage(props: React.ComponentProps<typeof LaterStage>) {
   const [Stage] = useState(() => gradientParts()?.Stage ?? LaterStage);
   return <Stage {...props} />;
 }
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
-const GradientDownload = dynamic(saves);
+const GradientDownload = later(saves, undefined, dynamic(saves));
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const LaterControls = dynamic(controls);
+const LaterControls = later(controls, undefined, dynamic(controls));
 function GradientControls(props: React.ComponentProps<typeof LaterControls>) {
   const [Controls] = useState(() => gradientParts()?.Controls ?? LaterControls);
   return <Controls {...props} />;
 }
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
-const GradientCopies = dynamic(copies);
+const GradientCopies = later(copies, undefined, dynamic(copies));
 /** What the view needs at once, before the rest has come. */
 export type ViewItem = {
   name: string;
@@ -540,6 +543,17 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           </div>
 
           <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-5 overflow-y-auto px-5 py-3 empty:py-0">
+            {/* What is in a product says which one, and leads to it. */}
+            {kind === "part" && (
+              <Row label="From" className="-mb-2">
+                {data?.part?.logo && (
+                  <Link href={data.part.href} className="flex min-w-0 items-center gap-2 rounded-md text-ink hover:underline focus-ring">
+                    <LogoTile logo={data.part.logo} className="size-5" />
+                    <span className="truncate">{data.part.title}</span>
+                  </Link>
+                )}
+              </Row>
+            )}
             {inspectorBody}
           </div>
 

@@ -1,31 +1,31 @@
 "use client";
 
-import { CircleCheckIcon } from "@/components/icons/circle-check";
-import { CircleDashedIcon } from "@/components/icons/circle-dashed";
-import { CircleDotIcon } from "@/components/icons/circle-dot";
+import { LaptopIcon } from "@/components/icons/laptop";
+import { MonitorIcon } from "@/components/icons/monitor";
+import { SmartphoneIcon } from "@/components/icons/smartphone";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function SelectDemo() {
   return (
     <div className="grid w-full max-w-[240px] gap-1.5">
-      <Label>Status</Label>
-      <Select defaultValue="progress">
-        <SelectTrigger className="w-full" aria-label="Status">
+      <Label>Window</Label>
+      <Select defaultValue="computer">
+        <SelectTrigger className="w-full" aria-label="Window">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="backlog">
-            <CircleDashedIcon className="text-ink-3!" />
-            Backlog
+          <SelectItem value="computer">
+            <MonitorIcon />
+            Computer
           </SelectItem>
-          <SelectItem value="progress">
-            <CircleDotIcon className="text-warn-ink!" />
-            In progress
+          <SelectItem value="laptop">
+            <LaptopIcon />
+            Laptop
           </SelectItem>
-          <SelectItem value="done">
-            <CircleCheckIcon className="text-ok-ink!" />
-            Done
+          <SelectItem value="phone">
+            <SmartphoneIcon />
+            Phone
           </SelectItem>
         </SelectContent>
       </Select>

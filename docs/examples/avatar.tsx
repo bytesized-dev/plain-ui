@@ -67,7 +67,7 @@ export function ProfileRow() {
       </Avatar>
       <div className="mr-auto grid min-w-0 leading-snug">
         <span className="truncate font-medium">Jo Rivera</span>
-        <span className="truncate text-ink-2">jo@acme.co</span>
+        <span className="truncate text-ink-2">jo@plainui.dev</span>
       </div>
       <Badge variant="outline">Admin</Badge>
     </Card>

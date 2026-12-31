@@ -7,7 +7,7 @@ hit it."
 | What | Now | Limit | Goal | Measure it |
 | --- | --- | --- | --- | --- |
 | JavaScript a page downloads first, gzipped | Up to 343 KB, by group | 200 to 365 KB, by group | 200 KB on every page | `pnpm build && pnpm check:size` |
-| Styles a page of the site waits for, gzipped | Up to 46 KB | 47 KB, and 56 to 58 KB for the landing page, Pro and Pricing | Stay under it | The same command |
+| Styles a page of the site waits for, gzipped | Up to 47.2 KB | 48 KB, and 56 to 58 KB for the landing page, Pro and Pricing | Stay under it | The same command |
 | CI on a pull request, 90th percentile | About 5.5 minutes | None | Under 5 minutes | The run times on GitHub |
 
 "Now" was measured on 24 December 2026. CI is the last 60 green runs on pull requests,

@@ -5,8 +5,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDownIcon } from "@/components/icons/chevron-down";
 import { Button } from "@/components/ui/button";
 import { savedCards, type LibraryCard } from "@/lib/latest";
+import { itemOf } from "@/lib/list-item";
 import { useCards } from "@/lib/use-cards";
 import { useLibrary } from "@/lib/use-library";
+import { useHeld } from "@/lib/use-list-params";
 import { cn } from "@/lib/utils";
 
 import type { Account } from "./account/api";
@@ -16,10 +18,11 @@ import { FilterButton, type FilterGroup } from "./filter-button";
 import type { FilterMenu } from "./filter-menu";
 import { FilterRow, PILL } from "./filter-row";
 import { GUTTER, PICTURES } from "./frame";
+import type { ItemCards } from "./item/item-cards";
 import { useKeptPlace } from "./keep-place";
 import { LibraryCardItem, cardPlaceholders } from "./library-card";
 import { ListNote } from "./list-note";
-import { MoreOnScroll } from "./more-on-scroll";
+import { MoreOnScroll, upTo } from "./more-on-scroll";
 
 /* On a phone the words sit as close as it takes for the start of the last one to show, so the row looks like it goes on. */
 const CLOSE = "max-sm:px-[clamp(8px,calc((100vw-306px)/9),12px)]";
@@ -55,7 +58,7 @@ function useSaved(on: boolean) {
     };
   }, [on]);
   const chosen = useChosen();
-  return account && savedNow(account.saved, chosen);
+  return useMemo(() => account && savedNow(account.saved, chosen), [account, chosen]);
 }
 
 /* What someone looks at. It is kept outside the page, so that going back to it finds the same place. */
@@ -65,7 +68,7 @@ let kept: { tab: Tab; price: Price; count?: number } = { tab: "latest", price: "
  * The pictures of the library home. The page carries the first ones, and the rest come in small
  * files when someone scrolls (lib/cards.ts).
  */
-export function LibraryGrid({ first, total, Menu, sample }: { first: LibraryCard[]; /** How many Latest has. */ total: number; /** The menu for Free and Pro. The window on the landing page has none, and shows only its button. */ Menu?: typeof FilterMenu<string>; /** For the window on the landing page: what is saved there. Only the choices can be used then, and nothing is kept. */ sample?: LibraryCard[] }) {
+export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample }: { first: LibraryCard[]; /** How many Latest has. */ total: number; /** How many of those open in place. */ opens?: number; /** What opens them. The window on the landing page has none. */ Cards?: typeof ItemCards; /** The menu for Free and Pro. The window on the landing page has none, and shows only its button. */ Menu?: typeof FilterMenu<string>; /** For the window on the landing page: what is saved there. Only the choices can be used then, and nothing is kept. */ sample?: LibraryCard[] }) {
   const [view, show] = useState<typeof kept>(() => (sample ? { tab: "latest", price: "all" } : kept));
   const { tab: picked, price, count = first.length } = view;
   useEffect(() => {
@@ -79,7 +82,9 @@ export function LibraryGrid({ first, total, Menu, sample }: { first: LibraryCard
   /* Anything can be saved, so that needs the list of everything. */
   const library = useLibrary();
   const saved = useSaved(tab === "saved" && !sample);
-  const mine = useMemo(() => (sample ?? (library.entries && saved ? savedCards(library.entries, saved) : undefined))?.filter((card) => price === "all" || card.pro === (price === "pro")), [library.entries, saved, price, sample]);
+  const now = useMemo(() => (sample ?? (library.entries && saved ? savedCards(library.entries, saved) : undefined))?.filter((card) => price === "all" || card.pro === (price === "pro")), [library.entries, saved, price, sample]);
+  const held = useHeld(now, "/library");
+  const mine = sample ? now : held;
 
   /* The first cards are here before a file is, and they stay while it loads. */
   const home = tab === "latest" && price === "all";
@@ -103,6 +108,39 @@ export function LibraryGrid({ first, total, Menu, sample }: { first: LibraryCard
     if (empty) want();
   }, [empty, want]);
 
+  const items = useMemo(() => (Cards ? (came ?? []).flatMap((card) => itemOf(card) ?? []) : []), [Cards, came]);
+  const shown = cards && cards.length > 0 ? (
+    <ul key={sample && `cards ${tab} ${price}`} role="list" className={PICTURES}>
+      {cards.map((card, n) => (
+        <LibraryCardItem key={card.href} card={card} late={!home || n >= first.length} />
+      ))}
+    </ul>
+  ) : empty ? (
+    <ul role="list" className={PICTURES}>
+      {cardPlaceholders(tab === "block", STEP)}
+    </ul>
+  ) : (
+    <ListNote role="status">
+      {lost ? (
+        <>
+          The library did not load.
+          <Button size="sm" variant="secondary" onClick={() => (saved === null && tab === "saved" ? window.location.reload() : want())}>
+            Try again
+          </Button>
+        </>
+      ) : tab === "saved" && price === "all" ? (
+        "Nothing saved yet. Press Save on a page to keep it here."
+      ) : (
+        <>
+          Nothing here with this filter.
+          <Button size="sm" variant="secondary" onClick={() => pick({ price: "all" })}>
+            Show all
+          </Button>
+        </>
+      )}
+    </ListNote>
+  );
+
   const access: FilterGroup = { label: "Access", choices: PRICES, picked: price, usual: "all", onPick: (id) => pick({ price: id as Price }) };
   return (
     <div className="[overflow-anchor:none]">
@@ -123,36 +161,12 @@ export function LibraryGrid({ first, total, Menu, sample }: { first: LibraryCard
       />
 
       <div inert={sample ? true : undefined} className={sample ? "pt-6" : cn(GUTTER, "pt-4")}>
-      {cards && cards.length > 0 ? (
-        <ul key={sample && `cards ${tab} ${price}`} role="list" className={PICTURES}>
-          {cards.map((card, n) => (
-            <LibraryCardItem key={card.href} card={card} late={!home || n >= first.length} />
-          ))}
-        </ul>
-      ) : empty ? (
-        <ul role="list" className={PICTURES}>
-          {cardPlaceholders(tab === "block", STEP)}
-        </ul>
+      {Cards ? (
+        <Cards items={items} home="/library" busy={empty} total={tab === "saved" ? undefined : list.files > 0 ? list.opens : opens} onMore={want} onReach={(name) => show({ tab, price, count: upTo(came!.findIndex((card) => itemOf(card)?.name === name), STEP) })}>
+          {shown}
+        </Cards>
       ) : (
-        <ListNote role="status">
-          {lost ? (
-            <>
-              The library did not load.
-              <Button size="sm" variant="secondary" onClick={() => (saved === null && tab === "saved" ? window.location.reload() : want())}>
-                Try again
-              </Button>
-            </>
-          ) : tab === "saved" && price === "all" ? (
-            "Nothing saved yet. Press Save on a page to keep it here."
-          ) : (
-            <>
-              Nothing here with this filter.
-              <Button size="sm" variant="secondary" onClick={() => pick({ price: "all" })}>
-                Show all
-              </Button>
-            </>
-          )}
-        </ListNote>
+        shown
       )}
 
       {cards && cards.length > 0 && all > first.length && (

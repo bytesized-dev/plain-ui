@@ -5,10 +5,13 @@ import Link from "next/link";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import type { LibraryCard } from "@/lib/latest";
+import { itemOf } from "@/lib/list-item";
 import type { Pictures } from "@/lib/pro";
+import type { ProductLogo } from "@/lib/product-logos";
 import { cn } from "@/lib/utils";
 
 import { PICTURE_SIZES } from "./frame";
+import { LogoTile } from "./logo-tile";
 import { PagePicture } from "./page-picture";
 import { ProBadge } from "./pro-badge";
 import { PartPicture } from "./pro-picture";
@@ -28,8 +31,8 @@ function CardPicture({ card: { kind, pictures, thumb, mode }, eager }: { card: L
   return <span className={cn(WIDE, "relative block overflow-hidden rounded-card bg-fill after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line")}>{thumb && <Thumb {...thumb} />}</span>;
 }
 
-/** What it is called where it opens (item/item-cards.tsx). A part of a product has its product in it. */
-export const nameOf = ({ href }: Pick<LibraryCard, "href">) => /^\/(?:screens\/([^/]+)|products\/([^/]+\/[^/]+))$/.exec(href)?.slice(1).find(Boolean);
+/** What it is called where it opens (item/item-cards.tsx). A part of a product has its product in it. A whole product has its own page. */
+export const nameOf = (card: LibraryCard) => itemOf(card)?.name;
 
 /** What moves in the box of a picture until the picture is there. */
 const CARD_LOADING = <Skeleton className="absolute inset-0 rounded-xl bg-hover sm:rounded-card" />;
@@ -43,10 +46,11 @@ export const cardPlaceholders = (blocks: boolean, count: number) => Array.from({
 ));
 
 /** The name under what a card shows. It is the link of the card, and covers the picture too. */
-export function CardName({ href, title, pro, meta, children }: { href: string; title: string; pro?: boolean; /** A word at the other end, such as the product it is from. */ meta?: string; /** More for screen readers. */ children?: React.ReactNode }) {
+export function CardName({ href, title, logo, pro, meta, children }: { href: string; title: string; pro?: boolean; /** Of the product it is a part of. */ logo?: ProductLogo; /** A word at the other end, such as the product it is from. */ meta?: string; /** More for screen readers. */ children?: React.ReactNode }) {
   return (
     <p className="mt-3 flex justify-between gap-3 text-[14px]">
       <Link data-item-link href={href} prefetch={false} className="flex min-w-0 items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
+        {logo && <LogoTile logo={logo} className="size-5" />}
         <span className="truncate">{title}</span>
         {children}
         {pro && <ProBadge small />}
@@ -57,7 +61,7 @@ export function CardName({ href, title, pro, meta, children }: { href: string; t
 }
 
 /** A picture with its name under it. It is the card of the library home and of the pages with every screen or block. Kept as it is while more come after it, or a long list would draw every card again. */
-export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, meta }: { card: LibraryCard; eager?: boolean; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
+export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, logo, meta }: { card: LibraryCard; eager?: boolean; logo?: ProductLogo; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
   const [waits, setWaits] = useState(late && !!(card.pictures ?? card.thumb));
   return (
     /* What has no picture at phone size takes the whole row on a phone. */
@@ -66,7 +70,7 @@ export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late
         <CardPicture card={card} eager={eager} />
         {waits && CARD_LOADING}
       </div>
-      <CardName href={card.href} title={card.title} pro={card.pro} meta={meta} />
+      <CardName href={card.href} title={card.title} logo={logo} pro={card.pro} meta={meta} />
     </li>
   );
 });

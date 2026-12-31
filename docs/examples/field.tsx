@@ -19,9 +19,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export function ErrorOnBlur() {
-  const [email, setEmail] = useState("maya@acme")
+  const [email, setEmail] = useState("maya@plainui")
   const [touched, setTouched] = useState(false)
-  const error = touched && !/^\S+@\S+\.\S+$/.test(email) ? "Enter a full email address, like maya@acme.co." : ""
+  const error = touched && !/^\S+@\S+\.\S+$/.test(email) ? "Enter a full email address, like maya@plainui.dev." : ""
 
   return (
     <Field invalid={Boolean(error)} className="w-full max-w-sm">
@@ -79,7 +79,7 @@ export function BillingDetails() {
       </div>
       <Field>
         <FieldLabel htmlFor="details-company">Company</FieldLabel>
-        <Input id="details-company" defaultValue="Acme BV" autoComplete="organization" />
+        <Input id="details-company" defaultValue="Plain UI" autoComplete="organization" />
         <FieldDescription>Printed at the top of every invoice.</FieldDescription>
       </Field>
       <Field>

@@ -1,8 +1,8 @@
 "use client";
 
 import { LinkIcon } from "@/components/icons/link";
-import { PencilIcon } from "@/components/icons/pencil";
-import { StarIcon } from "@/components/icons/star";
+import { CodeIcon } from "@/components/icons/code";
+import { BookmarkIcon } from "@/components/icons/bookmark";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -10,9 +10,9 @@ export default function TooltipDemo() {
   return (
     <div className="flex gap-1.5">
       {[
-        { icon: <PencilIcon />, label: "Edit", key: "E" },
-        { icon: <StarIcon />, label: "Star issue", key: "S" },
-        { icon: <LinkIcon />, label: "Copy link", key: "⌘L" },
+        { icon: <CodeIcon />, label: "Copy code", key: "C" },
+        { icon: <BookmarkIcon />, label: "Save", key: "S" },
+        { icon: <LinkIcon />, label: "Copy link", key: "L" },
       ].map((t) => (
         <Tooltip key={t.label}>
           <TooltipTrigger asChild>

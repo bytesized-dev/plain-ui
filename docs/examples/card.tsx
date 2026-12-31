@@ -19,7 +19,7 @@ export function WorkspaceSettings() {
       </CardHeader>
       <CardContent className="grid gap-2">
         <Label htmlFor={`${id}-name`}>Workspace name</Label>
-        <Input id={`${id}-name`} defaultValue="Acme Studio" />
+        <Input id={`${id}-name`} defaultValue="Plain UI" />
       </CardContent>
       <CardFooter>
         <Button variant="ghost">Cancel</Button>

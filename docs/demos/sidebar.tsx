@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { FileTextIcon } from "@/components/icons/file-text";
-import { FolderIcon } from "@/components/icons/folder";
-import { InboxIcon } from "@/components/icons/inbox";
+import { ShapesIcon } from "@/components/icons/shapes";
+import { BlocksIcon } from "@/components/icons/blocks";
+import { ComponentIcon } from "@/components/icons/component";
 import { PanelLeftIcon } from "@/components/icons/panel-left";
 import { SettingsIcon } from "@/components/icons/settings";
 import { Button } from "@/components/ui/button";
@@ -24,11 +24,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 export default function SidebarDemo() {
   const [collapsed, setCollapsed] = useState(false);
-  const [active, setActive] = useState("Inbox");
+  const [active, setActive] = useState("Components");
   const items = [
-    { label: "Inbox", icon: <InboxIcon />, count: 12 },
-    { label: "Projects", icon: <FolderIcon /> },
-    { label: "Docs", icon: <FileTextIcon />, count: 3 },
+    { label: "Components", icon: <ComponentIcon />, count: 75 },
+    { label: "Blocks", icon: <BlocksIcon /> },
+    { label: "Icons", icon: <ShapesIcon />, count: 300 },
   ];
   return (
     <div className="flex h-[300px] w-full max-w-[460px] overflow-hidden rounded-xl border border-line">
@@ -45,7 +45,7 @@ export default function SidebarDemo() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupLabel>Library</SidebarGroupLabel>
             <SidebarMenu>
               {items.map((i) => (
                 <SidebarMenuItem key={i.label}>

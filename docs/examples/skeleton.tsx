@@ -72,7 +72,7 @@ export function LoadedSwap() {
             </Avatar>
             <div className="grid leading-snug">
               <span className="font-medium">Jo Rivera</span>
-              <span className="text-ink-2">Product designer, Acme Studio</span>
+              <span className="text-ink-2">Product designer, Plain UI</span>
             </div>
           </>
         )}
