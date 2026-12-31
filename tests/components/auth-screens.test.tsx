@@ -531,3 +531,43 @@ describe("the hooks", () => {
     expect(result.current[0]).toBe(0)
   })
 })
+
+describe("sky, the first card", () => {
+  const actions = { defaultEmail: "ada@example.com", onSignUp: vi.fn(), onSendLink: vi.fn(), onNewPassword: vi.fn() }
+
+  test("the region that was picked goes along with the login", async () => {
+    const onLogIn = vi.fn(async () => {})
+    render(<SkyAuthScreen {...actions} onLogIn={onLogIn} />)
+    expect(screen.getByRole<HTMLInputElement>("radio", { name: /US region/ }).checked).toBe(true)
+    fireEvent.click(screen.getByRole("radio", { name: /EU region/ }))
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }))
+    const button = await screen.findByRole("button", { name: "Log in" }, { timeout: 3000 })
+    fireEvent.change(screen.getByLabelText("Password", { selector: "input" }), { target: { value: "long enough" } })
+    fireEvent.click(button)
+    await waitFor(() => expect(onLogIn).toHaveBeenCalledWith({ email: "ada@example.com", password: "long enough", region: "eu" }))
+  })
+
+  test("more than three regions are a menu, and none leaves it out", () => {
+    const regions = ["a", "b", "c", "d"].map((value) => ({ value, label: value }))
+    const { rerender } = render(<SkyAuthScreen {...actions} onLogIn={vi.fn()} regions={regions} />)
+    expect(screen.queryAllByRole("radio")).toHaveLength(0)
+    expect(screen.getByRole("combobox", { name: "Region" })).toBeTruthy()
+    rerender(<SkyAuthScreen {...actions} onLogIn={vi.fn()} regions={[]} />)
+    expect(screen.queryByRole("combobox")).toBeNull()
+    expect(screen.queryByRole("group", { name: "Where we keep your data" })).toBeNull()
+  })
+
+  test("the ways past the third open behind a button, and one that works locks the others", async () => {
+    const onProvider = vi.fn(() => new Promise<void>(() => {}))
+    render(<SkyAuthScreen {...actions} onLogIn={vi.fn()} onSso={vi.fn()} onProvider={onProvider} />)
+    expect(screen.queryByRole("button", { name: "Continue with GitLab" })).toBeNull()
+    const more = screen.getByRole("button", { name: /other login methods/i })
+    fireEvent.click(more)
+    expect(more.getAttribute("aria-expanded")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Continue with GitLab" }))
+    await waitFor(() => expect(screen.getByRole<HTMLButtonElement>("button", { name: "Continue with Google" }).disabled).toBe(true))
+    expect(screen.getByRole("button", { name: "Continue" }).getAttribute("aria-disabled")).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Continue with SSO" }))
+    expect(onProvider).toHaveBeenCalledTimes(1)
+  })
+})
