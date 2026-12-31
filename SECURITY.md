@@ -16,7 +16,7 @@ in one of these ways:
 - GitHub private vulnerability reporting: open the
   [Security tab](https://github.com/bytesized-dev/plain-ui/security) and choose
   "Report a vulnerability".
-- Email dev.cjjutba@gmail.com.
+- Email support@plainui.dev.
 
 Say what is affected, how to reproduce it and what an attacker could do with
 it. We will reply as soon as we can, keep you posted while we fix it and

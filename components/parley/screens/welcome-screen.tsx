@@ -17,6 +17,8 @@ import { ParleyThemeCard } from "@/components/parley/ui/theme"
 import { FieldError } from "@/components/ui/field"
 
 type Step = "you" | "uses" | "start"
+/* The photo beside each step. Change them to yours. */
+const PHOTOS = ["/samples/parley/bottles.webp", "/samples/parley/leaves.webp", "/samples/parley/wheel.webp"]
 type ParleySuggestion = { id: string; name: string; about: string; theme: FormTheme }
 
 /** After a new account: who they are, what they make forms for, and a first form that fits. */
@@ -118,8 +120,13 @@ function ParleyWelcomeScreen({ name: given = "", uses, suggest, onDone }: { name
           )}
         </div>
       </div>
-      <div aria-hidden className={`${stageLook} relative hidden overflow-hidden rounded-[20px] lg:block`}>
-        <ParleyArt src={["art:vase", "art:sun", "art:hills"][at]} />
+      <div aria-hidden className={`${stageLook} group/photo relative hidden overflow-hidden rounded-[20px] lg:block`}>
+        {/* It stays in view when the page is long. */}
+        <div className="sticky top-3 h-[calc(100dvh-1.5rem)]">
+          <ParleyArt key={at} src={PHOTOS[at]} />
+          {/* The pattern of the app, while there is no photo. */}
+          <div className="hidden size-full group-has-[[data-lost]]/photo:block"><ParleyArt src="art:tiles" /></div>
+        </div>
       </div>
     </main>
   )

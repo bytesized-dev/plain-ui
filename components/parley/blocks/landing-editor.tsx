@@ -17,8 +17,8 @@ import { QuoteIcon } from "@/components/icons/quote"
 import { StarIcon } from "@/components/icons/star"
 import { TrashIcon } from "@/components/icons/trash"
 import { XIcon } from "@/components/icons/x"
-import { ParleyPictures } from "@/components/parley/blocks/pictures"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { ParleyPictures, type ParleyUpload } from "@/components/parley/blocks/pictures"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton, ParleyIconButton } from "@/components/parley/ui/button"
 import { ParleyField, ParleyTextArea } from "@/components/parley/ui/field"
 import { ParleyMenu, ParleyMenuContent, ParleyMenuItem, ParleyMenuTrigger } from "@/components/parley/ui/menu"
@@ -36,7 +36,7 @@ const KINDS: { kind: FormLandingKind; label: string; icon: React.ReactNode }[] =
 const MOST = 9
 
 /** The parts of a page in their order. The open one shows its fields, and each can move, go, or get another after it. */
-function ParleyLandingEditor({ content, open, onOpen, issues = [], onChange }: { content: FormLandingContent; /** The id of the part that shows its fields. */ open?: string; onOpen: (id: string | undefined) => void; issues?: { about: string; text: string }[]; /** `key` is the same while someone goes on with one field. */ onChange: (content: FormLandingContent, key?: string) => void }) {
+function ParleyLandingEditor({ content, open, onOpen, issues = [], onChange, onUpload }: { /** Keeps a picture, and answers its address. */ onUpload?: ParleyUpload; content: FormLandingContent; /** The id of the part that shows its fields. */ open?: string; onOpen: (id: string | undefined) => void; issues?: { about: string; text: string }[]; /** `key` is the same while someone goes on with one field. */ onChange: (content: FormLandingContent, key?: string) => void }) {
   const { sections } = content
   const list = React.useRef<HTMLUListElement>(null)
   const kinds = KINDS.filter((one) => one.kind !== "form" || !sections.some((section) => section.kind === "form"))
@@ -76,7 +76,7 @@ function ParleyLandingEditor({ content, open, onOpen, issues = [], onChange }: {
               </button>
               {isOpen && (
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-4 px-3 pb-3">
-                  <Fields section={section} onEdit={(change, key) => onChange({ ...content, sections: sections.with(n, { ...section, ...change } as FormLandingSection) }, `${section.id} ${key}`)} />
+                  <Fields section={section} onUpload={onUpload} onEdit={(change, key) => onChange({ ...content, sections: sections.with(n, { ...section, ...change } as FormLandingSection) }, `${section.id} ${key}`)} />
                   <div className="flex items-center gap-1 border-t border-line pt-2">
                     <ParleyIconButton label="Move up" size="sm" aria-disabled={n === 0 || undefined} className="aria-disabled:opacity-40" onClick={() => n > 0 && put(sections.toSpliced(n, 1).toSpliced(n - 1, 0, section))}><ArrowUpIcon /></ParleyIconButton>
                     <ParleyIconButton label="Move down" size="sm" aria-disabled={n === sections.length - 1 || undefined} className="aria-disabled:opacity-40" onClick={() => n < sections.length - 1 && put(sections.toSpliced(n, 1).toSpliced(n + 1, 0, section))}><ArrowDownIcon /></ParleyIconButton>
@@ -103,7 +103,7 @@ function ParleyLandingEditor({ content, open, onOpen, issues = [], onChange }: {
 
 type Edit = (change: Record<string, unknown>, key: string) => void
 
-function Fields({ section, onEdit }: { section: FormLandingSection; onEdit: Edit }) {
+function Fields({ section, onEdit, onUpload }: { onUpload?: ParleyUpload; section: FormLandingSection; onEdit: Edit }) {
   const line = (name: string, label: string, value: string | undefined, maxLength: number, placeholder?: string) => <ParleyField label={label} maxLength={maxLength} placeholder={placeholder} value={value ?? ""} onChange={(event) => onEdit({ [name]: event.target.value }, name)} />
   const area = (label: string, value: string | undefined, maxLength = 1500) => <ParleyTextArea label={label} maxLength={maxLength} value={value ?? ""} onChange={(event) => onEdit({ text: event.target.value }, "text")} />
   switch (section.kind) {
@@ -113,7 +113,7 @@ function Fields({ section, onEdit }: { section: FormLandingSection; onEdit: Edit
           {line("title", "Title", section.title, 90)}
           {area("Text", section.text, 400)}
           {line("button", "Words on the button", section.button, 40, "No button")}
-          <Picture picture={section.picture} alt={section.alt} optional onEdit={onEdit} />
+          <Picture onUpload={onUpload} picture={section.picture} alt={section.alt} optional onEdit={onEdit} />
         </>
       )
     case "words":
@@ -121,7 +121,7 @@ function Fields({ section, onEdit }: { section: FormLandingSection; onEdit: Edit
     case "quote":
       return <>{area("What they said", section.text, 400)}{line("by", "Who said it", section.by, 90)}<p className="text-[13px] text-ink-2">Only quote someone who said it, and who lets you.</p></>
     case "picture":
-      return <><Picture picture={section.picture} alt={section.alt} onEdit={onEdit} />{line("text", "Words under it", section.text, 160)}</>
+      return <><Picture onUpload={onUpload} picture={section.picture} alt={section.alt} onEdit={onEdit} />{line("text", "Words under it", section.text, 160)}</>
     case "form":
       return <>{line("title", "Title", section.title, 90)}{area("Text", section.text, 400)}</>
     default:
@@ -129,17 +129,17 @@ function Fields({ section, onEdit }: { section: FormLandingSection; onEdit: Edit
   }
 }
 
-function Picture({ picture, alt, optional = false, onEdit }: { picture?: string; alt?: string; optional?: boolean; onEdit: Edit }) {
+function Picture({ picture, alt, optional = false, onEdit, onUpload }: { onUpload?: ParleyUpload; picture?: string; alt?: string; optional?: boolean; onEdit: Edit }) {
   const pick = React.useRef<HTMLButtonElement>(null)
   return (
     <div className="grid gap-3">
       <div role="group" aria-label="Picture" className="flex flex-wrap items-center gap-2">
-        {picture && <span className="block h-12 w-16 shrink-0 overflow-hidden rounded-[9px]"><ParleyArt src={picture} /></span>}
+        {picture && <span className={cn("block h-12 w-16 shrink-0 overflow-hidden rounded-[9px]", lostBox)}><ParleyArt src={picture} /></span>}
         <Popover>
           <PopoverTrigger asChild>
             <ParleyButton ref={pick} kind="outline" size="sm">{picture ? "Change the picture" : "Add a picture"}</ParleyButton>
           </PopoverTrigger>
-          <ParleyPictures value={picture} onValueChange={(next) => onEdit({ picture: next }, "picture")} />
+          <ParleyPictures onUpload={onUpload} value={picture} onValueChange={(next) => onEdit({ picture: next }, "picture")} />
         </Popover>
         {picture && optional && (
           <ParleyIconButton

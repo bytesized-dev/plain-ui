@@ -36,7 +36,7 @@ function ParleySearchScreen({ text, onText, found, waiting, failed, onRetry, ico
         ) : words ? (
           !waiting && <ParleyEmpty title={`Nothing has “${words}”`}>Try fewer letters, or another word.</ParleyEmpty>
         ) : (
-          <ParleyEmpty title="What are you looking for?" art={<ParleyArt src="art:leaves" />}>A form, a question, a person, or something someone said.</ParleyEmpty>
+          <ParleyEmpty title="What are you looking for?" art={<ParleyArt src="art:tiles" />}>A form, a question, a person, or something someone said.</ParleyEmpty>
         )}
       </div>
     </ParleyPage>

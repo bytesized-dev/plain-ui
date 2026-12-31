@@ -1,0 +1,93 @@
+name: Build for Cloudflare
+
+# Builds the website as files and keeps them for the workflow that called it: test-site.yml
+# for staging, live-site.yml for plainui.dev. It runs the code of every package, so it never gets a key.
+on:
+  workflow_call:
+    inputs:
+      address:
+        description: Where this copy will be, with no slash at the end
+        required: true
+        type: string
+      docs:
+        description: The address of the docs, when they have one of their own, with no slash at the end
+        default: ""
+        type: string
+      icons:
+        description: The address of the icons, when they have one of their own, with no slash at the end
+        default: ""
+        type: string
+      staging:
+        description: Keeps search engines away, shows the staging sign and turns on accounts in test mode
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/website
+    # All of them can be read in the pages, so none is a secret.
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ inputs.address }}
+      NEXT_PUBLIC_DOCS_URL: ${{ inputs.docs }}
+      NEXT_PUBLIC_ICONS_URL: ${{ inputs.icons }}
+      NEXT_PUBLIC_PREVIEW: ${{ inputs.staging && '1' || '' }}
+      NEXT_PUBLIC_PRO_URL: https://demos.plainui.dev
+      # Counts visits and errors on the live site alone (docs/MEASURING.md). This key can only add events.
+      NEXT_PUBLIC_POSTHOG_KEY: ${{ !inputs.staging && 'phc_w7NokZuYUJNDWmcSjZiiWb4zFN3rt3EbeyDpWc7vR4WC' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # Accounts and buying: always on staging, and on the live site once ON_SALE is true (lib/pricing.ts).
+      - name: Are there accounts
+        env:
+          STAGING: ${{ inputs.staging }}
+        run: |
+          accounts=
+          if [[ "$STAGING" == true ]] || grep -q '^export const ON_SALE = true;' lib/pricing.ts; then accounts=1; fi
+          echo "NEXT_PUBLIC_ACCOUNTS=$accounts" >> "$GITHUB_ENV"
+
+      - uses: ./.github/actions/website
+
+      # The pictures of shared links (lib/og-kept.ts). Saved again only when an icon, a list or the drawing changes.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: apps/website/.next/cache/og
+          key: og-${{ hashFiles('components/icons/**', 'docs/icon-*.ts', 'apps/website/content/pro/*.json', 'apps/website/pictures.json', 'lib/icons.ts', 'lib/catalog.ts', 'apps/website/lib/pages.ts', 'lib/screens.ts', 'apps/website/lib/og*.ts*', 'apps/website/lib/mark.ts', 'lib/design-tokens.ts', 'apps/website/pnpm-lock.yaml') }}
+          restore-keys: og-
+
+      - run: pnpm build:cloudflare
+
+      # Check the static Cloudflare build with the same Chromium as the browser suite.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/website/pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: A click on a card opens its page
+        env:
+          E2E_URL: http://localhost:8787
+        run: |
+          pnpm preview:cloudflare > "$RUNNER_TEMP/preview.log" 2>&1 &
+          curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8787/products || { cat "$RUNNER_TEMP/preview.log"; exit 1; }
+          pnpm test:browsers --project=chromium -g "the mouse rested on"
+          kill %1
+
+      # Pages are nearly alike, so a long window makes them tiny. Everything that is in this file is public once it is online.
+      - name: Pack what was built
+        run: tar --create --use-compress-program="zstd -T0 -3 --long=27" --file="$RUNNER_TEMP/site.tar.zst" .cloudflare out
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site
+          path: ${{ runner.temp }}/site.tar.zst
+          compression-level: 0
+          overwrite: true
+          retention-days: 7

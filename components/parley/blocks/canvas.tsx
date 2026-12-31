@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils"
 import { PlusIcon } from "@/components/icons/plus"
 import { XIcon } from "@/components/icons/x"
 import { ParleyQuestion } from "@/components/parley/blocks/question"
-import { ParleyPictures } from "@/components/parley/blocks/pictures"
+import { ParleyPictures, type ParleyUpload } from "@/components/parley/blocks/pictures"
 import { ParleyLogo } from "@/components/parley/ui/logo"
-import { PARLEY_ART, ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyGrow } from "@/components/parley/ui/grow"
 import { themeStyle } from "@/components/parley/ui/theme"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
@@ -23,7 +23,7 @@ const button = "inline-flex min-h-12 min-w-20 items-center justify-center rounde
  * an ending, or "welcome". `onEdit` gets the changed form, and a key that is the
  * same while one text is typed.
  */
-function ParleyCanvas({ content, selected, onEdit, className }: { content: FormContent; selected: string; onEdit: (content: FormContent, key: string) => void; className?: string }) {
+function ParleyCanvas({ content, selected, onEdit, onUpload, className }: { /** Keeps a picture, and answers its address. */ onUpload?: ParleyUpload; content: FormContent; selected: string; onEdit: (content: FormContent, key: string) => void; className?: string }) {
   const { theme, questions, endings, welcome } = content
   const at = questions.findIndex((one) => one.id === selected)
   const question = questions[at]
@@ -41,7 +41,7 @@ function ParleyCanvas({ content, selected, onEdit, className }: { content: FormC
   return (
     <div style={themeStyle(theme)} className={cn("@container relative flex min-h-[420px] flex-col overflow-hidden rounded-(--card-radius) border border-line", className)}>
       {theme.logo && <div className="shrink-0 px-6 py-4"><ParleyLogo logo={theme.logo} /></div>}
-      {theme.picture && <div aria-hidden className="h-20 shrink-0"><ParleyArt src={theme.picture} /></div>}
+      {theme.picture && <div aria-hidden className={cn("h-20 shrink-0", lostBox)}><ParleyArt src={theme.picture} /></div>}
       <div key={selected} className={cn("m-auto w-full max-w-[680px] px-6 py-10 @2xl:px-12", center && "text-center")}>
         {selected === "welcome" && welcome && (
           <>
@@ -69,7 +69,7 @@ function ParleyCanvas({ content, selected, onEdit, className }: { content: FormC
                 </div>
               ) : hasOptions(question.kind) ? (
                 <>
-                  <Lines letters pictures={question.kind === "picture"} title="Choices" hideTitle one="choice" items={question.options ?? []} onItems={(options, key) => editQuestion({ options }, key)} />
+                  <Lines letters onUpload={onUpload} pictures={question.kind === "picture"} title="Choices" hideTitle one="choice" items={question.options ?? []} onItems={(options, key) => editQuestion({ options }, key)} />
                   {question.none && <p className="mt-2 max-w-xl rounded-(--corner) border border-line-field bg-fill px-3 py-3 text-[16px] text-ink-2">{words.none}</p>}
                   {question.other && <p className="mt-2 max-w-xl rounded-(--corner) border border-dashed border-line-field px-3 py-3 text-[16px] text-ink-2">{words.other}</p>}
                 </>
@@ -102,7 +102,7 @@ function ParleyCanvas({ content, selected, onEdit, className }: { content: FormC
 }
 
 /** Choices or lines to type in. Enter adds one, Backspace in an empty one takes it out, Alt and the arrows move it. */
-function Lines({ title, hideTitle, one, items, onItems, letters, pictures }: { title: string; hideTitle?: boolean; one: string; items: FormOption[]; onItems: (items: FormOption[], key: string) => void; letters?: boolean; pictures?: boolean }) {
+function Lines({ title, hideTitle, one, items, onItems, letters, pictures, onUpload }: { onUpload?: ParleyUpload; title: string; hideTitle?: boolean; one: string; items: FormOption[]; onItems: (items: FormOption[], key: string) => void; letters?: boolean; pictures?: boolean }) {
   const root = React.useRef<HTMLDivElement>(null)
   const goTo = React.useRef<number>(undefined)
   React.useEffect(() => {
@@ -110,7 +110,7 @@ function Lines({ title, hideTitle, one, items, onItems, letters, pictures }: { t
     root.current?.querySelectorAll<HTMLInputElement>("[data-line]")[goTo.current]?.focus()
     goTo.current = undefined
   })
-  const make = (label = "", n = items.length): FormOption => ({ id: makeId("o"), label, ...(pictures && { picture: PARLEY_ART[n % PARLEY_ART.length].id }) })
+  const make = (label = ""): FormOption => ({ id: makeId("o"), label })
 
   function add(after = items.length - 1) {
     goTo.current = after + 1
@@ -141,7 +141,7 @@ function Lines({ title, hideTitle, one, items, onItems, letters, pictures }: { t
     const lines = event.clipboardData.getData("text").split(/\r?\n/).map((line) => line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, "").trim()).filter(Boolean)
     if (lines.length < 2) return
     event.preventDefault()
-    const more = lines.map((line, at) => make(line, n + at))
+    const more = lines.map((line) => make(line))
     onItems(items[n].label ? items.toSpliced(n + 1, 0, ...more) : items.toSpliced(n, 1, { ...items[n], label: lines[0] }, ...more.slice(1)), "")
   }
 
@@ -151,7 +151,7 @@ function Lines({ title, hideTitle, one, items, onItems, letters, pictures }: { t
       <div className={cn("grid gap-2", pictures ? "grid-cols-2 gap-3 @xl:grid-cols-3" : "max-w-xl grid-cols-[minmax(0,1fr)]")}>
         {items.map((item, n) => (
           <div key={item.id} className={cn("group/line relative flex min-h-12 items-center gap-3 rounded-(--corner) border border-line-field bg-fill px-3 focus-within:border-brand", pictures && "flex-col items-stretch gap-0 p-1.5")}>
-            {pictures && <PicturePicker value={item.picture} label={`Picture of ${one} ${n + 1}`} onValueChange={(picture) => onItems(items.with(n, { ...item, picture }), "")} />}
+            {pictures && <PicturePicker value={item.picture} onUpload={onUpload} label={`Picture of ${one} ${n + 1}`} onValueChange={(picture) => onItems(items.with(n, { ...item, picture }), "")} />}
             <span className={cn("flex min-w-0 flex-1 items-center gap-3", pictures && "px-1.5")}>
               {letters && <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-[min(var(--corner),6px)] border border-line-field bg-page text-[12px] font-semibold text-brand">{"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[n] ?? "·"}</span>}
               <input
@@ -181,14 +181,15 @@ function Lines({ title, hideTitle, one, items, onItems, letters, pictures }: { t
   )
 }
 
-/** One of the drawings, or the address of a picture of your own. */
-function PicturePicker({ value, onValueChange, label }: { value?: string; onValueChange: (picture: string) => void; label: string }) {
+/** The picture of a choice, or the place where it goes. */
+function PicturePicker({ value, onValueChange, onUpload, label }: { value?: string; onValueChange: (picture: string) => void; onUpload?: ParleyUpload; label: string }) {
   return (
     <Popover>
       <PopoverTrigger aria-label={label} className="block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[max(2px,calc(var(--corner)-6px))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus)">
-        {value ? <ParleyArt src={value} /> : <span className="grid size-full place-items-center bg-fill text-[14px] text-ink-2">Pick a picture</span>}
+        {value && <span className={cn("block size-full", lostBox)}><ParleyArt src={value} /></span>}
+        <span className="grid size-full place-items-center border border-dashed border-line-field text-[14px] text-ink-2">Pick a picture</span>
       </PopoverTrigger>
-      <ParleyPictures value={value} onValueChange={onValueChange} />
+      <ParleyPictures value={value} onValueChange={onValueChange} onUpload={onUpload} />
     </Popover>
   )
 }

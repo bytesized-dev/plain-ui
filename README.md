@@ -3,8 +3,8 @@
 Plain UI is a white and black UI kit for web apps, with one accent colour. Tokens and components built on Radix,
 installed with the shadcn CLI, restyled with a few CSS variables.
 
-Everything here is free and open source under the MIT license. The website, with every
-part to try, is at https://plainui.dev.
+The kit is free and open source under the MIT license. The website, with every
+part to try, is at https://plainui.dev, and its code is here too, in [apps/website](apps/website).
 
 ## What's in it
 
@@ -194,6 +194,8 @@ pnpm test:install    # installs Plain into a fresh Next app and builds it
 The preview app shows each component at `/components/<name>`, each screen at
 `/view/<name>` and every icon at `/icons`, with their sounds at `/icons?sound=on`. It is only for working on the kit.
 
+The website has packages and commands of its own: see [apps/website](apps/website/README.md).
+
 ## What is where
 
 ```
@@ -208,6 +210,7 @@ public/r/              the install files
 docs/                  a live demo and examples of each component, and the demos of the screens
 preview/               the preview app
 skills/                a skill for coding agents that tests a page like a person
+apps/website/          the website and its MCP server, with a license of its own
 tests/, e2e/           the tests, and the browser tests
 scripts/               the check of the lists, and the install test
 DESIGN.md              the visual rules
@@ -225,5 +228,7 @@ Plain Pro, the paid apps and screens, is a separate product and is not in this r
 
 ## License
 
-[MIT](LICENSE). Fonts and logos from other projects keep their own terms: see
+The kit, which is everything outside `apps/website`, has the [MIT license](LICENSE). The website is open to read and to improve,
+but not to publish as your own: see [its license](apps/website/LICENSE). The name and the logo are in
+[TRADEMARK.md](TRADEMARK.md). Fonts and logos from other projects keep their own terms: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

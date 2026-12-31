@@ -13,6 +13,7 @@ import { ParleyLandingMenu, ParleyLandingTag, type ParleyLandingActions, type Pa
 import { ParleyLandingNumbers } from "@/components/parley/blocks/landing-numbers"
 import { ParleyLandingView } from "@/components/parley/blocks/landing-view"
 import { ParleyLinkCard } from "@/components/parley/blocks/link-card"
+import type { ParleyUpload } from "@/components/parley/blocks/pictures"
 import { ParleyShareLink } from "@/components/parley/blocks/share-link"
 import { ParleyButton, ParleyIconButton } from "@/components/parley/ui/button"
 import { ParleyNotice } from "@/components/parley/ui/notice"
@@ -29,7 +30,7 @@ const VIEWS = [
 type ParleyLandingScreenView = (typeof VIEWS)[number]["value"]
 
 /** One page: its parts beside the page itself, its link, and how many came. What you change is saved while you write, and people see it once it is published. */
-function ParleyLandingScreen({ page, state, view, onView, saving = "saved", forms, look, today, link, openHref, backHref, onNavigate, onChange, onPublish, onSlug, ...actions }: ParleyLandingActions & {
+function ParleyLandingScreen({ page, state, view, onView, saving = "saved", forms, look, today, link, openHref, backHref, onNavigate, onChange, onPublish, onSlug, onUpload, ...actions }: ParleyLandingActions & {
   page: FormLanding
   state: ParleyLandingState
   view: ParleyLandingScreenView
@@ -51,6 +52,8 @@ function ParleyLandingScreen({ page, state, view, onView, saving = "saved", form
   onChange?: (change: Partial<Pick<FormLanding, "name" | "formId" | "draft" | "card">>, key?: string) => void
   onPublish?: () => SaveAnswer
   onSlug?: (slug: string) => SaveAnswer
+  /** Keeps a picture, and answers its address. */
+  onUpload?: ParleyUpload
 }) {
   const [open, setOpen] = React.useState<string>()
   const [size, setSize] = React.useState<"laptop" | "phone">("laptop")
@@ -121,7 +124,7 @@ function ParleyLandingScreen({ page, state, view, onView, saving = "saved", form
               <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
                 {about.length > 0 && <ParleyNotice tone="warn">{about.map((one) => one.text).join(" ")}</ParleyNotice>}
                 <ParleySelect show label="The form on it" placeholder="Pick one" options={forms.map((one) => ({ value: one.id, label: one.name }))} value={form ? page.formId : ""} onValueChange={(formId) => onChange({ formId })} />
-                <ParleyLandingEditor content={draft} open={open} onOpen={setOpen} issues={issues} onChange={(next, key) => onChange({ draft: next }, key)} />
+                <ParleyLandingEditor onUpload={onUpload} content={draft} open={open} onOpen={setOpen} issues={issues} onChange={(next, key) => onChange({ draft: next }, key)} />
                 {changed && page.live && <ParleyButton kind="quiet" size="sm" className="w-fit" onClick={() => {
                   const { formId, ...draft } = structuredClone(page.live!)
                   onChange({ draft, formId })
@@ -162,7 +165,7 @@ function ParleyLandingScreen({ page, state, view, onView, saving = "saved", form
                 {shown && onChange && (
                   <section aria-label="What the link shows" className="grid gap-5">
                     <h2 className="text-[17px] font-medium">What the link shows</h2>
-                    <ParleyLinkCard name={page.name} content={shown} link={link} card={page.card} onChange={(card) => onChange({ card }, "card")} />
+                    <ParleyLinkCard onUpload={onUpload} name={page.name} content={shown} link={link} card={page.card} onChange={(card) => onChange({ card }, "card")} />
                   </section>
                 )}
               </>

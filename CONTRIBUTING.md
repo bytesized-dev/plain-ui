@@ -2,8 +2,8 @@
 
 Thanks for helping. Plain UI is a white and black UI kit for web apps: tokens,
 components, screens and icons built on Radix and shipped as a shadcn
-registry. This repository is the kit. The website at https://plainui.dev and its
-MCP server are made from it, and their code is not here.
+registry. The kit is at the root of this repository. The website at https://plainui.dev and its
+MCP server are in `apps/website`.
 
 By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 To report a security problem, follow [SECURITY.md](SECURITY.md) instead of
@@ -40,6 +40,17 @@ You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
 Every component is at `/components/<name>`, every screen at `/view/<name>`, every part of the forms
 app at `/parts/<name>` and every icon at `/icons`. The lists come from `lib/`, so a new part shows up
 once it is [added there](#adding-things).
+
+For the website, run the same in its own folder:
+
+```bash
+cd apps/website
+pnpm install
+pnpm dev   # http://localhost:3000
+```
+
+It follows what you change in the kit. You need no key and no account. Its
+[README](apps/website/README.md) has the rest.
 
 ## Scripts
 
@@ -120,5 +131,5 @@ the mode and the density.
 
 ## License
 
-Plain UI is MIT licensed. By contributing you agree that your contribution is
-licensed under the [MIT License](LICENSE).
+By contributing to the kit you agree that your contribution is licensed under the
+[MIT License](LICENSE). A change to the website goes under [the license of the website](apps/website/LICENSE).

@@ -25,9 +25,8 @@ export const sayPlain = (text = "") => text.replace(/[\s,]*\{\{[^{}]*\}\}/g, "")
 
 /**
  * What a chat, a post or a search result shows for a form. Your page needs it as
- * its metadata: the title, the description, and the picture as `og:image`. A picture
- * such as "art:hills" is one of the drawings and has no address: draw it on your
- * server first, for example with `ImageResponse` and the shapes in ui/art.tsx.
+ * its metadata: the title, the description, and the picture as `og:image`. That one
+ * needs a whole address, so put your own in front of one such as "/samples/a.webp".
  */
 export function cardOf(name: string, content: FormContent, card: FormCard = {}) {
   const title = card.title?.trim() || sayPlain(content.welcome?.title) || name

@@ -14,7 +14,7 @@ import { ParleyBooking, type ParleyTimes } from "@/components/parley/blocks/book
 import { ParleyFormPayment, type ParleyCharge, type ParleyReceipt } from "@/components/parley/blocks/form-payment"
 import { ParleyRecorder } from "@/components/parley/blocks/recorder"
 import { ParleySignature, type ParleySignatureValue } from "@/components/parley/blocks/signature"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { answerBox as box, answerInput as hiddenInput, answerLine as line } from "@/components/parley/ui/theme"
 import { Spinner } from "@/components/ui/spinner"
 
@@ -196,7 +196,7 @@ function Choices({ question, value, onValueChange, onPicked, words, labelledBy, 
               /* Pressing the one that is picked already changes nothing, and still means "go on". */
               onClick={() => on && !many && pressed.current && onPicked?.(value!)}
             />
-            {pictures && option.id !== NONE && <span className="block aspect-[4/3] overflow-hidden rounded-[max(2px,calc(var(--corner)-6px))]">{option.picture && <ParleyArt src={option.picture} />}</span>}
+            {pictures && option.id !== NONE && option.picture && <span className={cn("block aspect-[4/3] overflow-hidden rounded-[max(2px,calc(var(--corner)-6px))]", lostBox)}><ParleyArt src={option.picture} /></span>}
             <span className={cn("flex min-w-0 flex-1 items-center gap-3", pictures && option.id !== NONE && "px-1.5 pt-2.5 pb-1.5")}>
               <Letter>{letters?.[n] ?? LETTERS[n]}</Letter>
               <span className="min-w-0 flex-1 break-words">{option.label}</span>
