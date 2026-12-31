@@ -240,6 +240,8 @@ const WAITS = [1000, 1500, 2000, 3000, 4000, 5000];
 function Receipt({ receipt }: { receipt: Purchase["receipts"][number] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  /* Not after "there is none": asking again gets the same answer. */
+  const [again, setAgain] = useState(false);
   const gone = useRef(false);
   useEffect(() => {
     gone.current = false;
@@ -253,6 +255,7 @@ function Receipt({ receipt }: { receipt: Purchase["receipts"][number] }) {
     if (busy) return;
     setBusy(true);
     setError("");
+    setAgain(false);
     let answer = await call<{ url?: string }>(`account/receipt/${receipt.id}`);
     for (const wait of WAITS) {
       if (!answer.ok || answer.data.url || gone.current) break;
@@ -262,9 +265,9 @@ function Receipt({ receipt }: { receipt: Purchase["receipts"][number] }) {
     }
     if (gone.current) return;
     setBusy(false);
-    if (!answer.ok) setError(answer.error);
-    else if (answer.data.url) window.location.assign(answer.data.url);
-    else setError("The receipt is still being made. Try again in a minute.");
+    if (answer.ok && answer.data.url) return window.location.assign(answer.data.url);
+    setError(answer.ok ? "The receipt is still being made. Try again in a minute." : answer.error);
+    setAgain(answer.ok || answer.status !== 404);
   }
 
   return (
@@ -272,10 +275,15 @@ function Receipt({ receipt }: { receipt: Purchase["receipts"][number] }) {
       {dateOf(receipt.date)}
       <span className="text-ink-2">{moneyOf(receipt.amount, receipt.currency)}</span>
       {receipt.refunded && <Badge>Refunded</Badge>}
-      <Button variant="ghost" size="sm" className="-mr-2 ml-auto" aria-label={`${error ? "Try again to open" : "Open"} the receipt of ${dateOf(receipt.date)}`} aria-disabled={busy || undefined} onClick={openReceipt}>
-        {error ? "Try again" : "Open"}
-        {busy ? <Spinner /> : <ArrowUpRightIcon />}
-      </Button>
+      {/* Polar makes no receipt for an order that cost nothing, such as one with a code for all of the price. */}
+      {receipt.amount === 0 ? (
+        <span className="ml-auto flex min-h-7 items-center text-[13.5px] text-ink-2">Free, so no receipt</span>
+      ) : (
+        <Button variant="ghost" size="sm" className="-mr-2 ml-auto" aria-label={`${again ? "Try again to open" : "Open"} the receipt of ${dateOf(receipt.date)}`} aria-disabled={busy || undefined} onClick={openReceipt}>
+          {again ? "Try again" : "Open"}
+          {busy ? <Spinner /> : <ArrowUpRightIcon />}
+        </Button>
+      )}
       <p role="alert" className="w-full text-[13.5px] text-ink-2 empty:hidden">
         {error}
       </p>
