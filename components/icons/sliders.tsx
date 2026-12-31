@@ -11,12 +11,12 @@ const drawing: IconDrawing = [
 
 /* The two knobs slide past each other, and their lines go with them. */
 const motion: IconMotion = {
-  topleft: stretch(0.63, "1.5px 4.5px"),
-  one: nudge(-2.4, 0),
-  topright: stretch(2.09, "14.5px 4.5px"),
-  lowleft: stretch(2.09, "1.5px 11.5px", { delay: 60 }),
-  two: nudge(2.4, 0, { delay: 60 }),
-  lowright: stretch(0.63, "14.5px 11.5px", { delay: 60 }),
+  topleft: stretch(0.754, "1.5px 4.5px"),
+  one: nudge(-1.6, 0),
+  topright: stretch(1.727, "14.5px 4.5px"),
+  lowleft: stretch(1.727, "1.5px 11.5px", { delay: 60 }),
+  two: nudge(1.6, 0, { delay: 60 }),
+  lowright: stretch(0.754, "14.5px 11.5px", { delay: 60 }),
 }
 
 function SlidersIcon(props: IconProps) {

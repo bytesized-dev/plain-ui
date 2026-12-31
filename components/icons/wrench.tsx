@@ -6,10 +6,9 @@ const drawing: IconDrawing = [
 ]
 
 /* It tightens a turn. */
-const turning = swing(-24, "12px 4px")
 const motion: IconMotion = {
-  wrench: turning,
-  hole: turning,
+  wrench: swing(-15, "12px 4px"),
+  hole: swing(-15, "12px 4px"),
 }
 
 function WrenchIcon(props: IconProps) {

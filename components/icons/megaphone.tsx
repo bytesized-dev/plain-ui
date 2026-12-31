@@ -7,11 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The horn draws back and kicks up as the sound flies off. */
-const shouting = swing(-12, "4px 9px")
 const motion: IconMotion = {
-  horn: shouting,
-  grip: shouting,
-  sound: [shouting, nudge(1.9, 0, { delay: 70 })],
+  horn: swing(-7, "4px 9px"),
+  grip: swing(-7, "4px 9px"),
+  sound: nudge(0.9, 0, { delay: 70 }),
 }
 
 function MegaphoneIcon(props: IconProps) {

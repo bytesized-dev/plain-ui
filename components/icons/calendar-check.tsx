@@ -9,12 +9,12 @@ const drawing: IconDrawing = [
   { part: "rings", as: "line", d: "M5.5 1.25v2.5M10.5 1.25v2.5", over: true, filled: true },
 ]
 
-/* The rings lift, the page gives as they land, and the tick is drawn on the day. */
+/* The tick is drawn on the day as the page gives. */
 const motion: IconMotion = {
-  rings: hop(1.4, "8px 4px"),
-  page: settle(0.9, { delay: 330 }),
-  line: settle(0.9, { delay: 330 }),
-  mark: [settle(0.9, { delay: 330 }), draw({ delay: 80 })],
+  rings: hop(0.9, "8px 4px"),
+  page: settle(0.5, { delay: 260 }),
+  line: settle(0.2, { delay: 260 }),
+  mark: draw({ delay: 80 }),
 }
 
 function CalendarCheckIcon(props: IconProps) {

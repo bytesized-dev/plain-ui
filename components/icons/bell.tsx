@@ -6,10 +6,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The bell winds up, swings from its top and dies down. The clapper hangs in it, so it is late, swings on and rests last. */
-const ringing = swing(22, "8px 1.5px")
+const ringing = swing(14, "8px 1.5px")
 const motion: IconMotion = {
   bell: ringing,
-  clapper: [ringing, trail(ringing, 12, "8px 1.5px", 80)],
+  clapper: [ringing, trail(ringing, 9, "8px 1.5px", 80)],
 }
 
 function BellIcon(props: IconProps) {

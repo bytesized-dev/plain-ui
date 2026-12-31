@@ -6,10 +6,10 @@ const drawing: IconDrawing = [
   { part: "mark", as: "line", d: "M10 2.5h2.5c.65 0 1 .35 1 1V6", stone: true },
 ]
 
-/* The arrow shoots out of the corner of its box. */
+/* It opens somewhere else. */
 const motion: IconMotion = {
-  box: settle(0.8),
-  mark: nudge(1.7, -1.7),
+  box: settle(0.3),
+  mark: nudge(1, -1),
 }
 
 function ExternalLinkIcon(props: IconProps) {

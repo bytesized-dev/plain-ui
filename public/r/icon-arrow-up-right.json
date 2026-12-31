@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/icons/arrow-up-right.tsx",
-      "content": "import { Icon, dart, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"shaft\", as: \"line\", d: \"M4 12l7.6-7.6\" },\n  { part: \"head\", as: \"line\", d: \"M5.5 4H11c.65 0 1 .35 1 1v5.5\", joined: true, stone: true },\n]\n\n/* It draws back, darts the way it points and springs home. Its tail is late all the way. */\nconst motion: IconMotion = dart(\"up-right\", \"12px 4px\", 11.3)\n\nfunction ArrowUpRightIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"arrow-up-right\" {...props} />\n}\n\nexport { ArrowUpRightIcon }\n",
+      "content": "import { Icon, nudge, pop, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"shaft\", as: \"line\", d: \"M4 12l7.6-7.6\" },\n  { part: \"head\", as: \"line\", d: \"M5.5 4H11c.65 0 1 .35 1 1v5.5\", joined: true, stone: true },\n]\n\n/* It draws back, darts out by the corner and springs home. */\nconst darting = nudge(1.3, -1.3)\nconst motion: IconMotion = {\n  shaft: [darting, pop(0.92, \"12px 4px\")],\n  head: darting,\n}\n\nfunction ArrowUpRightIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"arrow-up-right\" {...props} />\n}\n\nexport { ArrowUpRightIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/arrow-up-right.tsx"
     }

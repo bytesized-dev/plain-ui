@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-shopping-cart",
   "title": "Shopping cart icon",
-  "description": "It is pulled back, rushes off on its back wheels and comes home.",
+  "description": "It is pulled back, rolls off and comes home.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/shopping-cart.tsx",
-      "content": "import { Icon, act, nudge, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"cart\", as: \"line\", d: \"M1.25 2h1c.75 0 1.25.4 1.4 1.15L4 5\", low: true },\n  { part: \"cart\", as: \"body\", d: \"M4 5h9c1.1 0 1.7.8 1.45 1.85l-.6 2.4C13.5 10.45 12.8 11 11.6 11H6.9c-1.2 0-1.9-.6-2.1-1.75Z\" },\n  { part: \"wheels\", as: \"dot\", d: \"M7.75 13.6a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z\", stone: true },\n  { part: \"wheels\", as: \"dot\", d: \"M12.75 13.6a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z\", stone: true },\n]\n\n/* It is pulled back, rushes off on its back wheels and comes home. */\nconst motion: IconMotion = {\n  cart: act({ x: 2.4, rotate: -5 }, \"7px 12px\"),\n  wheels: nudge(2.4, 0, { delay: 45 }),\n}\n\nfunction ShoppingCartIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"shopping-cart\" {...props} />\n}\n\nexport { ShoppingCartIcon }\n",
+      "content": "import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"cart\", as: \"line\", d: \"M1.25 2h1c.75 0 1.25.4 1.4 1.15L4 5\", low: true },\n  { part: \"cart\", as: \"body\", d: \"M4 5h9c1.1 0 1.7.8 1.45 1.85l-.6 2.4C13.5 10.45 12.8 11 11.6 11H6.9c-1.2 0-1.9-.6-2.1-1.75Z\" },\n  { part: \"wheels\", as: \"dot\", d: \"M7.75 13.6a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z\", stone: true },\n  { part: \"wheels\", as: \"dot\", d: \"M12.75 13.6a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z\", stone: true },\n]\n\n/* It is pulled back, rolls off and comes home. */\nconst motion: IconMotion = {\n  cart: nudge(1.6, 0),\n  wheels: nudge(1.6, 0, { delay: 45 }),\n}\n\nfunction ShoppingCartIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"shopping-cart\" {...props} />\n}\n\nexport { ShoppingCartIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/shopping-cart.tsx"
     }

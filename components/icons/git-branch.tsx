@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The root swells, and the swell runs up the branch into the tip. */
 const motion: IconMotion = {
-  root: pop(1.4, "4.5px 10.25px"),
-  tip: pop(1.45, "11.5px 5.75px", { delay: 150 }),
+  root: pop(1.2, "4.5px 10.25px"),
+  tip: pop(1.25, "11.5px 5.75px", { delay: 150 }),
 }
 
 function GitBranchIcon(props: IconProps) {

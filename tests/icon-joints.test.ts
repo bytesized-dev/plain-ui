@@ -107,10 +107,10 @@ function between(one: Point[], two: Point[]) {
   return Math.sqrt(least);
 }
 
-/* What is meant to open, to close or to part, an eye that shuts over its pupil, and a page that loads along its bar. */
-const MEANT = new Set(["app-window", "cheers", "clapperboard", "cloche", "door-open", "eye", "fireworks", "umbrella", "ferris-wheel", "pill-bottle", "treasure-chest", "trash", "trash-can", "vaccine"]);
+/* What is meant to open or to part, and an eye that shuts over its pupil. */
+const MEANT = new Set(["cheers", "clapperboard", "cloche", "eye", "ferris-wheel", "pill-bottle", "treasure-chest", "trash", "trash-can", "vaccine"]);
 /* What is pushed into something. */
-const PUSHED = new Set(["punch-clock", "sewing-machine", "syringe", "timer", "trumpet"]);
+const PUSHED = new Set(["punch-clock", "sewing-machine", "timer", "trumpet"]);
 /* What lies on a body or passes in front of it on purpose: a score line and the sails of a mill. */
 const PASSES = new Set(["ferris-wheel", "pills", "sewing-machine", "wind-turbine", "windmill"]);
 

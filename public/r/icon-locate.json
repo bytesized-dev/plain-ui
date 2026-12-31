@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-locate",
   "title": "Locate icon",
-  "description": "The sight closes in on the spot and turns a quarter, and the spot lights up.",
+  "description": "The sight opens, closes in on the spot and the spot lights up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -7,9 +7,9 @@ const drawing: IconDrawing = [
   { part: "mark", as: "line", d: "M5.75 8.4v3.2", cut: true, stone: true },
 ]
 
-/* The coin in front is tossed, turns over twice and lands on the other one, which gives. */
+/* The coin in front is tossed and lands. */
 const motion: IconMotion = {
-  back: settle(1, { delay: 590, duration: 480 }),
+  back: settle(0.4, { delay: 310 }),
   front: flip(),
   mark: flip(),
 }

@@ -1,4 +1,4 @@
-import { Icon, press, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, settle, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "tap", as: "line", d: "M3 8.25V3.6a2.1 2.1 0 0 1 4.1-.65M5.75 4.4L8.4 3", stone: true },
@@ -6,10 +6,10 @@ const drawing: IconDrawing = [
   { part: "feet", as: "line", d: "M4 13.4l-.5 1.1M12 13.4l.5 1.1" },
 ]
 
-/* The tap swings and the tub gives as the water runs in. */
-const filling = press(0.13, "8px 14.5px")
+/* The water runs in. */
+const filling = settle(0.3)
 const motion: IconMotion = {
-  tap: [filling, swing(-13, "3px 8.25px")],
+  tap: [filling, swing(-7, "3px 8.25px")],
   tub: filling,
   feet: filling,
 }

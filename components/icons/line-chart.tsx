@@ -1,4 +1,4 @@
-import { Icon, draw, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, draw, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "axis", as: "line", d: "M1.5 1.5v9.75c0 2.1 1.15 3.25 3.25 3.25h9.75" },
@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The line is drawn again from left to right. */
 const motion: IconMotion = {
-  line: [draw(), stretchY(1.3, "8px 10.3px", { delay: 80 })],
-  axis: settle(0.6, { delay: 310 }),
+  line: draw(),
+  axis: settle(0.25, { delay: 310 }),
 }
 
 function LineChartIcon(props: IconProps) {

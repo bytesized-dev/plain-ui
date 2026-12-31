@@ -1,4 +1,4 @@
-import { Icon, act, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "slice", as: "body", d: "M3.1 5.25h9.8L8.95 13.8c-.4.85-1.5.85-1.9 0Z", low: true },
@@ -7,12 +7,12 @@ const drawing: IconDrawing = [
   { part: "crust", as: "body", d: "M1.75 3.9C5.4 1 10.6 1 14.25 3.9c.6.45.6 1.05.2 1.45-.4.45-1 .45-1.6.05-2.9-1.95-6.8-1.95-9.7 0-.6.4-1.2.4-1.6-.05-.4-.4-.4-1 .2-1.45Z", over: true, stone: true },
 ]
 
-/* The slice is pulled out and swings, and the toppings slide. */
-const pulling = act({ y: 1.9, rotate: 7 }, "8px 2px")
+/* The slice is pulled away. */
+const pulling = nudge(0, 1.2)
 const motion: IconMotion = {
   slice: pulling,
   crust: pulling,
-  toppings: [pulling, settle(0.5, { delay: 330 })],
+  toppings: pulling,
 }
 
 function PizzaIcon(props: IconProps) {

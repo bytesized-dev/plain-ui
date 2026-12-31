@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-trophy",
   "title": "Trophy icon",
-  "description": "It is held up, and the cup swings a little.",
+  "description": "The cup is raised and comes back down onto its foot.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -9,10 +9,10 @@ const drawing: IconDrawing = [
 
 /* The bubble rocks on its tail and the three dots rise in turn, like someone typing. */
 const motion: IconMotion = {
-  bubble: swing(-9, "3px 13.5px"),
-  one: [swing(-9, "3px 13.5px"), wave(1.5)],
-  two: [swing(-9, "3px 13.5px"), wave(1.5, { delay: 90 })],
-  three: [swing(-9, "3px 13.5px"), wave(1.5, { delay: 230 })],
+  bubble: swing(-5, "3px 13.5px"),
+  one: wave(1.5),
+  two: wave(1.5, { delay: 90 }),
+  three: wave(1.5, { delay: 230 }),
 }
 
 function MessageIcon(props: IconProps) {

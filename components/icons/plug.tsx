@@ -7,11 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* It is pushed into the socket. */
-const pushing = nudge(0, -2)
 const motion: IconMotion = {
-  pins: pushing,
-  plug: pushing,
-  cable: stretchY(1.6, "8px 14.5px"),
+  pins: nudge(0, -1.2),
+  plug: nudge(0, -1.2),
+  cable: stretchY(1.4, "8px 14.5px"),
 }
 
 function PlugIcon(props: IconProps) {

@@ -1,4 +1,4 @@
-import { Icon, jiggle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "neck", as: "line", d: "M13.78 2.22l-3.78 3.78", low: true },
@@ -8,14 +8,13 @@ const drawing: IconDrawing = [
   { part: "bridge", as: "line", d: "M4.4 10.28l1.32 1.32", cut: true },
 ]
 
-/* It is strummed and shakes to the beat. */
-const playing = jiggle(9, "5px 11px")
+/* The strings are strummed. */
 const motion: IconMotion = {
-  neck: playing,
-  pegs: playing,
-  body: playing,
-  hole: playing,
-  bridge: playing,
+  neck: swing(4, "5px 11px"),
+  pegs: swing(4, "5px 11px"),
+  body: swing(4, "5px 11px"),
+  hole: swing(4, "5px 11px"),
+  bridge: swing(4, "5px 11px"),
 }
 
 function GuitarIcon(props: IconProps) {

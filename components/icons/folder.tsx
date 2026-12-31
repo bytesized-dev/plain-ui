@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* It leans open and springs shut, and the stone knocks. */
 const motion: IconMotion = {
-  folder: lean(-13, "2px 13.5px"),
-  stone: lean(-17, "2px 13.5px"),
+  folder: lean(-7, "2px 13.5px"),
+  stone: lean(-10, "2px 13.5px"),
 }
 
 function FolderIcon(props: IconProps) {

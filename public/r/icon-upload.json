@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-upload",
   "title": "Upload icon",
-  "description": "The arrow pushes off from the tray and shoots up.",
+  "description": "The arrow and the tray dip together, then the arrow lifts off and both spring back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/upload.tsx",
-      "content": "import { Icon, act, settle, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"tray\", as: \"line\", d: \"M1.5 10.5v.75c0 2.1 1.15 3.25 3.25 3.25h6.5c2.1 0 3.25-1.15 3.25-3.25v-.75\" },\n  { part: \"arrow\", as: \"line\", d: \"M8 10.5V1.75\", stone: true },\n  { part: \"arrow\", as: \"line\", d: \"M4.75 4.75L7.55 1.95Q8 1.34 8.45 1.95L11.25 4.75\", stone: true },\n]\n\n/* The arrow pushes off from the tray and shoots up. */\nconst motion: IconMotion = {\n  arrow: act({ y: -2.2 }),\n  tray: settle(0.9),\n}\n\nfunction UploadIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"upload\" {...props} />\n}\n\nexport { UploadIcon }\n",
+      "content": "import { Icon, nudge, settle, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"tray\", as: \"line\", d: \"M1.5 10.5v.75c0 2.1 1.15 3.25 3.25 3.25h6.5c2.1 0 3.25-1.15 3.25-3.25v-.75\" },\n  { part: \"arrow\", as: \"line\", d: \"M8 10.5V1.75\", stone: true },\n  { part: \"arrow\", as: \"line\", d: \"M4.75 4.75L7.55 1.95Q8 1.34 8.45 1.95L11.25 4.75\", stone: true },\n]\n\n/* The arrow and the tray dip together, then the arrow lifts off and both spring back. */\nconst motion: IconMotion = {\n  arrow: nudge(0, -1.5),\n  tray: settle(0.5),\n}\n\nfunction UploadIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"upload\" {...props} />\n}\n\nexport { UploadIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/upload.tsx"
     }

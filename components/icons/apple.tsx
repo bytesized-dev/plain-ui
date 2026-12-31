@@ -1,4 +1,4 @@
-import { Icon, hop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, settle, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "stem", as: "line", d: "M8 5.1c0-1.1-.35-1.9-1-2.6" },
@@ -7,12 +7,12 @@ const drawing: IconDrawing = [
   { part: "leaf", as: "body", d: "M9 3.25c.1-1.35 1-2.15 2.4-2.1-.05 1.4-1 2.2-2.4 2.1Z", stone: true },
 ]
 
-/* It jumps, lands with its weight, and the leaf flutters after it. */
-const dropping = hop(1.6, "8px 14.5px")
+/* It drops, and the leaf flutters. */
+const dropping = settle(0.6)
 const motion: IconMotion = {
-  stem: [...dropping, swing(10, "8px 5px")],
+  stem: [dropping, swing(6, "8px 5px")],
   apple: dropping,
-  leaf: [...dropping, swing(-26, "9px 3.25px")],
+  leaf: [dropping, swing(-18, "9px 3.25px")],
   shine: dropping,
 }
 

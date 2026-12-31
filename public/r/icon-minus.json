@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-minus",
   "title": "Minus icon",
-  "description": "The line draws in to its middle and springs out past its ends.",
+  "description": "The line draws in to its middle and springs back out.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/minus.tsx",
-      "content": "import { Icon, stretch, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"line\", as: \"line\", d: \"M3 8h10\", stone: true },\n]\n\n/* The line draws in to its middle and springs out past its ends. */\nconst motion: IconMotion = {\n  line: stretch(0.4, \"8px 8px\", { duration: 760 }),\n}\n\nfunction MinusIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"minus\" {...props} />\n}\n\nexport { MinusIcon }\n",
+      "content": "import { Icon, stretch, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"line\", as: \"line\", d: \"M3 8h10\", stone: true },\n]\n\n/* The line draws in to its middle and springs back out. */\nconst motion: IconMotion = {\n  line: stretch(0.5),\n}\n\nfunction MinusIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"minus\" {...props} />\n}\n\nexport { MinusIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/minus.tsx"
     }

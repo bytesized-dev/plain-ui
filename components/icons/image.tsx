@@ -1,4 +1,4 @@
-import { Icon, act, hold, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, act, hold, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "picture", as: "line", d: "M1.64 11.11L4.75 8.1c.55-.5 1.25-.5 1.8 0L9 10.5l.9-.85c.55-.5 1.25-.5 1.8 0l2.44 2.3", lined: true },
@@ -7,11 +7,11 @@ const drawing: IconDrawing = [
   { part: "picture", as: "body", d: "M1.5 11.25l3.25-3.15c.55-.5 1.25-.5 1.8 0L9 10.5l.9-.85c.55-.5 1.25-.5 1.8 0l2.65 2.5c-.4.9-1.25 1.35-2.6 1.35h-7.5c-1.6 0-2.5-.7-2.75-2.1Z", over: true, filled: true },
 ]
 
-/* The picture tips on its nail, and the sun rolls over the hill and back. */
-const hanging = swing(9, "8px 2.5px")
+/* The sun leans back, climbs over the hill in an arc, stays there for a moment and rolls home. The picture breathes with it. */
+const breath = act({ scaleX: 0.03, scaleY: 0.03 })
 const motion: IconMotion = {
-  picture: hanging,
-  sun: [hanging, hold({ x: -3.4 }), act({ y: -0.6 }, "11px 5.5px", { delay: 60 })],
+  picture: breath,
+  sun: [breath, hold({ x: -3.4 }), act({ y: -0.6 }, "11px 5.5px", { delay: 60 }), act({ scaleX: 0.12, scaleY: 0.12 }, "11px 5.5px", { delay: 120 })],
 }
 
 function ImageIcon(props: IconProps) {

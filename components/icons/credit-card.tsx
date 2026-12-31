@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The card is pulled back and swiped through. */
 const motion: IconMotion = {
-  card: nudge(2.5, 0),
-  chip: nudge(2.9, 0),
+  card: nudge(1.7, 0),
+  chip: nudge(1.9, 0),
 }
 
 function CreditCardIcon(props: IconProps) {

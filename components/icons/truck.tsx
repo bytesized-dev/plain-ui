@@ -1,4 +1,4 @@
-import { Icon, act, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "truck", as: "body", d: "M3.5 3.5h3.5c1.24 0 2 .76 2 2v4.75c0 1.09-.66 1.75-1.75 1.75h-4c-1.08 0-1.75-.66-1.75-1.75v-4.75c0-1.24 .76-2 2-2Z" },
@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
   { part: "wheels", as: "body", d: "M12.75 12a1.5 1.5 0 1 1 -3 0a1.5 1.5 0 1 1 3 0Z", over: true, stone: true },
 ]
 
-/* It rolls back, pulls away with its nose up and the wheels a beat behind, and comes home. */
+/* It rolls back, pulls away with the wheels a beat behind, and comes home. */
 const motion: IconMotion = {
-  truck: act({ x: 2.4, rotate: -4 }, "4px 12px"),
-  wheels: nudge(2.4, 0, { delay: 45 }),
+  truck: nudge(1.5, 0),
+  wheels: nudge(1.5, 0, { delay: 45 }),
 }
 
 function TruckIcon(props: IconProps) {

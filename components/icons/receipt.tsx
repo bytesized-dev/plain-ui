@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* It is pulled back into the printer and feeds out again with its lines printed. */
 const motion: IconMotion = {
-  paper: nudge(0, 2),
-  one: [nudge(0, 2), draw({ delay: 60 })],
-  two: [nudge(0, 2), draw({ delay: 160 })],
+  paper: nudge(0, 1.2),
+  one: draw({ delay: 60 }),
+  two: draw({ delay: 160 }),
 }
 
 function ReceiptIcon(props: IconProps) {

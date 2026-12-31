@@ -8,11 +8,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The plug is pushed in, and the spark at the end of its cable turns. */
-const pushing = nudge(0, -1.6)
+const pushing = nudge(0, -0.9)
 const motion: IconMotion = {
   prongs: pushing,
   plug: pushing,
-  cable: [pushing, swing(9, "6.25px 10.75px", { delay: 60 })],
+  cable: [pushing, swing(6, "6.25px 10.75px", { delay: 60 })],
   spark: turn(90, "12.1px 12px", { delay: 80 }),
 }
 

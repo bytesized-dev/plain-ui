@@ -1,4 +1,4 @@
-import { Icon, open, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, nudge, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "fridge", as: "body", d: "M5.5 1.5h5c1.55 0 2.5 .95 2.5 2.5v8c0 1.55-.95 2.5-2.5 2.5h-5c-1.55 0-2.5-.95-2.5-2.5v-8c0-1.55 .95-2.5 2.5-2.5Z", low: true, joined: true },
@@ -6,12 +6,11 @@ const drawing: IconDrawing = [
   { part: "handles", as: "line", d: "M5.75 3.75v.75M5.75 8.5v2.25", cut: true, stone: true },
 ]
 
-/* The door swings open and falls shut. */
-const opening = open({ scaleX: -0.42, skew: -3 }, "3px 14.5px")
+/* The door opens a crack. */
 const motion: IconMotion = {
-  fridge: opening,
-  seam: opening,
-  handles: opening,
+  fridge: settle(0.3),
+  seam: settle(0.3),
+  handles: nudge(0.7, 0),
 }
 
 function RefrigeratorIcon(props: IconProps) {

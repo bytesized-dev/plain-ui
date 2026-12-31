@@ -5,10 +5,10 @@ const drawing: IconDrawing = [
   { part: "heart", as: "body", d: "M9.9 8a1.9 1.9 0 1 1 -3.8 0a1.9 1.9 0 1 1 3.8 0Z", cut: true, stone: true },
 ]
 
-/* It closes, turns to the sun and opens. */
+/* It turns to the sun. */
 const motion: IconMotion = {
-  petals: [turn(60), pop(0.82)],
-  heart: pop(1.3),
+  petals: turn(60),
+  heart: pop(1.15),
 }
 
 function FlowerIcon(props: IconProps) {

@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The parts of the page come apart and spring back into place, one after the other. */
 const motion: IconMotion = {
-  top: nudge(0, -1.2),
-  left: nudge(-1.1, 1, { delay: 50 }),
-  right: nudge(1.1, 1, { delay: 100 }),
+  top: nudge(0, -0.8),
+  left: nudge(-0.7, 0.6, { delay: 50 }),
+  right: nudge(0.7, 0.6, { delay: 100 }),
 }
 
 function LayoutIcon(props: IconProps) {

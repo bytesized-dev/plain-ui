@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* It drifts from side to side. */
 const motion: IconMotion = {
-  cloud: drift(2),
-  glint: drift(2.4, { delay: 50 }),
+  cloud: drift(1.3),
+  glint: drift(1.6, { delay: 50 }),
 }
 
 function CloudIcon(props: IconProps) {

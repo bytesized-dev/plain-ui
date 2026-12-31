@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The commit draws back, slides along the line and springs home. */
 const motion: IconMotion = {
-  before: stretch(1.68, "1.25px 8px"),
-  commit: nudge(2.4, 0),
-  after: stretch(0.36, "14.75px 8px"),
+  before: stretch(1.43, "1.25px 8px"),
+  commit: nudge(1.5, 0),
+  after: stretch(0.6, "14.75px 8px"),
 }
 
 function GitCommitIcon(props: IconProps) {

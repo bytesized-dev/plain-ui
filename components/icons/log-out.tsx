@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* The arrow draws back, darts out of the door and springs home. */
 const motion: IconMotion = {
-  arrow: nudge(2, 0),
-  door: nudge(-0.8, 0, { delay: 100 }),
+  arrow: nudge(1.6, 0),
+  door: nudge(-0.4, 0, { delay: 100 }),
 }
 
 function LogOutIcon(props: IconProps) {

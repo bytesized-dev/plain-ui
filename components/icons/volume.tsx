@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The sound goes out from the speaker, one wave after the other. */
 const motion: IconMotion = {
-  speaker: pop(0.84, "4px 8px"),
-  near: nudge(1.6, 0, { delay: 60 }),
-  far: nudge(2, 0, { delay: 130 }),
+  speaker: pop(0.93, "4px 8px"),
+  near: nudge(0.9, 0, { delay: 60 }),
+  far: nudge(1.1, 0, { delay: 130 }),
 }
 
 function VolumeIcon(props: IconProps) {

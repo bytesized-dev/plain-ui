@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The short lines pull away from the left edge, fall back and bounce off it. */
 const motion: IconMotion = {
-  middle: nudge(2.2, 0),
-  bottom: nudge(1.5, 0, { delay: 60 }),
-  top: nudge(1, 0, { delay: 100 }),
+  middle: nudge(1.6, 0),
+  bottom: nudge(1.12, 0, { delay: 60 }),
+  top: nudge(0.7, 0, { delay: 100 }),
 }
 
 function AlignLeftIcon(props: IconProps) {

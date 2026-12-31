@@ -1,4 +1,4 @@
-import { Icon, hop, pop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, pop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "ring", as: "body", d: "M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z", low: true },
@@ -6,11 +6,11 @@ const drawing: IconDrawing = [
   { part: "dot", as: "dot", d: "M8.75 11.25a.75 .75 0 1 1 -1.5 0a.75 .75 0 1 1 1.5 0Z", cut: true, stone: true },
 ]
 
-/* The question mark tilts its head both ways as its dot jumps. */
+/* The question mark tilts its head, waits, and tilts it the other way. */
 const motion: IconMotion = {
-  mark: swing(22, "8px 9px"),
-  dot: hop(1.2, "8px 12px"),
-  ring: pop(0.9),
+  mark: swing(15, "8px 9px"),
+  dot: pop(0.6, "8px 11.4px"),
+  ring: pop(0.95),
 }
 
 function CircleHelpIcon(props: IconProps) {

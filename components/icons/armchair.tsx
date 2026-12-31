@@ -1,4 +1,4 @@
-import { Icon, press, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "back", as: "body", d: "M4 6V4.5C4 2.5 5 1.5 7 1.5h2c2 0 3 1 3 3V6", low: true, fill: "M4 9V4.5C4 2.5 5 1.5 7 1.5h2c2 0 3 1 3 3V9Z" },
@@ -6,12 +6,11 @@ const drawing: IconDrawing = [
   { part: "feet", as: "line", d: "M4.25 13v1.5M11.75 13v1.5" },
 ]
 
-/* Someone drops into it: it gets flat and springs back up. */
-const sat = press(0.22, "8px 14.5px")
+/* The cushion sinks and comes back up. */
 const motion: IconMotion = {
-  back: sat,
-  seat: sat,
-  feet: sat,
+  back: settle(0.4),
+  seat: settle(0.8),
+  feet: settle(0.1),
 }
 
 function ArmchairIcon(props: IconProps) {

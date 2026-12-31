@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-home",
   "title": "Home icon",
-  "description": "The house ducks, jumps and lands with its weight, and the door gives a moment later.",
+  "description": "The house ducks, stretches up and settles, and the door hops with it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

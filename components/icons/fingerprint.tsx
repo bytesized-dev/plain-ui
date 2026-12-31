@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* The ridges pulse, and the one in the middle is drawn again. */
 const motion: IconMotion = {
-  outer: pop(1.13),
-  middle: pop(0.86),
+  outer: pop(1.06),
+  middle: pop(0.94),
   core: draw(),
 }
 

@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The glass steps back and the minus draws in. */
-const going = pop(0.8, "7px 7px")
+const going = pop(0.92, "7px 7px")
 const motion: IconMotion = {
   lens: going,
-  mark: [going, stretch(0.5, "7px 7px", { delay: 50 })],
+  mark: [going, stretch(0.65, "7px 7px", { delay: 50 })],
   handle: [going, trail(going, 6, "7px 7px")],
 }
 

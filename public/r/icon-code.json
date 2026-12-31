@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/icons/code.tsx",
-      "content": "import { Icon, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"left\", as: \"line\", d: \"M4.75 11.25L1.95 8.45Q1.34 8 1.95 7.55L4.75 4.75\" },\n  { part: \"right\", as: \"line\", d: \"M11.25 4.75L14.05 7.55Q14.66 8 14.05 8.45L11.25 11.25\" },\n  { part: \"slash\", as: \"line\", d: \"M9.25 3l-2.5 10\", stone: true },\n]\n\n/* The brackets part, the slash leans further over, and they spring back. */\nconst motion: IconMotion = {\n  left: nudge(-1.4, 0),\n  right: nudge(1.4, 0),\n  slash: swing(20),\n}\n\nfunction CodeIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"code\" {...props} />\n}\n\nexport { CodeIcon }\n",
+      "content": "import { Icon, nudge, swing, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"left\", as: \"line\", d: \"M4.75 11.25L1.95 8.45Q1.34 8 1.95 7.55L4.75 4.75\" },\n  { part: \"right\", as: \"line\", d: \"M11.25 4.75L14.05 7.55Q14.66 8 14.05 8.45L11.25 11.25\" },\n  { part: \"slash\", as: \"line\", d: \"M9.25 3l-2.5 10\", stone: true },\n]\n\n/* The brackets part, the slash leans further over, and they spring back. */\nconst motion: IconMotion = {\n  left: nudge(-0.8, 0),\n  right: nudge(0.8, 0),\n  slash: swing(13),\n}\n\nfunction CodeIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"code\" {...props} />\n}\n\nexport { CodeIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/code.tsx"
     }

@@ -5,10 +5,10 @@ const drawing: IconDrawing = [
   { part: "marks", as: "line", d: "M3.05 9.06l1.41 1.41M5.07 7.05l2.12 2.12M7.05 5.07l1.41 1.41M9.06 3.05l2.12 2.12", cut: true, stone: true },
 ]
 
-/* It is flicked on the edge of a table and shakes until it is still. */
+/* The marks are counted off. */
 const motion: IconMotion = {
-  ruler: swing(16),
-  marks: swing(16),
+  ruler: swing(9),
+  marks: swing(9),
 }
 
 function RulerIcon(props: IconProps) {

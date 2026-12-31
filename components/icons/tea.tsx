@@ -7,11 +7,11 @@ const drawing: IconDrawing = [
   { part: "handle", as: "line", d: "M11.75 8h.5a2.1 2.1 0 0 1 0 4.2H11.4" },
 ]
 
-/* The tea bag is dipped and pulled up again. */
-const resting = settle(0.5)
+/* The tea bag is dipped. */
+const resting = settle(0.3)
 const motion: IconMotion = {
-  string: [resting, stretchY(0.36, "7.5px 6.5px")],
-  tag: [resting, nudge(0, 1.7)],
+  string: [resting, stretchY(0.68, "7.5px 6.5px")],
+  tag: [resting, nudge(0, 0.88)],
   cup: resting,
   handle: resting,
 }

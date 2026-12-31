@@ -10,7 +10,7 @@ const drawing: IconDrawing = [
 
 /* The parcel hops, and the tick is drawn on it again. */
 const motion: IconMotion = {
-  box: hop(1.7, "8px 14px"),
+  box: hop(1.1, "8px 14px"),
   tick: draw({ delay: 120 }),
 }
 

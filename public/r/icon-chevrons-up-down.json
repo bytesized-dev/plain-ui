@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-chevrons-up-down",
   "title": "Chevrons up down icon",
-  "description": "The two arrows are squeezed together and spring apart, the way a list opens from the middle.",
+  "description": "The two arrows squeeze together and spring apart, the way a list opens from the middle.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/chevrons-up-down.tsx",
-      "content": "import { Icon, pull, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"up\", as: \"line\", d: \"M4.75 5.75L7.55 2.95Q8 2.34 8.45 2.95L11.25 5.75\", stone: true },\n  { part: \"down\", as: \"line\", d: \"M11.25 10.25L8.45 13.05Q8 13.66 7.55 13.05L4.75 10.25\" },\n]\n\n/* The two are squeezed together and spring apart, the way a list opens from the middle. */\nconst motion: IconMotion = {\n  up: pull(\"up\", \"8px 2.34px\"),\n  down: pull(\"down\", \"8px 13.66px\"),\n}\n\nfunction ChevronsUpDownIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"chevrons-up-down\" {...props} />\n}\n\nexport { ChevronsUpDownIcon }\n",
+      "content": "import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"up\", as: \"line\", d: \"M4.75 5.75L7.55 2.95Q8 2.34 8.45 2.95L11.25 5.75\", stone: true },\n  { part: \"down\", as: \"line\", d: \"M11.25 10.25L8.45 13.05Q8 13.66 7.55 13.05L4.75 10.25\" },\n]\n\n/* The two arrows squeeze together and spring apart, the way a list opens from the middle. */\nconst motion: IconMotion = {\n  up: nudge(0, -1),\n  down: nudge(0, 1),\n}\n\nfunction ChevronsUpDownIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"chevrons-up-down\" {...props} />\n}\n\nexport { ChevronsUpDownIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/chevrons-up-down.tsx"
     }

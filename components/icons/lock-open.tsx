@@ -6,12 +6,11 @@ const drawing: IconDrawing = [
   { part: "hole", as: "line", d: "M8 9.75v1.5", cut: true, stone: true },
 ]
 
-/* The shackle flies open and falls back, and the body gives. */
-const giving = settle(0.9, { delay: 80 })
+/* The shackle swings open and falls back. */
 const motion: IconMotion = {
-  shackle: [giving, swing(-22, "5px 6.75px")],
-  body: giving,
-  hole: giving,
+  shackle: swing(-13, "5px 6.75px"),
+  body: settle(0.35, { delay: 80 }),
+  hole: settle(0.35, { delay: 80 }),
 }
 
 function LockOpenIcon(props: IconProps) {

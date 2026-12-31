@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 
 /* The rows slide along and spring back, one after the other. */
 const motion: IconMotion = {
-  one: nudge(1.9, 0),
-  two: nudge(1.9, 0, { delay: 70 }),
+  one: nudge(1.2, 0),
+  two: nudge(1.2, 0, { delay: 70 }),
 }
 
 function ListOrderedIcon(props: IconProps) {
