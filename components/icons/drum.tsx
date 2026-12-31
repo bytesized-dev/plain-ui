@@ -1,4 +1,4 @@
-import { Icon, nudge, settle, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, type IconDrawing, type IconMotion, type IconMove, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "body", as: "body", d: "M1.75 7.5C1.75 6 4.25 5 8 5s6.25 1 6.25 2.5v4c0 1.75-2.4 3-6.25 3s-6.25-1.25-6.25-3Z", low: true, joined: true },
@@ -7,10 +7,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The sticks beat it. */
+const struck: IconMove = { to: { y: 0.8 }, curve: "beat", duration: 950, delay: 20 }
 const motion: IconMotion = {
-  sticks: nudge(0, 0.5),
-  body: settle(0.35, { delay: 300 }),
-  skin: settle(0.35, { delay: 300 }),
+  sticks: { to: { y: 1.4 }, curve: "beat", duration: 950 },
+  body: struck,
+  skin: struck,
 }
 
 function DrumIcon(props: IconProps) {

@@ -8,10 +8,10 @@ const drawing: IconDrawing = [
 ]
 
 /* The lid lifts off, drops back and the box takes the knock. */
-const jumping = hop(1.1, "8px 14px")
+const jumping = hop(1.8, "8px 14px")
 const motion: IconMotion = {
   box: jumping,
-  seam: [...jumping, nudge(0, -0.3, { delay: 60 })],
+  seam: [...jumping, nudge(0, -0.5, { delay: 60 })],
   tape: jumping,
 }
 

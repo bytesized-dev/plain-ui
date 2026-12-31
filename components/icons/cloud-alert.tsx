@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The cloud drifts from side to side and the mark jumps. */
 const motion: IconMotion = {
-  cloud: drift(1),
-  mark: hop(1.1, "8px 11px"),
-  dot: hop(0.6, "8px 11px", { delay: 60 }),
+  cloud: drift(1.5),
+  mark: [drift(1.5), ...hop(1.7, "8px 11px")],
+  dot: [drift(1.5), ...hop(1, "8px 11px", { delay: 60 })],
 }
 
 function CloudAlertIcon(props: IconProps) {

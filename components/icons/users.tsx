@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* The second person steps out from behind and the first makes room. */
 const motion: IconMotion = {
-  second: nudge(1, 0),
-  first: nudge(-0.5, 0, { delay: 50 }),
+  second: nudge(1.8, 0),
+  first: nudge(-1.1, 0, { delay: 50 }),
 }
 
 function UsersIcon(props: IconProps) {

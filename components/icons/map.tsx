@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
   { part: "folds", as: "body", d: "M5.67 1.95l4.66 2.05v10l-4.66-2.05Z", over: true, filled: true },
 ]
 
-/* It folds in a little and springs flat. */
+/* It is folded up and springs flat. */
 const motion: IconMotion = {
-  map: stretch(0.8),
-  folds: stretch(0.65),
+  map: stretch(0.6),
+  folds: stretch(0.4),
 }
 
 function MapIcon(props: IconProps) {

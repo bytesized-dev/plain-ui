@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* The fork and the knife draw apart and clink. */
 const motion: IconMotion = {
-  fork: twist(-6, "5px 14px"),
-  knife: twist(6, "12.5px 14px"),
+  fork: twist(-12, "5px 14px"),
+  knife: twist(12, "12.5px 14px"),
 }
 
 function UtensilsIcon(props: IconProps) {

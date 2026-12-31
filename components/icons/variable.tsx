@@ -7,7 +7,7 @@ const drawing: IconDrawing = [
 
 /* The value changes between the brackets. */
 const motion: IconMotion = {
-  brackets: stretch(1.08),
+  brackets: stretch(1.18),
   x: turn(180),
 }
 

@@ -8,8 +8,8 @@ const drawing: IconDrawing = [
 
 /* The root takes a breath and swells, and the swell runs down the branch into the tip. Each one grows from the point where its line meets it, so they stay joined. */
 const motion: IconMotion = {
-  root: act({ scaleX: 0.2, scaleY: 0.2 }, "4.5px 5.75px"),
-  tip: act({ scaleX: 0.24, scaleY: 0.24 }, "9.5px 11.25px", { delay: 150 }),
+  root: act({ scaleX: 0.4, scaleY: 0.4 }, "4.5px 5.75px"),
+  tip: act({ scaleX: 0.45, scaleY: 0.45 }, "9.5px 11.25px", { delay: 150 }),
 }
 
 function GitMergeIcon(props: IconProps) {
