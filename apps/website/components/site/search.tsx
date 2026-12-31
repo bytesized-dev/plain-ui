@@ -136,7 +136,7 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
 
   return (
     <>
-      {/* It is the window while that is open (data-away), and is back when the window has landed on it (app/site.css). A field on every window is named by the words in it. */}
+      {/* It is the window while that is open (data-away), and is back when the window has landed on it (app/search.css). A field on every window is named by the words in it. */}
       <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => show()}>
         {inside}
       </Button>

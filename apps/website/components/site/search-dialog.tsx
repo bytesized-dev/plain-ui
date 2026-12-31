@@ -24,6 +24,8 @@ import { LIGHT_MODE } from "@/lib/light-mode";
 import { note } from "@/lib/note";
 import { cn } from "@/lib/utils";
 
+import "@/app/search.css";
+
 import { useCloseOnLeave } from "./leave";
 import { useLook } from "./look";
 import { ProIconSmall } from "@/components/docs/pro-icon";
@@ -254,7 +256,7 @@ function Body({ open, entered, scope: home = "all", onOpenChange, query, onQuery
     };
   }, []);
 
-  /* It is as tall as what is in it, up to a point, and glides there (app/site.css). */
+  /* It is as tall as what is in it, up to a point, and glides there (app/search.css). */
   useLayoutEffect(() => {
     const fit = () => card.current?.style.setProperty("--fit", `${(filters.current?.offsetHeight ?? 0) + (inside.current?.offsetHeight ?? 0)}px`);
     fit();
