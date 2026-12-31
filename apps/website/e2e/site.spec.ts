@@ -2677,17 +2677,25 @@ for (const [size, viewport] of Object.entries(SIZES))
   test(`the page of a Pro product has Install only for someone with Pro, on ${size}`, async ({ page, context, baseURL }) => {
     await page.setViewportSize(viewport);
     await page.route("**/api/account", (route) => route.fulfill({ json: { email: "mara@example.com", name: "Mara Stone", saved: [], pro: true, bought: true } }));
+    /* The header asks once on each page of someone who is signed in, a moment after it loads. Safari's engine reports a question that is still open when its page is left, so the answer comes first. */
+    const visit = async (path: string, member: boolean) => {
+      const answer = member && page.waitForEvent("requestfinished", (request) => request.url().endsWith("/api/account"));
+      await open(page, path);
+      await answer;
+    };
     const install = page.getByRole("heading", { name: "Install", exact: true });
     const key = page.getByRole("link", { name: "Your key" });
     const more = page.getByRole("heading", { name: "More products" });
     for (const plan of [undefined, "free", "pro"]) {
+      /* The page that is open would ask too when it sees another person's cookie, just before it is left. */
+      await page.goto("about:blank");
       await context.clearCookies();
       if (plan) await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
-      await open(page, "/products/ai-assistant-app");
+      await visit("/products/ai-assistant-app", !!plan);
       await expect(more).toBeVisible();
       await expect(install).toBeVisible({ visible: plan === "pro" });
       await expect(key).toBeVisible({ visible: plan === "pro" });
-      await open(page, "/products/forms-and-surveys-app");
+      await visit("/products/forms-and-surveys-app", !!plan);
       await expect(install).toBeVisible();
     }
   });
