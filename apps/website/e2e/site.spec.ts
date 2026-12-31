@@ -1770,6 +1770,11 @@ test("the logo stays where it is while the menu of a phone is open", async ({ pa
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(page.locator("[data-site-bar] [data-logo]")).toBeVisible();
   }
+  /* A tablet turned on its side grows wide: no button, so no menu and no held logo. */
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.setViewportSize(SIZES.desktop);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 /* How far the row of screens on the home page has moved to the left of where it ends. */

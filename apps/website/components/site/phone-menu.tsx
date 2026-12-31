@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffectEvent, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { Dialog } from "radix-ui";
 
@@ -39,17 +39,18 @@ const GAP = 6;
 /**
  * The logo while the menu is open: the one in the bar, held in its place over the dark and the menu, which
  * grows under it. So it is never drawn twice and never moves. The one in the bar is out of sight meanwhile.
+ * A window that grew wide has no button and no menu, so this closes it then.
  */
-function HeldLogo({ button, href, mark, onPress }: { button: Props["button"]; href: string; mark?: string; onPress: () => void }) {
+function HeldLogo({ button, href, mark, close }: { button: Props["button"]; href: string; mark?: string; close: () => void }) {
+  const gone = useEffectEvent(close);
   const box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const own = button.current?.closest("header")?.querySelector<HTMLElement>("[data-logo]");
     const held = box.current;
     if (!own || !held) return;
     const place = () => {
+      if (!button.current?.getClientRects().length) return gone();
       const at = own.getBoundingClientRect();
-      /* A window that grew wide while the menu is open has no logo in its bar. */
-      held.hidden = !at.width;
       Object.assign(held.style, { left: `${at.left}px`, top: `${at.top}px` });
     };
     place();
@@ -61,7 +62,7 @@ function HeldLogo({ button, href, mark, onPress }: { button: Props["button"]; hr
     };
   }, [button]);
   return (
-    <div ref={box} className="pointer-events-auto fixed z-10" onClick={onPress}>
+    <div ref={box} className="pointer-events-auto fixed z-10" onClick={close}>
       <Logo href={href} mark={mark} />
     </div>
   );
@@ -93,7 +94,7 @@ export function PhoneMenu({ open, onOpenChange, from, button, library, pages, ch
           }}
         >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
-          <HeldLogo button={button} href={home} mark={mark} onPress={() => onOpenChange(false)} />
+          <HeldLogo button={button} href={home} mark={mark} close={() => onOpenChange(false)} />
           <div
             data-state={open ? "open" : "closed"}
             className={cn(BAR, "phone-menu pointer-events-auto fixed flex flex-col overflow-hidden rounded-3xl sm:w-[400px]")}
