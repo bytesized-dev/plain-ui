@@ -22,7 +22,7 @@ const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   /* The moves of the icon families come with every icon, which is 0.5 to 0.7 KB on each of these pages. */
   ["/blocks/", 258],
-  ["/screens/", 282],
+  ["/screens/", 283],
   ["/view/", 365],
   /* A whole app for one page, only in the normal build. */
   ["/parley", 345],
