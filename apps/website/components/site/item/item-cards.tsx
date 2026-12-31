@@ -391,6 +391,31 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     [reach, lends, giveBack, lend, fill, want, addressOf],
   );
   const step = useCallback((by: 1 | -1) => (items[at + by] ? go(items[at + by].name) : by > 0 && onMore?.()), [items, at, go, onMore]);
+  const { mode } = useLook();
+  /* A small picture is not of the shape of the part. The one that came with what is known about it is. */
+  const drawn = useCallback((one: ListItem, picture?: string) => (one.small ? data[one.name]?.views?.[0].pictures?.[one.mode ?? mode ?? "light"]?.src : picture), [data, mode]);
+  const peek = useCallback(
+    (by: 1 | -1) => {
+      const next = items[at + by];
+      if (!next) return;
+      const card = reach(next.name);
+      const kind = next.kind ?? usual;
+        return { name: next.name, title: next.title, picture: drawn(next, pictureOf(card)), demo: kind === "component" && !next.pro && !next.of && (!next.own || next.small), gradient: kind === "gradient" && !next.pro };
+    },
+    [items, at, reach, usual, drawn],
+  );
+  /* The ones on both sides are asked for early, so a swipe never brings in an empty page. */
+  useEffect(() => {
+    if (at < 0 || shown?.is !== "open" || !shown.there || !matchMedia("(max-width: 639px)").matches) return;
+    const soon = requestAnimationFrame(() => {
+      for (const next of [items[at - 1], items[at + 1]]) {
+        if (!next) continue;
+        want(next.name);
+        for (const img of reach(next.name)?.querySelectorAll("img") ?? []) img.loading = "eager";
+      }
+    });
+    return () => cancelAnimationFrame(soon);
+  }, [shown, items, at, want, reach]);
   const follows = useCallback(
     (link: HTMLAnchorElement) => {
       const next = link.origin === window.location.origin && !link.target && !link.hash && items.find(({ name }) => link.pathname === addressOf(name));
@@ -422,7 +447,6 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     const name = (e.target as Element).closest?.<HTMLElement>("[data-item]")?.dataset.item;
     return name && names.has(name) && cards.current!.contains(e.target as Node) ? name : undefined;
   };
-  const { mode } = useLook();
   const near = (e: React.SyntheticEvent) => {
     const name = cardAt(e);
     clearTimeout(resting.current);
@@ -475,14 +499,14 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
           <View
             ref={view}
             kind={item.of ? "part" : kind}
-            item={kind === "screen" || kind === "gradient" || item.pro || item.of ? { ...item, picture: item.small ? data[item.name]?.views?.[0].pictures?.[item.mode ?? mode ?? "light"]?.src : shown.picture } : item}
+            item={kind === "screen" || kind === "gradient" || item.pro || item.of ? { ...item, picture: drawn(item, shown.picture) } : item}
             data={data[item.name]}
             state={shown.is}
             lent={shown.lent}
             there={shown.there}
             onAgain={lost === item.name ? () => want(item.name) : undefined}
             onBack={back}
-            place={at < 0 ? undefined : { at, count: Math.max(total ?? 0, items.length), onStep: step }}
+            place={at < 0 ? undefined : { at, count: Math.max(total ?? 0, items.length), onStep: step, peek }}
             onGo={follows}
           />,
           document.body,

@@ -24,6 +24,7 @@ import { SlidersIcon } from "@/components/icons/sliders";
 import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
+import type { DemoMenu } from "@/components/site/live-frames";
 import { Seg, useLook } from "@/components/site/look";
 import { gradientParts } from "@/components/site/gradients/ready-parts";
 import { ProBadge } from "@/components/site/pro-badge";
@@ -41,6 +42,8 @@ import { cn } from "@/lib/utils";
 
 import { ItemFrame } from "./item-frame";
 import { ItemMore } from "./item-more";
+import { glide, useOptions } from "./use-options";
+import { useSlide, type Beside } from "./use-slide";
 
 const code = () => import("./item-code");
 const CodeParts = later(code, () => <Skeleton className="h-12" />);
@@ -103,7 +106,7 @@ type Props = {
   /** What is around the preview did not load. */
   onAgain?: () => void;
   onBack?: () => void;
-  place?: { at: number; count: number; onStep: (by: 1 | -1) => void };
+  place?: { at: number; count: number; onStep: (by: 1 | -1) => void; /** What a step would lead to. */ peek: (by: 1 | -1) => Beside | undefined };
   /** A press on a link inside. It answers whether the thing it leads to opened in place. */
   onGo?: (link: HTMLAnchorElement) => boolean;
 };
@@ -135,6 +138,20 @@ function Page({ children }: { children: React.ReactNode }) {
   );
 }
 
+/* Where a screen is as narrow as on a phone. */
+const PHONE_WIDE = "(max-width: 639px)";
+const watchPhone = (tell: () => void) => {
+  const query = matchMedia(PHONE_WIDE);
+  query.addEventListener("change", tell);
+  return () => query.removeEventListener("change", tell);
+};
+
+/* How tall the preview is on a phone. The part of a Pro app leaves room for the button to get it, over the bar at the foot of the window. */
+const PAGE_TALL = "h-[min(100svh-4.25rem,200cqw)]";
+const PART_TALL = "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]";
+const THING_TALL = "h-[min(64svh,540px)]";
+const GRADIENT_TALL = "h-[62.5cqw]";
+
 /**
  * One thing of the library: a preview that fills its side, with nothing of ours on it, and beside it the inspector with every
  * control, which is as tall and as round. Where that is hidden or has no room beside it, a bar at the bottom of the window has what is
@@ -144,14 +161,17 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const over = state !== undefined;
   const inspectorId = useId();
   const inspectorRef = useRef<HTMLElement>(null);
-  /* Whether the page was last sent to the options. It may still be on its way there. */
-  const toOptions = useRef(false);
   const hideRef = useRef<HTMLButtonElement>(null);
   const showRef = useRef<HTMLButtonElement>(null);
   const fullRef = useRef<HTMLButtonElement>(null);
   const look = useLook();
   const [density, setDensity] = useState<Density>();
   const stageRef = useRef<HTMLDivElement>(null);
+  const { ref: optionsRef, open: optionsOpen, toggle: toggleOptions, leave: leaveOptions } = useOptions(inspectorRef, state);
+  const barRef = useRef<HTMLDivElement>(null);
+  /* On a phone the menu of a demo is in the options, so it covers nothing of the preview. */
+  const phoneWide = useSyncExternalStore(watchPhone, () => matchMedia(PHONE_WIDE).matches, () => false);
+  const [menu, setMenu] = useState<DemoMenu & { of: string; pick: (value: string) => void }>();
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [example, setExample] = useState("");
   const [name, setName] = useState(item.name);
@@ -161,6 +181,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const [mode, setMode] = useState(item.mode);
   /* The page or state of a screen of Plain Pro. */
   const [asked, setAsked] = useState("");
+  const { beside: next, counting } = useSlide(stageRef, barRef, place, phoneWide && state === "open");
   /* Another one starts with its preview. */
   if (name !== item.name) {
     setName(item.name);
@@ -206,6 +227,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   });
   const keys = useEffectEvent((e: KeyboardEvent) => {
     if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    /* Open options have a use for it first (useOptions). */
     if (e.key === "Escape") return spared.current ? undefined : onBack?.();
     const at = e.target as Element;
     /* In the preview and in a control the arrows belong to what is there, and so they do in a popup of the preview, which is drawn outside of the view. */
@@ -327,6 +349,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         showTheme={showTheme}
         viewport={isWholePage && (!closed || !demos || product || view?.pictures?.phone) ? viewport : undefined}
         onViewport={isWholePage ? setViewport : undefined}
+        menu={phoneWide && menu?.of === item.name ? menu : undefined}
       />
     ) : (
       <ComponentOptions
@@ -370,13 +393,11 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   /* The bar stays while the page scrolls, so there the preview may be out of sight. */
   const pickTab = (next: "preview" | "code") => {
     setTab(next);
-    /* On its way to the options the page would go on there. Get there first, and come back a frame later: Safari drops a scroll back in the same one. */
-    if (toOptions.current) inspectorRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    leaveOptions();
     requestAnimationFrame(() => {
       const stage = stageRef.current;
-      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: glide() });
     });
-    toOptions.current = false;
   };
   const tabs = (className?: string) => canCode && (
     <div onPointerEnter={near} onFocus={near} className={cn(forPro, className)}>
@@ -409,6 +430,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       <div
         data-item-panel
         className={cn(
+          /* While a finger moves it, what is beside stays out of sight. */
+          "data-sliding:max-sm:overflow-x-clip",
           "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height,max-width] duration-(--motion-base) ease-plain motion-reduce:transition-none",
           /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot, but a gradient gets smaller there, so it is always the picture of its card. */
           isGradient && ["@5xl/viewer:mx-auto", inspectorOpen ? "@5xl/viewer:max-w-[min(100%,max(440px,100dvh-5rem)*1.6+316px)]" : "@5xl/viewer:max-w-[min(100%,max(320px,100dvh-6rem)*1.6)]"],
@@ -417,7 +440,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : isGradient ? /* It covers its stage. A background would show around it when the movement drops a frame. */ "h-[62.5cqw] bg-transparent dark:bg-transparent" : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
+        <div ref={stageRef} data-item-stage className={cn("max-sm:touch-pan-y max-sm:touch-pinch-zoom in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? [PAGE_TALL, /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : isGradient ? /* It covers its stage. A background would show around it when the movement drops a frame. */ [GRADIENT_TALL, "bg-transparent dark:bg-transparent"] : framed ? PART_TALL : THING_TALL)}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -464,6 +487,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
                 there={!over || !!there}
                 leaving={state === "leaving"}
                 onReady={screen ? early : undefined}
+                outside={phoneWide}
+                onMenu={screen ? (next, pick) => setMenu(next && { ...next, of: item.name, pick }) : undefined}
               />
             )}
           </div>
@@ -479,6 +504,16 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             <MinimizeIcon play="none" />
           </Button>
         </div>
+
+        {next && <BesideOne next={next} page={isWholePage} className={isWholePage ? PAGE_TALL : isGradient ? GRADIENT_TALL : framed ? PART_TALL : THING_TALL} />}
+        {/* Where it is in the list, over the preview while a finger moves it. */}
+        {place && counting && (
+          <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 top-0 z-10 flex items-end justify-center pb-3 sm:hidden", isWholePage ? PAGE_TALL : isGradient ? GRADIENT_TALL : framed ? PART_TALL : THING_TALL)}>
+            <p className="rounded-full bg-raised px-3 py-1 text-[12.5px] font-medium text-ink tabular-nums shadow-float">
+              {place.at + 1} of {place.count.toLocaleString("en")}
+            </p>
+          </div>
+        )}
 
         <aside
           ref={inspectorRef}
@@ -500,6 +535,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             <div className="flex min-w-0 items-center gap-2">
               <Title className="truncate text-[17px] font-medium tracking-[-0.02em] text-ink">{item.title}</Title>
               {item.pro && <ProBadge small />}
+              {/* Where the bar has no room for it. It is also the way for someone who can't swipe. */}
+              <div className="ms-auto shrink-0 sm:hidden">{steps}</div>
             </div>
             {tabs("hidden @5xl/viewer:block")}
           </div>
@@ -522,15 +559,36 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       {!product && <AboutPanel item={item} data={data} screen={screen} onAgain={onAgain} className={inspectorOpen ? undefined : "@5xl/viewer:mt-18"} />}
 
       {/* It stands under the preview and never on it. Further down the page it stays in sight. */}
-      <div data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center px-3 *:pointer-events-auto", inspectorOpen && "@5xl/viewer:hidden")}>
-        <div className="flex items-center gap-0.5 rounded-full bg-raised p-1 shadow-float">
-          {goBack}
-          {steps}
-          {tabs()}
-          <Button type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "@5xl/viewer:hidden")} aria-label="Go to the options" data-tip="Options" onClick={() => {
-            toOptions.current = true;
-            inspectorRef.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-          }}>
+      <div ref={barRef} data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center max-sm:touch-pan-y max-sm:touch-pinch-zoom px-3 *:pointer-events-auto max-sm:gap-2", inspectorOpen && "@5xl/viewer:hidden")}>
+        {/* On a phone the way back stands alone, so that the bar has only what changes the view. */}
+        <div className="self-center rounded-full bg-raised p-1 shadow-float sm:hidden">{goBack}</div>
+        <div className="flex items-center gap-0.5 rounded-full bg-raised p-1 shadow-float max-sm:gap-1.5">
+          <div className="flex items-center gap-0.5 max-sm:hidden">
+            {goBack}
+            {steps}
+          </div>
+          {item.pro ? (
+            <>
+              {tabs("max-sm:hidden")}
+              {/* A phone has the preview and the way to get it. Someone who has Pro copies the command, which is all its Code tab has. */}
+              <Seg label="View" value={tab} onChange={pickTab} options={[{ value: "preview", label: "Preview" }]} className="sm:hidden" />
+              <UnlockPro className="h-8 px-4 text-[13px] sm:hidden" />
+              {product ? (
+                <Button asChild size="sm" className="hidden h-8 px-4 pro:max-sm:inline-flex">
+                  <Link href={`${product.home}#get-it`}>Get the code</Link>
+                </Button>
+              ) : (
+                kind !== "skill" && (
+                  <CopyButton size="sm" variant="default" value={install} copiedLabel="Copied" failedLabel="Not copied" onCopyError={() => toast.error("Could not reach the clipboard")} disabled={installPending} className="hidden h-8 px-4 text-primary-foreground pro:max-sm:inline-flex">
+                    Copy command
+                  </CopyButton>
+                )
+              )}
+            </>
+          ) : (
+            tabs()
+          )}
+          <Button ref={optionsRef} type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "aria-expanded:bg-hover aria-expanded:text-ink aria-expanded:not-hover:bg-hover @5xl/viewer:hidden")} aria-expanded={optionsOpen} aria-controls={inspectorId} aria-label="Options" data-tip="Options" onClick={toggleOptions}>
             <SlidersIcon />
           </Button>
           <Button ref={showRef} type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "hidden @5xl/viewer:inline-flex")} aria-expanded={inspectorOpen} aria-controls={inspectorId} aria-label="Show inspector" data-tip="Show inspector" onClick={() => showInspector(true)}>
@@ -571,6 +629,26 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
     >
       <div data-item-behind className="fixed inset-0 bg-page" />
       <div className="relative">{body}</div>
+    </div>
+  );
+}
+
+/** What a swipe brings in, as it will look when it has opened. */
+function BesideOne({ next, page, className }: { next: Beside & { by: 1 | -1 }; /** It fills the preview from edge to edge. */ page: boolean; /** As tall as the preview. */ className: string }) {
+  return (
+    <div aria-hidden inert data-item-beside className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden bg-canvas in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none sm:hidden dark:bg-surface", className, next.by > 0 ? "translate-x-[calc(var(--slide)+100%+12px)]" : "translate-x-[calc(var(--slide)-100%-12px)]")}>
+      {next.gradient ? (
+        <GradientStage name={next.name} title={next.title} />
+      ) : next.demo ? (
+        <div className="grid size-full place-items-center px-6">
+          <ItemDemo name={next.name} />
+        </div>
+      ) : next.picture ? (
+        /* eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already */
+        <img src={next.picture} alt="" className={page ? "absolute inset-x-0 top-0 w-full" : "absolute inset-0 m-auto max-h-full max-w-full object-contain"} />
+      ) : (
+        <p className="grid size-full place-items-center px-6 text-center text-[15px] font-medium text-ink-2">{next.title}</p>
+      )}
     </div>
   );
 }
@@ -670,6 +748,7 @@ function ScreenOptions({
   showTheme,
   viewport,
   onViewport,
+  menu,
 }: {
   views: NonNullable<ItemData["views"]>;
   pickedView?: string;
@@ -679,6 +758,7 @@ function ScreenOptions({
   onMode: (mode: Mode) => void;
   viewport?: "desktop" | "phone";
   onViewport?: (viewport: "desktop" | "phone") => void;
+  menu?: DemoMenu & { pick: (value: string) => void };
 }) {
   return (
     <div className="grid gap-4">
@@ -703,6 +783,12 @@ function ScreenOptions({
         <div role="group" aria-label="Page or state" className="grid gap-1.5">
           <span className="text-[12.5px] text-ink-2">State</span>
           <FilterMenu label="Page or state" picked={pickedView} choices={views} onPick={onView} className="w-full justify-between" />
+        </div>
+      )}
+      {menu && (
+        <div role="group" aria-label={menu.label} className="grid gap-1.5">
+          <span className="text-[12.5px] text-ink-2">{menu.label}</span>
+          <FilterMenu label={menu.label} picked={menu.value} choices={menu.options.map((one) => ({ id: one.value, label: one.label }))} onPick={menu.pick} className="w-full justify-between" />
         </div>
       )}
     </div>
