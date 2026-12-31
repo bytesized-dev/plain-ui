@@ -2086,6 +2086,24 @@ test("the components stand in three groups, and See all, Back and an old address
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
 });
 
+test("a Back right after See all stays in the overview", async ({ page }) => {
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  /* A slow machine: the address of the group is due to be written at the very moment Back is on its way. */
+  await page.evaluate(() => {
+    const busy = () => {
+      for (const until = performance.now() + 300; performance.now() < until; );
+    };
+    window.addEventListener("popstate", busy, true);
+  });
+  await main.getByRole("link", { name: "See all of Animated" }).click();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toHaveCount(0);
+  await page.goBack();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toBeVisible();
+  await settled(page);
+  await expect(page).toHaveURL(/\/components$/);
+});
+
 test("a press on See all by keyboard goes on in the new list, and no card is behind the row on a phone", async ({ page }) => {
   await page.setViewportSize(SIZES.phone);
   await open(page, "/components");

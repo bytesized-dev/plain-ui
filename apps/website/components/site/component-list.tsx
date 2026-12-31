@@ -108,7 +108,9 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
       first.current = false;
       return;
     }
-    const soon = setTimeout(() => write(), 200);
+    /* A quick Back moves the address first, and it is the one that is right then. */
+    const from = window.location.href;
+    const soon = setTimeout(() => window.location.href === from && write(), 200);
     const press = () => write();
     window.addEventListener("click", press, true);
     return () => {

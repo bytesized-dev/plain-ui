@@ -6,14 +6,27 @@ export function useColumns<T extends HTMLElement>(/** The address is the one of 
   const [columns, setColumns] = useState(3);
   useEffect(() => {
     if (!here) return;
-    const sizes = new ResizeObserver(([{ contentRect }]) => {
-      /* The address follows a moment after it opened. */
-      if (document.querySelector("[data-item-view=open]")) return;
-      const room = contentRect.width / parseFloat(getComputedStyle(document.documentElement).fontSize);
+    let soon = 0;
+    let width = 0;
+    const count = () => {
+      /* The address follows a moment after it opened, and comes back a moment before it closes. */
+      if (document.querySelector("[data-item-view=open]")) {
+        soon = requestAnimationFrame(count);
+        return;
+      }
+      const room = width / parseFloat(getComputedStyle(document.documentElement).fontSize);
       setColumns(room >= 56 ? 3 : room >= 32 ? 2 : 1);
+    };
+    const sizes = new ResizeObserver(([{ contentRect }]) => {
+      width = contentRect.width;
+      cancelAnimationFrame(soon);
+      count();
     });
     sizes.observe(box.current!);
-    return () => sizes.disconnect();
+    return () => {
+      cancelAnimationFrame(soon);
+      sizes.disconnect();
+    };
   }, [here]);
   return [box, columns] as const;
 }
