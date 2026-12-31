@@ -1,5 +1,6 @@
 import "../landing.css";
 
+import { GitHubLink } from "@/components/site/github-link";
 import { LandingFooter } from "@/components/site/landing/landing-footer";
 import { KitProviders } from "@/components/site/kit-providers";
 import { libraryPages } from "@/components/site/library-pages";
@@ -18,7 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <OfferBanner />
       {/* Pages are as wide as the window, and one that needs a column sets it itself. The clip keeps rows that run past the sides from adding a sideways scroll. */}
       <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-page text-ink">
-        <Nav library={libraryPages()} />
+        <Nav library={libraryPages()} github={<GitHubLink className="max-sm:hidden" />} />
         <main id={CONTENT_ID} className="flex flex-1 flex-col outline-none">{children}</main>
         {/* Someone signed in leaves the home page for the library, so it has none. On the Pro and Pricing pages everyone has it (sales.css). */}
         <div data-footer="site" className="member-away:hidden">

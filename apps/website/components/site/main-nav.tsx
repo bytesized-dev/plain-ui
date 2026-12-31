@@ -7,13 +7,13 @@ import { ChevronDownIcon } from "@/components/icons/chevron-down";
 import type { Picture } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
+import { BAR } from "./bar-look";
 import { useOnDemand } from "./on-demand";
 
 export type NavPage = { href: string; label: string; /** The page you are on. */ on: boolean };
 export type LibraryPage = { href: string; label: string; count: number; /** A small drawing of what it is. */ art: React.ReactNode; /** What shows beside the list while it is pointed at (library-preview.tsx). */ pictures?: Picture[]; skills?: { id: string; title: string }[]; /** For what is all Pro. */ badge?: React.ReactNode };
 
-/** What the bar is made of. The controls beside it are made of the same. */
-export const BAR = "border border-line bg-surface shadow-[inset_0_1px_0_color-mix(in_oklab,var(--ink)_7%,transparent)]";
+export { BAR };
 
 export const LINK = "relative z-10 flex h-9 items-center rounded-pill px-3.5 text-[14px] text-ink-2 transition-colors duration-(--motion-base) hover:text-ink focus-ring";
 const LIBRARY = "library";

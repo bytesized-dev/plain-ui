@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/site/app-shell";
+import { GitHubLink } from "@/components/site/github-link";
 import { KitProviders } from "@/components/site/kit-providers";
 import { ModeHotkey } from "@/components/site/look";
 import { OfferEarly } from "@/components/site/offer-banner";
@@ -13,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <SkipLink />
       <ModeHotkey />
       <OfferEarly />
-      <AppShell nav={appNav()}>
+      <AppShell nav={appNav()} github={<GitHubLink className="max-sm:hidden" />}>
         {children}
       </AppShell>
       <Tips />

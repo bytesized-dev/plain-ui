@@ -117,13 +117,13 @@ html:not([data-member]) .ld-bar::before {
 html:not([data-member]) .ld-bar[data-scrolled]::before {
   opacity: 1;
 }
-html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro) {
+html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
   border-color: var(--line);
   background: color-mix(in srgb, var(--fill) 72%, transparent);
   box-shadow: none;
 }
 /* Down the page anything can go by behind them. */
-html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro) {
+html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
   background: color-mix(in srgb, var(--ink) 8%, var(--page));
 }
 @media (min-width: 1024px) {

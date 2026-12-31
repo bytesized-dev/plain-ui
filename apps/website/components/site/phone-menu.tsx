@@ -10,6 +10,7 @@ import { ACCOUNTS_ON } from "@/lib/accounts";
 import { LIGHT_MODE } from "@/lib/light-mode";
 import { cn } from "@/lib/utils";
 
+import { GitHubRow } from "./github-link";
 import { useCloseOnLeave } from "./leave";
 import { Logo } from "./logo";
 import { ThemeSeg } from "./look";
@@ -146,6 +147,7 @@ export function PhoneMenu({ open, onOpenChange, from, button, library, pages, ch
                 </ul>
               )}
               {children && <div className="border-t border-line">{children}</div>}
+              <GitHubRow className="sm:hidden" />
               {ACCOUNTS_ON && LIGHT_MODE && (
                 <div className={cn("flex items-center justify-between border-t border-line px-5 py-4 text-[15px] text-ink-2", themeRow)}>
                   Theme
