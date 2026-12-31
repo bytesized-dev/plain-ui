@@ -15947,7 +15947,7 @@
       "type": "registry:block",
       "title": "Parley app",
       "description": "The whole forms product with its pages, joined to a sample server you can replace. For Next.js.",
-      "docs": "The photos of the sample are files in preview/public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
+      "docs": "The photos of the sample are files in preview/public/samples/parley of bytesized-dev/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
       "dependencies": [],
       "registryDependencies": [
         "utils",

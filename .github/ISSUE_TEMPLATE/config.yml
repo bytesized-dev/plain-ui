@@ -4,5 +4,5 @@ contact_links:
     url: https://plainui.dev/docs
     about: Installation, theming, dark mode, the MCP server and the FAQ.
   - name: Report a security problem
-    url: https://github.com/cjjutba/plain-ui/security/advisories/new
+    url: https://github.com/bytesized-dev/plain-ui/security/advisories/new
     about: Report it privately. Don't open a public issue. See SECURITY.md.
