@@ -49,6 +49,7 @@ const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
 /* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
+// eslint-disable-next-line shadcn/no-inline-styles -- the picture is another one for each gradient
 const GradientStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
 const GradientDownload = later(saves, undefined, dynamic(saves));
