@@ -15469,7 +15469,8 @@
         "@plain-ui/icon-check",
         "@plain-ui/icon-chevron-down",
         "@plain-ui/icon-chevron-up",
-        "@plain-ui/spinner"
+        "@plain-ui/spinner",
+        "@plain-ui/parley-art"
       ],
       "files": [
         {
