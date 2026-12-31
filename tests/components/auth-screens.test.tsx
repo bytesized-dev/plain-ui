@@ -570,4 +570,30 @@ describe("sky, the first card", () => {
     fireEvent.click(screen.getByRole("button", { name: "Continue with SSO" }))
     expect(onProvider).toHaveBeenCalledTimes(1)
   })
+
+  test("three regions without short names are a menu", () => {
+    const regions = ["United States", "European Union", "Australia"].map((label) => ({ value: label, label }))
+    render(<SkyAuthScreen {...actions} onLogIn={vi.fn()} regions={regions} />)
+    expect(screen.getByRole("combobox", { name: "Region" })).toBeTruthy()
+  })
+
+  test("a way that fails is never hidden, and its error goes when another one is tried", async () => {
+    let fail = () => {}
+    const onProvider = vi.fn((which: string) =>
+      which === "gitlab" ? new Promise<{ error: string }>((done) => (fail = () => done({ error: "GitLab said no" }))) : Promise.resolve({ error: "Google said no" })
+    )
+    render(<SkyAuthScreen {...actions} onLogIn={vi.fn()} onSso={vi.fn()} onProvider={onProvider} />)
+    const more = screen.getByRole("button", { name: /other login methods/i })
+    fireEvent.click(more)
+    fireEvent.click(screen.getByRole("button", { name: "Continue with GitLab" }))
+    await waitFor(() => expect(screen.getByRole<HTMLButtonElement>("button", { name: "Continue with Google" }).disabled).toBe(true))
+    fireEvent.click(more)
+    expect(more.getAttribute("aria-expanded")).toBe("true")
+    await act(async () => fail())
+    expect(await screen.findByText("GitLab said no")).toBeTruthy()
+    await waitFor(() => expect(screen.getByRole<HTMLButtonElement>("button", { name: "Continue with Google" }).disabled).toBe(false))
+    fireEvent.click(screen.getByRole("button", { name: "Continue with Google" }))
+    expect(await screen.findByText("Google said no")).toBeTruthy()
+    expect(screen.queryByText("GitLab said no")).toBeNull()
+  })
 })

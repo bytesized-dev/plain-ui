@@ -1018,8 +1018,12 @@ function OtherWays({
   const first = providers.slice(0, 3)
   const rest = providers.slice(3)
 
+  /* A row starts over when the other one is tried, so an old error doesn't stay. */
+  const [tries, setTries] = React.useState({ first: 0, rest: 0 })
+
   const row = (which: "first" | "rest", list: Provider[]) => (
     <ProviderButtons
+      key={tries[which === "first" ? "rest" : "first"]}
       layout="row"
       columns={list.length > 2 ? 3 : 2}
       buttonClassName={providerButton}
@@ -1029,6 +1033,7 @@ function OtherWays({
       disabled={disabled || (away !== null && away !== which)}
       onPendingChange={(pending) => {
         setAway((now) => (pending ? which : now === which ? null : now))
+        if (pending) setTries((now) => ({ ...now, [which]: now[which] + 1 }))
         onPendingChange(pending)
       }}
     />
@@ -1046,7 +1051,8 @@ function OtherWays({
               aria-expanded={open}
               aria-controls={id}
               className={cn(link, "flex min-h-6 items-center gap-2 text-[12px] leading-[18px] tracking-[-0.1px] text-ink-2 hover:text-ink")}
-              onClick={() => setOpen(!open)}
+              /* It stays open while one of them works, or nobody would see that it failed. */
+              onClick={() => away !== "rest" && setOpen(!open)}
             >
               Other {isNew ? "ways to sign up" : "login methods"}
               <span aria-hidden className="flex -space-x-1.5 rtl:space-x-reverse">
@@ -1071,7 +1077,7 @@ function OtherWays({
 
 const dashes = "h-px flex-1 bg-[repeating-linear-gradient(to_right,var(--line-soft)_0_4px,transparent_4px_8px)]"
 
-/** The places side by side, with a question mark for what they mean. More than three are a menu. */
+/** The places side by side, with a question mark for what they mean. More than three are a menu, and so are three when one has no `short` name. */
 function RegionField({ regions, value, onChange, onAbout }: { regions: Region[]; value: string; onChange: (value: string) => void; onAbout: () => void }) {
   const id = React.useId()
   const flagOf = (one: Region) =>
@@ -1083,7 +1089,7 @@ function RegionField({ regions, value, onChange, onAbout }: { regions: Region[];
 
   return (
     <div role="group" aria-label="Where we keep your data" className="flex items-center rounded-[6px] bg-(--tint) p-0.5">
-      {regions.length > 3 ? (
+      {regions.length > 3 || (regions.length > 2 && regions.some((one) => !one.short)) ? (
         <Select value={value} onValueChange={onChange}>
           <SelectTrigger
             aria-label="Region"
@@ -1112,7 +1118,7 @@ function RegionField({ regions, value, onChange, onAbout }: { regions: Region[];
         regions.map((one) => (
           <label
             key={one.value}
-            className="flex h-[33px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] px-1.5 text-[12px] leading-4 font-medium text-ink-2 outline-(--focus) hover:text-ink has-checked:bg-(--picked) has-checked:text-ink has-checked:shadow-[0_1px_2px_rgb(0_0_0/0.08)] has-focus-visible:outline-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-1"
+            className="flex h-[33px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] px-1.5 text-[12px] leading-4 font-medium text-ink-2 outline-(--focus) hover:text-ink has-checked:border has-checked:border-transparent has-checked:bg-(--picked) has-checked:text-ink has-checked:shadow-[0_1px_2px_rgb(0_0_0/0.08)] has-focus-visible:outline-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-1"
           >
             <input type="radio" name={`${id}region`} value={one.value} checked={one.value === value} onChange={() => onChange(one.value)} className="sr-only" />
             {flagOf(one)}
