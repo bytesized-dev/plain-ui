@@ -1,6 +1,7 @@
 ---
 type: improved
-image: none
+title: Eight skills that remember
+image: eight-skills
 ---
 
-All four [skills](/skills) for your agent come with Pro now, Test like a real user too. One command brings them into your project, `npx shadcn@latest add @plain-pro/skills`. A copy you already have stays yours.
+The four [skills](/skills) for your agent became eight. They give your product a look of its own, look at their own pages in pictures, and remember each thing you correct. All of them come with Pro. One command brings them into your project, `npx shadcn@latest add @plain-pro/skills`.

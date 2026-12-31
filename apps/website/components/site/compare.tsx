@@ -10,7 +10,7 @@ type Side = { src: string; label: string; alt: string };
 const LABEL = "absolute bottom-3 rounded-pill bg-surface px-2.5 py-1 text-[12.5px] font-medium text-ink shadow-pop transition-opacity duration-(--motion-base)";
 
 /** Two pictures of one page on top of each other. The line between them moves with a mouse, a finger or the arrow keys. */
-export function Compare({ before, after, label, width, height, className }: { before: Side; after: Side; /** What the slider does, for a screen reader. */ label: string; width: number; height: number; className?: string }) {
+export function Compare({ before, after, label, width, height, lazy, className }: { before: Side; after: Side; /** What the slider does, for a screen reader. */ label: string; width: number; height: number; lazy?: boolean; className?: string }) {
   const [at, setAt] = useState(38);
   /** Where a press began, and whether it moves the line yet. */
   const press = useRef<{ x: number; moves: boolean }>(null);
@@ -45,10 +45,10 @@ export function Compare({ before, after, label, width, height, className }: { be
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- already small, and in the right size */}
-      <img src={after.src} alt={after.alt} width={width} height={height} decoding="async" draggable={false} className={picture} />
+      <img src={after.src} alt={after.alt} width={width} height={height} loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} className={picture} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - at}% 0 0)` }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- already small, and in the right size */}
-        <img src={before.src} alt={before.alt} width={width} height={height} decoding="async" draggable={false} className={picture} />
+        <img src={before.src} alt={before.alt} width={width} height={height} loading={lazy ? "lazy" : undefined} decoding="async" draggable={false} className={picture} />
       </div>
       <span aria-hidden className={cn(LABEL, "left-3", at < 22 && "opacity-0")}>
         {before.label}

@@ -87,7 +87,7 @@ test.describe("desktop", () => {
 
   test("the skills page shows a page without and with the skills, by keyboard and by mouse", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
     await expect(slider).toHaveValue("100");
@@ -99,24 +99,23 @@ test.describe("desktop", () => {
 
   test("a skill opens out of its card with its own slider, and closes into it", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
-    const card = page.getByRole("main").getByRole("link", { name: /^Kill AI slop/ });
+    const card = page.getByRole("main").getByRole("link", { name: /^Design system/ });
     await card.click();
-    await expect(page).toHaveURL(/\/skills\/kill-ai-slop$/);
-    const view = page.getByRole("region", { name: "Kill AI slop" });
+    await expect(page).toHaveURL(/\/skills\/design-system$/);
+    const view = page.getByRole("region", { name: "Design system" });
     await expect(view).toBeFocused();
-    await view.getByText("What the skill checks", { exact: true }).click();
-    await expect(view.getByText("Keeps every action, field and link that works.")).toBeVisible();
+    await expect(view.getByText("Keeps the look your project already has.")).toBeVisible();
     /* It is the one of the card, so it stands where someone left it. */
     await expect(view.getByRole("slider")).toHaveValue("100");
     await expect(view.getByRole("link", { name: UNLOCK })).toHaveAttribute("href", UNLOCK_AT);
     await view.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/skills\/design-rules$/);
+    await expect(page).toHaveURL(/\/skills\/app-screens$/);
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL(/\/skills$/);
-    await expect(page.getByRole("main").getByRole("link", { name: /^Design rules/ })).toBeFocused();
+    await expect(page.getByRole("main").getByRole("link", { name: /^App screens/ })).toBeFocused();
     await expect(slider).toHaveValue("100");
   });
 
@@ -2799,15 +2798,13 @@ test("the screen fills its side from edge to edge and keeps its input in phone v
   await fills();
 });
 
-test("every skill comes with Pro, and the checkout example of one works", async ({ page }) => {
+test("every skill comes with Pro, shows two real pages, and an old address still works", async ({ page }) => {
   await page.setViewportSize(SIZES.phone);
-  await open(page, "/skills/test-like-a-real-user");
+  await open(page, "/skills/kill-ai-slop");
+  await expect(page).toHaveURL(/\/skills\/design-review$/);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
-  await button("Keyboard checkout").click();
-  await button("Continue").press("Enter");
-  await button("Continue").press("Enter");
-  await button("Place order").press("Enter");
-  await expect(page.getByText(/Order placed/)).toBeVisible();
+  for (const picture of await page.getByRole("main").locator("img").all()) expect(await picture.evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(100);
+  await expect(page.getByText("We asked", { exact: true })).toBeVisible();
   await expect(page.getByText("npx skills add")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Unlock Pro" }).first()).toBeVisible();
   await expect(button("Copy command")).toHaveCount(0);

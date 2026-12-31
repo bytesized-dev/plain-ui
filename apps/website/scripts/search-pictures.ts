@@ -1,7 +1,7 @@
 /*
  * Makes the small pictures the search shows, for everything lib/library.ts lists.
  * Most are small copies of pictures that are here already. Those of the free
- * components, of the free gradients and of the skills are taken from their pages, so the site has to run for them.
+ * components and of the free gradients are taken from their pages, so the site has to run for them.
  *
  *   pnpm search:pictures                 the missing ones, from localhost:3000
  *   pnpm search:pictures button          these again, after a change to how they look. A screen brings its views
@@ -18,7 +18,6 @@ import { COMPONENTS } from "@/lib/catalog";
 import { GRADIENTS } from "@/lib/gradients";
 import { library } from "@/lib/library";
 import type { Mode } from "@/lib/look";
-import { SKILLS } from "@/lib/skills";
 import { THUMB_SIZE, thumbFile } from "@/lib/thumbs";
 
 import { fourAtOnce, siteUrl } from "./pictures";
@@ -31,10 +30,9 @@ const asked = new Set(args);
 /* The colour of a page in each mode, for the room around a part. */
 const PAGE = { light: "#ffffff", dark: "#000000" };
 const FOLDER = "public/thumbs";
-const skills = new Set(SKILLS.map((skill) => skill.id));
 /* What is drawn on its card, and has no picture yet. */
 const gradients = new Set(GRADIENTS.filter(({ pro }) => !pro).map(({ name }) => `gradient-${name}`));
-const drawn = new Set([...COMPONENTS.map((item) => item.name), ...skills, ...gradients]);
+const drawn = new Set([...COMPONENTS.map((item) => item.name), ...gradients]);
 
 const save = (picture: Sharp, file: string) => picture.avif({ quality: 50, effort: 3 }).toFile(file);
 
@@ -64,7 +62,7 @@ async function run() {
   const copies = queue.filter(({ name }) => !drawn.has(name));
   const copy = async ({ name, mode, page, file }: (typeof queue)[number]) => {
     /* A view has one picture, with no mode in its name. */
-    const source = [`public/pro/gradients/${name.replace(/^gradient-/, "")}.avif`, `public/pro/${name}-${mode}.avif`, `public/pro/${name}.avif`, `public/shots/${name}-${mode}.avif`].find((path) => existsSync(path));
+    const source = [`public/pro/gradients/${name.replace(/^gradient-/, "")}.avif`, `public/pro/${name}-${mode}.avif`, `public/pro/${name}.avif`, `public/shots/${name}-${mode}.avif`, `public/skill-pictures/${name}-with.avif`].find((path) => existsSync(path));
     if (!source) return failed.push(`${name}: no picture to make it from`);
     await shrink(source, file, mode, page);
   };
@@ -80,12 +78,12 @@ async function run() {
         for (const { name, file } of shots.filter((one) => one.mode === mode)) {
           try {
             /* The list draws a few cards at a time, so the search brings this one. */
-            await page.goto(gradients.has(name) ? `${URL}/gradients` : skills.has(name) ? `${URL}/skills` : `${URL}/components?q=${name.replaceAll("-", "+")}`);
+            await page.goto(gradients.has(name) ? `${URL}/gradients` : `${URL}/components?q=${name.replaceAll("-", "+")}`);
             /* The site is dark while lib/light-mode.ts is off. */
             await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), mode === "dark");
             await page.addStyleTag({ content: "[data-react-grab], nextjs-portal, header { display: none !important }" });
             /* The part of the card above its name. */
-            const stage = page.locator(`${skills.has(name) || gradients.has(name) ? "" : '[aria-labelledby="group-found"] '}[data-item="${name.replace(/^gradient-/, "")}"] ${gradients.has(name) ? "" : "[data-item-box]"}`.trim());
+            const stage = page.locator(`${gradients.has(name) ? "" : '[aria-labelledby="group-found"] '}[data-item="${name.replace(/^gradient-/, "")}"] ${gradients.has(name) ? "" : "[data-item-box]"}`.trim());
             await stage.scrollIntoViewIfNeeded();
             await page.waitForFunction((box) => box!.querySelector("[data-item-thing] > :not([hidden])") !== null, await stage.elementHandle());
             await page.waitForTimeout(500);
