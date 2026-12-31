@@ -327,13 +327,18 @@ function sound(now: AudioContext, note: Note, shift: number, into: GainNode) {
   const source = new AudioBufferSourceNode(now, { buffer, playbackRate: rate })
   const wait = at - shift
   const start = now.currentTime + Math.max(0, wait)
-  source.start(start, Math.min(Math.max(0, -wait * rate), first))
+  /* Too late for its beginning, it comes in part way, so its hit is still on the movement. A file of your own is never cut. */
+  const furthest = cue ? Math.max(first, note.hit - 0.02) : first
+  const from = Math.min(Math.max(0, -wait * rate), furthest)
+  source.start(start, from)
   if (!cue) {
     source.connect(into)
     return source
   }
   const { gain: level = 1, pan = 0 } = cue
   const gain = new GainNode(now, { gain: level })
+  /* A cut in the middle would click. */
+  if (from > first) gain.gain.setValueAtTime(0, start).linearRampToValueAtTime(level, start + 0.008)
   source.connect(gain).connect(new StereoPannerNode(now, { pan })).connect(into)
   if (cue.hold) {
     const held = start + note.hit / rate + cue.hold / 1000
