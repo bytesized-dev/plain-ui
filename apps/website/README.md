@@ -5,7 +5,8 @@ repository: change components, screens and icons there.
 
 ## Run it
 
-You need Node 24 and pnpm (the version is pinned in `packageManager`). Run everything in this folder.
+You need Node 24 and pnpm (the version is pinned in `packageManager`). Run everything in this folder. Only `pnpm dev`
+also works at the root, after `pnpm install` there: it installs this folder and starts the website.
 
 ```bash
 cd apps/website

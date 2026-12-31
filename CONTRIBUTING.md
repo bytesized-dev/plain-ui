@@ -30,7 +30,7 @@ You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
    cd plain-ui
    git switch -c fix/select-focus
    pnpm install
-   pnpm dev   # http://localhost:3000
+   pnpm dev:kit   # http://localhost:3000
    ```
 
 2. Open http://localhost:3000. It lists everything in the kit, with a search, and each part opens live.
@@ -41,15 +41,8 @@ Every component is at `/components/<name>`, every screen at `/view/<name>`, ever
 app at `/parts/<name>` and every icon at `/icons`. The lists come from `lib/`, so a new part shows up
 once it is [added there](#adding-things).
 
-For the website, run the same in its own folder:
-
-```bash
-cd apps/website
-pnpm install
-pnpm dev   # http://localhost:3000
-```
-
-It follows what you change in the kit. You need no key and no account. Its
+For the website, run `pnpm dev` here at the root. It installs the website's packages and starts it at the same
+address. It follows what you change in the kit. You need no key and no account. Its
 [README](apps/website/README.md) has the rest.
 
 ## Scripts
