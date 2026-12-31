@@ -26,6 +26,8 @@ const LIMITS: [address: string, kb: number][] = [
   ["/view/", 365],
   /* A whole app for one page, only in the normal build. */
   ["/parley", 345],
+  /* A component's demo and examples alone, for trying it, only in the normal build. */
+  ["/demo/", 345],
   ["/try/", 200],
   ["/icons/", 275],
   ["/icons", 260],
@@ -40,6 +42,7 @@ const STYLE_LIMITS: [address: string, kb: number][] = [
   /* The free forms app and its parts run in the normal build only, with every class they need. */
   ["/parley", 195],
   ["/parts/", 195],
+  ["/demo/", 195],
   /* The landing page, Pro and Pricing have a look of their own (landing.css, landing-machine.css and sales.css), which no other page loads. */
   ["/$", 58],
   ["/pro$", 57],
