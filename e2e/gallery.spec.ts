@@ -10,7 +10,7 @@ test("someone finds a part with the keyboard, opens it and comes back to the sea
   await search.focus();
   await page.keyboard.type("date picker");
   const part = page.getByRole("link", { name: "Date picker", exact: true });
-  await expect(page.getByRole("link", { name: "Button", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Kbd", exact: true })).toHaveCount(0);
   await part.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1, name: "Date picker" })).toBeVisible();
@@ -19,7 +19,7 @@ test("someone finds a part with the keyboard, opens it and comes back to the sea
   await expect(part).toBeVisible();
   await search.focus();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("link", { name: "Button", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Kbd", exact: true })).toBeVisible();
 });
 
 test("an icon found by name is marked on the page of icons", async ({ page }) => {
