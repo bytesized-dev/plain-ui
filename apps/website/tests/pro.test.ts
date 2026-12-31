@@ -137,7 +137,7 @@ test("every page the search leads to is one the site answers", () => {
     /* The docs have no name to check. */
     if (kind !== "doc" && kind !== "design") expect(proxy(new NextRequest(`http://localhost${href}`)).status, href).toBe(200);
   }
-  for (const wrong of ["/products/nope", "/products/billing", "/products/ai-assistant-app/nope", "/products/billing/till-checkout-screen", "/screens/nope", "/skills/nope", "/skills/kill-ai-slop.md", "/view/till-checkout-screen", "/try/till-checkout-screen", "/view/ai-assistant-app"])
+  for (const wrong of ["/products/nope", "/products/billing", "/products/ai-assistant-app/nope", "/products/billing/till-checkout-screen", "/screens/nope", "/skills/nope", "/skills/design-system.md", "/view/till-checkout-screen", "/try/till-checkout-screen", "/view/ai-assistant-app"])
     expect(proxy(new NextRequest(`http://localhost${wrong}`)).status, wrong).toBe(404);
 });
 

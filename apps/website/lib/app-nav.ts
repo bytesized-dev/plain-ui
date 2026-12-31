@@ -2,6 +2,7 @@
  * What the sidebar of the app shell lists. Every entry is a page with an address of its own, so which one is
  * on comes from the address alone. What narrows a list is in the row on its page, not here.
  */
+import { LANDING } from "@/lib/accounts";
 import { ALL_ICONS } from "@/lib/all-icons";
 import { CATEGORIES, byCategory } from "@/lib/catalog";
 import { COMPONENT_GROUPS } from "@/lib/component-groups";
@@ -16,8 +17,8 @@ import { PRODUCT_CARDS } from "@/lib/showcase";
 import { CHANGELOG } from "@/lib/site";
 
 export type NavLink = { href: string; title: string; logo?: ProductLogo; pro?: boolean; /** How many it has, free and Pro. */ count?: number; /** Other parts of the address after # that are in it. */ has?: string[] };
-export type NavIcon = "docs" | "design" | "pro" | "pricing" | "changelog" | "products" | "screens" | "blocks" | "components" | "icons" | "gradients" | "skills";
-export type NavSection = { href: string; title: string; icon: NavIcon; count?: number; /** Who has Pro does not see it. */ sells?: boolean; items?: NavLink[] };
+export type NavIcon = "docs" | "design" | "pro" | "pricing" | "changelog" | "landing" | "products" | "screens" | "blocks" | "components" | "icons" | "gradients" | "skills";
+export type NavSection = { href: string; title: string; icon: NavIcon; count?: number; /** Who has Pro does not see it. */ sells?: boolean; /** Only for who is signed in. */ member?: boolean; items?: NavLink[] };
 export type AppNav = { pages: NavSection[]; library: NavSection[] };
 
 /** A page of the docs with a row of its own, so it is not under Docs too. */
@@ -36,6 +37,8 @@ export function appNav(): AppNav {
       { href: "/pro", title: "Pro", icon: "pro", sells: true },
       { href: "/pricing", title: "Pricing", icon: "pricing", sells: true },
       ...(CHANGELOG ? [{ href: NEWS, title: "Changelog", icon: "changelog" as const }] : []),
+      /* The logo leads a visitor there, and who is signed in to the library. */
+      { href: LANDING, title: "Landing page", icon: "landing", member: true },
     ],
     library: [
       {

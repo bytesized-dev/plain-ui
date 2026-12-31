@@ -1,5 +1,5 @@
-import { SlopCompare } from "@/components/site/skill-art";
-import { SKILLS } from "@/lib/skills";
+import { SkillCompare } from "@/components/site/skill-art";
+import { SKILLS_IN_WORDS } from "@/lib/skills";
 import { PAID_PRODUCTS, PRO_COUNT, PRO_SCREENS, picturesOf, type Picture } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ const CARDS = [
   { id: "apps", tone: 0, title: "Start from a finished app", text: `${PAID_PRODUCTS.length} whole apps, with every page from sign in to billing.`, columns: [["trellis-auth-screen", "trellis-venue-screen", "trellis-page-editor-screen"], ["trellis-explore-screen", "trellis-calendar-screen", "trellis-home-screen"], ["trellis-shop-screen", "trellis-performance-screen", "trellis-services-screen"]].map((column) => column.map(part)), sizes: "250px" },
   { id: "screens", tone: 1, title: "The hard screens, done", text: `${PRO_SCREENS.length} more screens for money, booking, checkout and teams.`, columns: ["tide-trading-screen", "brick-checkout-screen", "indigo-booking-screen", "cobalt-stocks-screen"].map((name) => [picturesOf(name).phone!]), sizes: "180px" },
   { id: "parts", tone: 2, title: "Parts that already work", text: `${PRO_COUNT.blocks.toLocaleString("en-US")} blocks and ${PRO_COUNT.components} components to drop into your app.`, columns: [["credit-tank", "price-curve"], ["split-payment", "seat-picker"], ["spend-ceiling", "revenue-line"]].map((column) => column.map(part)), sizes: "220px" },
-  { id: "skills", tone: 4, title: "Your agent, with taste", text: `${["No", "One", "Two", "Three", "Four"][SKILLS.length]} skills that stop it from making generic pages.` },
+  { id: "skills", tone: 4, title: "Your agent, with taste", text: `${SKILLS_IN_WORDS} skills that stop it from making generic pages.` },
 ];
 
 /** What Plain Pro has, on cards that pile up. */
@@ -44,7 +44,7 @@ export function ProCards() {
               </div>
             ) : (
               <div className="ld-pro-art" data-art={card.id}>
-                <SlopCompare />
+                <SkillCompare id="app-screens" lazy />
               </div>
             )}
           </div>

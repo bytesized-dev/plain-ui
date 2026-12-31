@@ -49,7 +49,6 @@ export function Profile({ person, saved }: { person: Person; saved: number }) {
         facts={[
           ["Plan", person.pro ? "Pro" : "Free"],
           ["Saved", saved],
-          ["News emails", person.news ? "On" : "Off"],
         ]}
       />
     </Box>

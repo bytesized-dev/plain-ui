@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { PlainMark } from "@/components/blocks/plain-mark";
 import { AppWindowIcon } from "@/components/icons/app-window";
 import { BlocksIcon } from "@/components/icons/blocks";
 import { BookOpenIcon } from "@/components/icons/book-open";
@@ -35,12 +36,14 @@ import { OfferCard } from "./offer-card";
 import { ProBadge } from "./pro-badge";
 import { useHome } from "./use-home";
 
-const ICONS: Record<NavIcon, typeof BotIcon> = {
+const ICONS: Record<NavIcon, React.ComponentType<{ className?: string }>> = {
   docs: BookOpenIcon,
   design: LayersIcon,
   pro: SparklesIcon,
   pricing: TagIcon,
   changelog: HistoryIcon,
+  /* The logo in one colour, like the icons around it. It is on every page already, so it adds nothing to load. */
+  landing: ({ className }) => <PlainMark mono className={className} />,
   products: PackageIcon,
   screens: AppWindowIcon,
   blocks: BlocksIcon,
@@ -88,7 +91,7 @@ function Section({ section, here, path, asked, open, onToggle }: { section: NavS
   /* The section's own row is on, unless one under it is in sight and on. */
   const on = here && (!current || !open);
   return (
-    <li className={cn(section.sells && "pro:hidden")}>
+    <li className={cn(section.sells && "pro:hidden", section.member && "visitor:hidden")}>
       <div className="relative flex">
         <Link href={section.href} data-closes-menu prefetch={prefetch} onClick={stay} aria-current={on && path === section.href ? "page" : undefined} className={cn(ROW, "h-8 flex-1 gap-2.5 px-2.5", section.items && "pe-9", on && ON)}>
           <Drawn className="size-4.5 shrink-0" />

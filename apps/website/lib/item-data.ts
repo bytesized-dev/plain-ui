@@ -109,10 +109,11 @@ export function partsData(slug: string): Record<string, ItemData> | undefined {
   return product && Object.fromEntries(piecesOf(product).map((piece) => [piece.slug, partData(product, piece)]));
 }
 
+/* One command brings all of them, because they send each other work. */
 function skillData(id: string): ItemData | undefined {
   const skill = SKILLS.find((one) => one.id === id);
   if (!skill) return;
-  return { ...ofPro(id), title: skill.title, text: skill.text, does: skill.does, lists: [{ title: "When your agent reads it", items: [skill.when] }] };
+  return { ...ofPro("skills"), title: skill.title, text: skill.text, does: skill.does, lists: [{ title: "When your agent reads it", items: [skill.when] }] };
 }
 
 async function componentData(name: string, paint: Paint): Promise<ItemData | undefined> {
