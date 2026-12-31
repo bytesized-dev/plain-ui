@@ -58,7 +58,7 @@ function Line({ value, onWrite, editing, label, className, style }: { value: str
  * The words on the gradient, to move and to change by hand. A press on a line writes in it. A drag moves the box, a side
  * makes it wider and a corner larger. The height always follows the words, so none is cut off.
  */
-export function Words({ words, look, onWrite }: { words: GradientText; look: GradientLook; onWrite: Write }) {
+export function Words({ words, look, onWrite }: { words: GradientText; look: Pick<GradientLook, "colors">; onWrite: Write }) {
   const room = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const held = useRef<Held>(undefined);
