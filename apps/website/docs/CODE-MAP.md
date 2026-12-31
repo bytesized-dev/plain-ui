@@ -143,6 +143,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   `library-art.tsx` and its number in `lib/nav-counts.ts`. Those three run on the server,
   so they add no JavaScript. `phone-menu.tsx` shows the same. What shows beside the list is `library-preview.tsx`, with small
   pictures of the skills from `public/skill-pictures/`. It loads with the first hover.
+- `components/site/github-link.tsx`: the way to the public code, an icon in the bar at the top and of the app shell, and a row in
+  the phone menu. It has the GitHub mark too. A star count would go there.
 - `components/site/bar-away.ts`: moves the bar at the top with the page, away on the way down and back on the way
   up, and `filter-row.tsx` follows it. The box around the bar in `nav.tsx` keeps it still beside a sidebar.
 - `components/site/page-picture.tsx`: the picture of a whole page, from edge to edge, on
