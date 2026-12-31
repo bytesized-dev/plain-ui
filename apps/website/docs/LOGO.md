@@ -13,7 +13,7 @@ Saved pictures and films can't follow by themselves. One command takes all of th
 1. Bring the new logo into Plain Pro (its `docs/LOGO.md`), then build and start its kit on port 3001.
 2. Start this site on port 3000.
 3. The films need an `ffmpeg` with the `libaom-av1` encoder. Not every build has it.
-4. Run `pnpm logo:pictures <path to plain-pro/kit>`. The pictures take about an hour and the films some hours more.
+4. Run `pnpm logo:pictures <path to plain-pro/kit>`. The pictures take about an hour and the films about two more.
    With `pictures` or `films` at the end it does only those.
 
 `pnpm check:consistency` fails when a preview draws a logo of its own, when step 2 of the first list was

@@ -40,11 +40,24 @@ const cardOf = (slug: string) => {
 };
 /** The products in the order of the sidebar. */
 const placeOf = (slug: string) => [...document.querySelectorAll<HTMLAnchorElement>('[data-sidebar] a[href^="/products/"]')].findIndex((link) => slugOf(link.pathname) === slug);
+/** What a film shows now (product-film.ts). A film that is gone leaves its last picture. */
+function draw(film: HTMLVideoElement, canvas: HTMLCanvasElement, last: number) {
+  /* Safari's engine can show its beginning for a moment when it comes to another place. */
+  if (film.readyState < 2 || film.currentTime < last) return last;
+  /* A new size would empty it each time. */
+  if (canvas.width !== film.videoWidth) {
+    canvas.width = film.videoWidth;
+    canvas.height = film.videoHeight;
+  }
+  canvas.getContext("2d")!.drawImage(film, 0, 0);
+  return film.currentTime;
+}
 const pictureOf = (box: Element) => [...box.querySelectorAll("img")].find(seen)?.currentSrc ?? "";
 
 /**
  * A still copy of the page that shows, at the place where it is. The page itself is gone as soon as the next one is here, and this
  * stays for the movement. It scrolls inside its box as the page did in the window, so what sticks to the top does that here too.
+ * There is only one of each film, and it goes to the page that comes. So the copy has a canvas in its place, and `films` draws them again.
  */
 function copyOf(page: HTMLElement) {
   const { top, left, width, height } = page.getBoundingClientRect();
@@ -62,23 +75,50 @@ function copyOf(page: HTMLElement) {
   const body = document.createElement("div");
   body.className = page.className;
   body.style.cssText = `width:${width}px;height:${height}px`;
-  for (const child of page.children) if (seen(child)) body.append(child.cloneNode(true));
+  const stands: (() => unknown)[] = [];
+  const film = (one: HTMLVideoElement) => {
+    /* Out of the window its still is enough. */
+    if (!one.matches("[data-film][data-shows]") || !inWindow(one)) return "";
+    const canvas = document.createElement("canvas");
+    canvas.className = "absolute inset-0 size-full object-cover";
+    /* It just came here itself, with its last picture over it. */
+    const held = one.parentElement!.querySelector("canvas");
+    let last = 0;
+    const stand = () => (last = draw(one, canvas, last));
+    if (held) {
+      canvas.width = held.width;
+      canvas.height = held.height;
+      canvas.getContext("2d")!.drawImage(held, 0, 0);
+      last = Infinity;
+    } else stand();
+    stands.push(stand);
+    return canvas;
+  };
+  /* A video is never cloned: the clone would load it once more, also when it is taken out at once, and Safari's engine can stop for good on that. */
+  const cloned = (node: Node): Node | string => {
+    if (node instanceof HTMLVideoElement) return film(node);
+    if (node instanceof HTMLCanvasElement && node.parentElement!.querySelector("video[data-film]")) return "";
+    if (!(node instanceof Element) || !node.querySelector("video")) return node.cloneNode(true);
+    const clone = node.cloneNode() as Element;
+    clone.append(...[...node.childNodes].map(cloned));
+    return clone;
+  };
+  for (const child of page.children) if (seen(child)) body.append(cloned(child));
+  const films = () => stands.forEach((stand) => stand());
   /* An icon can point at a part of itself by its id. */
   for (const el of body.querySelectorAll("svg:has([id])")) for (const { id } of el.querySelectorAll("[id]")) el.innerHTML = el.innerHTML.replaceAll(id, `copy-${id}`);
-  for (const el of body.querySelectorAll("iframe, video, script, [role=status]")) el.remove();
+  for (const el of body.querySelectorAll("iframe, script, [role=status]")) el.remove();
   for (const el of body.querySelectorAll("*:not(svg *)")) for (const name of ["id", "name", "data-item", "data-product", "autofocus"]) el.removeAttribute(name);
   for (const img of body.querySelectorAll("img")) img.decoding = "sync";
-  /* What ran is not in the copy, so the still over it comes back. */
-  for (const el of body.querySelectorAll<HTMLElement>("[data-item-cover]")) el.style.cssText = "opacity:1;transition:none";
   inner.append(body);
   box.append(behind, inner);
   /* In the shell, for its variables. */
   page.closest("[data-shell]")!.append(box);
   box.scrollTop = scrollY;
-  return box;
+  return { copy: box, films };
 }
 
-type Trip = { to: string; stop: () => void; /** While its page before still covers the next one: hands that over, and ends. */ hand: () => { copy: HTMLElement; left?: string } | undefined };
+type Trip = { to: string; stop: () => void; /** While its page before still covers the next one: hands that over, and ends. */ hand: () => (ReturnType<typeof copyOf> & { left?: string }) | undefined };
 
 /**
  * The card of a product grows into the preview on the page of that product, and Back puts it into its card again. It is the
@@ -130,7 +170,7 @@ export function ProductMotion() {
       const stage = back ? old.querySelector<HTMLElement>("[data-item-stage]") : null;
       const goes = !held && !!stage && seen(stage) && stage.getBoundingClientRect().bottom > innerHeight / 4 && stage.getBoundingClientRect().top < innerHeight;
       card?.setAttribute("data-from", "");
-      const copy = held?.copy ?? copyOf(page);
+      const { copy, films } = held ?? copyOf(page);
       if (held) left = held.left;
       card?.removeAttribute("data-from");
       const copied = copy.querySelector<HTMLElement>("[data-from]");
@@ -146,7 +186,7 @@ export function ProductMotion() {
           if (!covers) return;
           cancelAnimationFrame(frame);
           trip = undefined;
-          return { copy, left };
+          return { copy, films, left };
         },
         stop: () => {
           if (trip === mine) trip = undefined;
@@ -196,13 +236,11 @@ export function ProductMotion() {
         const target = view.querySelector<HTMLElement>("[data-item-stage]");
         if (!target || !copied || !next || !inWindow(target)) return fades();
         const rect = copied.getBoundingClientRect();
-        flushSync(() => setCover({ slug: next, picture: picture ?? "", there: false }));
+        flushSync(() => setCover({ slug: next, picture: picture ?? "" }));
         /* Over the page that fades out. */
         target.style.zIndex = "36";
         undo = () => {
           target.style.zIndex = "";
-          /* Someone who left already took it away. */
-          setCover({ slug: next, picture: picture ?? "", there: true });
         };
         motion = grow(view, { box: copied, thing: { rect, fills: true }, under: copy });
         copied.style.visibility = "hidden";
@@ -213,17 +251,26 @@ export function ProductMotion() {
       const goOut = ({ link, box }: NonNullable<ReturnType<typeof cardOf>>) => {
         const rect = box.getBoundingClientRect();
         const thing = copy.querySelector<HTMLElement>(`[data-item-stage] ${THING}`)!;
-        /* What ran in it is not in the copy, and what the card shows is what it becomes. */
-        const cover = document.createElement("img");
-        cover.src = pictureOf(box);
-        cover.alt = "";
-        cover.decoding = "sync";
-        cover.style.cssText = "position:absolute;inset:0 0 auto;width:100%";
-        thing.append(cover);
+        /* Its film is in the card already, and the copy shows it until that is there. Without one it becomes what the card shows. */
+        if (thing.querySelector("canvas")) {
+          const play = () => {
+            films();
+            frame = requestAnimationFrame(play);
+          };
+          play();
+        } else {
+          const cover = document.createElement("img");
+          cover.src = pictureOf(box);
+          cover.alt = "";
+          cover.decoding = "sync";
+          cover.style.cssText = "position:absolute;inset:0 0 auto;width:100%";
+          thing.append(cover);
+        }
         motion = grow(copy, { box, thing: { rect, fills: true }, out: true, under: "itself" });
-        box.style.visibility = "hidden";
+        /* Not with visibility: Safari's engine can stop for good when a video that plays is hidden like that. */
+        box.style.opacity = "0";
         undo = () => {
-          box.style.visibility = "";
+          box.style.opacity = "";
         };
         void motion.done.then((whole) => {
           if (!whole) return;
@@ -251,6 +298,7 @@ export function ProductMotion() {
             return;
           }
           gone = now;
+          films();
           copy.style.opacity = "1";
           covers = true;
           /* A second press of a double press would be on the page that came. */

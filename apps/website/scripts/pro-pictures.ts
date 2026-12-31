@@ -714,7 +714,7 @@ function placesOf(product: ProProduct) {
 /** Parts that a wide window hides, because the page has them beside it there. */
 const NARROW = new Set(["loft-work-tools"]);
 
-/** The file of a part. The stills of a product's video are called <product>-video, so a part with that name takes another. */
+/** The file of a part. A product had a video called <product>-video once, so a part with that name has another. */
 const fileOf = (product: ProProduct, name: string) => (name === `${product.name}-video` ? `${name}-part` : name);
 
 function shotsOfProduct(product: ProProduct): Shot[] {
