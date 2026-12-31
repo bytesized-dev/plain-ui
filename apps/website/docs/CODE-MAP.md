@@ -120,15 +120,15 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   product are, so its preview can be clicked through.
 - `lib/skills.ts`: the agent skills of Plain Pro, for `/skills`, the menu, the search and the counts, and what
   our test of them measured. Each opens at `/skills/<id>`. The skills are paid, so only their names and our own words about them are here.
-  `components/site/skill-art.tsx` has a picture for each one, and `compare.tsx` the slider over two pictures.
+  `components/site/skill-art.tsx` has two real pages of our test for each one, without the skills and with them, and `compare.tsx` the slider over two pictures.
 - `components/site/frame.tsx`: how wide the site is. `WIDTH` is where it stops growing (1440px), `GUTTER` the same with the room at the sides,
   `COLUMN` the column in the middle for prices and text, and `PICTURES` the grid of whole pages, three in a row at most. Use
   these and never a width of your own on a page.
 - `components/site/main-nav.tsx`: the links in the middle of the nav, and the panel the bar
   grows into. A new kind of thing is a line in `library-pages.tsx`, a drawing in
   `library-art.tsx` and its number in `lib/nav-counts.ts`. Those three run on the server,
-  so they add no JavaScript. `phone-menu.tsx` shows the same. What shows beside the list is `library-preview.tsx`, with the
-  drawings of the skills in `library-skill-art.tsx`. It loads with the first hover.
+  so they add no JavaScript. `phone-menu.tsx` shows the same. What shows beside the list is `library-preview.tsx`, with small
+  pictures of the skills from `public/skill-pictures/`. It loads with the first hover.
 - `components/site/bar-away.ts`: moves the bar at the top with the page, away on the way down and back on the way
   up, and `filter-row.tsx` follows it. The box around the bar in `nav.tsx` keeps it still beside a sidebar.
 - `components/site/page-picture.tsx`: the picture of a whole page, from edge to edge, on
@@ -163,6 +163,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   and reads typing mistakes, `lib/recent.ts` keeps what was opened and searched for last in the
   browser, and `lib/list-query.ts` lets the Screens and Blocks pages follow the words
   through `?q=`. The words, `/api/library` and the pictures load when it opens.
+- `public/skills-edition.json`: the date of the newest skills. The skills someone bought read it once a week, to say when there are newer ones. Copy it from
+  `skills/design-memory/edition.json` in Plain Pro when the skills change.
 - `public/thumbs/`: the small pictures in the search. After new pictures in
   `public/shots/` or `public/pro/`, or a new component, run `pnpm search:pictures`
   with the site running. A name takes that one again.
