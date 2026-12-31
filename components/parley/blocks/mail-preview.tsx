@@ -10,7 +10,7 @@ function ParleyMailPreview({ mail, to, title = "Your email", className }: { mail
   const frame = React.useRef<HTMLIFrameElement>(null)
   const [height, setHeight] = React.useState(360)
   const html = React.useMemo(() => mailHtml(mail), [mail])
-  /* A new `srcDoc` loads the frame again, and Safari can lose the last of several quick ones. So only the first email is loaded, and the next ones are put in its place. */
+  /* A new `srcDoc` loads the frame again, and Safari can lose the last of several quick ones. So only the first email is loaded, and the next ones are put in its place. While the first still loads there may be no page in it, and `onLoad` shows the newest. */
   const [first] = React.useState(html)
   /* It has no scripts, so the page around it reads how high it is. */
   const measure = React.useCallback(() => {
@@ -18,7 +18,7 @@ function ParleyMailPreview({ mail, to, title = "Your email", className }: { mail
     if (body?.firstElementChild) setHeight(Math.ceil(body.firstElementChild.getBoundingClientRect().height))
   }, [])
   const show = React.useCallback(() => {
-    frame.current?.contentDocument?.documentElement.replaceWith(new DOMParser().parseFromString(html, "text/html").documentElement)
+    frame.current?.contentDocument?.documentElement?.replaceWith(new DOMParser().parseFromString(html, "text/html").documentElement)
     measure()
   }, [html, measure])
   React.useEffect(show, [show])

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import { ParleyMailPreview } from "@/components/parley/blocks/mail-preview";
@@ -17,4 +17,16 @@ it("shows a new email without loading the frame again", () => {
   expect(frame.getAttribute("srcdoc")).toBe(loaded);
   expect(frame.contentDocument!.querySelector("p")!.textContent).toBe("Your shelf is ready.");
   expect(frame.contentDocument!.documentElement.lang).toBe("de");
+});
+
+it("waits for a frame that has no page in it yet, and then shows the newest email", () => {
+  const { rerender } = render(<ParleyMailPreview mail={mail("Your shelf")} />);
+  const frame = screen.getByTitle<HTMLIFrameElement>("Your email, as it arrives");
+  frame.contentDocument!.documentElement.remove();
+  rerender(<ParleyMailPreview mail={mail("Your shelf is ready.")} />);
+  expect(frame.contentDocument!.documentElement).toBeNull();
+
+  frame.contentDocument!.append(frame.contentDocument!.createElement("html"));
+  fireEvent.load(frame);
+  expect(frame.contentDocument!.querySelector("p")!.textContent).toBe("Your shelf is ready.");
 });
