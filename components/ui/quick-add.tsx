@@ -83,8 +83,8 @@ export function QuickAdd({ kinds, onAdd, labels, className, ...props }: Props) {
           if (event.key === "Escape" && open) {
             event.stopPropagation()
             if (picked) {
-              setKind(null)
-              requestAnimationFrame(() => list.current?.querySelectorAll("button")[place]?.focus())
+              flushSync(() => setKind(null))
+              list.current?.querySelectorAll("button")[place]?.focus()
             } else close()
           }
           if (!picked && open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
@@ -166,9 +166,12 @@ export function QuickAdd({ kinds, onAdd, labels, className, ...props }: Props) {
           aria-label={open ? words.close : words.open}
           onClick={() => {
             if (open) return close()
-            setOpen(true)
-            setSaid("")
-            requestAnimationFrame(() => list.current?.querySelector("button")?.focus({ preventScroll: true }))
+            /* At once, and not a frame later: by then a fast person has moved on, and the focus would jump back. */
+            flushSync(() => {
+              setOpen(true)
+              setSaid("")
+            })
+            list.current?.querySelector("button")?.focus({ preventScroll: true })
           }}
           className="absolute right-0 flex items-center justify-center rounded-full outline-none transition-[bottom] duration-[460ms] ease-spring focus-visible:shadow-[inset_0_0_0_3px_var(--brand)] motion-reduce:transition-none"
           style={{ width: KNOB, height: KNOB, bottom: picked ? 172 - KNOB - 2 : 0 }}
