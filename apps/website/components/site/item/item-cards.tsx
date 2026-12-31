@@ -345,7 +345,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
       const next = items[at + by];
       if (!next) return;
       const card = reach(next.name);
-      return { name: next.name, title: next.title, picture: pictureOf(card), demo: kind === "component" && !next.pro && !next.own };
+      return { name: next.name, title: next.title, picture: pictureOf(card), demo: kind === "component" && !next.pro && !next.own, gradient: kind === "gradient" && !next.pro };
     },
     [items, at, reach, kind],
   );
@@ -404,7 +404,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
       /* Where one in the live demos runs comes with what is known about it. */
       if (one.pro || one.of)
         void ask(kind, name).then(
-          ({ views }) => views && warm({ live: views[0].live, pro: true, mode: one.mode ?? mode }),
+          ({ views }) => views && warm({ live: views[0].live, pro: true, part: !!one.size, mode: one.mode ?? mode }),
           () => {},
         );
       else if (kind === "screen") warm({ live: `/view/${name}`, mode: one.mode ?? mode });

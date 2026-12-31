@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 import { watchSwipe, type Swipe } from "@/components/site/swipe";
 
 /** The one beside the open one, as far as it can be shown before it is opened. */
-export type Beside = { name: string; title: string; picture?: string; /** The component itself can be drawn. */ demo?: boolean };
+export type Beside = { name: string; title: string; picture?: string; /** The component itself can be drawn. */ demo?: boolean; /** And so can a free gradient, which has no picture. */ gradient?: boolean };
 type Place = { onStep: (by: 1 | -1) => void; peek: (by: 1 | -1) => Beside | undefined };
 
 /* Between the two while they move. */

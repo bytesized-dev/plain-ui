@@ -72,7 +72,7 @@ export type ViewItem = {
   /** What it is of a whole product, which runs in the live demos. Its name starts with that product then. */
   of?: ProPiece["kind"];
   /** For a component or a block of a product: how large it is. */
-  size?: { width: number; height: number };
+  size?: { width: number; height: number; room?: boolean };
 };
 
 type Props = {
@@ -133,6 +133,11 @@ const watchPhone = (tell: () => void) => {
   query.addEventListener("change", tell);
   return () => query.removeEventListener("change", tell);
 };
+
+/* How tall the preview is on a phone. The part of a Pro app leaves room for the button to get it, over the bar at the foot of the window. */
+const PAGE_TALL = "h-[min(100svh-4.25rem,200cqw)]";
+const PART_TALL = "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]";
+const THING_TALL = "h-[min(64svh,540px)]";
 
 /**
  * One thing of the library: a preview that fills its side, with nothing of ours on it, and beside it the inspector with every
@@ -421,7 +426,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("touch-pan-y in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
+        <div ref={stageRef} data-item-stage className={cn("touch-pan-y in-data-sliding:translate-x-(--slide) in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? [PAGE_TALL, /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? PART_TALL : THING_TALL)}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -480,19 +485,21 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
             </div>
           )}
 
-          {place && counting && (
-            <p aria-hidden className="pointer-events-none absolute inset-x-0 bottom-3 z-10 mx-auto w-fit rounded-full bg-raised px-3 py-1 text-[12.5px] font-medium text-ink tabular-nums shadow-float sm:hidden">
-              {place.at + 1} of {place.count.toLocaleString("en")}
-            </p>
-          )}
-
           {/* The controls are not in what fills the screen, and a tablet has no Escape. */}
           <Button type="button" variant="secondary" size="icon-md" aria-label="Exit fullscreen" data-tip="Exit fullscreen" className="absolute top-3 right-3 z-10 hidden rounded-full group-fullscreen/stage:inline-flex" onClick={() => void document.exitFullscreen().then(() => fullRef.current?.focus({ preventScroll: true })).catch(() => {})}>
             <MinimizeIcon play="none" />
           </Button>
         </div>
 
-        {next && <BesideOne next={next} page={isWholePage} />}
+        {next && <BesideOne next={next} page={isWholePage} className={isWholePage ? PAGE_TALL : framed ? PART_TALL : THING_TALL} />}
+        {/* Where it is in the list, over the preview while a finger moves it. */}
+        {place && counting && (
+          <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 top-0 z-10 flex items-end justify-center pb-3 sm:hidden", isWholePage ? PAGE_TALL : framed ? PART_TALL : THING_TALL)}>
+            <p className="rounded-full bg-raised px-3 py-1 text-[12.5px] font-medium text-ink tabular-nums shadow-float">
+              {place.at + 1} of {place.count.toLocaleString("en")}
+            </p>
+          </div>
+        )}
 
         <aside
           ref={inspectorRef}
@@ -613,10 +620,12 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
 }
 
 /** What a swipe brings in, as it will look when it has opened. */
-function BesideOne({ next, page }: { next: Beside & { by: 1 | -1 }; /** It fills the preview from edge to edge. */ page: boolean }) {
+function BesideOne({ next, page, className }: { next: Beside & { by: 1 | -1 }; /** It fills the preview from edge to edge. */ page: boolean; /** As tall as the preview. */ className: string }) {
   return (
-    <div aria-hidden inert data-item-beside className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden bg-canvas in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none sm:hidden dark:bg-surface", page ? "h-[min(100svh-4.25rem,200cqw)]" : "h-[min(50svh,540px)]", next.by > 0 ? "translate-x-[calc(var(--slide)+100%+12px)]" : "translate-x-[calc(var(--slide)-100%-12px)]")}>
-      {next.demo ? (
+    <div aria-hidden inert data-item-beside className={cn("pointer-events-none absolute inset-x-0 top-0 overflow-hidden bg-canvas in-data-[sliding=settle]:transition-[translate] in-data-[sliding=settle]:duration-200 in-data-[sliding=settle]:ease-plain motion-reduce:transition-none sm:hidden dark:bg-surface", className, next.by > 0 ? "translate-x-[calc(var(--slide)+100%+12px)]" : "translate-x-[calc(var(--slide)-100%-12px)]")}>
+      {next.gradient ? (
+        <GradientStage name={next.name} title={next.title} />
+      ) : next.demo ? (
         <div className="grid size-full place-items-center px-6">
           <ItemDemo name={next.name} />
         </div>

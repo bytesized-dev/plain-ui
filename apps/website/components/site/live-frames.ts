@@ -1,6 +1,7 @@
 import type { Mode } from "@/lib/look";
 import { PRO_LOCAL, PRO_URL } from "@/lib/site";
 
+import { lookOf } from "./look-of";
 import { saves } from "./near";
 import { LIVE } from "./view-talk";
 
@@ -12,8 +13,9 @@ import { LIVE } from "./view-talk";
  * The page in the frame and this one talk (view-talk.tsx here, frame-talk.tsx in the demos of Plain Pro):
  *
  * - `{ hello: true }` comes once the page can hear.
- * - `{ open, mode }` asks for something. `open` is its address, such as /view/pill-auth-screen.
- * - `{ drawn: address }` comes once that can be used.
+ * - `{ open, mode, look }` asks for something. `open` is its address, such as /view/pill-auth-screen. `look` has the colours
+ *   of this site, for a component or a block of Plain Pro (look-of.ts).
+ * - `{ drawn: address, dressed }` comes once that can be used. `dressed` is false while it has no `look`.
  * - `{ failed: true }` comes when it broke.
  * - `{ height }` says how tall a part is.
  * - `{ swipe }` is a finger that went sideways in it (swipe.ts).
@@ -21,7 +23,7 @@ import { LIVE } from "./view-talk";
  */
 
 /** Something that runs. `live` is its address, on the site or in Plain Pro. */
-export type LiveItem = { live: string; pro?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode; /** The menu of a demo is shown around the frame. */ outside?: boolean };
+export type LiveItem = { live: string; pro?: boolean; /** A component or a block, which stands on the ground of this site. */ part?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode; /** The menu of a demo is shown around the frame. */ outside?: boolean };
 export type DemoMenu = { label: string; value: string; options: { value: string; label: string }[] };
 
 /** What an app in a frame may use: its own Copy buttons, its own full screen, and a screen that stays on. */
@@ -81,7 +83,7 @@ class LiveFrame {
       clearTimeout(this.late);
       this.change({ drawn: false, failed: true });
     }
-    if (data.drawn && data.drawn === this.item?.live) {
+    if (data.drawn && data.drawn === this.item?.live && !(this.item?.part && data.dressed === false)) {
       clearTimeout(this.late);
       this.change({ drawn: true, failed: false });
     }
@@ -90,7 +92,9 @@ class LiveFrame {
   };
 
   private ask() {
-    if (this.hears && this.item) this.frame?.contentWindow?.postMessage({ open: this.item.live, mode: this.item.mode ?? null, outside: !!this.item.outside }, this.origin());
+    if (!this.hears || !this.item) return;
+    const { live, mode, part, outside } = this.item;
+    this.frame?.contentWindow?.postMessage({ open: live, mode: mode ?? null, ...(outside !== undefined && { outside }), ...(part && { look: lookOf(this.place ?? document.documentElement) }) }, this.origin());
   }
 
   pick(value: string) {
@@ -155,7 +159,7 @@ class LiveFrame {
 
   private open(item: LiveItem) {
     const same = this.item?.live === item.live;
-    if (same && this.item?.mode === item.mode && this.item?.outside === item.outside) return;
+    if (same && this.item?.mode === item.mode && this.item?.outside === item.outside && !this.item?.part === !item.part) return;
     this.item = item;
     if (!same) {
       this.shown = { ...this.shown, drawn: false, failed: false, menu: undefined };
