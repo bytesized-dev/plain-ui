@@ -23,8 +23,8 @@ export function Page({ title, text, children }: { title: string; text: string; c
 
 export function Links({ title, items }: { title: string; items: { href: string; label: string }[] }) {
   return (
-    <section className="mt-10">
-      <h2 className="font-medium">{title}</h2>
+    <section className="mt-6">
+      <h3 className="font-medium">{title}</h3>
       <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
         {items.map(({ href, label }) => (
           <li key={href}>
