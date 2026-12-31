@@ -23,7 +23,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   preview to the whole window in place, at `/try/<product>`. That address on its own is a page, which uses the shared item viewer
   with linked pictures or a live app (`components/site/product-window.tsx`). `components/site/preview-link.tsx` opens the app in a new tab.
 - `components/site/product-motion.tsx`: how a product opens. Its card grows into the preview on the page of the product, and Back puts it into
-  its card again, with the movement of the library (`item/grow.ts`). A still copy of the page before stays for that. It comes after the page, through `product-motion-soon.tsx`. A card needs a link to
+  its card again, with the movement of the library (`item/grow.ts`). A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
   the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview, on the page and in the whole window,
   and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
 - `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview", the same for a free product and one of Pro.
