@@ -15,7 +15,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev preview",
+    "dev": "pnpm --dir apps/website install && pnpm --dir apps/website dev",
+    "dev:kit": "next dev preview",
     "build": "pnpm registry:build && pnpm typecheck && next build preview",
     "start": "next start preview",
     "lint": "node scripts/lint.mjs",
