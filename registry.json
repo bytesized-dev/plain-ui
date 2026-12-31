@@ -1477,7 +1477,7 @@
       "name": "gradient",
       "type": "registry:ui",
       "title": "Gradient",
-      "description": "A background of colour in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colours and keeps words on it easy to read.",
+      "description": "A background of color in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colors and keeps words on it easy to read.",
       "registryDependencies": [
         "utils",
         "@plain-ui/tokens"
