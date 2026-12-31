@@ -9,6 +9,7 @@ import { ACCOUNTS_ON, NOTIFY } from "@/lib/accounts";
 import { PRO_ICONS } from "@/lib/all-icons";
 import { COUNT } from "@/lib/catalog";
 import { FREE_GRADIENTS, PRO_GRADIENTS } from "@/lib/gradients";
+import { SKILLS_IN_WORDS } from "@/lib/skills";
 import { ICONS } from "@/lib/icons";
 import { MARK } from "@/components/blocks/plain-mark";
 import { ON_SALE, PRICE } from "@/lib/pricing";
@@ -25,7 +26,7 @@ const PRO = [
   `${PRO_COUNT.blocks} blocks and ${PRO_COUNT.components} components`,
   `${PRO_ICONS.length.toLocaleString("en")} more icons`,
   `${PRO_GRADIENTS.length} more gradients`,
-  "Four skills for your agent",
+  `${SKILLS_IN_WORDS} skills for your agent`,
 ];
 
 function Plan({ name, was, price, per, note, points, children, className, checks = "text-ink-2", short }: { name: React.ReactNode; /** The price after this one, crossed out. */ was?: number; price: number; per?: string; note: string; points: string[]; children: React.ReactNode; className?: string; checks?: string; /** On the home page: under a heading of its own, and in its lighter type. */ short?: boolean }) {

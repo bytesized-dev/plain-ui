@@ -7,6 +7,7 @@ import { ChevronDownIcon } from "@/components/icons/chevron-down";
 import { useCallOff, useOnDemand } from "@/components/site/on-demand";
 import { Button } from "@/components/ui/button";
 import { ACCOUNTS_ON } from "@/lib/accounts";
+import { useSmall } from "@/lib/use-small";
 import { cn } from "@/lib/utils";
 
 import { faceNow, HeaderFace, isFresh, keepFace, keepImage, useFace } from "./face";
@@ -14,6 +15,7 @@ import { showWho, type Who } from "./member";
 import { accountOnce, join, onJoin, useWho, whoNow, type Join } from "./who";
 
 const loadMenu = () => import("./me-menu").then((m) => m.MeMenu);
+const loadSheet = () => import("./me-sheet").then((m) => m.MeSheet);
 const loadWindow = () => import("./join-window").then((m) => m.JoinWindow);
 
 /** Safari does not focus a button that is pressed, and closing gives the focus back to it. */
@@ -21,13 +23,13 @@ const focusOn = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.focus();
 
 /**
  * The picture, and beside it Unlock Pro with an arrow. The picture and the arrow open the same menu. Pointing at one
- * with a mouse opens it too, and leaving closes that again. Where Unlock Pro has no room (`className`), or nobody needs it, there is only the picture.
+ * with a mouse opens it too, and leaving closes that again. On a phone it is a sheet, which only a press opens. Where Unlock Pro has no room (`className`), or nobody needs it, there is only the picture.
  */
-function Me({ who, className }: { who: Who; className?: string }) {
+function Me({ who, phone, className }: { who: Who; phone: boolean; className?: string }) {
   /* "over" closes when the mouse leaves. "press" stays until it is closed. */
   const [open, setOpen] = useState<false | "over" | "press">(false);
   const close = useCallback(() => setOpen(false), []);
-  const [Menu, want] = useOnDemand(loadMenu, close);
+  const [Menu, want] = useOnDemand(phone ? loadSheet : loadMenu, close);
   useCallOff(open !== false && !Menu, close);
   const both = useRef<HTMLDivElement>(null);
   /* The one that opened it. It gets the focus back. */
@@ -57,12 +59,12 @@ function Me({ who, className }: { who: Who; className?: string }) {
   };
   const opens = {
     type: "button",
-    "aria-haspopup": "menu",
+    "aria-haspopup": phone ? "dialog" : "menu",
     "aria-expanded": open !== false,
     onFocus: want,
     onPointerEnter: (e: React.PointerEvent<HTMLButtonElement>) => {
       want();
-      if (e.pointerType !== "mouse") return;
+      if (phone || e.pointerType !== "mouse") return;
       const at = e.currentTarget;
       clearTimeout(timer.current);
       timer.current = setTimeout(() => {
@@ -72,7 +74,7 @@ function Me({ who, className }: { who: Who; className?: string }) {
     },
     onPointerLeave: leave,
     onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
+      if (phone || e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
       clearTimeout(timer.current);
       button.current = e.currentTarget;
       want();
@@ -138,6 +140,8 @@ function Joining() {
 export function NavAccount({ className, children }: { className?: string; children: React.ReactNode }) {
   const who = useWho();
   const face = useFace();
+  /* A menu under the picture would cover most of so narrow a window, so there it is a sheet. */
+  const phone = useSmall();
   useLayoutEffect(() => {
     /* The first `who` and `face` are always a visitor's, because the page is a file. So this asks again. */
     if (whoNow() === "visitor" && faceNow()) keepFace(null);
@@ -160,7 +164,8 @@ export function NavAccount({ className, children }: { className?: string; childr
       ) : (
         <div className="contents member:hidden">{children}</div>
       )}
-      <Me who={who} className={className} />
+      {/* The key starts it over when the window turns narrow or wide, so an open menu never waits for the other one. */}
+      <Me key={String(phone)} who={who} phone={phone} className={className} />
       <Joining />
     </>
   );

@@ -87,7 +87,7 @@ test.describe("desktop", () => {
 
   test("the skills page shows a page without and with the skills, by keyboard and by mouse", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
     await expect(slider).toHaveValue("100");
@@ -99,24 +99,23 @@ test.describe("desktop", () => {
 
   test("a skill opens out of its card with its own slider, and closes into it", async ({ page }) => {
     await open(page, "/skills");
-    const slider = page.getByRole("slider", { name: "Show more of the page without or with skills" });
+    const slider = page.getByRole("slider", { name: "without or with skills, Design system" });
     await slider.focus();
     await page.keyboard.press("End");
-    const card = page.getByRole("main").getByRole("link", { name: /^Kill AI slop/ });
+    const card = page.getByRole("main").getByRole("link", { name: /^Design system/ });
     await card.click();
-    await expect(page).toHaveURL(/\/skills\/kill-ai-slop$/);
-    const view = page.getByRole("region", { name: "Kill AI slop" });
+    await expect(page).toHaveURL(/\/skills\/design-system$/);
+    const view = page.getByRole("region", { name: "Design system" });
     await expect(view).toBeFocused();
-    await view.getByText("What the skill checks", { exact: true }).click();
-    await expect(view.getByText("Keeps every action, field and link that works.")).toBeVisible();
+    await expect(view.getByText("Keeps the look your project already has.")).toBeVisible();
     /* It is the one of the card, so it stands where someone left it. */
     await expect(view.getByRole("slider")).toHaveValue("100");
     await expect(view.getByRole("link", { name: UNLOCK })).toHaveAttribute("href", UNLOCK_AT);
     await view.getByRole("button", { name: "Next" }).click();
-    await expect(page).toHaveURL(/\/skills\/design-rules$/);
+    await expect(page).toHaveURL(/\/skills\/app-screens$/);
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL(/\/skills$/);
-    await expect(page.getByRole("main").getByRole("link", { name: /^Design rules/ })).toBeFocused();
+    await expect(page.getByRole("main").getByRole("link", { name: /^App screens/ })).toBeFocused();
     await expect(slider).toHaveValue("100");
   });
 
@@ -1761,6 +1760,18 @@ test("the old address of an icon goes to its page, and one that does not exist i
   expect(await (await page.request.get("/icons/lock.md")).text()).toContain("@plain-ui/icon-lock");
 });
 
+/** Pastes the way a reader does, so the clipboard itself is what is checked. Only Chrome lets a test read it. */
+async function paste(page: Page) {
+  await page.evaluate(() => {
+    const field = document.createElement("textarea");
+    field.setAttribute("aria-label", "Paste here");
+    field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
+    document.body.append(field);
+    field.focus();
+  });
+  await page.keyboard.press("ControlOrMeta+v");
+}
+
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`the install command copies, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
@@ -1770,15 +1781,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     await box.getByRole("button", { name: /^Copy/ }).click();
     await expect(box.getByRole("button", { name: "Copied" })).toBeVisible();
 
-    /* Paste it the way a reader does, so the clipboard itself is what is checked. */
-    await page.evaluate(() => {
-      const field = document.createElement("textarea");
-      field.setAttribute("aria-label", "Paste here");
-      field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
-      document.body.append(field);
-      field.focus();
-    });
-    await page.keyboard.press("ControlOrMeta+v");
+    await paste(page);
     await expect(page.getByLabel("Paste here")).toHaveValue(/shadcn@latest add @plain-ui\/button$/);
   });
 }
@@ -1797,6 +1800,29 @@ test("the menu on a phone opens a page", async ({ page }) => {
   await page.waitForURL("**/components");
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
+});
+
+/* The bar's logo and the menu's are one to the eye: the same place and size, over the dark and the menu. */
+test("the logo stays where it is while the menu of a phone is open", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  for (const path of ["/", "/screens"]) {
+    await open(page, path);
+    const logo = page.getByRole("link", { name: "Plain UI", exact: true }).filter({ visible: true }).and(page.locator("[data-logo]"));
+    const before = await logo.first().boundingBox();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    const held = page.getByRole("dialog").locator("[data-logo]");
+    await expect(held).toBeVisible();
+    expect(await held.boundingBox()).toEqual(before);
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(page.locator("[data-site-bar] [data-logo]")).toBeVisible();
+  }
+  /* A tablet turned on its side grows wide: no button, so no menu and no held logo. */
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.setViewportSize(SIZES.desktop);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 /* How far the row of screens on the home page has moved to the left of where it ends. */
@@ -2844,17 +2870,25 @@ test("the screen fills its side from edge to edge and keeps its input in phone v
   await fills();
 });
 
-test("every skill comes with Pro, and the checkout example of one works", async ({ page }) => {
+test("every skill comes with Pro, shows two real pages, and an old address still works", async ({ page }) => {
   await page.setViewportSize(SIZES.phone);
-  await open(page, "/skills/test-like-a-real-user");
+  await open(page, "/skills/kill-ai-slop");
+  await expect(page).toHaveURL(/\/skills\/design-review$/);
   const button = (name: string) => page.getByRole("button", { name, exact: true });
-  await button("Keyboard checkout").click();
-  await button("Continue").press("Enter");
-  await button("Continue").press("Enter");
-  await button("Place order").press("Enter");
-  await expect(page.getByText(/Order placed/)).toBeVisible();
+  for (const picture of await page.getByRole("main").locator("img").all()) {
+    /* The ones further down load when they are near. */
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(100);
+  }
+  await expect(page.getByText("We asked", { exact: true })).toBeVisible();
   await expect(page.getByText("npx skills add")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Unlock Pro" }).first()).toBeVisible();
+  await expect(button("Copy command")).toHaveCount(0);
+  await page.evaluate(() => (document.documentElement.dataset.member = "pro"));
+  await button("Copy command").click();
+  await expect(button("Copied")).toBeVisible();
+  await paste(page);
+  await expect(page.getByLabel("Paste here")).toHaveValue("npx shadcn@latest add @plain-pro/skills");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(SIZES.phone.width);
 });
 
