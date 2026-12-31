@@ -1054,14 +1054,15 @@ test("someone who has Pro is never asked to buy it, from the first paint", async
     });
 });
 
-test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL }) => {
+test("someone who has Pro gets to the code from a product and from a preview", async ({ page, context, baseURL, browserName }) => {
   await server(page, { email: "mara@example.com", purchase: YEARLY });
   await plan(context, "pro", baseURL!);
   await open(page, "/products/ai-assistant-app");
   await expect(command(page, "pnpm dlx shadcn@latest add @plain-pro/loft-app")).toBeVisible();
   await expect(page.getByText("Included in your Pro.")).toBeVisible();
   await page.getByRole("button", { name: "Copy command" }).filter({ visible: true }).click();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("npx shadcn@latest add @plain-pro/loft-app");
+  /* Only Chromium lets a page read it back. */
+  if (browserName === "chromium") await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("pnpm dlx shadcn@latest add @plain-pro/loft-app");
   await page.getByRole("tab", { name: /^Flows/ }).click();
   await page.getByRole("link", { name: "Sign up", exact: true }).click();
   const view = page.getByRole("region", { name: "Sign up", exact: true });

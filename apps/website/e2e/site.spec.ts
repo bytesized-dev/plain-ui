@@ -756,6 +756,7 @@ test.describe("desktop", () => {
     };
     const card = (name: string) => page.getByRole("main").getByRole("link", { name });
     await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
     await card("Payments app").press("Enter");
     await page.waitForURL("**/products/payments-app");
     await expect.poll(moves).toEqual(["in"]);
@@ -786,6 +787,7 @@ test.describe("desktop", () => {
 
   test("a page someone goes to while a product is still coming is never covered", async ({ page }) => {
     await open(page, "/products");
+    await expect(page.locator("html[data-product-motion]")).toBeAttached();
     let go = () => {};
     const held = new Promise<void>((done) => (go = done));
     await page.route(/\/products\/booking-app/, async (route) => { await held; await route.continue().catch(() => {}); });

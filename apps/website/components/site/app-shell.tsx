@@ -20,7 +20,7 @@ import { AppMenu } from "./app-menu";
 import { AppSidebar, under } from "./app-sidebar";
 import { Logo } from "./logo";
 import { PanelFrame } from "./panel-frame";
-import { ProductMotion } from "./product-motion";
+import { ProductMotion } from "./product-motion-soon";
 import { Search } from "./search";
 import { SidebarToggle } from "./sidebar-toggle";
 import { ThemeButton } from "./theme-button";
@@ -78,9 +78,7 @@ export function AppShell({ nav, children }: { nav: AppNav; children: React.React
             </main>
           </div>
         </PanelFrame>
-        <Suspense>
-          <ProductMotion />
-        </Suspense>
+        <ProductMotion />
       </div>
   );
 }

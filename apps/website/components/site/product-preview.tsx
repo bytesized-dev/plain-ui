@@ -125,12 +125,14 @@ export function ProductPreview({ slug, video, live, ...stage }: { slug: string; 
       for (const one of el.parentElement!.children) if (one !== el && one instanceof HTMLElement && !one.inert && !one.matches("script, style, [data-sonner-toaster]")) others.push(one);
     for (const el of others) el.inert = true;
     const title = document.title;
-    document.title = `Preview of the ${stage.title} · Plain UI`;
+    const mine = `Preview of the ${stage.title} · Plain UI`;
+    document.title = mine;
     return () => {
       document.documentElement.style.overflow = "";
       document.body.style.paddingRight = "";
       for (const el of others) el.inert = false;
-      document.title = title;
+      /* The next page can have its own by now. */
+      if (document.title === mine) document.title = title;
     };
   }, [out, stage.title]);
 

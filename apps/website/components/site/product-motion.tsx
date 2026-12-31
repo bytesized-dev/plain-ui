@@ -233,10 +233,13 @@ export function ProductMotion() {
     const moved = (e: Event) => (itself(e) ? trip?.stop() : start(location.pathname));
     const { navigation } = window as { navigation?: Navigation };
     document.addEventListener("click", press, true);
+    /* It comes after the page, so a test has to know when. */
+    document.documentElement.dataset.productMotion = "";
     if (navigation) navigation.addEventListener("navigate", travels);
     else window.addEventListener("popstate", moved, true);
     return () => {
       document.removeEventListener("click", press, true);
+      delete document.documentElement.dataset.productMotion;
       navigation?.removeEventListener("navigate", travels);
       window.removeEventListener("popstate", moved, true);
       trip?.stop();
