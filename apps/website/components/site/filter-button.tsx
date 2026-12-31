@@ -12,6 +12,8 @@ export type FilterGroup = {
   picked: string;
   /** The one that is on until someone picks another. */
   usual: string;
+  /** It leaves the list as it is, so the page stays where it is. */
+  stays?: boolean;
   /** Gets the id of one of the choices. */
   onPick: (id: string) => void;
 };

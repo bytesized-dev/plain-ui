@@ -9,12 +9,12 @@ import type { Entry } from "@/lib/library";
 const ADDED: string[][] = [["products", "studio", "teamwork", "workspace", "money", "billing", "console", "applications", "booking"], ["onboarding"], ["auth"]];
 
 /** What a card needs of an entry. The home page carries the first ones. */
-export type LibraryCard = Pick<Entry, "kind" | "title" | "href" | "pro" | "mode" | "pictures" | "thumb" | "live">;
+export type LibraryCard = Pick<Entry, "kind" | "title" | "href" | "pro" | "mode" | "pictures" | "thumb" | "live" | "film">;
 
 /** A card, and where it comes from. */
 export type ListedCard = LibraryCard & Partial<Pick<Entry, "group" | "from">>;
 
-const cardOf = ({ kind, title, href, pro, mode, pictures, thumb, live }: LibraryCard): LibraryCard => ({ kind, title, href, pro, mode, pictures, live, thumb: pictures ? undefined : thumb });
+const cardOf = ({ kind, title, href, pro, mode, pictures, thumb, live, film }: LibraryCard): LibraryCard => ({ kind, title, href, pro, mode, pictures, live, film, thumb: pictures ? undefined : thumb });
 
 /** The first of each list, then the second of each, and so on. */
 export const inTurn = <T>(lists: T[][]) => Array.from({ length: Math.max(0, ...lists.map((list) => list.length)) }, (_, at) => lists.flatMap((list) => list.slice(at, at + 1))).flat();
