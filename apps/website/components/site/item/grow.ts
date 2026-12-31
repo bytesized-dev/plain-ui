@@ -41,7 +41,11 @@ export function grow(view: HTMLElement, { box, thing, out = false, under }: { /*
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const seen = from && from.width > 0 && from.bottom > 0 && from.top < innerHeight;
 
-  if (under && under !== "itself") play(under, [{ opacity: 1 }, { opacity: 0 }], { easing: "ease-out" });
+  /* One page after the other: what is on the first is gone before its ground lets the second through, so their words never lie on each other. */
+  if (under && under !== "itself") {
+    play(under.lastElementChild!, [{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0 }], { easing: "linear" });
+    play(under, [{ opacity: 1 }, { opacity: 1, offset: 0.25 }, { opacity: 0, offset: 0.75 }, { opacity: 0 }], { easing: "linear" });
+  } else if (under) play(view.querySelector("[data-item-behind]")!, [{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], { easing: "linear" });
   else play(view.querySelector("[data-item-behind]")!, [{ opacity: 0 }, { opacity: 1 }], { easing: "ease-out" });
   const bar = under ? null : document.querySelector(BAR);
   /* What is in it goes first. Its background waits until the page under it is covered, or that would shine through. */
@@ -49,9 +53,9 @@ export function grow(view: HTMLElement, { box, thing, out = false, under }: { /*
     play(bar.firstElementChild!, [{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { easing: "linear" });
     play(bar, [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { easing: "linear" });
   }
-  for (const el of view.querySelectorAll("[data-item-around]")) play(el, out ? [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }] : [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { easing: "linear" });
+  if (!under || under === "itself") for (const el of view.querySelectorAll("[data-item-around]")) play(el, out ? [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }] : [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], { easing: "linear" });
 
-  if (calm || !seen) play(stage, [{ opacity: 0 }, { opacity: 1 }]);
+  if (calm || !seen) play(stage, under ? [{ opacity: 0 }, { opacity: 0, offset: out ? 0.6 : 0.25 }, { opacity: 1 }] : [{ opacity: 0 }, { opacity: 1 }], under ? { easing: "linear" } : {});
   else {
     const [cardX, cardY] = middle(from);
     const [x, y] = middle(to);
@@ -59,9 +63,12 @@ export function grow(view: HTMLElement, { box, thing, out = false, under }: { /*
     const dy = cardY - y;
     const sides = (to.width - from.width) / 2;
     const ends = (to.height - from.height) / 2;
+    /* The graphics card and the page each move a part of this, and while the next page starts up they don't keep step: the picture
+       slips out of its frame. A property that only the page can change keeps all of it together. */
+    const [first, last] = under ? [{ outlineOffset: "0px" }, { outlineOffset: "1px" }] : [];
     play(stage, [
-      { transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(${ends}px ${sides}px round ${corner(box!)}px)` },
-      { transform: "none", clipPath: `inset(0px round ${corner(stage)}px)` },
+      { transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(${ends}px ${sides}px round ${corner(box!)}px)`, ...first },
+      { transform: "none", clipPath: `inset(0px round ${corner(stage)}px)`, ...last },
     ]);
     if (inside && now && thing) {
       const [thingX, thingY] = middle(thing.rect);
@@ -73,7 +80,7 @@ export function grow(view: HTMLElement, { box, thing, out = false, under }: { /*
       /* The picture on a card can be taller than the stage, and shows whole until it is there. */
       if (page) inside.style.overflow = "visible";
       for (const el of cuts) el.style.overflow = "visible";
-      play(inside, [{ transform: `translate(${thingX - insideX - dx}px, ${fits - insideY - dy}px) scale(${scale})` }, { transform: "none" }]);
+      play(inside, [{ transform: `translate(${thingX - insideX - dx}px, ${fits - insideY - dy}px) scale(${scale})`, ...first }, { transform: "none", ...last }]);
     }
   }
   return {

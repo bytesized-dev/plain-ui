@@ -23,7 +23,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   product, on the page its card shows (`components/site/preview-link.tsx`, `startOf` in `lib/showcase.ts`). `/try/<product>` is for links
   from before that: it goes on to the same demo, and shows the linked pictures where Plain Pro isn't open (`components/site/product-window.tsx`).
 - `components/site/product-motion.tsx`: how a product opens. Its card grows into the preview on the page of the product, and Back puts it into
-  its card again, with the movement of the library (`item/grow.ts`). A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
+  its card again, with the movement of the library (`item/grow.ts`). From product to product the next preview pushes the one before out. A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
   the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview,
   and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
 - `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview". A free product shows the command to everyone, one of Pro only to someone who has Pro.

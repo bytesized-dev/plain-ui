@@ -1,7 +1,7 @@
 /*
  * The design rules of Plain UI (DESIGN.md) as lint errors, with @shadcn/lint. `pnpm lint` runs them.
  *
- * They check the website's own files. The files of the free kit are left out: they are changed in bytesized-dev/plain-ui.
+ * They check the website's own files. The files of the free kit are left out: they are changed in cjjutba/plain-ui.
  * Where a line is right to break a rule, say so on that line: `// eslint-disable-next-line shadcn/<rule> -- why`.
  */
 import { createHash } from "node:crypto";

@@ -20,7 +20,7 @@ export function LegalPage({ title, line, parts }: { title: string; line: string;
 export const LEGAL_LINK = "rounded-sm text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink focus-ring";
 
 /** The license of the free kit. */
-export const MIT_LICENSE = "https://github.com/bytesized-dev/plain-ui/blob/main/LICENSE";
+export const MIT_LICENSE = "https://github.com/cjjutba/plain-ui/blob/main/LICENSE";
 
 /** The address people write to, as a link. */
 export function SupportLink() {
