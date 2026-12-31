@@ -1039,6 +1039,6 @@
       "target": "app/parley/welcome/page.tsx"
     }
   ],
-  "docs": "The photos of the sample are files in preview/public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
+  "docs": "The photos of the sample are files in preview/public/samples/parley of bytesized-dev/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
   "type": "registry:block"
 }
