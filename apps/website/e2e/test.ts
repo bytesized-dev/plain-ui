@@ -26,8 +26,8 @@ export const test = base.extend<{ problems: string[] }>({
       page.on("pageerror", (error) => {
         /* Safari's engine reports a page Next was fetching ahead as an error when the reader leaves first. */
         if (browserName === "webkit" && /[?&]_rsc=\S+ due to access control checks\.$/.test(error.message)) return;
-        /* It says the same of what a page was asking for: all about a thing, its code, and the drawings of icons. One that does not come is asked for again, or the view says so. */
-        if (browserName === "webkit" && /\/api\/(?:items|source|icons)\/\S+ due to access control checks\.$/.test(error.message)) return;
+        /* It says the same of what a page was asking for: all about a thing, its code, the drawings of icons, and the lists of the search. One that does not come is asked for again, or the view says so. */
+        if (browserName === "webkit" && /\/api\/(?:(?:items|source|icons)\/\S+|library|docs-search|icon-shapes) due to access control checks\.$/.test(error.message)) return;
         problems.push(`The page threw: ${error.message}`);
       });
       page.on("console", (message) => {
