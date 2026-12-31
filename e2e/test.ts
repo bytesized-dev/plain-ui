@@ -6,8 +6,36 @@ export const SIZES = {
   phone: { width: 390, height: 844 },
 } as const;
 
+/* Keeps what was pressed and where the history went, in the page, so a press that seems lost can be told from a step that came back. */
+function record() {
+  const trail: string[] = [];
+  (window as unknown as { trail: string[] }).trail = trail;
+  const add = (...what: unknown[]) => trail.push([Math.round(performance.now()), ...what].join(" "));
+  for (const type of ["mousedown", "click", "submit", "focusin", "popstate", "pageshow"])
+    addEventListener(type, (event) => add(type, (event.target as Element | null)?.tagName ?? "window", (event.target as Element | null)?.textContent?.slice(0, 30) ?? ""), true);
+  for (const name of ["pushState", "replaceState", "go"] as const) {
+    const real = History.prototype[name] as (...args: unknown[]) => void;
+    History.prototype[name] = function (this: History, ...args: unknown[]) {
+      add(name, JSON.stringify((args[0] as { blockFlow?: unknown } | null)?.blockFlow ?? args[0]));
+      real.apply(this, args);
+    };
+  }
+}
+
 /** Every test fails when the page logs an error, throws, or asks our server for something that is not there. */
-export const test = base.extend<{ problems: string[] }>({
+export const test = base.extend<{ problems: string[]; trail: void }>({
+  /* Firefox on GitHub has lost a press on a sign in a few times, and never here. */
+  trail: [
+    async ({ page, browserName }, use, info) => {
+      if (browserName !== "firefox") return use();
+      await page.addInitScript(record);
+      await use();
+      if (info.status === info.expectedStatus) return;
+      const trail = await page.evaluate(() => (window as unknown as { trail?: string[] }).trail?.slice(-60)).catch(() => undefined);
+      if (trail) console.log(`What happened on ${page.url()}\n${trail.join("\n")}`);
+    },
+    { auto: true },
+  ],
   problems: [
     async ({ page, baseURL, browserName }, use) => {
       const problems: string[] = [];
@@ -19,6 +47,11 @@ export const test = base.extend<{ problems: string[] }>({
       page.on("console", (message) => {
         /* Firefox reports a font as failed when the reader leaves while it loads. The number means stopped by the page: a font that is missing or broken has another. */
         if (browserName === "firefox" && /downloadable font: download failed .* status=2152398850 /.test(message.text())) return;
+        /*
+         * Safari's engine says this when the test itself looks into a sandboxed frame or presses keys beside it, also for a
+         * frame with no script at all. The frame stays closed. What shows an email checks that it holds nothing to run.
+         */
+        if (browserName === "webkit" && /^Blocked script execution in 'about:(srcdoc|blank)' because the document's frame is sandboxed/.test(message.text())) return;
         if (message.type() === "error") problems.push(`The console says: ${message.text()}`);
       });
       page.on("response", (response) => {
