@@ -38,7 +38,6 @@ the commands.
 - `docs/demos/`: one live demo for each component. `docs/examples/`: two to four examples of
   each. `docs/screen-demos/`: the demo of each screen, with its sample data in `docs/samples/`.
 - `docs/icon-drawings.ts`: maps the name of each icon to its drawing.
-- `skills/`: the free skill for coding agents, "Test like a real user". `e2e/test-skill.spec.ts` tries its script.
 - `preview/`: a small app to try the parts in. It has no design and is never deployed.
 
 ## Rules
