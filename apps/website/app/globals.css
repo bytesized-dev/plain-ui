@@ -262,3 +262,8 @@ body > :is([role="dialog"], [role="alertdialog"], [data-radix-popper-content-wra
 .shiki .l {
   color: var(--brand);
 }
+
+/* On a phone the window around a screen shows the menu of its demo (view-talk.tsx). */
+html[data-menu-around] [data-demo-menu] {
+  display: none;
+}

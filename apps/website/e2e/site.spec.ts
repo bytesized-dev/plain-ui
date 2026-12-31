@@ -2435,7 +2435,7 @@ for (const width of [1024, 768, 375, 320])
     boxes.forEach((box, n) => expect(box.left, `part ${n}`).toBeGreaterThanOrEqual(n ? boxes[n - 1].right - 1 : 0));
     expect(boxes.at(-1)!.right).toBeLessThanOrEqual(width);
     expect(boxes.at(-1)!.bottom).toBeLessThanOrEqual(800);
-    await bar.getByRole("button", { name: "Go to the options" }).press("Enter");
+    await bar.getByRole("button", { name: "Options", exact: true }).press("Enter");
     await expect(page.getByRole("group", { name: "Theme" }).getByRole("button", { name: "Dark" }).filter({ visible: true })).toBeInViewport();
     await expect(bar).toBeInViewport();
     /* The code comes into view, also when the preview was scrolled away. */

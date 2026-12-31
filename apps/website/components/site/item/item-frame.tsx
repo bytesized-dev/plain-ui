@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 
 import { useProClosed } from "@/components/docs/pro-open";
-import { LiveFrame } from "@/components/site/live-frame";
+import { LiveFrame, type LiveFrameProps } from "@/components/site/live-frame";
 import { phonePictures, ProPicture } from "@/components/site/pro-picture";
 import type { ItemData } from "@/lib/item-data";
 import type { Mode } from "@/lib/look";
@@ -26,6 +26,9 @@ type Props = {
   /** It is on its way back into its card. */
   leaving?: boolean;
   onReady?: () => void;
+  /** The menu of a demo is shown around the frame, so the demo leaves its own out. */
+  outside?: boolean;
+  onMenu?: LiveFrameProps["onMenu"];
 };
 
 /** Something that runs in the box around it. Out of a card it comes with the picture of that card, until it runs and is at its place. Where Plain Pro is closed it stays a picture. */
@@ -81,7 +84,7 @@ const PHONE = "m-auto h-fit rounded-[28px] shadow-pop aspect-[390/780] w-[min(39
  * each other all the way. A box that is lower than that shape shows less of its foot.
  */
 function PageFrame(props: Props) {
-  const { item, view, mode, viewport = "desktop", there, leaving } = props;
+  const { item, view, mode, viewport = "desktop", there, leaving, outside, onMenu } = props;
   const { closed, live, asCard, drawn, demos, frame } = useRuns(props);
   const small = useSyncExternalStore(watchSmall, () => matchMedia(SMALL).matches, () => false);
   /* A page at phone size, on a computer. */
@@ -96,7 +99,7 @@ function PageFrame(props: Props) {
         <div
           className={cn("absolute inset-0 overflow-hidden", closed ? "bg-canvas dark:bg-surface" : "bg-page", phone && PHONE)}
         >
-          {!closed && live && <LiveFrame {...frame} item={{ live, mode, pro: demos }} width={(phone || small ? PAGE_SIZES.phone : PAGE_SIZES.wide).width} />}
+          {!closed && live && <LiveFrame {...frame} onMenu={onMenu} item={{ live, mode, pro: demos, outside }} width={(phone || small ? PAGE_SIZES.phone : PAGE_SIZES.wide).width} />}
           {closed && view && drawn && <ProPicture pictures={((phone || small) && pictures?.phone ? phonePictures(pictures) : pictures) ?? {}} mode={mode} alt={`${item.title}, ${view.label}`} />}
           {closed && !drawn && !item.picture && NOTHING}
         </div>

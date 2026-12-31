@@ -340,6 +340,27 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
     [reach, lends, giveBack, lend, fill, want, addressOf],
   );
   const step = useCallback((by: 1 | -1) => items[at + by] && go(items[at + by].name), [items, at, go]);
+  const peek = useCallback(
+    (by: 1 | -1) => {
+      const next = items[at + by];
+      if (!next) return;
+      const card = reach(next.name);
+      return { name: next.name, title: next.title, picture: pictureOf(card), demo: kind === "component" && !next.pro && !next.own };
+    },
+    [items, at, reach, kind],
+  );
+  /* The ones on both sides are asked for early, so a swipe never brings in an empty page. */
+  useEffect(() => {
+    if (shown?.is !== "open" || !shown.there || !matchMedia("(max-width: 639px)").matches) return;
+    const soon = requestAnimationFrame(() => {
+      for (const next of [items[at - 1], items[at + 1]]) {
+        if (!next) continue;
+        want(next.name);
+        for (const img of reach(next.name)?.querySelectorAll("img") ?? []) img.loading = "eager";
+      }
+    });
+    return () => cancelAnimationFrame(soon);
+  }, [shown, items, at, want, reach]);
   const follows = useCallback(
     (link: HTMLAnchorElement) => {
       const next = link.origin === window.location.origin && !link.target && !link.hash && items.find(({ name }) => link.pathname === addressOf(name));
@@ -429,7 +450,7 @@ export function ItemCards({ kind, items, onReach, className, children }: { kind:
             there={shown.there}
             onAgain={lost === item.name ? () => want(item.name) : undefined}
             onBack={back}
-            place={{ at, count: items.length, onStep: step }}
+            place={{ at, count: items.length, onStep: step, peek }}
             onGo={follows}
           />,
           document.body,

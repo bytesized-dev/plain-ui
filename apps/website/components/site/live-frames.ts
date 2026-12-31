@@ -16,10 +16,13 @@ import { LIVE } from "./view-talk";
  * - `{ drawn: address }` comes once that can be used.
  * - `{ failed: true }` comes when it broke.
  * - `{ height }` says how tall a part is.
+ * - `{ swipe }` is a finger that went sideways in it (swipe.ts).
+ * - `{ menu }` is the menu of a demo, which `outside` in the request asks it to leave out. `{ pick }` picks from it.
  */
 
 /** Something that runs. `live` is its address, on the site or in Plain Pro. */
-export type LiveItem = { live: string; pro?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode };
+export type LiveItem = { live: string; pro?: boolean; /** Left out, it is in the mode of the site. */ mode?: Mode; /** The menu of a demo is shown around the frame. */ outside?: boolean };
+export type DemoMenu = { label: string; value: string; options: { value: string; label: string }[] };
 
 /** What an app in a frame may use: its own Copy buttons, its own full screen, and a screen that stays on. */
 const ALLOWS = "clipboard-write; fullscreen; screen-wake-lock";
@@ -30,7 +33,7 @@ const LATE = 25_000;
 /** A page that says nothing this long after it loaded is not ours: the browser's own page for a lost connection. */
 const SILENT = 5000;
 
-export type Shown = { drawn: boolean; failed: boolean; /** How tall a part says it is. */ height: number };
+export type Shown = { drawn: boolean; failed: boolean; /** How tall a part says it is. */ height: number; menu?: DemoMenu };
 const NOTHING: Shown = { drawn: false, failed: false, height: 0 };
 
 class LiveFrame {
@@ -71,6 +74,8 @@ class LiveFrame {
       if (!this.shown.drawn) this.ask();
     }
     if (typeof data.height === "number") this.change({ height: Math.min(1200, Math.ceil(data.height)) });
+    if (typeof data.swipe?.dx === "number") this.place?.dispatchEvent(new CustomEvent("plain:swipe", { bubbles: true, detail: data.swipe }));
+    if ("menu" in data) this.change({ menu: data.menu ?? undefined });
     /* The page broke. It hears the next thing all the same. */
     if (data.failed) {
       clearTimeout(this.late);
@@ -85,7 +90,11 @@ class LiveFrame {
   };
 
   private ask() {
-    if (this.hears && this.item) this.frame?.contentWindow?.postMessage({ open: this.item.live, mode: this.item.mode ?? null }, this.origin());
+    if (this.hears && this.item) this.frame?.contentWindow?.postMessage({ open: this.item.live, mode: this.item.mode ?? null, outside: !!this.item.outside }, this.origin());
+  }
+
+  pick(value: string) {
+    this.frame?.contentWindow?.postMessage({ pick: value }, this.origin());
   }
 
   private wait() {
@@ -146,10 +155,10 @@ class LiveFrame {
 
   private open(item: LiveItem) {
     const same = this.item?.live === item.live;
-    if (same && this.item?.mode === item.mode) return;
+    if (same && this.item?.mode === item.mode && this.item?.outside === item.outside) return;
     this.item = item;
     if (!same) {
-      this.shown = { ...this.shown, drawn: false, failed: false };
+      this.shown = { ...this.shown, drawn: false, failed: false, menu: undefined };
       this.wait();
     }
     /* Local pages have no message listener. The saved theme can arrive before the first load. */
