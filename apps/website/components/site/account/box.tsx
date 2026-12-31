@@ -1,5 +1,8 @@
+import { COLUMN } from "@/components/site/frame";
 import { cn } from "@/lib/utils";
 
+/** What the account and the page after paying stand in. */
+export const ACCOUNT_COLUMN = cn(COLUMN, "flex flex-1 flex-col");
 /** The side space of a page of the site. */
 export const PAGE = "px-5 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-14";
 

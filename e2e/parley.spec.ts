@@ -892,6 +892,10 @@ walk({
     await type(box(page, "Text"), "Your shelf is ready, [answer 1].");
     await expect(page.getByRole("region", { name: "The email to them" }).getByText("Welcome,")).toBeVisible();
     await expect(page.frameLocator("iframe").getByText("Your shelf is ready, [answer 1].")).toBeVisible();
+    /* The frame may not run scripts, and the email holds none. */
+    const runs = await page.frameLocator("iframe").locator("body").evaluate((body) =>
+      [...body.ownerDocument.querySelectorAll("*")].filter((part) => part.localName === "script" || [...part.attributes].some((one) => one.name.startsWith("on") || /^\s*javascript:/i.test(one.value))).length);
+    expect(runs).toBe(0);
     await press(button(page, "Send a test"));
     const dialog = page.getByRole("dialog");
     await type(dialog.getByRole("textbox", { name: "Send it to" }), "fail@example.com");

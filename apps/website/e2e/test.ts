@@ -21,13 +21,17 @@ export const wheel = async (page: Page, y: number) => {
 /** Every test fails when the page logs an error, throws, or asks our server for something that is not there. */
 export const test = base.extend<{ problems: string[] }>({
   problems: [
-    async ({ page, baseURL, browserName }, use) => {
+    async ({ page, baseURL, browserName }, use, { tags }) => {
       const problems: string[] = [];
+      /* Safari's engine on Linux draws films with the processor alone, and four tests at once then take twice as long. So there they play only in a test with the tag @films. */
+      if (browserName === "webkit" && !tags.includes("@films")) await filmsStill(page);
       page.on("pageerror", (error) => {
         /* Safari's engine reports a page Next was fetching ahead as an error when the reader leaves first. */
         if (browserName === "webkit" && /[?&]_rsc=\S+ due to access control checks\.$/.test(error.message)) return;
         /* It says the same of what a page was asking for: all about a thing, its code, the drawings of icons, and the lists of the search. One that does not come is asked for again, or the view says so. */
         if (browserName === "webkit" && /\/api\/(?:(?:items|source|icons)\/\S+|library|docs-search|icon-shapes) due to access control checks\.$/.test(error.message)) return;
+        /* And of the film of a product, which product-film.ts asks for as a whole. One that does not come leaves the still, and is asked for again when its card is next seen. */
+        if (browserName === "webkit" && /\/pro\/[a-z]+-loop(?:-small|-phone)?\.mp4 due to access control checks\.$/.test(error.message)) return;
         problems.push(`The page threw: ${error.message}`);
       });
       page.on("console", (message) => {
@@ -97,6 +101,15 @@ export function pick(page: Page, mode: string) {
     /* The scan opens frames that have no storage. */
     if (origin !== "null") localStorage.setItem("plain-look", look);
   }, JSON.stringify({ mode, density: "comfortable" }));
+}
+
+/** Opens the page as someone who asked for less data, so the films of the products stay stills. For a test about something else on a page with many. */
+export function filmsStill(page: Page) {
+  return page.addInitScript(() => {
+    /* Only the films ask for this one. `navigator.connection` would also stop pages from being fetched ahead. */
+    const ask = window.matchMedia.bind(window);
+    window.matchMedia = (query) => ask(query === "(prefers-reduced-data: reduce)" ? "all" : query);
+  });
 }
 
 export async function open(page: Page, path: string) {

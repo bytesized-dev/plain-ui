@@ -6,7 +6,7 @@ import { SCORES } from "@/components/icons/icon-scores";
 import { REPO_URL } from "@/lib/install";
 import { ON_SALE } from "@/lib/pricing";
 
-import { SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
+import { SIZES, expect, filmsStill, open, pick, ready, settled, test, wheel } from "./test";
 
 /* What people come to the site for: to find a part and copy its command. */
 
@@ -2279,7 +2279,7 @@ test("the video of a product goes on from where it was after a reload", { tag: "
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
-test("someone can leave the page of a product just as its video starts", async ({ page }) => {
+test("someone can leave the page of a product just as its video starts", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   /* Firefox never finished the next page when a video had just begun to load, which takes about a tenth of a second. */
   for (let wait = 70; wait <= 130; wait += 6) {
@@ -2842,17 +2842,25 @@ for (const [size, viewport] of Object.entries(SIZES))
   test(`the page of a Pro product has Install only for someone with Pro, on ${size}`, async ({ page, context, baseURL }) => {
     await page.setViewportSize(viewport);
     await page.route("**/api/account", (route) => route.fulfill({ json: { email: "mara@example.com", name: "Mara Stone", saved: [], pro: true, bought: true } }));
+    /* The header asks once on each page of someone who is signed in, a moment after it loads. Safari's engine reports a question that is still open when its page is left, so the answer comes first. */
+    const visit = async (path: string, member: boolean) => {
+      const answer = member && page.waitForEvent("requestfinished", (request) => request.url().endsWith("/api/account"));
+      await open(page, path);
+      await answer;
+    };
     const install = page.getByRole("heading", { name: "Install", exact: true });
     const key = page.getByRole("link", { name: "Your key" });
     const more = page.getByRole("heading", { name: "More products" });
     for (const plan of [undefined, "free", "pro"]) {
+      /* The page that is open would ask too when it sees another person's cookie, just before it is left. */
+      await page.goto("about:blank");
       await context.clearCookies();
       if (plan) await context.addCookies([{ name: "plain_account", value: plan, url: baseURL! }]);
-      await open(page, "/products/ai-assistant-app");
+      await visit("/products/ai-assistant-app", !!plan);
       await expect(more).toBeVisible();
       await expect(install).toBeVisible({ visible: plan === "pro" });
       await expect(key).toBeVisible({ visible: plan === "pro" });
-      await open(page, "/products/forms-and-surveys-app");
+      await visit("/products/forms-and-surveys-app", !!plan);
       await expect(install).toBeVisible();
     }
   });
@@ -3206,6 +3214,8 @@ const CARDS = [
 ];
 
 test("a card stands still under the mouse", async ({ page }) => {
+  /* A film that begins while the mouse is on its card is no answer to the mouse. */
+  await filmsStill(page);
   await page.setViewportSize(SIZES.desktop);
   for (const [path, href] of CARDS) {
     await open(page, path);
