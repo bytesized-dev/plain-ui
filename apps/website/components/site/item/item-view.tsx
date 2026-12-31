@@ -132,6 +132,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const over = state !== undefined;
   const inspectorId = useId();
   const inspectorRef = useRef<HTMLElement>(null);
+  /* Whether the page was last sent to the options. It may still be on its way there. */
+  const toOptions = useRef(false);
   const hideRef = useRef<HTMLButtonElement>(null);
   const showRef = useRef<HTMLButtonElement>(null);
   const fullRef = useRef<HTMLButtonElement>(null);
@@ -356,8 +358,13 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   /* The bar stays while the page scrolls, so there the preview may be out of sight. */
   const pickTab = (next: "preview" | "code") => {
     setTab(next);
-    const stage = stageRef.current;
-    if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    /* On its way to the options the page would go on there. Get there first, and come back a frame later: Safari drops a scroll back in the same one. */
+    if (toOptions.current) inspectorRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+    requestAnimationFrame(() => {
+      const stage = stageRef.current;
+      if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
+    toOptions.current = false;
   };
   const tabs = (className?: string) => canCode && (
     <div onPointerEnter={near} onFocus={near} className={cn(forPro, className)}>
@@ -507,7 +514,10 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           {goBack}
           {steps}
           {tabs()}
-          <Button type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "@5xl/viewer:hidden")} aria-label="Go to the options" data-tip="Options" onClick={() => inspectorRef.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>
+          <Button type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "@5xl/viewer:hidden")} aria-label="Go to the options" data-tip="Options" onClick={() => {
+            toOptions.current = true;
+            inspectorRef.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+          }}>
             <SlidersIcon />
           </Button>
           <Button ref={showRef} type="button" variant="ghost" size="icon-sm" className={cn(ROUND, "hidden @5xl/viewer:inline-flex")} aria-expanded={inspectorOpen} aria-controls={inspectorId} aria-label="Show inspector" data-tip="Show inspector" onClick={() => showInspector(true)}>
