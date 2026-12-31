@@ -9,7 +9,9 @@ import { LOOK_SCRIPT as KIT_SCRIPT, pinMode, setLook as setKitLook } from "./loo
 export * from "./look";
 
 const isPreview = () => location.pathname.startsWith("/view/");
-const hasOwnMode = () => isPreview() && /[?&]mode=(light|dark)(&|$)/.test(location.search);
+/* The free forms app and its parts have light and dark of their own, as in someone's own project. */
+const isApp = () => /^\/(parley|parts)(\/|$)/.test(location.pathname);
+const hasOwnMode = () => isApp() || (isPreview() && /[?&]mode=(light|dark)(&|$)/.test(location.search));
 
 /* The kit keeps a pinned mode through every change of the density, of the device and in another tab. */
 if (!LIGHT_MODE && typeof window !== "undefined" && !hasOwnMode()) pinMode("dark");
@@ -17,10 +19,10 @@ if (!LIGHT_MODE && typeof window !== "undefined" && !hasOwnMode()) pinMode("dark
 /** For <head>, before the first paint. */
 export const LOOK_SCRIPT = LIGHT_MODE
   ? KIT_SCRIPT
-  : `${KIT_SCRIPT};(function(){if(location.pathname.indexOf("/view/")===0&&/[?&]mode=(light|dark)(&|$)/.test(location.search))return;var h=document.documentElement;h.classList.add("dark");h.style.colorScheme="dark"})()`;
+  : `${KIT_SCRIPT};(function(){if(/^\\/(parley|parts)(\\/|$)/.test(location.pathname))return;if(location.pathname.indexOf("/view/")===0&&/[?&]mode=(light|dark)(&|$)/.test(location.search))return;var h=document.documentElement;h.classList.add("dark");h.style.colorScheme="dark"})()`;
 
 export function setLook({ mode, ...rest }: Parameters<typeof setKitLook>[0]) {
-  if (LIGHT_MODE) return setKitLook({ mode, ...rest });
+  if (LIGHT_MODE || isApp()) return setKitLook({ mode, ...rest });
   if (mode && mode !== "system" && isPreview()) pinMode(mode);
   if (rest.density) setKitLook(rest);
 }

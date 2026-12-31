@@ -21,9 +21,11 @@ const GOAL = 200;
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   /* The moves of the icon families come with every icon, which is 0.5 to 0.7 KB on each of these pages. */
-  ["/blocks/", 257],
+  ["/blocks/", 258],
   ["/screens/", 282],
   ["/view/", 365],
+  /* A whole app for one page, only in the normal build. */
+  ["/parley", 335],
   ["/try/", 200],
   ["/icons/", 275],
   ["/icons", 260],
@@ -35,6 +37,9 @@ const LIMITS: [address: string, kb: number][] = [
 /** The same for styles. Only /view has the classes of the screens and the blocks (app/site.css). */
 const STYLE_LIMITS: [address: string, kb: number][] = [
   ["/view/", 195],
+  /* The free forms app and its parts run in the normal build only, with every class they need. */
+  ["/parley", 195],
+  ["/parts/", 195],
   /* The landing page, Pro and Pricing have a look of their own (landing.css, landing-machine.css and sales.css), which no other page loads. */
   ["/$", 58],
   ["/pro$", 57],
