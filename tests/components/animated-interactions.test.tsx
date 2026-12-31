@@ -181,6 +181,8 @@ describe("QuickAdd and DownloadButton", () => {
   it("keeps the words when saving fails", async () => {
     render(<QuickAdd kinds={[{ id: "note", name: "Note", icon: null, placeholder: "Write" }]} onAdd={async () => ({ error: "Offline." })} />);
     await userEvent.click(screen.getByRole("button", { name: "Add something" }));
+    /* The first line takes the focus a frame later. A browser ignores that once the line is inert, and jsdom doesn't. */
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Note" })));
     await userEvent.click(screen.getByRole("button", { name: "Note" }));
     await userEvent.type(screen.getByPlaceholderText("Write"), "Hello{Enter}");
     expect(await screen.findByText("Offline.")).toBeTruthy();
