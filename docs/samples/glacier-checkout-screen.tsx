@@ -6,7 +6,7 @@ import { FreePhoto } from "./free-photo";
 
 const picture = (
   <div className="aspect-[400/220]">
-    <FreePhoto name="pin-mountains-2" at="50% 60%" />
+    <FreePhoto name="wall-frost" />
   </div>
 );
 export const PRODUCTS: Record<string, GlacierProduct> = {
