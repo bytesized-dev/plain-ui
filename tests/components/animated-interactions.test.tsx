@@ -25,7 +25,10 @@ import { Face } from "@/lib/motion-parts";
 beforeEach(() => {
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce"), addEventListener() {}, removeEventListener() {} }));
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 it("shows the letters of a person whose picture does not load", () => {
   const { container } = render(<Face person={{ name: "Ana Ruiz", src: "/nobody.webp" }} />);
@@ -185,6 +188,22 @@ describe("QuickAdd and DownloadButton", () => {
     await userEvent.type(screen.getByPlaceholderText("Write"), "Hello{Enter}");
     expect(await screen.findByText("Offline.")).toBeTruthy();
     expect((screen.getByPlaceholderText("Write") as HTMLTextAreaElement).value).toBe("Hello");
+  });
+
+  it("moves the focus at once, and never back a moment later", async () => {
+    /* A slow machine: the next frame comes when the person is typing already. */
+    const late: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((call) => late.push(call));
+    render(<QuickAdd kinds={["Note", "Task"].map((name) => ({ id: name, name, icon: null, placeholder: `Write a ${name}` }))} onAdd={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Add something" }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Note" }));
+    fireEvent.click(screen.getByRole("button", { name: "Task" }));
+    const field = screen.getByPlaceholderText("Write a Task");
+    act(() => late.splice(0).forEach((call) => call(0)));
+    expect(document.activeElement).toBe(field);
+
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Task" }));
   });
 
   it("opens the file once it is there", async () => {
