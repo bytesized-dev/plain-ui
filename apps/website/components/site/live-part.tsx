@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useProClosed, useProOpen, withMode } from "@/components/docs/pro-open";
+import { withRoom } from "@/lib/page-size";
 import { PRO_LOCAL, PRO_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import { useLook } from "./look";
+import { lookOf } from "./look-of";
 import { saves } from "./near";
 
-/* The room a view in Plain Pro has around its part, on all four sides. */
-const ROOM = 24;
 /* How long someone is on a card before its part runs, so passing over a row starts nothing. */
 const REST = 180;
 
@@ -18,9 +18,11 @@ type Props = {
   /** Where the part runs in Plain Pro, such as /view/loft-chips. */
   live: string;
   /** How large it is when it runs. */
-  size: { width: number; height: number };
+  size: { width: number; height: number; room?: boolean };
   title: string;
   className?: string;
+  /** What is behind it, also while it runs. */
+  ground?: React.ReactNode;
   /** Its picture, for when nothing can run. */
   children: React.ReactNode;
 };
@@ -29,7 +31,7 @@ type Props = {
  * The picture of a component of Pro, which runs only while the mouse or the keyboard is on its card. It is
  * to look at there: a press opens the card, and the view is where it is used.
  */
-export function LivePart({ live, size, title, className, children }: Props) {
+export function LivePart({ live, size, title, ground, className, children }: Props) {
   const box = useRef<HTMLSpanElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [active, setActive] = useState(false);
@@ -86,6 +88,7 @@ export function LivePart({ live, size, title, className, children }: Props) {
     setTall(0);
   }
 
+  const ask = useEffectEvent(() => frame.current?.contentWindow?.postMessage({ open: live, mode, look: lookOf(box.current!) }, new URL(src).origin));
   useEffect(() => {
     if (!src) return;
     const origin = new URL(src).origin;
@@ -94,7 +97,9 @@ export function LivePart({ live, size, title, className, children }: Props) {
       if (source !== frame.current?.contentWindow || from !== origin || !data) return;
       if (typeof data.height === "number") setTall(Math.min(1200, Math.ceil(data.height)));
       if (data.failed) setBroken(true);
-      if (data.drawn) {
+      /* It can hear, or it was drawn before it had the colours of this page. */
+      if (data.hello) ask();
+      if (data.drawn && data.dressed !== false) {
         clearTimeout(late);
         setDrawn(true);
       }
@@ -107,17 +112,20 @@ export function LivePart({ live, size, title, className, children }: Props) {
   }, [src]);
 
   useEffect(() => {
-    if (drawn && src) frame.current?.contentWindow?.postMessage({ open: live, mode }, new URL(src).origin);
+    if (drawn && src) ask();
   }, [drawn, src, live, mode]);
 
-  const width = size.width + ROOM * 2;
-  const height = Math.max(tall, size.height + ROOM * 2);
+  const whole = withRoom(size);
+  const width = whole.width;
+  const height = Math.max(tall, whole.height);
   const scale = Math.min(1, room.width / width, room.height / height);
   const shows = drawn && !still;
 
   return (
     <span ref={box} inert className={cn("pointer-events-none relative block overflow-hidden bg-canvas dark:bg-surface", className)}>
-      {!shows && children}
+      {ground}
+      {/* It stays until what runs is all there, so there is no empty moment. The view opens with it too. */}
+      <span className={cn(shows && "opacity-0 transition-opacity delay-(--motion-base) duration-0")}>{children}</span>
       {src && (
         <iframe
           ref={frame}
