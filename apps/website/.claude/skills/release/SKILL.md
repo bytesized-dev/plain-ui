@@ -35,7 +35,7 @@ git fetch origin --tags
 git worktree add --detach ../plain-release origin/main
 ```
 
-With no clone at hand, use `git clone https://github.com/bytesized-dev/plain-ui.git plain-release`.
+With no clone at hand, use `git clone https://github.com/cjjutba/plain-ui.git plain-release`.
 Give git relative paths, as here: in Git Bash on Windows it can misread `~` and
 `/c/...`.
 
@@ -50,9 +50,9 @@ so `cd` there first in each one. The notes and the registry are at the root of t
 
 ```bash
 sha=$(git rev-parse HEAD)
-gh api "repos/bytesized-dev/plain-ui/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | "\(.name): \(.conclusion // .status)"'
+gh api "repos/cjjutba/plain-ui/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | "\(.name): \(.conclusion // .status)"'
 gh run list --workflow test-site.yml --branch main --commit "$sha" --limit 1 --json status,conclusion,url
-gh api "repos/bytesized-dev/plain-ui/pulls?state=open&per_page=100" --jq '.[] | select(.head.ref | test("^(release|hotfix)/")) | "\(.number) \(.head.ref)"'
+gh api "repos/cjjutba/plain-ui/pulls?state=open&per_page=100" --jq '.[] | select(.head.ref | test("^(release|hotfix)/")) | "\(.number) \(.head.ref)"'
 node --no-warnings scripts/release.ts plan
 ```
 

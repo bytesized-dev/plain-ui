@@ -6,11 +6,11 @@
   "homepage": "https://plainui.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bytesized-dev/plain-ui.git",
+    "url": "git+https://github.com/cjjutba/plain-ui.git",
     "directory": "apps/website"
   },
   "bugs": {
-    "url": "https://github.com/bytesized-dev/plain-ui/issues"
+    "url": "https://github.com/cjjutba/plain-ui/issues"
   },
   "engines": {
     "node": "24.x"
