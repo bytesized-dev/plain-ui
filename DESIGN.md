@@ -218,7 +218,8 @@ another one. Provider logos are the only exception.
 ## Sound
 
 An icon can have a sound. It is cut from real recordings, never from an oscillator. The recordings are MP3s in
-`components/icons/sounds/`, and `icon-scores.ts` says which of them an icon plays, and when.
+`components/icons/sounds/`, and `icon-scores.ts` says which of them an icon plays, and when. The files there with
+the name of an icon only pass on a shared recording, for apps that import the old name. Nothing here uses them, and a new icon gets none.
 
 - Off until the app or the visitor turns it on. Sound never says something that is not also seen.
 - Only a click, a tap or a key plays it, never the pointer passing by.

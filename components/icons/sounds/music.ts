@@ -1,0 +1,2 @@
+export { pianoNoteSound as musicSound } from "./piano-note"
+/* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */
