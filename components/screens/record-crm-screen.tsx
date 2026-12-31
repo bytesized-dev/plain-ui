@@ -1317,6 +1317,7 @@ function ListPage({
         <Blank
           title={`No ${title.toLowerCase()} yet`}
           text={!can.create ? `Every ${one} shows up here, with the emails, notes and tasks about it.` : object === "deals" ? "A deal is one sale you are working on. Add the first and move it along as it goes." : `Add the first ${one} and it shows up here, with every email, note and task about it.`}
+          art
         >
           {onImport && (
             <button type="button" onClick={() => onImport(object)} className={btn}>
@@ -4845,9 +4846,17 @@ function Recipients({ label, value, onValue }: { label: string; value: string[];
 
 /* ------------------------------------------------------------ small parts -- */
 
-function Blank({ title, text, role, children }: { title: string; text: string; role?: "alert"; children?: React.ReactNode }) {
+function Blank({ title, text, art = false, role, children }: { title: string; text: string; art?: boolean; role?: "alert"; children?: React.ReactNode }) {
   return (
     <div role={role} data-crm-moves="" className="flex min-h-0 flex-1 animate-[crm-in_200ms_ease-out] flex-col items-center justify-center gap-2 overflow-y-auto p-6 text-center">
+      {art && (
+        <svg aria-hidden width="168" height="134" viewBox="0 0 168 134" fill="none" className="mb-3 text-line-strong">
+          <path d="M34 0v134M134 0v134M0 17h168M0 117h168" stroke="currentColor" strokeDasharray="3 4" />
+          <rect x="48" y="33" width="72" height="68" rx="10" className="fill-surface" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="58" y="44" width="14" height="14" rx="4" className="fill-brand" />
+          <path d="M80 51h28M58 70h50M58 80h36M58 90h22" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      )}
       <h2 className="text-[20px] leading-7 font-semibold tracking-[-0.4px]">{title}</h2>
       <p className="max-w-[380px] font-normal text-balance text-ink-2">{text}</p>
       {children && <div className="mt-3 flex flex-wrap justify-center gap-2">{children}</div>}

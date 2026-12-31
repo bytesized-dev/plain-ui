@@ -18,21 +18,19 @@ import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { CircleCheckIcon } from "@/components/icons/circle-check"
 import { CreditCardIcon } from "@/components/icons/credit-card"
 import { FolderIcon } from "@/components/icons/folder"
-import { GlobeIcon } from "@/components/icons/globe"
 import { HomeIcon } from "@/components/icons/home"
+import type { IconProps } from "@/components/icons/icon"
 import { InboxIcon } from "@/components/icons/inbox"
 import { LayoutIcon } from "@/components/icons/layout"
 import { MenuIcon } from "@/components/icons/menu"
 import { MessageTextIcon } from "@/components/icons/message-text"
 import { MonitorIcon } from "@/components/icons/monitor"
-import { PackageIcon } from "@/components/icons/package"
 import { ReceiptIcon } from "@/components/icons/receipt"
 import { SearchIcon } from "@/components/icons/search"
 import { SendIcon } from "@/components/icons/send"
 import { SettingsIcon } from "@/components/icons/settings"
 import { ShareIcon } from "@/components/icons/share"
 import { ShirtIcon } from "@/components/icons/shirt"
-import { ShoppingBagIcon } from "@/components/icons/shopping-bag"
 import { SmartphoneIcon } from "@/components/icons/smartphone"
 import { SquarePenIcon } from "@/components/icons/square-pen"
 import { StoreIcon } from "@/components/icons/store"
@@ -41,7 +39,6 @@ import { TriangleAlertIcon } from "@/components/icons/triangle-alert"
 import { TruckIcon } from "@/components/icons/truck"
 import { UserIcon } from "@/components/icons/user"
 import { XIcon } from "@/components/icons/x"
-import type { IconProps } from "@/components/icons/icon"
 import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -58,7 +55,8 @@ import { Switch } from "@/components/ui/switch"
  * The look is this screen's own. It sets Plain's tokens again on its outer
  * element, so nothing outside it changes. Change the colours here. --bar is
  * the top bar, --pick a chosen card, --glow the two lights behind the deck,
- * --sheen the cards that wait, --mark the square with the initials.
+ * --sheen the cards that wait, --mark the square with the initials. The --art
+ * colours are for the drawings in the guide.
  */
 const look = [
   "[font-family:'Inter_Variable',system-ui,sans-serif]",
@@ -70,6 +68,7 @@ const look = [
   "[--bar-3:#38383b] [--bar-main:#ffffff] [--bar-main-ink:#303030] [--bar-main-hover:#ebebeb] [--banner:#1a1a1a] [--banner-line:#3a3a3a]",
   "[--pick:#303030] [--pick-ink:#ffffff] [--pick-ink-2:#b5b5b5] [--mark:#8ce8d0] [--mark-ink:#0c3b30]",
   "[--main:#404040] [--main-ink:#ffffff] [--main-hover:#1a1a1a] [--glow-a:#c9c5ed] [--glow-b:#b1e1d8] [--sheen:#f9f9f9] [--sheen-2:#ececec]",
+  "[--art-paper:#ffffff] [--art-blue:#e0edff] [--art-blue-2:#4b7fd6] [--art-lilac:#e6e0fd] [--art-lilac-2:#6a55cf] [--art-rose:#fbdfd9] [--art-rose-2:#d9603f] [--art-green:#2f7d5b] [--art-ink:#2b2b2b]",
   "[--elev-main:inset_0_-1px_0_1px_rgb(0_0_0/0.8),inset_0_0_0_1px_#303030,inset_0_0.5px_0_1.5px_rgb(255_255_255/0.25)]",
   "[--elev-plain:inset_0_-1px_0_#b5b5b5,inset_0_0_0_1px_rgb(0_0_0/0.1)] [--elev-edge:inset_0_0_0_1px_rgb(0_0_0/0.09),inset_0_-1px_0_rgb(0_0_0/0.09)]",
   "[--elev-card:0_1px_0_rgb(26_26_26/0.07)] [--elev-deck:0_0_7px_rgb(26_26_26/0.08),0_14px_32px_-8px_rgb(26_26_60/0.18)] [--elev-float:0_4px_12px_rgb(26_26_26/0.2)]",
@@ -79,6 +78,7 @@ const look = [
   "dark:[--bar:#0a0a0a] dark:[--bar-2:#262626] dark:[--bar-line:#4a4a4a]",
   "dark:[--pick:#ebebeb] dark:[--pick-ink:#1a1a1a] dark:[--pick-ink-2:#525252]",
   "dark:[--main:#ebebeb] dark:[--main-ink:#1a1a1a] dark:[--main-hover:#ffffff] dark:[--glow-a:#40387a] dark:[--glow-b:#17584d] dark:[--sheen:#2b2b2b] dark:[--sheen-2:#1c1c1c]",
+  "dark:[--art-paper:#141414] dark:[--art-blue:#20304a] dark:[--art-blue-2:#7ba6ee] dark:[--art-lilac:#2f2952] dark:[--art-lilac-2:#a797f5] dark:[--art-rose:#47271f] dark:[--art-rose-2:#f08a6c] dark:[--art-green:#58b98e] dark:[--art-ink:#e3e3e3]",
   "dark:[--elev-main:inset_0_-1px_0_rgb(0_0_0/0.35)] dark:[--elev-plain:inset_0_0_0_1px_rgb(255_255_255/0.16)] dark:[--elev-edge:inset_0_0_0_1px_rgb(255_255_255/0.09)]",
   "dark:[--elev-deck:0_0_0_1px_rgb(255_255_255/0.07),0_16px_32px_-8px_rgb(0_0_0/0.7)] dark:[--elev-float:0_0_0_1px_rgb(255_255_255/0.14),0_8px_20px_rgb(0_0_0/0.6)]",
 ]
@@ -186,7 +186,7 @@ type DeckOnboardingTask = {
   action: string
   /** A second, quieter button. */
   second?: string
-  /** An icon by what it is about, or any element about 136 by 100. "goods" shows your photos of goods, if you pass some. */
+  /** One of the drawings here, or any element about 136 by 100. */
   art?: DeckOnboardingArt | React.ReactElement
 }
 
@@ -344,8 +344,6 @@ function DeckOnboardingScreen({
   helpHref,
   nav = NAV,
   channels = CHANNELS,
-  shopPhoto,
-  goodsPhotos,
   settingsHref = "/settings",
   onNavigate,
   onSearch,
@@ -374,10 +372,6 @@ function DeckOnboardingScreen({
   nav?: DeckOnboardingLink[]
   /** The second list in the sidebar. */
   channels?: DeckOnboardingLink[]
-  /** The address of a photo of a shop, for the banners. */
-  shopPhoto?: string
-  /** The addresses of up to three photos of goods, for the first task. */
-  goodsPhotos?: string[]
   settingsHref?: string
   /** Hands the links to your router. */
   onNavigate?: (href: string) => void
@@ -441,107 +435,105 @@ function DeckOnboardingScreen({
   const leave = () => handOver(() => actions.onDone?.({ picks, skipped, storeName, plan, done: taskIds.filter((id) => done.includes(id)) }))
 
   return (
-    <PicturesContext value={{ shop: shopPhoto, goods: goodsPhotos }}>
-      <div data-density="comfortable" className={cn(look, "flex min-h-dvh flex-col bg-page text-[13px] text-ink", className)}>
-        <style>{KEYFRAMES}</style>
-        <TopBar
-          appName={appName}
-          logo={logo}
-          storeName={storeName}
-          onSearch={onSearch}
-          onNotifications={onNotifications}
-          menu={<Nav nav={nav} channels={channels} settingsHref={settingsHref} onNavigate={onNavigate} />}
-        />
-        <div className="flex flex-1">
-          <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 overflow-y-auto border-e border-[color-mix(in_srgb,var(--surface)_30%,transparent)] bg-canvas md:block">
-            <Nav nav={nav} channels={channels} settingsHref={settingsHref} onNavigate={onNavigate} />
-          </aside>
-          <main className="relative isolate flex min-w-0 flex-1 flex-col overflow-x-clip">
-            {onDeck && (
-              <Deck
-                visit={flow.visit}
-                questions={questions}
-                at={at}
-                picks={picks}
-                moved={moved}
-                onPick={(id, chosen) => setPicks((now) => ({ ...now, [id]: chosen }))}
-                onBack={() => flow.go(questions[at - 1].id)}
-                onNext={() => flow.go(questions[at + 1].id)}
-                onFinish={async (skip) => {
-                  const goOn = onward()
-                  const answer = await attempt(() => actions.onAnswers?.({ picks, skipped: skip }), "Your answers were not saved. Try again.")
-                  if (!answer.ok) return answer.message
-                  setSkipped(skip)
-                  goOn(skip ? "guide" : "ready", "close")
-                }}
-                onReady={() => flow.go("guide", "close")}
-              />
-            )}
-            {(step === "guide" || step === "name") && (
-              <Guide
-                groups={groups}
-                done={done}
-                moved={moved}
-                helpHref={helpHref}
-                storeName={storeName}
-                banner={
-                  onTrial && banner ? (
-                    <Banner trialEnds={trialEnds} onPlan={() => flow.go("plan")} onClose={hideBanner} />
-                  ) : null
-                }
-                onTask={async (id, which) => {
-                  if (id === NAME_TASK && which === "action") return void flow.go("name")
-                  if (id === PLAN_TASK && which === "action") return void flow.go("plan")
-                  const answer = await attempt(() => actions.onTask?.(id, which), "That did not work. Try again.")
-                  if (!answer.ok) return answer.message
-                  if (answer.value === false) return false
-                  mark(id, true)
-                }}
-                onMark={async (id, isDone) => {
-                  const answer = await attempt(() => actions.onTaskDone?.(id, isDone), "That was not saved. Try again.")
-                  if (!answer.ok) return answer.message
-                  mark(id, isDone)
-                }}
-                onFinished={() => flow.go("done", "close")}
-                onLeave={leave}
-                naming={step === "name"}
-                name={storeName}
-                onName={async (name) => {
-                  const goOn = onward()
-                  const answer = await attempt(() => actions.onStoreName?.(name), "The name was not saved. Try again.")
-                  if (!answer.ok) return answer.message
-                  setStoreName(name)
-                  mark(NAME_TASK, true)
-                  goOn("guide")
-                }}
-                onCloseName={() => flow.go("guide")}
-              />
-            )}
-            {step === "plan" && (
-              <Plans
-                plans={plans}
-                currency={currency}
-                current={plan}
-                moved={moved}
-                onBack={() => flow.go("guide")}
-                onPlan={async (picked) => {
-                  const goOn = onward()
-                  const answer = await attempt(() => once("plan", JSON.stringify(picked), () => actions.onPlan?.(picked)), "The plan was not started. Try again.")
-                  if (!answer.ok) return answer.message
-                  setPlan(picked)
-                  mark(PLAN_TASK, true)
-                  goOn("guide")
-                }}
-              />
-            )}
-            {step === "done" && <Done storeName={storeName} groups={groups} moved={moved} onLeave={leave} />}
-            {onTrial && (at >= 0 || step === "guide" || step === "name") && (
-              <Trial open={trialOpen} trialEnds={trialEnds} onOpenChange={setTrialOpen} onPlan={() => flow.go("plan")} />
-            )}
-          </main>
-        </div>
+    <div data-density="comfortable" className={cn(look, "flex min-h-dvh flex-col bg-page text-[13px] text-ink", className)}>
+      <style>{KEYFRAMES}</style>
+      <TopBar
+        appName={appName}
+        logo={logo}
+        storeName={storeName}
+        onSearch={onSearch}
+        onNotifications={onNotifications}
+        menu={<Nav nav={nav} channels={channels} settingsHref={settingsHref} onNavigate={onNavigate} />}
+      />
+      <div className="flex flex-1">
+        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-60 shrink-0 overflow-y-auto border-e border-[color-mix(in_srgb,var(--surface)_30%,transparent)] bg-canvas md:block">
+          <Nav nav={nav} channels={channels} settingsHref={settingsHref} onNavigate={onNavigate} />
+        </aside>
+        <main className="relative isolate flex min-w-0 flex-1 flex-col overflow-x-clip">
+          {onDeck && (
+            <Deck
+              visit={flow.visit}
+              questions={questions}
+              at={at}
+              picks={picks}
+              moved={moved}
+              onPick={(id, chosen) => setPicks((now) => ({ ...now, [id]: chosen }))}
+              onBack={() => flow.go(questions[at - 1].id)}
+              onNext={() => flow.go(questions[at + 1].id)}
+              onFinish={async (skip) => {
+                const goOn = onward()
+                const answer = await attempt(() => actions.onAnswers?.({ picks, skipped: skip }), "Your answers were not saved. Try again.")
+                if (!answer.ok) return answer.message
+                setSkipped(skip)
+                goOn(skip ? "guide" : "ready", "close")
+              }}
+              onReady={() => flow.go("guide", "close")}
+            />
+          )}
+          {(step === "guide" || step === "name") && (
+            <Guide
+              groups={groups}
+              done={done}
+              moved={moved}
+              helpHref={helpHref}
+              storeName={storeName}
+              banner={
+                onTrial && banner ? (
+                  <Banner trialEnds={trialEnds} onPlan={() => flow.go("plan")} onClose={hideBanner} />
+                ) : null
+              }
+              onTask={async (id, which) => {
+                if (id === NAME_TASK && which === "action") return void flow.go("name")
+                if (id === PLAN_TASK && which === "action") return void flow.go("plan")
+                const answer = await attempt(() => actions.onTask?.(id, which), "That did not work. Try again.")
+                if (!answer.ok) return answer.message
+                if (answer.value === false) return false
+                mark(id, true)
+              }}
+              onMark={async (id, isDone) => {
+                const answer = await attempt(() => actions.onTaskDone?.(id, isDone), "That was not saved. Try again.")
+                if (!answer.ok) return answer.message
+                mark(id, isDone)
+              }}
+              onFinished={() => flow.go("done", "close")}
+              onLeave={leave}
+              naming={step === "name"}
+              name={storeName}
+              onName={async (name) => {
+                const goOn = onward()
+                const answer = await attempt(() => actions.onStoreName?.(name), "The name was not saved. Try again.")
+                if (!answer.ok) return answer.message
+                setStoreName(name)
+                mark(NAME_TASK, true)
+                goOn("guide")
+              }}
+              onCloseName={() => flow.go("guide")}
+            />
+          )}
+          {step === "plan" && (
+            <Plans
+              plans={plans}
+              currency={currency}
+              current={plan}
+              moved={moved}
+              onBack={() => flow.go("guide")}
+              onPlan={async (picked) => {
+                const goOn = onward()
+                const answer = await attempt(() => once("plan", JSON.stringify(picked), () => actions.onPlan?.(picked)), "The plan was not started. Try again.")
+                if (!answer.ok) return answer.message
+                setPlan(picked)
+                mark(PLAN_TASK, true)
+                goOn("guide")
+              }}
+            />
+          )}
+          {step === "done" && <Done storeName={storeName} groups={groups} moved={moved} onLeave={leave} />}
+          {onTrial && (at >= 0 || step === "guide" || step === "name") && (
+            <Trial open={trialOpen} trialEnds={trialEnds} onOpenChange={setTrialOpen} onPlan={() => flow.go("plan")} />
+          )}
+        </main>
       </div>
-    </PicturesContext>
+    </div>
   )
 }
 
@@ -1698,52 +1690,134 @@ function Done({ storeName, groups, moved, onLeave }: { storeName: string; groups
   )
 }
 
-/* ---- The pictures ---- */
+/* ---- The drawings ---- */
 
-const PicturesContext = React.createContext<{ shop?: string; goods?: string[] }>({})
-
-/** Your photo of a shop, at the end of a banner. It goes on a narrow page, and without a photo. */
+/** A shop on a street, with its door open. It goes on a narrow page. */
 function ShopFront() {
-  const { shop } = React.useContext(PicturesContext)
-  if (!shop) return null
-  /* eslint-disable-next-line @next/next/no-img-element */
-  return <img src={shop} alt="" draggable={false} className="pointer-events-none absolute inset-y-0 end-0 h-full w-[264px] object-cover max-[900px]:hidden" />
-}
-
-const ART: Record<DeckOnboardingArt, typeof GlobeIcon> = {
-  goods: ShoppingBagIcon,
-  page: LayoutIcon,
-  sign: StoreIcon,
-  card: CreditCardIcon,
-  parcel: PackageIcon,
-  globe: GlobeIcon,
-}
-
-/** What a task is about: your first goods as small photos, or an icon on a card. */
-function Art({ kind }: { kind: DeckOnboardingArt }) {
-  const { goods = [] } = React.useContext(PicturesContext)
-  const Icon = ART[kind]
-  if (kind === "goods" && goods.length)
-    return (
-      <span className="flex size-full items-center justify-center">
-        {goods.slice(0, 3).map((src, n) => (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            key={src}
-            src={src}
-            alt=""
-            draggable={false}
-            className={cn("size-[60px] shrink-0 rounded-[10px] border-2 border-(--surface) object-cover shadow-(--elev-float)", n > 0 && "-ms-5", n === 1 && "relative z-10 size-[72px]")}
-          />
-        ))}
-      </span>
-    )
   return (
-    <span className="grid size-full place-items-center">
-      <span className="grid size-[72px] place-items-center rounded-[14px] bg-surface text-ink shadow-(--elev-float)">
-        <Icon size={28} play="none" />
-      </span>
-    </span>
+    <svg viewBox="0 0 264 104" fill="none" aria-hidden className="pointer-events-none absolute end-5 bottom-0 h-[104px] w-[264px] max-[900px]:hidden">
+      {/* The house next door, and a tree. */}
+      <path d="M200 40h50v58h-50Z" fill="var(--art-blue)" />
+      <path d="M209 50h11v12h-11ZM230 50h11v12h-11ZM209 72h11v12h-11ZM230 72h11v26h-11Z" fill="var(--art-paper)" />
+      <path d="M27 98V62" stroke="var(--art-ink)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M27 24c11 0 18 9 18 20S37 66 27 66 9 55 9 44s7-20 18-20Z" fill="var(--art-green)" />
+      <path d="M27 60V44M27 54l7-7" stroke="var(--art-paper)" strokeOpacity="0.55" strokeWidth="1.6" strokeLinecap="round" />
+      {/* The shop. */}
+      <path d="M58 12h136v86H58Z" fill="var(--art-lilac)" />
+      <path d="M92 5h68a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H92a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" fill="var(--art-ink)" />
+      <path d="M101 14h30M137 14h14" stroke="var(--art-paper)" strokeWidth="3" strokeLinecap="round" />
+      <path d="M67 48h70v36H67Z" fill="var(--art-paper)" />
+      <path d="M67 84h70v4H67Z" fill="var(--art-lilac-2)" />
+      <path d="M76 84V70a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v14Z" fill="var(--art-rose-2)" />
+      <path d="M99 84l3-22h11l3 22Z" fill="var(--art-blue-2)" />
+      <circle cx="127" cy="78" r="6" fill="var(--art-green)" />
+      <path d="M149 48h32v50h-32Z" fill="var(--art-ink)" />
+      <path d="M149 48l18 6v44h-18Z" fill="var(--art-green)" />
+      <circle cx="162.5" cy="75" r="1.7" fill="var(--art-paper)" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
+        <path key={n} d={`M${52 + n * 18.5} 28h18.5v16a9.25 9.25 0 0 1-18.5 0Z`} fill={n % 2 ? "var(--art-paper)" : "var(--art-rose-2)"} />
+      ))}
+      <path d="M0 98.5h264" stroke="var(--art-ink)" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/* The thing in the round, and the colour of the round. `d` is its outline. */
+const ART: Record<DeckOnboardingArt, { d: string; fill: string; round: string; more: React.ReactNode }> = {
+  goods: {
+    d: "M20 36h38l3.4 41a3.5 3.5 0 0 1-3.5 3.8H20.1a3.5 3.5 0 0 1-3.5-3.8Z",
+    fill: "var(--art-rose-2)",
+    round: "var(--art-rose)",
+    more: (
+      <>
+        <path d="M30 42v-9.5a9 9 0 0 1 18 0V42" fill="none" stroke="var(--art-ink)" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M39 53c2.2-4 9.4-2.4 7.6 2.8-1.1 3.2-7.6 7.4-7.6 7.4s-6.5-4.2-7.6-7.4c-1.8-5.2 5.4-6.8 7.6-2.8Z" fill="var(--art-blue)" />
+      </>
+    ),
+  },
+  page: {
+    d: "M14 32h50a3.5 3.5 0 0 1 3.5 3.5v38a3.5 3.5 0 0 1-3.5 3.5H14a3.5 3.5 0 0 1-3.5-3.5v-38A3.5 3.5 0 0 1 14 32Z",
+    fill: "var(--art-blue-2)",
+    round: "var(--art-blue)",
+    more: (
+      <>
+        <path d="M14.5 41h49v31a1 1 0 0 1-1 1h-47a1 1 0 0 1-1-1Z" fill="var(--art-paper)" />
+        <path d="M18 45h24v13H18Z" fill="var(--art-blue-2)" opacity="0.35" />
+        <path d="M46 46.5h13M46 51h13M46 55.5h8M18 64.5h12M34 64.5h12M50 64.5h9" stroke="var(--art-blue-2)" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="16.5" cy="36.5" r="1.3" fill="var(--art-blue)" />
+        <circle cx="21" cy="36.5" r="1.3" fill="var(--art-blue)" />
+      </>
+    ),
+  },
+  sign: {
+    d: "M15 42h48a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V46a4 4 0 0 1 4-4Z",
+    fill: "var(--art-green)",
+    round: "var(--art-blue)",
+    more: (
+      <>
+        <path d="M19 42 39 24.5 59 42" fill="none" stroke="var(--art-ink)" strokeWidth="1.8" strokeLinejoin="round" />
+        <circle cx="39" cy="24" r="2.4" fill="var(--art-ink)" />
+        <path d="M15.5 48.5a2 2 0 0 1 2-2h43a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-43a2 2 0 0 1-2-2Z" fill="none" stroke="var(--art-blue)" strokeWidth="1.2" />
+        <path d="M23 53.5h32M29 59h20" stroke="var(--art-blue)" strokeWidth="2.6" strokeLinecap="round" />
+      </>
+    ),
+  },
+  card: {
+    d: "M14 36h50a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V40a4 4 0 0 1 4-4Z",
+    fill: "var(--art-lilac-2)",
+    round: "var(--art-lilac)",
+    more: (
+      <>
+        <path d="M10 43.5h58v7H10Z" fill="var(--art-ink)" />
+        <path d="M15.5 57.5h13M15.5 63.5h21" stroke="var(--art-blue)" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="53" cy="61.5" r="4.6" fill="var(--art-blue)" />
+        <circle cx="58.5" cy="61.5" r="4.6" fill="var(--art-paper)" opacity="0.7" />
+      </>
+    ),
+  },
+  parcel: {
+    d: "M17 36h45a3 3 0 0 1 3 3v36a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V39a3 3 0 0 1 3-3Z",
+    fill: "var(--art-rose-2)",
+    round: "var(--art-lilac)",
+    more: (
+      <>
+        <path d="M34 36h11v16.5l-5.5-3.6-5.5 3.6Z" fill="var(--art-blue)" />
+        <path d="M14 45.5h20M45 45.5h20" stroke="var(--art-ink)" strokeWidth="1.2" opacity="0.35" />
+        <path d="M19 65.5h13M19 70.5h8" stroke="var(--art-blue)" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M54 72v-9m-3.5 3.2L54 62.5l3.5 3.7" fill="none" stroke="var(--art-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  globe: {
+    d: "M39 31a24 24 0 1 1 0 48 24 24 0 0 1 0-48Z",
+    fill: "var(--art-blue-2)",
+    round: "var(--art-rose)",
+    more: (
+      <g fill="none" stroke="var(--art-blue)" strokeWidth="1.7">
+        <path d="M39 31c6.5 6.5 10 15 10 24s-3.5 17.5-10 24c-6.5-6.5-10-15-10-24s3.5-17.5 10-24Z" />
+        <path d="M16 48.5h46M16 61.5h46" />
+        <path d="m57 66 13 4.8-5.6 2.4-2.5 5.6Z" fill="var(--art-ink)" stroke="var(--art-paper)" strokeLinejoin="round" />
+      </g>
+    ),
+  },
+}
+
+/** One thing in a round of colour, with a tick beside it for the end of the task. */
+function Art({ kind }: { kind: DeckOnboardingArt }) {
+  const { d, fill, round, more } = ART[kind]
+  return (
+    <svg viewBox="0 0 137 114" fill="none" className="size-full">
+      <circle cx="72" cy="57" r="52" fill={round} />
+      <path d="M20 30v9M15.5 34.5h9M126 22v7M122.5 25.5h7" stroke="var(--art-ink)" strokeOpacity="0.45" strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="72" cy="91" rx="30" ry="3.5" fill="var(--art-ink)" fillOpacity="0.14" />
+      <g transform="translate(29 -1) scale(1.1)">
+        <path d={d} fill={fill} />
+        {more}
+      </g>
+      <circle cx="116" cy="88" r="14" fill="var(--art-paper)" />
+      <circle cx="116" cy="88" r="11" fill="var(--art-ink)" />
+      <path d="m111 88.5 3.5 3.5 6.5-7" stroke="var(--art-paper)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 

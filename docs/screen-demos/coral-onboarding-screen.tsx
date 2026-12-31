@@ -4,7 +4,6 @@ import { PlainMark } from "@/components/blocks/plain-mark";
 import { CoralOnboardingScreen, type CoralBank, type CoralOnboardingStep } from "@/components/screens/coral-onboarding-screen";
 import { toast } from "@/components/ui/toast";
 
-import { FreePhoto } from "../samples/free-photo";
 import { later, useSteps } from "./shared";
 
 const STEPS: { value: CoralOnboardingStep; label: string }[] = [
@@ -52,7 +51,6 @@ export default function CoralOnboardingScreenPreview() {
         key={picked}
         logo={<PlainMark className="text-ink" />}
         defaultStep={from}
-        pictures={{ home: <FreePhoto name="gallery-door" />, holiday: <FreePhoto name="pin-coast-1" /> }}
         /* A step in the middle starts with what came before it. */
         defaultAnswers={{
           ...(past("reasons") && { reasons: ["overview", "budget"] }),

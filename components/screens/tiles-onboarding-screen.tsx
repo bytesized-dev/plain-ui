@@ -79,7 +79,7 @@ const look = [
 
 /*
  * The moves of this screen. A step comes in from the side it lies on. A part of
- * a picture goes to its --x, --y and --turn while its tile is pointed at or
+ * a drawing goes to its --x, --y and --turn while its tile is pointed at or
  * chosen. The still frame for people who ask for less motion is at the end.
  */
 const MOTION = `
@@ -133,7 +133,7 @@ type TilesOnboardingStep =
   | "agent"
   | "done"
 
-/** One tile. `art` is a picture of 144 by 100 above the label, `icon` stands beside or over it. */
+/** One tile. `art` is a drawing of 144 by 100 above the label, `icon` stands beside or over it. */
 type TilesOnboardingOption = { value: string; label: string; icon?: React.ReactNode; art?: React.ReactNode }
 
 /** A gradient square: a base colour with soft spots on it. A spot is a colour, its middle and its size, in percent. */
@@ -236,46 +236,206 @@ function usePicture(of: number) {
   return pictures.length ? pictures[of % pictures.length] : undefined
 }
 
+/* The drawings. Each one fills the top 100px of a tile that is 144 wide. */
+
 /** Moves by x and y, and turns, while its tile is pointed at or chosen. */
-const part = (x: number, y: number, turn: number) => ({ "--x": `${x}px`, "--y": `${y}px`, "--turn": `${turn}deg` }) as React.CSSProperties
+function Part({ x = 0, y = 0, turn = 0, children }: { x?: number; y?: number; turn?: number; children: React.ReactNode }) {
+  return (
+    <g className="tiles-part" style={{ "--x": `${x}px`, "--y": `${y}px`, "--turn": `${turn}deg` } as React.CSSProperties}>
+      {children}
+    </g>
+  )
+}
 
 /** The bars of a sound. They beat while the tile is pointed at. */
-const SOUND = [6, 14, 9, 20, 12, 24, 16, 8, 18, 11, 6]
+function Bars({ x, y, step, width, heights, fill }: { x: number; y: number; step: number; width: number; heights: number[]; fill: string }) {
+  return heights.map((h, n) => (
+    <rect key={n} className="tiles-bar" style={{ "--n": n, fill } as React.CSSProperties} x={x + n * step} y={y - h / 2} width={width} height={h} rx={width / 2} />
+  ))
+}
 
-/**
- * The picture on a tile: a piece of the app, one of your photos beside it and
- * the icon in a coloured circle. `of` says which photo. Leave it out for a tile
- * that is about words.
- */
-function Piece({ of, colour, sound = false, icon }: { of?: number; colour: string; sound?: boolean; icon: React.ReactNode }) {
-  const photo = usePicture(of ?? 0)
-  const hasPhoto = of !== undefined && !!photo
+function Drawing({ children }: { children: React.ReactNode }) {
   return (
-    <span aria-hidden className="relative block h-[100px] w-36">
-      <span className={cn("tiles-part absolute top-[27px] flex h-[46px] items-center rounded-[7px] border border-line bg-surface px-2.5 shadow-[0_2px_6px_rgb(0_0_0/0.05)]", hasPhoto ? "start-[26px] w-[62px]" : "start-[36px] w-[76px]")} style={part(-3, 0, -3)}>
-        {sound ? (
-          <span className="flex w-full items-center justify-between">
-            {SOUND.slice(0, hasPhoto ? 7 : 11).map((height, n) => (
-              <i key={n} className="tiles-bar w-[2.5px] rounded-full" style={{ "--n": n, height, background: colour } as React.CSSProperties} />
-            ))}
-          </span>
-        ) : (
-          <span className="grid w-full gap-[5px]" style={{ color: colour }}>
-            {["w-full", "w-4/5", "w-3/5"].map((width) => (
-              <i key={width} className={cn("h-[3px] rounded-full bg-current opacity-40", width)} />
-            ))}
-          </span>
-        )}
-      </span>
-      {hasPhoto && (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={photo} alt="" className="tiles-part absolute start-[76px] top-[24px] h-[54px] w-[42px] rotate-6 rounded-[6px] object-cover shadow-[0_0_0_2px_var(--surface),0_3px_10px_rgb(0_0_0/0.16)]" style={part(4, -3, 11)} />
-      )}
-      <span className={cn("tiles-part absolute top-[53px] grid size-[30px] place-items-center rounded-full text-white shadow-[0_0_0_2px_var(--surface)] [&_svg]:size-4", hasPhoto ? "start-[20px]" : "start-[94px]")} style={{ ...part(0, 3, 0), background: colour }}>
-        {icon}
-      </span>
-    </span>
+    <svg viewBox="0 0 144 100" width={144} height={100} aria-hidden className="overflow-visible">
+      {children}
+    </svg>
   )
+}
+
+/** Two shades of a drawing's colour, for the parts in shadow and in light. */
+const deep = (colour: string) => `color-mix(in srgb, ${colour} 68%, #101018)`
+const pale = (colour: string) => `color-mix(in srgb, ${colour} 45%, #fff)`
+
+const ART = {
+  readAloud: (
+    <Drawing>
+      <Part x={-3} turn={-4}>
+        <path d="M46 80v4M66 80v4" className="stroke-ink" strokeWidth={3} strokeLinecap="round" />
+        <rect x={38} y={29} width={36} height={52} rx={9} style={{ fill: "var(--purple)" }} />
+        <circle cx={56} cy={41} r={4.5} style={{ fill: deep("var(--purple)") }} />
+        <circle cx={56} cy={62} r={12.5} style={{ fill: deep("var(--purple)") }} />
+        <circle cx={56} cy={62} r={5} style={{ fill: pale("var(--purple)") }} />
+      </Part>
+      <g style={{ fill: "var(--purple)" }}>
+        <Part x={7}>
+          <rect x={82} y={43} width={17} height={6} rx={3} />
+        </Part>
+        <Part x={4}>
+          <rect x={82} y={55} width={9} height={6} rx={3} opacity={0.65} />
+          <rect x={94} y={55} width={14} height={6} rx={3} opacity={0.65} />
+        </Part>
+        <Part x={9}>
+          <rect x={82} y={67} width={13} height={6} rx={3} opacity={0.35} />
+        </Part>
+      </g>
+    </Drawing>
+  ),
+  audiobooks: (
+    <Drawing>
+      <Part y={2}>
+        <rect x={53} y={39} width={40} height={45} rx={4} style={{ fill: deep("var(--blue)") }} />
+        <path d="M58 79h34v3H58a1.5 1.5 0 0 1 0-3Z" fill="#fff" />
+        <path d="M57 39h32a4 4 0 0 1 4 4v36H57a4 4 0 0 0-4 3V43a4 4 0 0 1 4-4Z" style={{ fill: "var(--blue)" }} />
+        <path d="M67 52h13M70 58h7" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
+      </Part>
+      <Part y={-4}>
+        <path d="M47 60v-8a26 26 0 0 1 52 0v8" fill="none" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
+        <rect x={41} y={54} width={11} height={21} rx={5.5} fill="#f6b73c" />
+        <rect x={94} y={54} width={11} height={21} rx={5.5} fill="#f6b73c" />
+      </Part>
+    </Drawing>
+  ),
+  music: (
+    <Drawing>
+      <rect x={35} y={46} width={74} height={38} rx={7} style={{ fill: "var(--pink)" }} />
+      {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+        <Part key={n} y={n % 3 === 1 ? 3 : 0}>
+          <rect x={40.9 + n * 9} y={51} width={8.2} height={27} rx={2} fill="#fff" />
+        </Part>
+      ))}
+      <path d="M49.5 51v13M58.5 51v13M76.5 51v13M85.5 51v13M94.5 51v13" stroke="#1d1d24" strokeWidth={5} />
+      <Part x={-3} y={-5} turn={-14}>
+        <path d={NOTES} transform="translate(47 21) scale(1.15)" fill="none" style={{ stroke: "var(--pink)" }} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+      </Part>
+      <Part x={3} y={-4} turn={12}>
+        <path d="M92 38V25.5c1 3 5.5 3.5 5.5 7.5" fill="none" style={{ stroke: "var(--pink)" }} strokeWidth={2} strokeLinecap="round" />
+        <circle cx={89.3} cy={38} r={2.7} style={{ fill: "var(--pink)" }} />
+      </Part>
+    </Drawing>
+  ),
+  soundEffects: (
+    <Drawing>
+      <Part x={2} y={5}>
+        <path d="M52 68l-2.5 6M62 74l-2.5 6M93 68l-2.5 6M88 78l-2.5 6" style={{ stroke: "var(--blue)" }} strokeWidth={3} strokeLinecap="round" />
+      </Part>
+      <Part y={3} turn={-6}>
+        <path d="M73 54 62 72h8l-3 14 15-19h-8.5l5-13Z" fill="#ffc53d" />
+      </Part>
+      <Part x={-3} y={-2}>
+        <path d="M49 63a11.5 11.5 0 0 1-1-23 17 17 0 0 1 32-6 13.5 13.5 0 0 1 18 12 8.7 8.7 0 0 1-1 17Z" fill="#6b7a9c" />
+        <path d="M54 39a11 11 0 0 1 9-8" fill="none" stroke="#fff" strokeOpacity={0.55} strokeWidth={2.6} strokeLinecap="round" />
+      </Part>
+    </Drawing>
+  ),
+  dubbing: (
+    <Drawing>
+      <Part y={2}>
+        <rect x={41} y={44} width={62} height={41} rx={6} style={{ fill: "var(--red)" }} />
+        <path d="M57 56q8-6 15-2 7-4 15 2-4 14-15 14T57 56Z" fill="#fff" />
+        <path d="M61.5 57.5q10.5 3 21 0-3 8.5-10.5 8.5t-10.5-8.5Z" style={{ fill: deep("var(--red)") }} />
+        <path d="M60 77h9M73 77h11" stroke="#fff" strokeOpacity={0.75} strokeWidth={2.6} strokeLinecap="round" />
+      </Part>
+      <Part x={1} y={-5} turn={-9}>
+        <g transform="rotate(-9 43 43)">
+          <rect x={41} y={32} width={62} height={11} rx={3} style={{ fill: deep("var(--red)") }} />
+          <path d="M49 43l6-11h8l-6 11ZM65 43l6-11h8l-6 11ZM81 43l6-11h8l-6 11Z" fill="#fff" />
+        </g>
+      </Part>
+    </Drawing>
+  ),
+  narration: (
+    <Drawing>
+      <path d="M72 70v13M60 84h24M52 49v1a20 20 0 0 0 40 0v-1" fill="none" className="stroke-ink" strokeWidth={3.2} strokeLinecap="round" />
+      <Part y={-4}>
+        <rect x={59} y={24} width={26} height={39} rx={13} style={{ fill: "var(--orange)" }} />
+        <path d="M65 33h14M65 38.5h14" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
+        <path d="M59 45h26v4H59Z" style={{ fill: deep("var(--orange)") }} />
+      </Part>
+      <Bars x={32} y={50} step={5} width={2.6} heights={[7, 15, 10]} fill="var(--orange)" />
+      <Bars x={99.5} y={50} step={5} width={2.6} heights={[10, 15, 7]} fill="var(--orange)" />
+    </Drawing>
+  ),
+  voiceCopy: (
+    <Drawing>
+      <g opacity={0.35}>
+        <Bars x={29} y={43} step={4.5} width={2.4} heights={[5, 11, 7, 13]} fill="var(--ink)" />
+      </g>
+      <Bars x={105} y={43} step={4.5} width={2.4} heights={[5, 11, 7, 13]} fill="var(--red)" />
+      <Part y={-2} turn={5}>
+        <path d="M57 68 48 89l8 1.5L68 74Z" style={{ fill: "var(--blue)" }} />
+        <path d="M64 80c-13-8-15-25-9-38 4-9 13-14.5 22-12.5 8 2 12.5 8 12.5 15 0 8-3 11-4 18-1 8.5-8.5 16-21.5 17.5Z" style={{ fill: "var(--red)" }} />
+        <path d="M87.5 37.5c8-.5 11.5 5.5 9 13.5-2.5-3.5-5.5-5-10-5Z" fill="#f6b73c" />
+        <circle cx={80} cy={41.5} r={6.5} fill="#fff" />
+        <circle cx={81.5} cy={41} r={2.3} fill="#1d1d24" />
+        <Part x={-3} turn={14}>
+          <path d="M57 50c9-2 17 4 17 14 0 7-4 11.5-9.5 13.5C57 71 54.5 61 57 50Z" style={{ fill: "var(--blue)" }} />
+          <path d="M59 56c5 0 9 3 10 8" fill="none" stroke="#f6b73c" strokeWidth={2.6} strokeLinecap="round" />
+        </Part>
+      </Part>
+      <path d="M48 81h50" stroke="#a87444" strokeWidth={4.5} strokeLinecap="round" />
+      <path d="M66 79v4M73 78.5v4" stroke="#f6b73c" strokeWidth={3} strokeLinecap="round" />
+    </Drawing>
+  ),
+  transcripts: (
+    <Drawing>
+      <Part x={-4} y={-5}>
+        <rect x={53} y={25} width={38} height={36} rx={3} className="fill-surface stroke-[color-mix(in_srgb,var(--ink)_24%,var(--surface))]" />
+        <path d="M59 33h22M59 39.5h26M59 46h14" fill="none" style={{ stroke: "var(--blue)" }} strokeOpacity={0.6} strokeWidth={2.6} strokeLinecap="round" />
+      </Part>
+      <Part x={-4}>
+        <path d="M38 57.5h68" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
+        <rect x={43} y={52.5} width={58} height={10} rx={5} style={{ fill: deep("var(--blue)") }} />
+      </Part>
+      <path d="M47 61h50l7 20a3.5 3.5 0 0 1-3.3 4.7H43.3A3.5 3.5 0 0 1 40 81Z" style={{ fill: "var(--blue)" }} />
+      <path d="M54 69h.1M63 69h.1M72 69h.1M81 69h.1M90 69h.1M51.5 77h.1M60.5 77h.1M83.5 77h.1M92.5 77h.1M69 77h6" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" />
+    </Drawing>
+  ),
+  pictures: (
+    <Drawing>
+      {[51, 75].map((x) => (
+        <Part key={x} turn={120}>
+          <circle cx={x} cy={37} r={11.5} style={{ fill: pale("var(--purple)") }} />
+          <path d={`M${x} 30.5h.1M${x - 5.6} 40.2h.1M${x + 5.6} 40.2h.1`} style={{ stroke: deep("var(--purple)") }} strokeWidth={5} strokeLinecap="round" />
+        </Part>
+      ))}
+      <Part x={4}>
+        <path d="m88 61.5 14.5-7.3A2.4 2.4 0 0 1 106 56.4v21.2a2.4 2.4 0 0 1-3.5 2.2L88 72.5Z" style={{ fill: deep("var(--purple)") }} />
+      </Part>
+      <rect x={38} y={49} width={51} height={36} rx={7} style={{ fill: "var(--purple)" }} />
+      <rect x={45} y={56} width={29} height={22} rx={3} fill="#ffe9c7" />
+      <circle cx={66} cy={62.5} r={3} fill="#f6853c" />
+      <path d="m45 75 8-9 6 6.5 4-3.5 11 8.2a3 3 0 0 1-2 .8H48a3 3 0 0 1-3-3Z" fill="#3f8f73" />
+      <circle cx={81.5} cy={58.5} r={2.4} fill="#ff7b74" />
+    </Drawing>
+  ),
+  podcasts: (
+    <Drawing>
+      <Part x={3} y={-2} turn={10}>
+        <path d="M89 46 103 24" className="stroke-ink" strokeWidth={2.2} strokeLinecap="round" />
+        <circle cx={103} cy={24} r={3} className="fill-ink" />
+      </Part>
+      <path d="M47 84v3M97 84v3" className="stroke-ink" strokeWidth={4} strokeLinecap="round" />
+      <rect x={36} y={43} width={72} height={42} rx={9} style={{ fill: "var(--green)" }} />
+      <circle cx={57} cy={64} r={14} style={{ fill: deep("var(--green)") }} />
+      <path d="M51 58h.1M57 58h.1M63 58h.1M51 64h.1M57 64h.1M63 64h.1M51 70h.1M57 70h.1M63 70h.1" stroke="#fff" strokeOpacity={0.8} strokeWidth={2.8} strokeLinecap="round" />
+      <rect x={77} y={51} width={24} height={10} rx={3} fill="#fff3da" />
+      <Part x={10}>
+        <path d="M83 52.5v7" stroke="#e4463f" strokeWidth={2} strokeLinecap="round" />
+      </Part>
+      <circle cx={83} cy={72} r={4.5} fill="#fff3da" />
+      <circle cx={95.5} cy={72} r={4.5} fill="#fff3da" />
+    </Drawing>
+  ),
 }
 
 /* What the questions offer. Pass your own through the props of the same name. */
@@ -361,16 +521,16 @@ const ROLES: TilesOnboardingOption[] = [
 ]
 
 const USES: TilesOnboardingOption[] = [
-  { value: "read-aloud", label: "Read aloud", art: <Piece colour="var(--blue)" icon={<Glyph d={VOLUME} />} />, icon: <Glyph d={VOLUME} /> },
-  { value: "audiobooks", label: "Audiobooks", art: <Piece of={5} colour="var(--red)" icon={<BookOpenIcon />} />, icon: <BookOpenIcon /> },
-  { value: "music", label: "Music", art: <Piece colour="var(--orange)" sound icon={<Glyph d={NOTES} />} />, icon: <Glyph d={NOTES} /> },
-  { value: "sound-effects", label: "Sound effects", art: <Piece of={3} colour="var(--blue)" sound icon={<Glyph d={BURST} />} />, icon: <Glyph d={BURST} /> },
-  { value: "dubbing", label: "Other languages", art: <Piece of={4} colour="var(--green)" icon={<MessageTextIcon />} />, icon: <MessageTextIcon /> },
-  { value: "narration", label: "Narration", art: <Piece of={1} colour="var(--purple)" sound icon={<Glyph d={MIC} />} />, icon: <Glyph d={MIC} /> },
-  { value: "my-voice", label: "My own voice", art: <Piece colour="var(--green)" sound icon={<Glyph d={SPEAK} />} />, icon: <Glyph d={SPEAK} /> },
-  { value: "transcripts", label: "Transcripts", art: <Piece colour="var(--pink)" icon={<ListChecksIcon />} />, icon: <ListChecksIcon /> },
-  { value: "images-film", label: "Images and film", art: <Piece of={0} colour="var(--purple)" icon={<ImageIcon />} />, icon: <ImageIcon /> },
-  { value: "podcasts", label: "Podcasts", art: <Piece of={2} colour="var(--orange)" icon={<Glyph d={HEADPHONES} />} />, icon: <Glyph d={HEADPHONES} /> },
+  { value: "read-aloud", label: "Read aloud", art: ART.readAloud, icon: <Glyph d={VOLUME} /> },
+  { value: "audiobooks", label: "Audiobooks", art: ART.audiobooks, icon: <BookOpenIcon /> },
+  { value: "music", label: "Music", art: ART.music, icon: <Glyph d={NOTES} /> },
+  { value: "sound-effects", label: "Sound effects", art: ART.soundEffects, icon: <Glyph d={BURST} /> },
+  { value: "dubbing", label: "Other languages", art: ART.dubbing, icon: <MessageTextIcon /> },
+  { value: "narration", label: "Narration", art: ART.narration, icon: <Glyph d={MIC} /> },
+  { value: "my-voice", label: "My own voice", art: ART.voiceCopy, icon: <Glyph d={SPEAK} /> },
+  { value: "transcripts", label: "Transcripts", art: ART.transcripts, icon: <ListChecksIcon /> },
+  { value: "images-film", label: "Images and film", art: ART.pictures, icon: <ImageIcon /> },
+  { value: "podcasts", label: "Podcasts", art: ART.podcasts, icon: <Glyph d={HEADPHONES} /> },
 ]
 
 /* Sample prices. Put your own here. */
@@ -500,7 +660,7 @@ function TilesOnboardingScreen({
   points?: { text: string; icon: React.ReactNode }[]
   agentTypes?: TilesOnboardingAgentType[]
   agentUses?: TilesOnboardingOption[]
-  /** The addresses of about eight photos somebody could have made with your app. They lie on the tiles, on the card of the tour and in the app behind it. */
+  /** The addresses of about eight photos somebody could have made with your app. They lie on the card of the tour and in the app behind it. */
   pictures?: string[]
   defaultStep?: TilesOnboardingStep
   /** Answers you have already, to go on from a later step. */

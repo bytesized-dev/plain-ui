@@ -4,7 +4,6 @@ import { PlainMark } from "@/components/blocks/plain-mark";
 import { PlumOnboardingScreen, type PlumOnboardingAnswers, type PlumOnboardingStep } from "@/components/screens/plum-onboarding-screen";
 import { toast } from "@/components/ui/toast";
 
-import { personAt } from "../samples/free-photo";
 import { later, useSteps } from "./shared";
 
 const STEPS: { value: PlumOnboardingStep; label: string }[] = [
@@ -36,7 +35,6 @@ export default function PlumOnboardingScreenPreview() {
         logo={<PlainMark />}
         email="jo@plainui.dev"
         domain="plainui.dev"
-        people={["ana", "theo", "priya", "femi"].map(personAt)}
         inviteLink="https://plainui.dev/join/acme"
         defaultStep={from}
         defaultAnswers={Object.assign({}, ...SO_FAR.slice(0, Math.max(0, before)).map(([, answer]) => answer))}

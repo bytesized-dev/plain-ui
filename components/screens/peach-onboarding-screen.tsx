@@ -349,8 +349,6 @@ function useMorph() {
   return { panel, scene, shapes, copy, foot, copyOut, take, play }
 }
 
-const NOBODY: string[] = []
-
 function PeachOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -371,7 +369,6 @@ function PeachOnboardingScreen({
   onStepChange,
   history = true,
   signOutHref = "/sign-out",
-  people = NOBODY,
   className,
   ...actions
 }: PeachOnboardingActions & {
@@ -407,8 +404,6 @@ function PeachOnboardingScreen({
   /** Lets the browser's Back button go one step back. Turn it off for a flow in a dialog. */
   history?: boolean
   signOutHref?: string
-  /** Addresses of up to six photos of people, for the small picture of your app. Without them it shows empty rounds. */
-  people?: string[]
   className?: string
 }) {
   const id = React.useId()
@@ -652,286 +647,284 @@ function PeachOnboardingScreen({
   const working = step === "ready" && !ready && !problems.form
 
   return (
-    <PeopleContext value={people}>
-      <div ref={root} data-slot="peach-onboarding-screen" data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col bg-(--app) text-ink antialiased md:items-center md:justify-center md:p-6", className)}>
-        <style>{MOTION}</style>
-        <AppBehind company={company} />
+    <div ref={root} data-slot="peach-onboarding-screen" data-density="comfortable" className={cn(look, "relative isolate flex min-h-svh flex-col bg-(--app) text-ink antialiased md:items-center md:justify-center md:p-6", className)}>
+      <style>{MOTION}</style>
+      <AppBehind company={company} />
 
-        {/* On a phone this is the strip of the app above the dialog. */}
-        <a
-          href={signOutHref}
-          className={cn(small, "absolute start-4 top-4 z-10 flex h-8 items-center rounded-full bg-page px-3 text-ink transition-colors duration-150 hover:bg-hover focus-ring md:top-auto md:bottom-[17px] md:h-[26px] md:px-2.5")}
-        >
-          Log out
-        </a>
+      {/* On a phone this is the strip of the app above the dialog. */}
+      <a
+        href={signOutHref}
+        className={cn(small, "absolute start-4 top-4 z-10 flex h-8 items-center rounded-full bg-page px-3 text-ink transition-colors duration-150 hover:bg-hover focus-ring md:top-auto md:bottom-[17px] md:h-[26px] md:px-2.5")}
+      >
+        Log out
+      </a>
 
-        <main className="relative mt-16 flex w-full flex-1 flex-col bg-page shadow-(--dialog) md:mt-0 md:max-w-[850px] md:flex-none">
-          <form noValidate onSubmit={next} className="relative flex flex-1 flex-col overflow-x-clip md:grid md:min-h-[420px] md:flex-none md:grid-cols-[39fr_46fr] md:grid-rows-[1fr_auto]">
-            <div ref={copyOut} inert aria-hidden className="pointer-events-none absolute inset-0 z-10 overflow-hidden" />
-            <div className="md:col-start-1 md:row-start-1">
-              <div ref={copy} className="px-6 pt-5 pb-5 md:px-8 md:pt-[30px] md:pb-4 lg:px-10">
-                {place > 0 && step !== "ready" && (
-                  <button type="button" onClick={() => flow.go(steps[place - 1])} className={cn(small, "-ms-2 -mt-2.5 mb-1 flex h-9 items-center gap-0.5 rounded-full ps-1.5 pe-2.5 text-ink-2 hover:text-ink focus-ring md:-mt-1 md:mb-[10px] md:h-7 md:ps-2")}>
-                    <ChevronLeftIcon className="size-3.5" />
-                    Back
-                  </button>
-                )}
-                <h1
-                  key={step}
-                  tabIndex={-1}
-                  data-first={["name", "company", "invite"].includes(step) ? undefined : ""}
-                  aria-describedby={step === "ready" ? undefined : id + "progress"}
-                  className="[font-family:var(--display)] text-[28px] leading-[31px] font-[590] tracking-[-0.022em] text-balance outline-none lg:text-[32px] lg:leading-[35.2px] lg:text-wrap"
-                >
-                  {title}
-                </h1>
-                {step !== "ready" && (
-                  <p id={id + "progress"} className="sr-only">
-                    Step {place + 1} of {steps.length}
-                  </p>
-                )}
-                {text && <p className="mt-3 text-[15px] leading-[18px] text-ink-2 md:mt-[13px]">{text}</p>}
-                {step === "welcome" && (
-                  <ul className="mt-3 grid gap-2 text-[15px] leading-[18px] text-ink-2 md:mt-[17px]">
-                    {benefits.map((one) => (
-                      <li key={one} className="relative ps-3 before:absolute before:start-px before:top-[7px] before:size-[5px] before:rounded-full before:bg-current">
-                        {one}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {step === "connect" && (
-                  <ul className="mt-3 grid gap-2.5 text-[15px] leading-[18px] text-ink-2 md:mt-[25px] md:gap-[18px]">
-                    {promises.map((one) => (
-                      <li key={one.text} className="flex items-center gap-2.5 ps-0.5">
-                        <span aria-hidden>{one.icon}</span>
-                        {one.text}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {step === "ready" && (
-                  <ul className="mt-4 grid gap-3 text-[15px] leading-[18px] md:mt-[17px]">
-                    {tasks.map((task, n) => (
-                      <li key={task} className={cn("flex items-center gap-2.5 transition-colors duration-300", n < made ? "text-ink" : "text-ink-2")}>
-                        <span aria-hidden className="flex size-4 items-center justify-center">
-                          {n < made ? <CheckIcon className="peach-tick" /> : n === made && !problems.form ? <Spinner role={undefined} label="" aria-hidden className="size-3.5" /> : <span className="size-[5px] rounded-full bg-(--dot)" />}
-                        </span>
-                        {task}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+      <main className="relative mt-16 flex w-full flex-1 flex-col bg-page shadow-(--dialog) md:mt-0 md:max-w-[850px] md:flex-none">
+        <form noValidate onSubmit={next} className="relative flex flex-1 flex-col overflow-x-clip md:grid md:min-h-[420px] md:flex-none md:grid-cols-[39fr_46fr] md:grid-rows-[1fr_auto]">
+          <div ref={copyOut} inert aria-hidden className="pointer-events-none absolute inset-0 z-10 overflow-hidden" />
+          <div className="md:col-start-1 md:row-start-1">
+            <div ref={copy} className="px-6 pt-5 pb-5 md:px-8 md:pt-[30px] md:pb-4 lg:px-10">
+              {place > 0 && step !== "ready" && (
+                <button type="button" onClick={() => flow.go(steps[place - 1])} className={cn(small, "-ms-2 -mt-2.5 mb-1 flex h-9 items-center gap-0.5 rounded-full ps-1.5 pe-2.5 text-ink-2 hover:text-ink focus-ring md:-mt-1 md:mb-[10px] md:h-7 md:ps-2")}>
+                  <ChevronLeftIcon className="size-3.5" />
+                  Back
+                </button>
+              )}
+              <h1
+                key={step}
+                tabIndex={-1}
+                data-first={["name", "company", "invite"].includes(step) ? undefined : ""}
+                aria-describedby={step === "ready" ? undefined : id + "progress"}
+                className="[font-family:var(--display)] text-[28px] leading-[31px] font-[590] tracking-[-0.022em] text-balance outline-none lg:text-[32px] lg:leading-[35.2px] lg:text-wrap"
+              >
+                {title}
+              </h1>
+              {step !== "ready" && (
+                <p id={id + "progress"} className="sr-only">
+                  Step {place + 1} of {steps.length}
+                </p>
+              )}
+              {text && <p className="mt-3 text-[15px] leading-[18px] text-ink-2 md:mt-[13px]">{text}</p>}
+              {step === "welcome" && (
+                <ul className="mt-3 grid gap-2 text-[15px] leading-[18px] text-ink-2 md:mt-[17px]">
+                  {benefits.map((one) => (
+                    <li key={one} className="relative ps-3 before:absolute before:start-px before:top-[7px] before:size-[5px] before:rounded-full before:bg-current">
+                      {one}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {step === "connect" && (
+                <ul className="mt-3 grid gap-2.5 text-[15px] leading-[18px] text-ink-2 md:mt-[25px] md:gap-[18px]">
+                  {promises.map((one) => (
+                    <li key={one.text} className="flex items-center gap-2.5 ps-0.5">
+                      <span aria-hidden>{one.icon}</span>
+                      {one.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {step === "ready" && (
+                <ul className="mt-4 grid gap-3 text-[15px] leading-[18px] md:mt-[17px]">
+                  {tasks.map((task, n) => (
+                    <li key={task} className={cn("flex items-center gap-2.5 transition-colors duration-300", n < made ? "text-ink" : "text-ink-2")}>
+                      <span aria-hidden className="flex size-4 items-center justify-center">
+                        {n < made ? <CheckIcon className="peach-tick" /> : n === made && !problems.form ? <Spinner role={undefined} label="" aria-hidden className="size-3.5" /> : <span className="size-[5px] rounded-full bg-(--dot)" />}
+                      </span>
+                      {task}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
+          </div>
 
-            <div
-              ref={panel}
-              data-tone={tone}
-              className="relative isolate flex min-h-[352px] flex-1 flex-col overflow-hidden transition-[background-color] duration-(--move) ease-(--ease) motion-reduce:transition-none md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-0"
-              style={{ backgroundColor: `var(--${tone})`, "--lift": `var(--${tone}-lift)`, "--move": `${MOVE}ms`, "--ease": EASE } as React.CSSProperties}
-            >
-              <div aria-hidden className={cn("absolute inset-0 -z-10 bg-linear-to-b from-(--night-top) to-(--night) transition-opacity duration-(--move) ease-(--ease) motion-reduce:transition-none", tone !== "night" && "opacity-0")} />
-              <div ref={shapes} inert aria-hidden className="pointer-events-none absolute inset-0" />
-              <div ref={scene} className="relative flex flex-1 flex-col">
-                {step === "welcome" && <AppPreview group={goals[0].group} columns={goals[0].columns} others={goals.slice(1, 5).map((one) => one.group)} />}
+          <div
+            ref={panel}
+            data-tone={tone}
+            className="relative isolate flex min-h-[352px] flex-1 flex-col overflow-hidden transition-[background-color] duration-(--move) ease-(--ease) motion-reduce:transition-none md:col-start-2 md:row-span-2 md:row-start-1 md:min-h-0"
+            style={{ backgroundColor: `var(--${tone})`, "--lift": `var(--${tone}-lift)`, "--move": `${MOVE}ms`, "--ease": EASE } as React.CSSProperties}
+          >
+            <div aria-hidden className={cn("absolute inset-0 -z-10 bg-linear-to-b from-(--night-top) to-(--night) transition-opacity duration-(--move) ease-(--ease) motion-reduce:transition-none", tone !== "night" && "opacity-0")} />
+            <div ref={shapes} inert aria-hidden className="pointer-events-none absolute inset-0" />
+            <div ref={scene} className="relative flex flex-1 flex-col">
+              {step === "welcome" && <AppPreview group={goals[0].group} columns={goals[0].columns} others={goals.slice(1, 5).map((one) => one.group)} />}
 
-                {step === "name" && (
-                  <Fields>
-                    {line("firstName", "What's your first name?", "given-name", "Jo", true)}
-                    {line("lastName", "What's your last name?", "family-name", "Rivera")}
-                  </Fields>
-                )}
+              {step === "name" && (
+                <Fields>
+                  {line("firstName", "What's your first name?", "given-name", "Jo", true)}
+                  {line("lastName", "What's your last name?", "family-name", "Rivera")}
+                </Fields>
+              )}
 
-                {step === "company" && (
-                  <Fields>
-                    {line("company", "What is your company called?", "organization", "Acme", true)}
-                    {(
-                      [
-                        ["companyType", "What kind of company is it?", companyTypes],
-                        ["companySize", "How many people work there?", companySizes],
-                        ["seats", `How many of you will use ${appName}?`, seats],
-                      ] as const
-                    ).map(([name, question, options]) => (
-                      <div key={name}>
-                        <label htmlFor={id + name} className={cn(label, "block")}>
-                          {question}
-                        </label>
-                        <Select value={answers[name]} onValueChange={(value) => set({ [name]: value })}>
-                          <SelectTrigger {...field(name)} data-piece className={cn(control, "mt-1 flex pe-[9px] md:h-7 data-[state=open]:border-ink [&_svg]:text-ink-2")}>
-                            <SelectValue placeholder="Choose one" />
-                          </SelectTrigger>
-                          <SelectContent data-density="comfortable" sideOffset={3} className={cn(look, "rounded-none border-line bg-surface shadow-[0_8px_24px_rgb(0_0_0/0.16)]")}>
-                            {options.map((one) => (
-                              <SelectItem key={one} value={one} className="rounded-none text-[15px] focus:bg-hover md:text-[13px]">
-                                {one}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        {problem(name)}
-                      </div>
-                    ))}
-                  </Fields>
-                )}
+              {step === "company" && (
+                <Fields>
+                  {line("company", "What is your company called?", "organization", "Acme", true)}
+                  {(
+                    [
+                      ["companyType", "What kind of company is it?", companyTypes],
+                      ["companySize", "How many people work there?", companySizes],
+                      ["seats", `How many of you will use ${appName}?`, seats],
+                    ] as const
+                  ).map(([name, question, options]) => (
+                    <div key={name}>
+                      <label htmlFor={id + name} className={cn(label, "block")}>
+                        {question}
+                      </label>
+                      <Select value={answers[name]} onValueChange={(value) => set({ [name]: value })}>
+                        <SelectTrigger {...field(name)} data-piece className={cn(control, "mt-1 flex pe-[9px] md:h-7 data-[state=open]:border-ink [&_svg]:text-ink-2")}>
+                          <SelectValue placeholder="Choose one" />
+                        </SelectTrigger>
+                        <SelectContent data-density="comfortable" sideOffset={3} className={cn(look, "rounded-none border-line bg-surface shadow-[0_8px_24px_rgb(0_0_0/0.16)]")}>
+                          {options.map((one) => (
+                            <SelectItem key={one} value={one} className="rounded-none text-[15px] focus:bg-hover md:text-[13px]">
+                              {one}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {problem(name)}
+                    </div>
+                  ))}
+                </Fields>
+              )}
 
-                {step === "goal" && (
-                  <fieldset className="m-auto w-full max-w-[348px] px-6 py-6" aria-describedby={problems.form ? id + "problem" : undefined}>
-                    <legend className="sr-only">{title}</legend>
-                    <div className="grid gap-3 md:gap-4">
-                      {goals.map((one) => (
-                        <label
-                          key={one.id}
-                          data-piece
-                          className={cn(
-                            label,
-                            "relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full bg-surface py-2 ps-4 pe-5 shadow-(--lift) transition-[translate] duration-200 ease-out hover:-translate-y-px active:translate-y-0 has-[input:focus-visible]:focus-outline motion-reduce:transition-none"
-                          )}
+              {step === "goal" && (
+                <fieldset className="m-auto w-full max-w-[348px] px-6 py-6" aria-describedby={problems.form ? id + "problem" : undefined}>
+                  <legend className="sr-only">{title}</legend>
+                  <div className="grid gap-3 md:gap-4">
+                    {goals.map((one) => (
+                      <label
+                        key={one.id}
+                        data-piece
+                        className={cn(
+                          label,
+                          "relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full bg-surface py-2 ps-4 pe-5 shadow-(--lift) transition-[translate] duration-200 ease-out hover:-translate-y-px active:translate-y-0 has-[input:focus-visible]:focus-outline motion-reduce:transition-none"
+                        )}
+                      >
+                        <input type="radio" name={id + "goal"} value={one.id} checked={answers.goal === one.id} onChange={() => set({ goal: one.id })} className="peer sr-only" />
+                        <span
+                          aria-hidden
+                          className="flex size-[18px] shrink-0 items-center justify-center rounded-full border border-edge transition-colors duration-150 peer-checked:border-ink peer-checked:bg-ink *:scale-0 peer-checked:*:scale-100"
                         >
-                          <input type="radio" name={id + "goal"} value={one.id} checked={answers.goal === one.id} onChange={() => set({ goal: one.id })} className="peer sr-only" />
-                          <span
-                            aria-hidden
-                            className="flex size-[18px] shrink-0 items-center justify-center rounded-full border border-edge transition-colors duration-150 peer-checked:border-ink peer-checked:bg-ink *:scale-0 peer-checked:*:scale-100"
-                          >
-                            <span className="size-2 rounded-full bg-surface transition-[scale] duration-(--motion-base) ease-spring motion-reduce:transition-none" />
-                          </span>
-                          {one.label}
-                        </label>
+                          <span className="size-2 rounded-full bg-surface transition-[scale] duration-(--motion-base) ease-spring motion-reduce:transition-none" />
+                        </span>
+                        {one.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+
+              {step === "connect" && (
+                <div className="m-auto grid w-full max-w-[348px] justify-items-center gap-5 px-6 py-6 md:pt-12">
+                  {answers.connected.map((account) => (
+                    <p key={account.provider} role="status" data-piece className="flex h-[60px] w-full items-center gap-3 rounded-full bg-surface ps-5 pe-6 shadow-(--lift)">
+                      <CircleCheckIcon play="mount" className="size-5 shrink-0 text-ok-ink" />
+                      <span className="min-w-0">
+                        <span className={cn(small, "block")}>
+                          <span className="capitalize">{account.provider}</span> connected
+                        </span>
+                        {account.email && <span className="block truncate text-[13px] leading-[17px] text-ink-2">{account.email}</span>}
+                      </span>
+                    </p>
+                  ))}
+                  {left.length > 0 && (
+                    <div data-pieces role="group" aria-label="Accounts to connect" className="w-full">
+                      <ProviderButtons
+                        key={left.length}
+                        providers={left}
+                        verb="Connect with"
+                        onProvider={connect}
+                        onPendingChange={() => setProblems({})}
+                        className="gap-3 [&>div]:gap-5"
+                        buttonClassName="h-[60px] w-full border-0 bg-surface text-[15px] text-ink shadow-(--lift) hover:bg-[color-mix(in_srgb,var(--surface),var(--ink)_4%)] disabled:opacity-100 aria-disabled:opacity-100 md:text-[13px]"
+                      />
+                    </div>
+                  )}
+                  {!answers.connected.length && (
+                    <button type="button" onClick={onward} className={cn(quiet, "md:mt-1")}>
+                      No thanks, I&apos;ll add them by hand
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {step === "capture" && <CaptureScene appName={appName} logo={logo} group={goal.group} points={capturePoints} />}
+
+              {step === "invite" && (
+                <Fields>
+                  <fieldset>
+                    <legend className={cn(label, "mb-1")}>Who works with you?</legend>
+                    <div className="grid gap-3">
+                      {rows.map((row, n) => (
+                        <div key={n}>
+                          <input
+                            {...field(`invite${n}`)}
+                            data-first={n ? undefined : ""}
+                            data-piece
+                            type="email"
+                            inputMode="email"
+                            autoComplete="off"
+                            aria-label={`Email address ${n + 1}`}
+                            placeholder="name@work-email.com"
+                            value={row}
+                            onChange={(event) => {
+                              setRows((now) => now.map((other, at) => (at === n ? event.target.value : other)))
+                              setProblems({})
+                            }}
+                            className={cn(control, "block")}
+                          />
+                          {problem(`invite${n}`)}
+                        </div>
                       ))}
                     </div>
                   </fieldset>
-                )}
-
-                {step === "connect" && (
-                  <div className="m-auto grid w-full max-w-[348px] justify-items-center gap-5 px-6 py-6 md:pt-12">
-                    {answers.connected.map((account) => (
-                      <p key={account.provider} role="status" data-piece className="flex h-[60px] w-full items-center gap-3 rounded-full bg-surface ps-5 pe-6 shadow-(--lift)">
-                        <CircleCheckIcon play="mount" className="size-5 shrink-0 text-ok-ink" />
-                        <span className="min-w-0">
-                          <span className={cn(small, "block")}>
-                            <span className="capitalize">{account.provider}</span> connected
-                          </span>
-                          {account.email && <span className="block truncate text-[13px] leading-[17px] text-ink-2">{account.email}</span>}
-                        </span>
-                      </p>
-                    ))}
-                    {left.length > 0 && (
-                      <div data-pieces role="group" aria-label="Accounts to connect" className="w-full">
-                        <ProviderButtons
-                          key={left.length}
-                          providers={left}
-                          verb="Connect with"
-                          onProvider={connect}
-                          onPendingChange={() => setProblems({})}
-                          className="gap-3 [&>div]:gap-5"
-                          buttonClassName="h-[60px] w-full border-0 bg-surface text-[15px] text-ink shadow-(--lift) hover:bg-[color-mix(in_srgb,var(--surface),var(--ink)_4%)] disabled:opacity-100 aria-disabled:opacity-100 md:text-[13px]"
-                        />
-                      </div>
-                    )}
-                    {!answers.connected.length && (
-                      <button type="button" onClick={onward} className={cn(quiet, "md:mt-1")}>
-                        No thanks, I&apos;ll add them by hand
-                      </button>
-                    )}
-                  </div>
-                )}
-
-                {step === "capture" && <CaptureScene appName={appName} logo={logo} group={goal.group} points={capturePoints} />}
-
-                {step === "invite" && (
-                  <Fields>
-                    <fieldset>
-                      <legend className={cn(label, "mb-1")}>Who works with you?</legend>
-                      <div className="grid gap-3">
-                        {rows.map((row, n) => (
-                          <div key={n}>
-                            <input
-                              {...field(`invite${n}`)}
-                              data-first={n ? undefined : ""}
-                              data-piece
-                              type="email"
-                              inputMode="email"
-                              autoComplete="off"
-                              aria-label={`Email address ${n + 1}`}
-                              placeholder="name@work-email.com"
-                              value={row}
-                              onChange={(event) => {
-                                setRows((now) => now.map((other, at) => (at === n ? event.target.value : other)))
-                                setProblems({})
-                              }}
-                              className={cn(control, "block")}
-                            />
-                            {problem(`invite${n}`)}
-                          </div>
-                        ))}
-                      </div>
-                    </fieldset>
-                    {rows.length < MOST_INVITES && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const at = rows.length
-                          setRows([...rows, ""])
-                          requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`[id="${id}invite${at}"]`)?.focus())
-                        }}
-                        className={cn(quiet, "-ms-3 -mt-2 justify-self-start")}
-                      >
-                        Add another
-                      </button>
-                    )}
-                  </Fields>
-                )}
-
-                {step === "trial" && (
-                  <ul className="m-auto grid w-full max-w-[460px] gap-5 px-6 py-8 text-white md:gap-[26px] md:px-10 md:py-0 lg:px-[50px]">
-                    {features.map((one) => (
-                      <li key={one.title} className="grid grid-cols-[16px_1fr] gap-x-[7px] md:h-[35px]">
-                        <span aria-hidden data-piece="dot" className="mt-0.5 block size-4 rounded-[4px]">
-                          {one.icon}
-                        </span>
-                        <span className={small}>{one.title}</span>
-                        <span className="col-start-2 text-[13px] leading-[17px] text-white/75 md:text-[12px]">{one.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {step === "ready" && <AppPreview company={company} group={goal.group} columns={goal.columns} owner={answers.firstName.trim()} invited={answers.invites} filled={ready ? 4 : Math.min(3, made + 1)} />}
-              </div>
-            </div>
-
-            <div ref={foot} className="relative flex flex-col bg-page px-6 pt-4 md:col-start-1 md:row-start-2 md:px-8 md:pt-0 lg:px-10">
-              <FieldError id={id + "problem"} className="mb-3 text-center text-[13px] leading-[17px] font-medium">
-                {problems.form}
-              </FieldError>
-              {(step === "capture" || step === "invite") && (
-                <button type="button" data-foot={step} onClick={onward} className={cn(quiet, "mb-1 self-center md:mb-4")}>
-                  {step === "capture" ? "Maybe later" : "I'll work alone for now"}
-                </button>
+                  {rows.length < MOST_INVITES && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const at = rows.length
+                        setRows([...rows, ""])
+                        requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`[id="${id}invite${at}"]`)?.focus())
+                      }}
+                      className={cn(quiet, "-ms-3 -mt-2 justify-self-start")}
+                    >
+                      Add another
+                    </button>
+                  )}
+                </Fields>
               )}
-              {button && (
-                <Button type="submit" data-foot="button" aria-disabled={pending || working || undefined} className={cn(primary, "aria-disabled:opacity-100")}>
-                  {(pending || working) && <Spinner role={undefined} label="" aria-hidden className="size-3.5" />}
-                  {button}
-                </Button>
-              )}
-              <div aria-hidden className={cn("flex h-10 items-center justify-center transition-opacity duration-300 md:h-[54px]", step === "ready" && "opacity-0")}>
-                <span className="relative flex gap-2">
-                  {steps.map((one) => (
-                    <span key={one} className="size-1.5 rounded-full bg-(--dot)" />
+
+              {step === "trial" && (
+                <ul className="m-auto grid w-full max-w-[460px] gap-5 px-6 py-8 text-white md:gap-[26px] md:px-10 md:py-0 lg:px-[50px]">
+                  {features.map((one) => (
+                    <li key={one.title} className="grid grid-cols-[16px_1fr] gap-x-[7px] md:h-[35px]">
+                      <span aria-hidden data-piece="dot" className="mt-0.5 block size-4 rounded-[4px]">
+                        {one.icon}
+                      </span>
+                      <span className={small}>{one.title}</span>
+                      <span className="col-start-2 text-[13px] leading-[17px] text-white/75 md:text-[12px]">{one.text}</span>
+                    </li>
                   ))}
-                  <span className="absolute start-0 size-1.5 rounded-full bg-ink transition-transform duration-(--move) ease-(--ease) motion-reduce:transition-none rtl:-scale-x-100" style={{ transform: `translateX(${place * 14}px)`, "--move": `${MOVE}ms`, "--ease": EASE } as React.CSSProperties} />
-                </span>
-              </div>
-            </div>
-          </form>
-        </main>
+                </ul>
+              )}
 
-        <p aria-live="polite" className="sr-only">
-          {step === "ready" ? (ready ? title : (tasks[made] ?? "")) : pending ? "Saving" : ""}
-        </p>
-      </div>
-    </PeopleContext>
+              {step === "ready" && <AppPreview company={company} group={goal.group} columns={goal.columns} owner={answers.firstName.trim()} invited={answers.invites} filled={ready ? 4 : Math.min(3, made + 1)} />}
+            </div>
+          </div>
+
+          <div ref={foot} className="relative flex flex-col bg-page px-6 pt-4 md:col-start-1 md:row-start-2 md:px-8 md:pt-0 lg:px-10">
+            <FieldError id={id + "problem"} className="mb-3 text-center text-[13px] leading-[17px] font-medium">
+              {problems.form}
+            </FieldError>
+            {(step === "capture" || step === "invite") && (
+              <button type="button" data-foot={step} onClick={onward} className={cn(quiet, "mb-1 self-center md:mb-4")}>
+                {step === "capture" ? "Maybe later" : "I'll work alone for now"}
+              </button>
+            )}
+            {button && (
+              <Button type="submit" data-foot="button" aria-disabled={pending || working || undefined} className={cn(primary, "aria-disabled:opacity-100")}>
+                {(pending || working) && <Spinner role={undefined} label="" aria-hidden className="size-3.5" />}
+                {button}
+              </Button>
+            )}
+            <div aria-hidden className={cn("flex h-10 items-center justify-center transition-opacity duration-300 md:h-[54px]", step === "ready" && "opacity-0")}>
+              <span className="relative flex gap-2">
+                {steps.map((one) => (
+                  <span key={one} className="size-1.5 rounded-full bg-(--dot)" />
+                ))}
+                <span className="absolute start-0 size-1.5 rounded-full bg-ink transition-transform duration-(--move) ease-(--ease) motion-reduce:transition-none rtl:-scale-x-100" style={{ transform: `translateX(${place * 14}px)`, "--move": `${MOVE}ms`, "--ease": EASE } as React.CSSProperties} />
+              </span>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <p aria-live="polite" className="sr-only">
+        {step === "ready" ? (ready ? title : (tasks[made] ?? "")) : pending ? "Saving" : ""}
+      </p>
+    </div>
   )
 }
 
@@ -977,17 +970,31 @@ function Mark({ company, className }: { company: string; className?: string }) {
   return <span className={cn("flex shrink-0 items-center justify-center bg-(--mark) leading-none font-semibold text-(--mark-ink)", className)}>{Array.from(company.trim())[0]?.toUpperCase()}</span>
 }
 
-const PeopleContext = React.createContext<string[]>([])
+const FACES = [
+  { back: "#ffc18a", wear: "#a8501a", skin: "#f8dcc6", hair: 0 },
+  { back: "#f3da6b", wear: "#7c5c06", skin: "#c58a5f", hair: 1 },
+  { back: "#a9d4fb", wear: "#1f5c96", skin: "#8f5f41", hair: 2 },
+  { back: "#d9c1f4", wear: "#6438a0", skin: "#e8b995", hair: 1 },
+  { back: "#b5e4c5", wear: "#1f6a44", skin: "#f3cfb3", hair: 2 },
+  { back: "#f6bccb", wear: "#96304f", skin: "#a8714d", hair: 0 },
+]
+/* Short, long, and tied up. */
+const HAIR = [
+  "M9 13.500C8.200 8.600 11 6 15 6s6.800 2.600 6 7.500c-1.100-2.600-3.300-3.600-6-3.600s-4.900 1-6 3.600Z",
+  "M8 19.500C6.900 11 8.700 5.800 15 5.800S23.100 11 22 19.500c-2-.7-2.100-5.400-3.100-7.900-2.500 1.100-5.300 1.100-7.800 0-1 2.500-1.100 7.200-3.100 7.900Z",
+  "M15 1.800a2.500 2.500 0 0 1 2 4.100c2.900.8 4.700 3.200 4 7.600-1.100-2.600-3.300-3.600-6-3.600s-4.900 1-6 3.600c-.7-4.400 1.100-6.800 4-7.600a2.500 2.500 0 0 1 2-4.100Z",
+]
 
-/** Somebody: one of your photos, or an empty round. */
+/** Somebody. Drawn from four shapes, nobody in particular. */
 function Face({ of, className }: { of: number; className?: string }) {
-  const people = React.useContext(PeopleContext)
-  const src = people.length ? people[of % people.length] : undefined
+  const { back, wear, skin, hair } = FACES[of % FACES.length]
   return (
-    <span className={cn("grid shrink-0 place-items-center overflow-hidden rounded-full bg-fill text-ink-3", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src ? <img src={src} alt="" draggable={false} className="size-full object-cover" /> : <UserIcon play="none" className="size-1/2" />}
-    </span>
+    <svg viewBox="0 0 30 30" className={cn("shrink-0 rounded-full", className)}>
+      <path d="M0 0h30v30H0z" fill={back} />
+      <path d="M15 20.500c6 0 10 3.500 10.800 9.500H4.200c.8-6 4.800-9.500 10.800-9.500Z" fill={wear} />
+      <path d="M15 7.500a5.700 5.900 0 0 1 0 11.800a5.700 5.900 0 0 1 0-11.800Z" fill={skin} />
+      <path d={HAIR[hair]} fill={wear} />
+    </svg>
   )
 }
 

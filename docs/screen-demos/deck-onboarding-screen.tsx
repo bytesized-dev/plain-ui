@@ -4,7 +4,6 @@ import { PlainMark } from "@/components/blocks/plain-mark";
 import { DeckOnboardingScreen, type DeckOnboardingStep } from "@/components/screens/deck-onboarding-screen";
 import { toast } from "@/components/ui/toast";
 
-import { photoAt } from "../samples/free-photo";
 import { later, search, useSteps } from "./shared";
 
 const STEPS: { value: DeckOnboardingStep; label: string }[] = [
@@ -37,8 +36,6 @@ export default function DeckOnboardingScreenPreview() {
         onStepChange={setAt}
         trialEnds="January 11"
         helpHref="#"
-        shopPhoto={photoAt("studio-shelf")}
-        goodsPhotos={[photoAt("hat"), photoAt("sweater"), photoAt("pin-sneakers-1")]}
         onAnswers={() => later()}
         onStoreName={async (name) => {
           await later();

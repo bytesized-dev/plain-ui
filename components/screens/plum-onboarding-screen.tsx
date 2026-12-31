@@ -53,7 +53,7 @@ const look = [
   "dark:[--off:#363a40] dark:[--off-ink:#b0b2b6] dark:[--chip:#213746] dark:[--badge:#43304a] dark:[--alert:#ff8ba3] dark:[--alert-chip:#47212b] dark:[--ok:#53c094] dark:[--ok-ink:#0f1d17]",
   "dark:[--frame-1:#2b0f2f] dark:[--frame-2:#1e0721] dark:[--frame-3:#240a28] dark:[--chosen:#5b2f63] dark:[--chosen-ink:#ffffff]",
   "[--face:#f8f8f8] [--face-1:#4a9bd1] [--face-2:#2b9a66] [--face-3:#d1822a] [--me:#a05ab5] [--shape:#4a2350]",
-  "[--art-room:#431949] [--art-paper:#fffaf3] [--art-words:#cdbfd0] [--art-gold:#f4b445] [--art-coral:#ee7d6b] [--art-lilac:#cda8e4] [--art-teal:#5fb9ae]",
+  "[--art-room:#431949] [--art-line:#2a1030] [--art-paper:#fffaf3] [--art-words:#cdbfd0] [--art-gold:#f4b445] [--art-coral:#ee7d6b] [--art-lilac:#cda8e4] [--art-teal:#5fb9ae]",
   "dark:[--art-room:#5a2864] dark:[--art-paper:#f3ebf0]",
   "[--elev-card:none] [--motion-press:1] [--settle:cubic-bezier(0.165,0.84,0.44,1)]",
   "text-[15px] leading-[22px] tracking-[-0.0125em] text-ink",
@@ -170,8 +170,6 @@ function channelName(text: string) {
 
 const isEmail = (text: string) => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;.]+$/.test(text)
 
-const NOBODY: string[] = []
-
 function PlumOnboardingScreen({
   appName = "Plain UI",
   logo,
@@ -190,7 +188,6 @@ function PlumOnboardingScreen({
   termsHref = "/terms",
   privacyHref = "/privacy",
   contactHref,
-  people = NOBODY,
   className,
   ...actions
 }: PlumOnboardingActions & {
@@ -225,8 +222,6 @@ function PlumOnboardingScreen({
   privacyHref?: string
   /** Shows "Contact us" on the first page. */
   contactHref?: string
-  /** Addresses of up to four photos of people, for the picture on the first page. Without them it shows plain bubbles. */
-  people?: string[]
   className?: string
 }) {
   const [answers, setAnswers] = React.useState<PlumOnboardingAnswers>({ ...EMPTY, openToDomain: domain !== "", ...defaultAnswers })
@@ -312,7 +307,6 @@ function PlumOnboardingScreen({
       <div data-density="comfortable" className={cn(look, "flex min-h-dvh flex-col bg-page", className)}>
         <Welcome
           appName={appName}
-          people={people}
           logo={logo}
           email={email}
           intro={intro}
@@ -1268,7 +1262,6 @@ function Strip({ answers, photo, at, moved }: PreviewProps & { photo: string }) 
 
 function Welcome({
   appName,
-  people,
   logo,
   email,
   intro,
@@ -1285,7 +1278,6 @@ function Welcome({
   onNext,
 }: {
   appName: string
-  people: string[]
   logo?: React.ReactNode
   email: string
   intro: string
@@ -1370,7 +1362,7 @@ function Welcome({
               </p>
             </div>
           </div>
-          <Talk people={people} />
+          <Talk />
         </div>
       </main>
       <div className="px-5 pt-12 pb-7 text-center text-ink-2">
@@ -1400,26 +1392,26 @@ function Welcome({
 
 /*
  * A team talking in one place: one big speech bubble, and everybody in it is a
- * speech bubble too. They come in one by one when the page opens. With less
- * motion they are all there already.
+ * speech bubble too. They come in one by one when the page opens, and turn
+ * their eyes to the last one. With less motion they are all there already.
  */
 const TALK = `
 @keyframes plum-join{0%{scale:0.4;opacity:0}40%{opacity:1}100%{scale:1;opacity:1}}
-@media (prefers-reduced-motion:reduce){.plum-join{animation:none!important}}
+@keyframes plum-look{0%{translate:0 0}}
+@media (prefers-reduced-motion:reduce){.plum-join,.plum-look{animation:none!important}}
 `
 
-/** The bubbles of the team. box is the part of the picture each one fills with a photo, and after is the wait in milliseconds. */
+/** One of them. x and y are the middle of the face, look is where the eyes end up, and after is the wait in milliseconds. */
 const TEAM = [
-  { fill: "var(--art-gold)", body: "M54 30h72a32 32 0 0 1 32 32v28a32 32 0 0 1-32 32H30a8 8 0 0 1-8-8V62a32 32 0 0 1 32-32Z", from: "22px 122px", box: { x: 22, y: 30, width: 136, height: 92 }, after: 120 },
-  { fill: "var(--art-teal)", body: "M64 134a42 42 0 0 1 42 42v30a8 8 0 0 1-8 8H60a38 38 0 0 1-38-38 42 42 0 0 1 42-42Z", from: "106px 214px", box: { x: 22, y: 134, width: 84, height: 80 }, after: 260 },
-  { fill: "var(--art-lilac)", body: "M250 92h34a36 36 0 0 1 36 36v78a8 8 0 0 1-8 8h-62a36 36 0 0 1-36-36v-50a36 36 0 0 1 36-36Z", from: "320px 214px", box: { x: 214, y: 92, width: 106, height: 122 }, after: 400 },
-  { fill: "var(--art-coral)", body: "M160 134a42 42 0 0 1 42 42 38 38 0 0 1-38 38h-38a8 8 0 0 1-8-8v-30a42 42 0 0 1 42-42Z", from: "118px 214px", box: { x: 118, y: 134, width: 84, height: 80 }, after: 900 },
+  { fill: "var(--art-gold)", body: "M54 30h72a32 32 0 0 1 32 32v28a32 32 0 0 1-32 32H30a8 8 0 0 1-8-8V62a32 32 0 0 1 32-32Z", from: "22px 122px", x: 88, y: 68, look: "5px 4px", mouth: "M-10 14h20c0 8-4 13-10 13s-10-5-10-13Z", open: true, after: 120 },
+  { fill: "var(--art-teal)", body: "M64 134a42 42 0 0 1 42 42v30a8 8 0 0 1-8 8H60a38 38 0 0 1-38-38 42 42 0 0 1 42-42Z", from: "106px 214px", x: 63, y: 168, look: "5px 0", mouth: "M-6 14c3 4 9 4 12 0", after: 260 },
+  { fill: "var(--art-lilac)", body: "M250 92h34a36 36 0 0 1 36 36v78a8 8 0 0 1-8 8h-62a36 36 0 0 1-36-36v-50a36 36 0 0 1 36-36Z", from: "320px 214px", x: 266, y: 140, look: "-6px 2px", mouth: "M-7 15c4 5 10 5 14 0", after: 400 },
+  { fill: "var(--art-coral)", body: "M160 134a42 42 0 0 1 42 42 38 38 0 0 1-38 38h-38a8 8 0 0 1-8-8v-30a42 42 0 0 1 42-42Z", from: "118px 214px", x: 160, y: 168, look: "0 -4px", mouth: "M-8 14h16c0 6-3 10-8 10s-8-4-8-10Z", open: true, after: 900 },
 ]
 
 const join = "plum-join animate-[plum-join_420ms_cubic-bezier(0.2,1.3,0.4,1)_both]"
 
-function Talk({ people }: { people: string[] }) {
-  const id = React.useId()
+function Talk() {
   return (
     <svg viewBox="0 0 342 284" aria-hidden className="mx-auto w-full max-w-[342px] md:mt-[11px]">
       <style>{TALK}</style>
@@ -1435,17 +1427,18 @@ function Talk({ people }: { people: string[] }) {
         <path d="M186 115.500c-5-3.500-8.500-6.500-8.500-10.300a4.700 4.700 0 0 1 8.500-2.700 4.700 4.700 0 0 1 8.500 2.700c0 3.800-3.500 6.800-8.500 10.300Z" fill="var(--art-coral)" />
       </g>
 
-      {TEAM.map((one, n) => (
+      {TEAM.map((one) => (
         <g key={one.fill} className={join} style={{ transformOrigin: one.from, animationDelay: `${one.after}ms` }}>
           <path d={one.body} fill={one.fill} />
-          {people[n] && (
-            <>
-              <clipPath id={`${id}-${n}`}>
-                <path d={one.body} />
-              </clipPath>
-              <image href={people[n]} {...one.box} preserveAspectRatio="xMidYMin slice" clipPath={`url(#${id}-${n})`} />
-            </>
-          )}
+          <g transform={`translate(${one.x} ${one.y})`} stroke="var(--art-line)" strokeLinecap="round">
+            <path
+              d="M-14 0h.01M14 0h.01"
+              strokeWidth="10"
+              className="plum-look animate-[plum-look_420ms_cubic-bezier(0.165,0.84,0.44,1)_1150ms_backwards]"
+              style={{ translate: one.look }}
+            />
+            <path d={one.mouth} strokeWidth="3" strokeLinejoin="round" fill={one.open ? "var(--art-line)" : "none"} />
+          </g>
         </g>
       ))}
     </svg>
