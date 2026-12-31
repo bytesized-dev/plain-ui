@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 
 import { useProClosed } from "@/components/docs/pro-open";
 import { LiveFrame, type LiveFrameProps } from "@/components/site/live-frame";
@@ -8,6 +8,7 @@ import { GROUND, PartGround, phonePictures, ProPicture } from "@/components/site
 import type { ItemData } from "@/lib/item-data";
 import type { Mode } from "@/lib/look";
 import { PAGE_SIZES, partScale, partWidth } from "@/lib/page-size";
+import { useSmall } from "@/lib/use-small";
 import { cn } from "@/lib/utils";
 
 import type { ViewItem } from "./item-view";
@@ -67,14 +68,6 @@ function useRuns({ item, product, view, onReady }: Props) {
 
 const NOTHING = <span className="pointer-events-none absolute inset-x-0 top-3 z-1 mx-auto w-fit rounded-full bg-fill/90 px-3 py-1 text-[13px] text-ink">Preview unavailable</span>;
 
-/* Where the cards change to the picture at phone size (screen-picture.tsx). */
-const SMALL = "(max-width: 639px)";
-const watchSmall = (tell: () => void) => {
-  const query = matchMedia(SMALL);
-  query.addEventListener("change", tell);
-  return () => query.removeEventListener("change", tell);
-};
-
 /* A page at phone size in the middle, with some room around it. */
 const PHONE = "m-auto h-fit rounded-[28px] shadow-pop aspect-[390/780] w-[min(390px,100cqw-32px,50cqh-24px)]";
 
@@ -86,7 +79,8 @@ const PHONE = "m-auto h-fit rounded-[28px] shadow-pop aspect-[390/780] w-[min(39
 function PageFrame(props: Props) {
   const { item, view, mode, viewport = "desktop", there, leaving, outside, onMenu } = props;
   const { closed, live, asCard, drawn, demos, frame } = useRuns(props);
-  const small = useSyncExternalStore(watchSmall, () => matchMedia(SMALL).matches, () => false);
+  /* Where the cards change to the picture at phone size too (screen-picture.tsx). */
+  const small = useSmall();
   /* A page at phone size, on a computer. */
   const phone = viewport === "phone" && !small;
   const pictures = view?.pictures;

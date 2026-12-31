@@ -26,7 +26,6 @@ import { VinylIcon } from "@/components/icons/vinyl";
 import type { Picture } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
-import { SKILL_DRAWINGS } from "./library-skill-art";
 import type { LibraryPage } from "./main-nav";
 import { PartPicture, ProPicture } from "./pro-picture";
 
@@ -98,9 +97,10 @@ export function LibraryPreview({ of, pictures = [], skills = [], on }: Pick<Libr
   if (of === "/skills")
     return (
       <span className={cn(GRID, "grid-cols-2 grid-rows-2")}>
-        {skills.map(({ id, title }) => (
+        {skills.slice(0, 4).map(({ id, title }) => (
           <span key={id} className={cn(TILE, "flex flex-col")}>
-            {SKILL_DRAWINGS[id]}
+            {/* eslint-disable-next-line @next/next/no-img-element -- already small, and in the right size */}
+            <img src={`/skill-pictures/${id}-small.avif`} alt="" width={480} height={300} decoding="async" className="min-h-0 w-full flex-1 object-cover object-top" />
             <span className="border-t border-line px-2.5 py-1.5 text-[12.5px] leading-5 font-medium text-ink">{title}</span>
           </span>
         ))}

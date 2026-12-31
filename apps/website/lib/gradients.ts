@@ -36,6 +36,13 @@ export const SURFACES: { id: FreeSurface; label: string }[] = [
   { id: "clean", label: "Clean" },
 ];
 
+/**
+ * How wide a gradient is, in pixels, when its ribs, dots and grain are as large as they were drawn. They grow with the box from
+ * there, so a card, the view it opens into and the page of whoever copies the code all show one picture.
+ */
+const DRAWN_AT = { ribbed: 400, dither: 400, grain: 900, clean: undefined } satisfies Record<FreeSurface, number | undefined>;
+export const drawnAt = (surface: FreeSurface): number | undefined => DRAWN_AT[surface];
+
 /** The free ones, finished. A press puts one in the editor. */
 export const FREE_GRADIENTS: { name: string; title: string; look: GradientLook }[] = [
   { name: "deep-water", title: "Deep water", look: { shape: "corner", surface: "ribbed", colors: ["#04060f", "#13209a", "#2b50ff", "#9db8ff"], texture: 0.4, seed: 1, angle: 0 } },
@@ -54,14 +61,36 @@ export const PALETTES = FREE_GRADIENTS.map(({ look }, n) => ({ id: look.colors.j
 
 export type ProGradient = { name: string; title: string; surface: string };
 export const PRO_GRADIENTS: ProGradient[] = pro;
+const proNames = new Set(PRO_GRADIENTS.map(({ name }) => name));
+export const isPro = (name: string) => proNames.has(name);
 export const PRO_SURFACES = [...new Set(PRO_GRADIENTS.map(({ surface }) => surface))];
 export const proGradientPicture = (name: string, large = false) => `/pro/gradients/${name}${large ? "-large" : ""}.avif`;
 
 const upper = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+/** The surfaces by what they look like. There are too many to choose from one by one. */
+const KINDS = {
+  Glass: ["ribbed", "rain", "crystal", "prism", "beads"],
+  Light: ["clean", "bloom", "rays", "caustics", "bokeh", "nebula"],
+  Liquid: ["liquid", "smoke", "metal", "foil", "marble", "ripple", "vortex"],
+  Print: ["grain", "dither", "halftone", "glyph", "pixel"],
+  Material: ["silk", "cutout", "fan", "weave", "brush"],
+  Pattern: ["thread", "ridge", "maze", "scales"],
+};
+export type GradientKind = keyof typeof KINDS;
+export const GRADIENT_KINDS = Object.keys(KINDS) as GradientKind[];
+const kindOf = (surface: string) => GRADIENT_KINDS.find((kind) => KINDS[kind].includes(surface))!;
+
+/* The looks of each surface are spread evenly over the whole list, so what stands side by side never looks alike. */
+const turnOf = ({ surface }: ProGradient, at: number) => (PRO_GRADIENTS.slice(0, at).filter((one) => one.surface === surface).length + 0.5) / PRO_GRADIENTS.filter((one) => one.surface === surface).length;
+const mixed = PRO_GRADIENTS.map((one, at) => ({ one, turn: turnOf(one, at) }))
+  .sort((a, b) => a.turn - b.turn)
+  .map(({ one }) => one);
+
 /** Every gradient as the list has it, the free ones first. */
-export const GRADIENTS: { name: string; title: string; /** What its surface is called. */ surface: string; pro: boolean }[] = [
-  ...FREE_GRADIENTS.map(({ name, title, look }) => ({ name, title, surface: SURFACES.find(({ id }) => id === look.surface)!.label, pro: false })),
-  ...PRO_GRADIENTS.map(({ name, title, surface }) => ({ name, title, surface: upper(surface), pro: true })),
+export const GRADIENTS: { name: string; title: string; /** What its surface is called. */ surface: string; kind: GradientKind; pro: boolean }[] = [
+  ...FREE_GRADIENTS.map(({ name, title, look }) => ({ name, title, surface: SURFACES.find(({ id }) => id === look.surface)!.label, kind: kindOf(look.surface), pro: false })),
+  ...mixed.map(({ name, title, surface }) => ({ name, title, surface: upper(surface), kind: kindOf(surface), pro: true })),
 ];
 export const findGradient = (name: string) => GRADIENTS.find((one) => one.name === name);
 
@@ -95,7 +124,7 @@ const isLight = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
   return r * 0.299 + g * 0.587 + b * 0.114 > 150;
 };
-export const textColor = ({ color }: GradientText, look: GradientLook) => (color === "auto" ? (isLight(look.colors[0]) ? "#000000" : "#ffffff") : color);
+export const textColor = ({ color }: GradientText, look: Pick<GradientLook, "colors">) => (color === "auto" ? (isLight(look.colors[0]) ? "#000000" : "#ffffff") : color);
 
 /**
  * The quiet place behind words: the background colour with soft edges. It belongs to the words and not to the
@@ -124,6 +153,7 @@ export function gradientCode({ shape, surface, colors, texture, seed, angle, siz
     `surface="${surface}"`,
     `colors={[${colors.map((color) => `"${color}"`).join(", ")}]}`,
     ...(surface === "clean" ? [] : [`texture={${texture}}`]),
+    ...(drawnAt(surface) ? [`drawnAt={${drawnAt(surface)}}`] : []),
     `seed={${seed}}`,
     ...(angle ? [`angle={${angle}}`] : []),
     ...(size !== undefined && size !== 1 ? [`size={${size}}`] : []),

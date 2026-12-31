@@ -131,6 +131,10 @@ const nextConfig: NextConfig = {
       { source: "/screens/onboarding-screen", destination: "/screens/onboarding", permanent: true },
       { source: "/screens/:name(overview-screen|inbox-screen|issues-screen|issue-detail-screen|board-screen|projects-screen|calendar-screen|ask-screen|chat-screen|settings-screen|plans-screen|status-screen)", destination: "/screens", permanent: true },
       { source: "/try/:name(onboarding-screen|overview-screen|inbox-screen|issues-screen|issue-detail-screen|board-screen|projects-screen|calendar-screen|ask-screen|chat-screen|settings-screen|plans-screen|status-screen)", destination: "/screens", permanent: true },
+      /* The first four skills became eight. */
+      { source: "/skills/kill-ai-slop", destination: "/skills/design-review", permanent: true },
+      { source: "/skills/design-rules", destination: "/skills/design-system", permanent: true },
+      { source: "/skills/build-a-screen", destination: "/skills/app-screens", permanent: true },
       /* The address people guess. */
       { source: "/changelog", destination: "/docs/changelog", permanent: false },
       /* Ten design system pages became five. */

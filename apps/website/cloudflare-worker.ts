@@ -50,7 +50,7 @@ const worker = {
     }
     if (url.pathname.endsWith(".mp4")) return answerPart(request, (one) => env.ASSETS.fetch(one));
     /* What is not in a pack, such as the page of a whole product, is answered as on any other address. */
-    if (/^\/(icon-sounds\/|icons\/|products\/[^/]+\/|r\/icon-|api\/items\/icon\/)/.test(url.pathname)) return (await answerFromPack(request, (path) => env.ASSETS.fetch(new Request(new URL(path, url))))) ?? env.ASSETS.fetch(request);
+    if (/^\/(icon-sounds\/|icons\/|gradients\/|thumbs\/gradient-|products\/[^/]+\/|r\/icon-|api\/items\/(icon|gradient)\/)/.test(url.pathname)) return (await answerFromPack(request, (path) => env.ASSETS.fetch(new Request(new URL(path, url))))) ?? env.ASSETS.fetch(request);
     if (url.pathname !== "/mcp") return env.ASSETS.fetch(request);
     const answer = methods[request.method === "HEAD" ? "GET" : request.method];
     return answer ? answer(request) : new Response(null, { status: 405, headers: { Allow: Object.keys(methods).join(", ") } });
