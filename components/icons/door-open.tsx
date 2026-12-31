@@ -10,7 +10,7 @@ const drawing: IconDrawing = [
 const swinging = hold({ scaleX: 0.778 }, "4.5px 8px")
 const motion: IconMotion = {
   door: swinging,
-  handle: [swinging, { to: { rotate: 38 }, curve: "give", origin: "7px 7.75px", delay: 430, duration: 420 }],
+  handle: [swinging, { to: { rotate: 38 }, curve: "give", origin: "7px 7.75px", delay: 466, duration: 420 }],
 }
 
 function DoorOpenIcon(props: IconProps) {
