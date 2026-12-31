@@ -647,7 +647,7 @@ export function LogInPage() {
   )
 }`,
     notes: [
-      "Use it for a product people keep open all day, where the way in should feel like part of the app. Pass your own app through backdrop, or keep the drawing.",
+      "Use it for a product people keep open all day, where the way in should feel like part of the app. Pass a picture of your own app through backdrop.",
       "Start it on \"sign-up\" from your sign up page, with defaultStep.",
       "Every callback returns nothing when it worked, or a message to show.",
       "Return { verify: [\"app\", \"email\"] } from onPassword to ask for a second step.",
@@ -671,7 +671,7 @@ export function LogInPage() {
       ["onDone", "() => void", "", "Signed in. If they come back with the Back button, the flow starts on its first step."],
       ["appName", "string", '"Plain UI"', "The name in the titles and under the mark."],
       ["logo", "ReactNode", "", "Your mark, drawn at 1em."],
-      ["backdrop", "ReactNode", "", "What is behind the card, blurred."],
+      ["backdrop", "ReactNode", "", "What is behind the card, blurred: a picture of your app. Without it there are the soft bands of the other steps."],
       ["providers", "Provider[]", '["google", "microsoft", "apple"]', "Buttons on the log in."],
       ["signUpProviders", "Provider[]", '["google"]', "Buttons on the sign up."],
       ["countries", "{ value, label }[]", "", "The country list on sign up."],

@@ -3,6 +3,7 @@
 import { DialogAuthScreen, type DialogAuthStep } from "@/components/screens/dialog-auth-screen";
 import { PlainMark } from "@/components/blocks/plain-mark";
 
+import { photoAt } from "../samples/free-photo";
 import { checkCode, later, useSteps } from "./shared";
 
 const STEPS: { value: DialogAuthStep; label: string }[] = [
@@ -20,6 +21,16 @@ const STEPS: { value: DialogAuthStep; label: string }[] = [
   { value: "done", label: "Done" },
 ];
 
+/** The support inbox of this kit, as it looks in each mode. */
+const APP = (
+  <>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={photoAt("app-inbox")} alt="" className="size-full object-cover object-left dark:hidden" />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={photoAt("app-inbox-dark")} alt="" className="hidden size-full object-cover object-left dark:block" />
+  </>
+);
+
 export default function DialogAuthScreenPreview() {
   const { from, picked, setAt, finish, picker } = useSteps(STEPS);
   return (
@@ -27,6 +38,7 @@ export default function DialogAuthScreenPreview() {
       <DialogAuthScreen
         key={picked}
         logo={<PlainMark small={false} className="size-[1.1em]" />}
+        backdrop={APP}
         defaultStep={from}
         defaultEmail={from === "log-in" || from === "sign-up" ? "" : "jo@plainui.dev"}
         onStepChange={setAt}
