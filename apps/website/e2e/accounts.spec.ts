@@ -970,6 +970,11 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
   await expect(sidebar).toBeInViewport({ ratio: 1 });
   const card = page.getByRole("region", { name: "The library" }).getByRole("listitem").filter({ has: page.locator("img") }).nth(3).getByRole("link");
   const { width } = (await card.boundingBox())!;
+  /* A result of the search has a page of its own, where a card of the library opens over the list. */
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(page.getByRole("dialog", { name: "Search" }).getByRole("option").first()).toBeVisible();
+  await page.keyboard.type("popup membership offer");
+  await expect(page.getByRole("dialog", { name: "Search" }).getByRole("option").first()).toContainText("Popup membership");
   /* The code of the next page comes when the test says so, which is after the Back. */
   let send = () => {};
   const asked = new Promise<void>((resolve) => (send = resolve));
@@ -977,7 +982,7 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
     await asked;
     await route.continue();
   });
-  await card.click();
+  await page.keyboard.press("Enter");
   await expect(page).not.toHaveURL(/\/library$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/library$/);
@@ -987,6 +992,29 @@ test("a Back before the next page is drawn leaves the sidebar and the bar of the
   await expect(sidebar).toBeInViewport({ ratio: 1 });
   await expect(page.locator("[data-site-bar]")).toBeVisible();
   await expect.poll(async () => (await card.boundingBox())!.width).toBe(width);
+});
+
+test("a Back before the view of a card is here leaves the library as it was", async ({ page }) => {
+  let send = () => {};
+  const asked = new Promise<void>((resolve) => (send = resolve));
+  await open(page, "/library");
+  const library = page.getByRole("region", { name: "The library" });
+  await expect(library.locator("[data-item]").first()).toBeVisible();
+  await page.route("**/api/items/**", async (route) => {
+    await asked;
+    await route.continue();
+  });
+  const link = library.locator("[data-item-link]").nth(5);
+  await link.click();
+  await expect(page).not.toHaveURL(/\/library$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/library$/);
+  send();
+  await expect(page.locator("[data-item-view=open], [data-item-view=leaving]")).toHaveCount(0);
+  await expect(page.locator("[data-sidebar]")).toBeInViewport({ ratio: 1 });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page.locator("[data-item-view=open]")).toBeVisible();
 });
 
 test("the library gets to its end, and says so", async ({ page, context, baseURL }) => {

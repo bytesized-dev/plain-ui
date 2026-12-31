@@ -48,13 +48,14 @@ const ItemDemo = later(demo, undefined, dynamic(demo));
 const skill = () => import("./item-skill");
 const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
-const GradientStage = dynamic(stage);
+/* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
+const GradientStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
-const GradientDownload = dynamic(saves);
+const GradientDownload = later(saves, undefined, dynamic(saves));
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const GradientControls = dynamic(controls);
+const GradientControls = later(controls, undefined, dynamic(controls));
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
-const GradientCopies = dynamic(copies);
+const GradientCopies = later(copies, undefined, dynamic(copies));
 /** What the view needs at once, before the rest has come. */
 export type ViewItem = {
   name: string;

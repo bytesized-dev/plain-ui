@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { warm } from "@/components/site/live-frames";
 import { useLook } from "@/components/site/look";
 import { whenQuiet } from "@/components/site/quiet";
-import { setOver } from "@/lib/address";
 import type { ItemData, ItemKind } from "@/lib/item-data";
 import type { ListItem } from "@/lib/list-item";
 import { partScale } from "@/lib/page-size";
@@ -282,8 +281,14 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
   }, [path, items, addressOf]);
   useLayoutEffect(() => {
     if (!out) return;
-    setOver(home.current);
-    return () => setOver(undefined);
+    const say = () => window.dispatchEvent(new Event("plain:address"));
+    const { dataset } = document.documentElement;
+    dataset.over = home.current;
+    say();
+    return () => {
+      delete dataset.over;
+      say();
+    };
   }, [out]);
   /* The page behind holds still, and the bar at the top makes room. */
   useLayoutEffect(() => {
@@ -450,7 +455,7 @@ export function ItemCards({ kind: usual = "screen", items, total, onMore, onReac
           <View
             ref={view}
             kind={item.of ? "part" : kind}
-            item={kind === "screen" || item.pro || item.of ? { ...item, picture: item.small ? data[item.name]?.views?.[0].pictures?.[item.mode ?? mode ?? "light"]?.src : shown.picture } : item}
+            item={kind === "screen" || kind === "gradient" || item.pro || item.of ? { ...item, picture: item.small ? data[item.name]?.views?.[0].pictures?.[item.mode ?? mode ?? "light"]?.src : shown.picture } : item}
             data={data[item.name]}
             state={shown.is}
             lent={shown.lent}

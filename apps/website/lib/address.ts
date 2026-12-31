@@ -14,10 +14,8 @@ export function onAddress(listener: () => void) {
   };
 }
 
-/* The list something is open over (components/site/item/item-cards.tsx). The address is the one of what is open then. */
-let over: string | undefined;
-export function setOver(list: string | undefined) {
-  over = list;
-  sayAddress();
-}
-export const listNow = () => over;
+/**
+ * The list something is open over, while the address is the one of what is open. item-cards.tsx writes it on <html> and
+ * sends the event itself: with an import of this file there, the build cuts the code of the app shell in two, and every page gets 1.5 KB heavier.
+ */
+export const listNow = () => document.documentElement.dataset.over;
