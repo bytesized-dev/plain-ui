@@ -26,11 +26,11 @@ export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, cla
   const site = useLook().mode;
   /* A frame goes from one thing to the next, so it is always told the mode. */
   const mode = item.mode ?? site;
-  const { live, pro } = item;
+  const { live, pro, part } = item;
 
-  const start = useEffectEvent((el: HTMLElement) => frame.show(el, { live, pro, mode }, () => setShown(frame.now())));
+  const start = useEffectEvent((el: HTMLElement) => frame.show(el, { live, pro, part, mode }, () => setShown(frame.now())));
   useLayoutEffect(() => start(place.current!), [frame]);
-  useLayoutEffect(() => frame.next(place.current!, { live, pro, mode }), [frame, live, pro, mode]);
+  useLayoutEffect(() => frame.next(place.current!, { live, pro, part, mode }), [frame, live, pro, part, mode]);
 
   useLayoutEffect(() => {
     const watch = new ResizeObserver(([{ contentRect }]) => setBox({ width: contentRect.width, height: contentRect.height }));

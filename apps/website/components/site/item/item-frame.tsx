@@ -4,10 +4,10 @@ import { useState, useSyncExternalStore } from "react";
 
 import { useProClosed } from "@/components/docs/pro-open";
 import { LiveFrame } from "@/components/site/live-frame";
-import { phonePictures, ProPicture } from "@/components/site/pro-picture";
+import { GROUND, phonePictures, ProPicture } from "@/components/site/pro-picture";
 import type { ItemData } from "@/lib/item-data";
 import type { Mode } from "@/lib/look";
-import { PAGE_SIZES, PART_ROOM, partScale } from "@/lib/page-size";
+import { PAGE_SIZES, partScale, partWidth } from "@/lib/page-size";
 import { cn } from "@/lib/utils";
 
 import type { ViewItem } from "./item-view";
@@ -114,6 +114,9 @@ function PageFrame(props: Props) {
 /* Smaller than this nobody can read or press what is in it. */
 const LEAST = 0.5;
 
+/* Fading a picture would show both at once, a few pixels apart. So it goes in one step, when what runs under it is all there, and comes back the same way. */
+const FADES_LATE = "opacity-0 transition-opacity delay-(--motion-base) duration-0 motion-reduce:delay-0";
+
 /**
  * A component or a block, in the middle of the box. It runs in the room its picture was taken in, made smaller to fit as its
  * card does, so it has the same lines there. One that would get too small is laid out in the box instead.
@@ -131,7 +134,7 @@ function PartFrame(props: Props) {
     <>
       {closed && view && gone && <ProPicture pictures={pictures ?? {}} mode={mode} alt={`${item.title}, ${view.label}`} />}
       {/* eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already */}
-      {cover && <img src={cover} alt="" className={cn("absolute inset-x-0 top-0 w-full", /* Fading it would show both at once, a few pixels apart. So it goes in one step, when what runs under it is all there, and comes back the same way. */ gone && "opacity-0 transition-opacity delay-(--motion-base) duration-0 motion-reduce:delay-0")} />}
+      {cover && <img src={cover} alt="" className={cn("absolute inset-x-0 top-0 w-full", gone && FADES_LATE)} />}
     </>
   );
   /* What runs fills the box, with the part in its middle, so all of the box travels between the card and here. A picture alone is its own size. */
@@ -141,7 +144,7 @@ function PartFrame(props: Props) {
         {!closed && live && (
           <LiveFrame
             {...frame}
-            item={{ live, mode, pro: demos }}
+            item={{ live, mode, pro: demos, part: true }}
             width={size && ((box) => {
               const scale = partScale(size, box);
               return scale < LEAST ? undefined : box.width / scale;
@@ -151,10 +154,17 @@ function PartFrame(props: Props) {
           />
         )}
         {closed && !gone && !cover && NOTHING}
+        {/* The colour of its product fills the box, as on its card and as in what runs. */}
+        {size && !size.room && cover && (
+          <span aria-hidden="true" className={cn("pointer-events-none absolute inset-0 overflow-hidden", gone && !closed && FADES_LATE)}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- the same picture as below */}
+            <img src={cover} alt="" className={cn("w-full", GROUND)} />
+          </span>
+        )}
         {size ? (
           <div className="pointer-events-none absolute inset-0 grid place-content-center">
             {/* The box it was cut out of can leave a thin line on the edge of its picture. */}
-            <div data-item-cover className="relative [clip-path:inset(3px_round_14px)]" style={{ aspectRatio: `${size.width} / ${size.height}`, width: `min(${size.width}px, ${(100 * size.width) / (size.width + PART_ROOM * 2)}cqw, ${(100 * size.width) / (size.height + PART_ROOM * 2)}cqh)` }}>
+            <div data-item-cover className={cn("relative", !size.room && "[clip-path:inset(3px_round_14px)]")} style={{ aspectRatio: `${size.width} / ${size.height}`, width: partWidth(size) }}>
               {still}
             </div>
           </div>
