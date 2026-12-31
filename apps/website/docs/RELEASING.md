@@ -1,6 +1,6 @@
 # Releasing Plain UI
 
-Run Test website on `main` manually to update https://staging.plainui.dev. Production, https://plainui.dev, changes only
+Every merge into `main` updates https://staging.plainui.dev. Production, https://plainui.dev, changes only
 when the maintainer asks for a release: the site, the registry and the MCP server, small fixes included.
 
 The maintainer starts a release with `/release` in Claude Code, or by telling an agent to

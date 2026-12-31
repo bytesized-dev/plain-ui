@@ -3,11 +3,11 @@
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar";
 
 const FACES = {
-  JR: { src: "/people/jr.svg", name: "Jo Rivera" },
-  SO: { src: "/people/so.svg", name: "Sam Okafor" },
-  MA: { src: "/people/ma.svg", name: "Mia Andersson" },
-  KD: { src: "/people/kd.svg", name: "Kai Duarte" },
-  AC: { src: "/people/ac.svg", name: "Ana Costa" },
+  JR: { src: "/people/sam.webp", name: "Jo Rivera" },
+  SO: { src: "/people/femi.webp", name: "Sam Okafor" },
+  MA: { src: "/people/lena.webp", name: "Mia Andersson" },
+  KD: { src: "/people/theo.webp", name: "Kai Duarte" },
+  AC: { src: "/people/ana.webp", name: "Ana Costa" },
 };
 
 /** The photo, with the initials under it until it loads. */

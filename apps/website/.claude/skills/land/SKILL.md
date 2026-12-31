@@ -25,7 +25,7 @@ gh run list --workflow release.yml --branch main --limit 1
 - `release/`, `hotfix/` and `-back` branches belong to the `release` skill. Don't
   land them here.
 - If a release pull request is open or its run is not done, tell the maintainer before
-  you merge. That release would omit the change. Staging updates manually.
+  you merge. That release would omit the change. Staging updates by itself after the merge.
 
 ## 2. Bring in main
 

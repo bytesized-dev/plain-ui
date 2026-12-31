@@ -165,7 +165,7 @@ function DialogAuthScreen({
   appName?: string
   /** Your mark, drawn at 1em. It is shown large above the name. */
   logo?: React.ReactNode
-  /** What is behind the card, blurred. Your own app, or leave out for a drawing of one. */
+  /** What is behind the card, blurred: a picture of your own app. Without one the page of the other steps is there. */
   backdrop?: React.ReactNode
   /** Which buttons on the log in, in order. */
   providers?: Provider[]
@@ -552,7 +552,7 @@ function DialogAuthScreen({
     >
       {over ? (
         <div key="app" aria-hidden inert className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none">
-          <div className="absolute -inset-4 blur-[6px]">{backdrop ?? <AppDrawing />}</div>
+          {backdrop ? <div className="absolute -inset-4 blur-[6px]">{backdrop}</div> : <Bands />}
           <div className="absolute inset-0 animate-in bg-overlay fade-in-0 duration-150 ease-[ease] motion-reduce:animate-none" />
         </div>
       ) : (
@@ -1279,93 +1279,6 @@ function Bands() {
       <rect x="-190" y="585" width="340" height="470" rx="170" transform="rotate(-28 -20 820)" />
       <rect x="1362" y="585" width="340" height="470" rx="170" transform="rotate(28 1532 820)" />
     </svg>
-  )
-}
-
-/** A line of text, drawn. */
-function Line({ width, className }: { width: number | string; className?: string }) {
-  return <span className={cn("block h-2.5 shrink-0 rounded-full bg-ink/25", className)} style={{ width }} />
-}
-
-const PEOPLE = [
-  "#e4d36a",
-  "#8fbf9a",
-  "#d9b08f",
-  "#e4d36a",
-  "#8fa9e0",
-  "#8fbf9a",
-  "#d9c36a",
-  "#8fbf9a",
-]
-const NOTE = [
-  [560, 520, 380],
-  [545],
-  [580, 555, 470],
-  [530, 300],
-  [565, 510, 540, 260],
-]
-
-/** An app with a rail, a list and a page. It is only ever seen blurred. */
-function AppDrawing() {
-  return (
-    <div className="flex size-full bg-surface p-4">
-      <div className="flex w-[68px] shrink-0 flex-col items-center gap-8 bg-(--band) py-4">
-        <span className="size-8 rounded-[10px] bg-ink/30" />
-        <span className="size-9 rounded-[10px] bg-brand" />
-        {[0, 1, 2, 3, 4].map((n) => (
-          <span key={n} className={cn("size-9 rounded-[10px]", n === 1 ? "bg-(--sand)" : "border-4 border-ink/15")} />
-        ))}
-        <span className="mt-auto size-6 rounded-full bg-ink/60" />
-      </div>
-      <div className="hidden w-[380px] shrink-0 flex-col bg-(--band) p-4 md:flex">
-        <Line width={180} />
-        <span className="mt-8 h-9 w-32 rounded-[12px] bg-brand" />
-        <Line width={60} className="mt-10" />
-        <div className="mt-5 flex items-center gap-3 rounded-[12px] bg-(--sand) p-3">
-          <span className="size-5 rounded-full bg-[#8fbf9a]" />
-          <span className="grid gap-2">
-            <Line width={110} className="bg-brand/60" />
-            <Line width={90} className="bg-brand/30" />
-          </span>
-          <Line width={52} className="ms-auto bg-brand/30" />
-        </div>
-        <Line width={48} className="mt-8" />
-        {PEOPLE.map((colour, n) => (
-          <div key={n} className="flex items-center gap-3 px-3 py-[9px]">
-            <span className="size-5 rounded-full" style={{ background: colour }} />
-            <span className="grid gap-2">
-              <Line width={70 + ((n * 37) % 50)} />
-              <Line width={100 + ((n * 53) % 60)} className="bg-ink/15" />
-            </span>
-            <Line width={46} className="ms-auto bg-ink/15" />
-          </div>
-        ))}
-      </div>
-      <div className="relative min-w-0 flex-1 overflow-hidden">
-        <div className="flex h-14 items-center gap-6 px-4">
-          <Line width={90} />
-          <Line width={70} />
-          <Line width={74} />
-          <span className="h-8 w-20 rounded-[10px] bg-brand" />
-          <Line width={90} className="ms-auto" />
-        </div>
-        <span className="absolute top-[72px] end-6 h-7 w-20 rounded-[8px] bg-(--sand)" />
-        <div className="mx-auto max-w-[600px] px-4 pt-14">
-          {NOTE.map((lines, n) => (
-            <div key={n} className="mb-11 grid gap-3">
-              <Line width={70} className="mb-2 bg-ink/45" />
-              {lines.map((width, line) => (
-                <Line key={line} width={`${(width / 600) * 100}%`} />
-              ))}
-            </div>
-          ))}
-        </div>
-        <span className="absolute inset-x-0 bottom-8 mx-auto flex h-24 w-[min(600px,90%)] items-end rounded-[16px] border border-line-soft bg-surface p-4 shadow-[0_8px_24px_rgb(0_0_0/0.08)]">
-          <Line width={200} />
-          <span className="ms-auto size-7 rounded-full bg-brand" />
-        </span>
-      </div>
-    </div>
   )
 }
 
