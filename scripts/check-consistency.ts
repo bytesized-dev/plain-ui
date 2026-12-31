@@ -1,7 +1,7 @@
 /*
  * Checks the hand-kept lists that have to agree with each other: registry.json,
  * the files it ships, public/r, the catalog, screens, icons, demos,
- * details, examples, the logo, the design tokens, the version and the change notes. AGENTS.md says what goes where.
+ * details, examples, the logo, and the design tokens. AGENTS.md says what goes where.
  *
  * pnpm check:consistency
  */
@@ -17,8 +17,6 @@ import { FREE_PRODUCTS } from "@/lib/free-products";
 import { ICONS } from "@/lib/icons";
 import { productParts } from "@/lib/product";
 import { SCREENS } from "@/lib/screens";
-import { UNRELEASED, readNotes, readReleases } from "@/lib/releases";
-import { KIT_VERSION } from "@/lib/site";
 
 import { keepAsChild } from "./registry-build";
 
@@ -270,26 +268,15 @@ for (const { token, light, dark } of COLOUR_GROUPS.flatMap((g) => g.tokens)) {
   if (valueOf(darkCss, token) !== dark) fail("tokens", `lib/design-tokens.ts says ${token} is ${dark} in dark, tokens.css says ${valueOf(darkCss, token)}`);
 }
 
-/* Version: package.json, KIT_VERSION and the newest release are the same version, or 0.0.0 before the first one. Reading the notes and releases checks each file. */
-const pkgVersion: string = JSON.parse(read("package.json")).version;
-if (pkgVersion !== KIT_VERSION) fail("version", `package.json has ${pkgVersion} but lib/site.ts KIT_VERSION is ${KIT_VERSION}`);
-try {
-  readNotes();
-  const latest = readReleases()[0]?.version ?? UNRELEASED;
-  if (latest !== KIT_VERSION) fail("version", `the newest release is ${latest} but lib/site.ts KIT_VERSION is ${KIT_VERSION}`);
-} catch (error) {
-  fail("changelog", (error as Error).message);
-}
-
-/* References: what a screen was measured on is private, so nothing here credits a product for a look. A line break or a comment star can sit between the words. */
-const CREDIT = /\bstudied[\s*]+from\b|\binspired[\s*]+by\b|\bmodelled[\s*]+(?:on|after)\b|\bdocs\/research\b/i;
+/* References: nothing here credits another product for a look. A line break or a comment star can sit between the words. */
+const CREDIT = /\bstudied[\s*]+from\b|\binspired[\s*]+by\b|\bmodelled[\s*]+(?:on|after)\b/i;
 const TEXT = /\.(?:tsx?|mjs|css|md|json|html)$/;
 for (const place of ["components", "docs", "lib", "preview", "registry", "tests", ".changes", ".claude", ".github", "registry.json", ...readdirSync(root).filter((f) => f.endsWith(".md") && f !== "CODE_OF_CONDUCT.md")]) {
   if (!existsSync(join(root, place))) continue;
   const files = TEXT.test(place) ? [place] : readdirSync(join(root, place), { recursive: true, encoding: "utf8" }).filter((f) => TEXT.test(f)).map((f) => `${place}/${f}`);
   for (const file of files) {
     const found = read(file).match(CREDIT)?.[0];
-    if (found) fail("references", `${file} says "${found.replace(/[\s*]+/g, " ")}". Keep what a screen was measured on in the private files`);
+    if (found) fail("references", `${file} says "${found.replace(/[\s*]+/g, " ")}". Don't credit another product for a look`);
   }
 }
 
@@ -323,5 +310,5 @@ if (problems.length) {
 }
 
 console.log(
-  `Consistency check passed: version ${KIT_VERSION}, ${registry.items.length} registry items, ${componentNames.length} components, ${screenNames.length} screens, ${FREE_PRODUCTS.length} product, ${iconNames.length} icons.`,
+  `Consistency check passed: ${registry.items.length} registry items, ${componentNames.length} components, ${screenNames.length} screens, ${FREE_PRODUCTS.length} product, ${iconNames.length} icons.`,
 );

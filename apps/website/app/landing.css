@@ -1,0 +1,1275 @@
+/*
+ * The landing page. Only what classes can't say well is here: the window, the cards and the end. The machine has a file of its own. Every colour comes from the tokens or is mixed from --brand.
+ */
+
+:root {
+  --bar: 68px;
+  /* What comes in uses --motion-out. What goes from one place to another uses this. */
+  --ld-move: cubic-bezier(0.5, 0, 0.1, 1);
+}
+@media (min-width: 640px) {
+  :root {
+    --bar: 76px;
+  }
+}
+
+/* A softer black than the app, so the light of the beam has something to fall on. */
+html.dark:not([data-member]):has([data-landing]) {
+  --page: #1a1a1a;
+  --surface: #212121;
+  --fill: #2a2a2a;
+  --canvas: #141414;
+  --ink-2: #d0d0d0;
+  --line: rgb(255 255 255 / 0.08);
+}
+html:not([data-member]):has([data-landing]) {
+  background: var(--page);
+}
+/* The offer stays at the top with the bar. It has one line, and two on a phone. */
+html:not([data-member], [data-offer-closed]):has([data-landing]) {
+  --offer: 56px;
+}
+/* And three on the smallest ones. */
+@media (max-width: 364px) {
+  html:not([data-member], [data-offer-closed]):has([data-landing]) {
+    --offer: 76px;
+  }
+}
+@media (min-width: 640px) {
+  html:not([data-member], [data-offer-closed]):has([data-landing]) {
+    --offer: 36px;
+  }
+}
+html:not([data-member]):has([data-landing]) .ld-offer {
+  position: sticky;
+  top: 0;
+}
+html:not(.dark, [data-member]):has([data-landing]) {
+  --surface: #f7f7f7;
+  --line: rgb(0 0 0 / 0.08);
+}
+:root {
+  /* The family of colours of the landing page. Beam, buttons and links stay blue. */
+  --c-lilac: oklch(0.79 0.12 300);
+  --c-mint: oklch(0.85 0.13 162);
+  --c-amber: oklch(0.86 0.14 84);
+  --c-coral: oklch(0.78 0.14 32);
+  --c-sky: oklch(0.82 0.09 236);
+  --c-pink: oklch(0.82 0.11 350);
+  --offer: 0px;
+}
+[data-landing] {
+  /* The quiet card: a gray that is lit from above. */
+  --gray: linear-gradient(180deg, color-mix(in srgb, var(--ink) 9%, var(--page)), color-mix(in srgb, var(--ink) 3%, var(--page)) 72%);
+  --blue: color-mix(in oklab, var(--brand) 62%, white);
+  --tone: var(--blue);
+  --on: #101522;
+}
+.dark [data-landing] {
+  /* The quiet card: a gray that is lit from above. */
+  --gray: linear-gradient(180deg, color-mix(in srgb, var(--ink) 9%, var(--page)), color-mix(in srgb, var(--ink) 3%, var(--page)) 72%);
+  --blue: var(--brand);
+}
+[data-landing] [data-tone="0"] {
+  --tone: var(--c-lilac);
+}
+[data-landing] [data-tone="1"] {
+  --tone: var(--c-mint);
+}
+[data-landing] [data-tone="2"] {
+  --tone: var(--c-amber);
+}
+[data-landing] [data-tone="3"] {
+  --tone: var(--c-coral);
+}
+[data-landing] [data-tone="4"] {
+  --tone: var(--c-sky);
+}
+[data-landing] [data-tone="5"] {
+  --tone: var(--c-pink);
+}
+
+/* The bar at the top is only what is in it: the logo, the pill with the links and the buttons. At the top of the page nothing lies behind them. */
+.ld-bar {
+  --menu: linear-gradient(180deg, color-mix(in srgb, var(--ink) 9%, var(--page)), color-mix(in srgb, var(--ink) 3%, var(--page)) 72%);
+}
+.ld-menu {
+  background: var(--menu);
+}
+html:not([data-member]) .ld-bar {
+  background: none;
+  backdrop-filter: none;
+}
+/* Down the page what goes by fades into the page behind the bar, so the logo stands free and still reads over a light card. It ends in nothing: no edge, no bar. */
+html:not([data-member]) .ld-bar::before {
+  --fade: linear-gradient(180deg, #000 34%, rgb(0 0 0 / 0.86) 52%, rgb(0 0 0 / 0.5) 72%, rgb(0 0 0 / 0.16) 88%, transparent);
+  content: "";
+  position: absolute;
+  inset: 0 0 -36px;
+  z-index: -1;
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter: blur(10px);
+  mask-image: var(--fade);
+  opacity: 0;
+  transition: opacity var(--motion-slow) var(--motion-out);
+  pointer-events: none;
+}
+html:not([data-member]) .ld-bar[data-scrolled]::before {
+  opacity: 1;
+}
+html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro) {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--fill) 72%, transparent);
+  box-shadow: none;
+}
+/* Down the page anything can go by behind them. */
+html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro) {
+  background: color-mix(in srgb, var(--ink) 8%, var(--page));
+}
+@media (min-width: 1024px) {
+  html:not([data-member]) .ld-bar nav :is([data-link]) {
+    height: 32px;
+    padding-inline: 14px;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* The hero */
+/* The button at the top is white, and so is the beam behind it. This keeps the light away from the button. It sticks to the window as the header does, so the two never part. */
+.ld-shade {
+  --deep: color-mix(in oklab, var(--brand) 38%, var(--page));
+  position: sticky;
+  display: none;
+  border-radius: 999px;
+  background: var(--deep);
+  box-shadow:
+    0 0 14px 6px color-mix(in srgb, var(--deep) 90%, transparent),
+    0 0 34px 18px color-mix(in srgb, var(--deep) 70%, transparent);
+}
+.dark .ld-shade {
+  display: block;
+}
+.ld-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--page);
+  transition: opacity 520ms cubic-bezier(0.3, 0, 0.3, 1);
+  pointer-events: none;
+}
+[data-lit] .ld-window::after {
+  opacity: 0;
+}
+/* The library in the window, drawn as wide as on a desktop and made smaller to fit. */
+.ld-loop {
+  container-type: size;
+}
+.dark .ld-loop {
+  /* The black of the app, and not the softer one around it. */
+  --page: #000000;
+  --surface: #141414;
+  --fill: #222222;
+  --ink-2: #a3a3a3;
+  --line: #262626;
+}
+.ld-real {
+  height: 100%;
+}
+@media (min-width: 640px) {
+  .ld-real {
+    --wide: 1000px;
+    width: var(--wide);
+    transform-origin: 0 0;
+    /* One length by another, as a number. */
+    scale: tan(atan2(100cqw, var(--wide)));
+  }
+}
+@media (min-width: 1024px) {
+  .ld-real {
+    --wide: 1440px;
+  }
+}
+.ld-real-page {
+  transition: translate 1200ms var(--ld-move);
+}
+.ld-loop li[data-item] {
+  animation: ld-card-come 620ms var(--motion-out) backwards;
+}
+.ld-loop li[data-item]:nth-child(3n + 2) {
+  animation-delay: 60ms;
+}
+.ld-loop li[data-item]:nth-child(3n) {
+  animation-delay: 120ms;
+}
+/* It is the account of someone who has Pro. */
+.ld-loop .pro-badge {
+  display: none;
+}
+/* The gray boxes under its last cards are never seen, so they stand still. */
+.ld-loop :is(.animate-pulse, .animate-spin) {
+  animation: none;
+}
+@keyframes ld-card-come {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    scale: 0.97;
+  }
+}
+.ld-opened {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: 100cqh;
+  overflow: hidden;
+  visibility: hidden;
+  background: var(--surface);
+  transform: var(--from);
+  transform-origin: 0 0;
+  /* As high as a card, for its width. */
+  clip-path: inset(0 0 calc(100cqh - 62cqw) round 36px);
+  transition:
+    transform 700ms var(--ld-move),
+    clip-path 700ms var(--ld-move),
+    visibility 0s 700ms;
+}
+.ld-loop[data-open] .ld-opened {
+  visibility: visible;
+  transform: none;
+  clip-path: inset(0);
+  transition:
+    transform 820ms var(--ld-move),
+    clip-path 820ms var(--ld-move);
+}
+.ld-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 22px;
+  opacity: 0;
+  translate: 60% 60%;
+  transition:
+    translate 720ms var(--ld-move),
+    opacity 300ms;
+  pointer-events: none;
+}
+.ld-pointer[data-on] {
+  opacity: 1;
+}
+.ld-pointer svg {
+  fill: #111;
+  stroke: white;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.4));
+  transform-origin: 20% 20%;
+  transition: scale 130ms;
+}
+.ld-pointer[data-press] svg {
+  scale: 0.76;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-loop li[data-item] {
+    animation: none;
+  }
+  .ld-real-page {
+    transition: none;
+  }
+}
+/* What nobody sees waits (rest-away.tsx). */
+[data-away] *,
+[data-away] ::before,
+[data-away] ::after {
+  animation-play-state: paused !important;
+}
+.ld-lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+.ld-lights i:nth-child(2) {
+  background: var(--warn);
+}
+.ld-lights i:nth-child(3) {
+  background: var(--ok);
+}
+/* Without WebGL: the same beam, still and simpler. */
+.ld-plain-beam canvas {
+  display: none;
+}
+.ld-plain-beam::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: calc(var(--x) - 14px);
+  width: 28px;
+  height: calc(var(--y) - 30px);
+  border-radius: 14px;
+  background: white;
+  box-shadow:
+    0 0 24px 6px var(--brand),
+    0 0 90px 30px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+/* What the library does: quiet cards with a light of their own colour, and something at work in each. */
+.ld-does {
+  --tone: var(--ink-3);
+  border: 1px solid var(--line);
+  background: var(--gray);
+}
+.ld-talk {
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.55);
+}
+.ld-edit {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+  min-height: 360px;
+}
+/* The three values take turns. The card over the code reads them, as an app does. */
+@property --ld-hue {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3b6cff;
+}
+.ld-edit {
+  --ld-hue: #3b6cff;
+  animation: ld-edit 9s var(--ld-move) infinite;
+}
+@keyframes ld-edit {
+  0%,
+  29%,
+  100% {
+    --ld-hue: #3b6cff;
+  }
+  34%,
+  62% {
+    --ld-hue: #1b1b1f;
+  }
+  67%,
+  95% {
+    --ld-hue: #1f3a78;
+  }
+}
+.ld-edit-view {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: radial-gradient(90% 90% at 50% 0%, color-mix(in srgb, var(--ink) 11%, transparent), transparent), color-mix(in srgb, var(--ink) 4%, var(--page));
+}
+.ld-edit-card,
+.ld-edit-card :is(i, u, em) {
+  animation: ld-edit-round 9s var(--ld-move) infinite;
+}
+@keyframes ld-edit-round {
+  0%,
+  29%,
+  100% {
+    border-radius: 8px;
+  }
+  34%,
+  62% {
+    border-radius: 28px;
+  }
+  67%,
+  95% {
+    border-radius: 0;
+  }
+}
+.ld-edit-card {
+  display: grid;
+  gap: 14px;
+  width: min(236px, 84%);
+  padding: 18px;
+  color: #17162a;
+  background: white;
+  box-shadow: 0 28px 50px -26px rgb(0 0 0 / 0.6);
+  font-size: 14px;
+}
+.ld-edit-card > span:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ld-edit-card i {
+  height: 10px;
+  overflow: hidden;
+  background: #ececf1;
+}
+.ld-edit-card u {
+  display: block;
+  width: 67%;
+  height: 100%;
+  background: var(--ld-hue);
+}
+.ld-edit-card em {
+  display: grid;
+  height: 36px;
+  place-items: center;
+  color: white;
+  background: var(--ld-hue);
+  font-style: normal;
+  font-weight: 600;
+}
+.ld-edit-code {
+  padding: 12px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--page);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 23px;
+}
+.ld-edit-code > span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.ld-say {
+  display: inline-grid;
+  color: var(--ink);
+}
+.ld-say b {
+  grid-area: 1 / 1;
+  width: max-content;
+  opacity: 0;
+  animation: ld-say 9s infinite;
+}
+.ld-say b:nth-child(2) {
+  animation-delay: -6s;
+}
+.ld-say b:nth-child(3) {
+  animation-delay: -3s;
+}
+@keyframes ld-say {
+  0%,
+  30% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  31%,
+  98% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  98.1% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+/* One app, step by step: the page fills the end of its card, with the phone before it. */
+.ld-step {
+  position: absolute;
+  inset: 0;
+}
+.ld-step img {
+  position: absolute;
+  height: auto;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 40px 70px -34px rgb(0 0 0 / 0.6);
+}
+.ld-step-wide {
+  top: 36px;
+  left: 84px;
+  width: 860px;
+  max-width: none;
+  border-radius: 18px;
+}
+.ld-step-phone {
+  bottom: -46px;
+  left: 0;
+  width: 176px;
+  border-radius: 25px;
+}
+.ld-step[data-show="next"] {
+  visibility: hidden;
+}
+.ld-step[data-show="old"] {
+  z-index: 0;
+  animation: ld-step-go 520ms cubic-bezier(0.5, 0, 0.7, 0.4) forwards;
+}
+.ld-step[data-show="come"] {
+  z-index: 1;
+}
+.ld-step[data-show="come"] .ld-step-wide {
+  animation: ld-step-come 900ms 120ms var(--motion-out) backwards;
+}
+.ld-step[data-show="come"] .ld-step-phone {
+  animation: ld-step-come 900ms 240ms var(--motion-out) backwards;
+}
+@keyframes ld-step-come {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+@keyframes ld-step-go {
+  to {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+}
+.ld-wipe {
+  --at: 50%;
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.55);
+}
+.ld-wipe img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+@property --at {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.ld-wipe {
+  animation: ld-wipe 9s var(--ld-move) infinite;
+}
+@keyframes ld-wipe {
+  0%,
+  100% {
+    --at: 14%;
+  }
+  50% {
+    --at: 86%;
+  }
+}
+.ld-wipe img + img {
+  clip-path: inset(0 0 0 var(--at));
+}
+.ld-wipe i {
+  position: absolute;
+  inset: 0 auto 0 var(--at);
+  width: 3px;
+  margin-left: -1.5px;
+  background: white;
+  box-shadow: 0 0 20px 2px rgb(0 0 0 / 0.35);
+}
+.ld-wipe i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 46px;
+  translate: -50% -50%;
+  border-radius: 99px;
+  background: white;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+}
+.ld-hub {
+  position: relative;
+  width: min(100%, 370px);
+  margin-inline: auto;
+  aspect-ratio: 400 / 260;
+}
+.ld-hub > svg path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  stroke-width: 1.5;
+}
+.ld-hub > svg path + path {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 200;
+  stroke-dashoffset: 20;
+  animation: ld-hub 4.5s calc(var(--n) * 0.9s) cubic-bezier(0.5, 0, 0.4, 1) infinite;
+}
+@keyframes ld-hub {
+  45%,
+  100% {
+    stroke-dashoffset: -110;
+  }
+}
+.ld-hub :is(span, b) {
+  position: absolute;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  translate: -50% -50%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--page);
+  box-shadow: 0 14px 26px -16px rgb(0 0 0 / 0.55);
+}
+.ld-hub span svg {
+  width: 24px;
+  height: 24px;
+}
+.ld-hub b {
+  top: 48.5%;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--page);
+  background: var(--ink);
+  font-size: 38px;
+  box-shadow: 0 20px 40px -18px rgb(0 0 0 / 0.6);
+}
+@media (max-width: 1023px) {
+  .ld-step-wide {
+    top: 8px;
+    left: 24px;
+    width: 720px;
+  }
+  .ld-step-phone {
+    left: auto;
+    right: 24px;
+    width: 128px;
+    border-radius: 20px;
+  }
+  .ld-wipe {
+    height: 260px;
+  }
+}
+
+/* The price, and the glass that goes over it. */
+.ld-zero {
+  --size: clamp(140px, 20vw, 300px);
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 28px;
+  cursor: pointer;
+  touch-action: manipulation;
+  height: calc(var(--size) * 0.92);
+  margin-block: clamp(28px, 4vw, 56px);
+}
+.ld-sum {
+  position: absolute;
+  inset: 0;
+  display: block;
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  user-select: none;
+}
+.ld-prism {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* The prices */
+.ld-plan-card {
+  border: 1px solid var(--line);
+  background: var(--gray);
+}
+.ld-tick {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.ld-tick svg {
+  width: 12px;
+  height: 12px;
+}
+/* The one that stands out is quiet and dark in both modes. A light that stands still lies on its upper edge and runs out down both sides. */
+.ld-plan-main {
+  --focus: white;
+  --ink-2: #d0d0d0;
+  color: var(--ink);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#141519, #141519) padding-box,
+    linear-gradient(90deg, transparent, white 50%, transparent) 50% 0 / 62% 2px no-repeat border-box,
+    linear-gradient(var(--brand), color-mix(in oklab, var(--brand) 45%, #2a2a2a) 34%, #2f2f2f 78%) border-box;
+  box-shadow: 0 -10px 46px -18px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+.ld-plan-main .ld-tick {
+  color: white;
+  background: var(--brand-deep, #2f6bff);
+}
+/* The end: a wheel of screens, and the sheet the light falls on. */
+.ld-wheel {
+  --w: clamp(112px, 12vw, 168px);
+  --r: calc(var(--w) * 6.2);
+  position: relative;
+  height: calc(var(--w) * 2.35);
+  overflow: hidden;
+  margin: 0 -32px calc(var(--w) * -0.42);
+  /* Down in many small steps and out at both sides, so no edge of the fade shows. */
+  mask-image:
+    linear-gradient(black 26%, rgb(0 0 0 / 0.93) 34%, rgb(0 0 0 / 0.76) 44%, rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0.26) 66%, rgb(0 0 0 / 0.1) 76%, rgb(0 0 0 / 0.03) 86%, transparent 95%),
+    linear-gradient(90deg, transparent, rgb(0 0 0 / 0.3) 6%, black 20% 80%, rgb(0 0 0 / 0.3) 94%, transparent);
+  mask-composite: intersect;
+}
+.ld-wheel > div {
+  position: absolute;
+  top: calc(var(--r) + 14px);
+  left: 50%;
+  animation: ld-wheel 80s linear infinite;
+}
+/* A quarter turn brings the same nine phones to the same places, so the end is the start. */
+@keyframes ld-wheel {
+  to {
+    rotate: 90deg;
+  }
+}
+.ld-wheel span {
+  position: absolute;
+  top: calc(var(--r) * -1);
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  transform-origin: 50% var(--r);
+  rotate: calc(var(--n) * 10deg);
+}
+.ld-wheel img {
+  border-radius: calc(var(--w) * 0.145);
+  box-shadow:
+    0 0 0 4px #14141a,
+    0 0 0 5px var(--line),
+    0 30px 50px -24px rgb(0 0 0 / 0.6);
+}
+.ld-end {
+  background: linear-gradient(color-mix(in oklab, var(--brand) 12%, var(--page)), var(--page) 420px);
+}
+/* Our name, pressed out of the sheet: nearly as dark as it, with a thin light on every upper edge. Its foot is cut off. */
+.ld-end-name {
+  --size: min(26.5vw, 400px);
+  position: relative;
+  display: flex;
+  height: calc(var(--size) * 0.79);
+  justify-content: center;
+  margin-top: 36px;
+  overflow: hidden;
+  font-size: var(--size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: pre;
+  user-select: none;
+  mask-image: linear-gradient(black 55%, rgb(0 0 0 / 0.55) 92%, rgb(0 0 0 / 0.3));
+}
+.ld-end-name span {
+  position: relative;
+  color: color-mix(in oklab, var(--page), white 6.5%);
+  text-shadow:
+    0 -1.5px 0 rgb(255 255 255 / 0.5),
+    0 -3px 4px rgb(255 255 255 / 0.12),
+    0 2.5px 1px rgb(0 0 0 / 0.75),
+    0 10px 18px rgb(0 0 0 / 0.65),
+    0 26px 40px rgb(0 0 0 / 0.4);
+  translate: 0 96%;
+}
+html:not(.dark) .ld-end-name span {
+  color: color-mix(in oklab, var(--page), black 3%);
+  text-shadow:
+    0 -1.5px 0 white,
+    0 2px 1px rgb(0 0 0 / 0.32),
+    0 8px 14px rgb(0 0 0 / 0.12),
+    0 24px 36px rgb(0 0 0 / 0.1);
+}
+/* They only move on the way up. Out of view all of them are down at once, so the next time starts with the first letter again. */
+.ld-end-name[data-in] span {
+  translate: none;
+  transition: translate 1150ms calc(var(--n) * 75ms) var(--motion-out);
+}
+
+/* The questions. The browser opens them, and the ones that can also move the height. */
+.ld-ask-more summary {
+  transition: color 180ms;
+}
+.ld-plus {
+  position: relative;
+  width: 14px;
+  height: 32px;
+  flex: none;
+  color: var(--ink-2);
+  transition: color 180ms;
+}
+.ld-plus i {
+  position: absolute;
+  top: calc(50% - 0.75px);
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: rotate 420ms var(--motion-out);
+}
+.ld-plus i:last-child {
+  rotate: 90deg;
+}
+.ld-ask-more[open] .ld-plus i:first-child {
+  rotate: 180deg;
+}
+/* Once it lies on the other one it goes, or the two would look thicker than one. */
+.ld-ask-more[open] .ld-plus i:last-child {
+  rotate: 180deg;
+  opacity: 0;
+  transition:
+    rotate 420ms var(--motion-out),
+    opacity 80ms 300ms;
+}
+.ld-ask-more[open] .ld-plus,
+.ld-ask-more summary:hover .ld-plus {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ld-ask-more {
+    interpolate-size: allow-keywords;
+  }
+  .ld-ask-more::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 420ms var(--motion-out),
+      opacity 260ms,
+      content-visibility 420ms allow-discrete;
+  }
+  .ld-ask-more[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* The ways in: a colour for each, and the real things on it. */
+.ld-way {
+  color: var(--on);
+  background: radial-gradient(90% 100% at 12% 0%, color-mix(in oklab, var(--tone), white 34%), transparent 70%), linear-gradient(150deg, var(--tone), oklch(from var(--tone) calc(l - 0.07) calc(c * 1.22) calc(h - 12)));
+}
+.ld-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.ld-art img {
+  background: white;
+}
+.ld-phones {
+  position: absolute;
+  top: -40%;
+  right: -13%;
+  display: flex;
+  gap: 16px;
+  width: 520px;
+  height: 180%;
+  rotate: 13deg;
+}
+.ld-phones > div {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 16px;
+  height: max-content;
+  padding-bottom: 16px;
+  animation: ld-climb 44s linear infinite;
+}
+.ld-phones > div:nth-child(2) {
+  animation-direction: reverse;
+  animation-duration: 52s;
+}
+.ld-phones img {
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 4px #14141a,
+    0 24px 40px -18px rgb(20 10 50 / 0.5);
+}
+@keyframes ld-climb {
+  to {
+    translate: 0 -50%;
+  }
+}
+/* Real components, a little smaller than in an app. The right edge of the card cuts nothing off. */
+.ld-live {
+  position: absolute;
+  inset: auto 28px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 12px;
+  color: var(--ink);
+}
+.ld-live > div {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.ld-live > div:last-child {
+  zoom: 0.62;
+}
+.ld-live > div:last-child > * {
+  width: 100%;
+  max-width: none;
+}
+.ld-live [data-slot="compare-photos"] {
+  height: 214px;
+  border-radius: 20px;
+}
+.ld-live-tile,
+.ld-live [data-slot="response-bars"] {
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 40px -24px rgb(0 40 30 / 0.5);
+}
+.ld-live-tile {
+  display: grid;
+  height: 204px;
+  place-items: center;
+}
+.ld-live [data-slot="quiet-dial"] {
+  width: 184px;
+  padding: 0;
+}
+.ld-icons {
+  position: absolute;
+  inset: auto 28px 28px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.ld-icons span {
+  position: relative;
+  display: grid;
+  height: 54px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.36);
+  animation: ld-pop var(--round) calc(var(--n) * var(--step)) ease-in-out infinite;
+}
+/* The wave takes eight steps to cross the tiles, and the next one starts right then. So there is always one on its way. */
+.ld-icons {
+  --step: 125ms;
+  --round: calc(var(--step) * 9);
+}
+.ld-icons span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: white;
+  opacity: 0;
+  animation: ld-lit var(--round) calc(var(--n) * var(--step)) ease-in-out infinite;
+}
+.ld-icons svg {
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+@keyframes ld-pop {
+  0%,
+  58%,
+  100% {
+    transform: none;
+  }
+  26% {
+    transform: translateY(-7px) scale(1.06);
+  }
+}
+@keyframes ld-lit {
+  0%,
+  58%,
+  100% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+}
+/* A stack of windows. The front one leaves downwards, and the others each come one place nearer. */
+.ld-apps img {
+  position: absolute;
+  right: -70px;
+  bottom: -96px;
+  width: 520px;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -24px rgb(60 10 0 / 0.6);
+  transform-origin: 100% 0;
+  transition:
+    translate 900ms var(--ld-move),
+    scale 900ms var(--ld-move),
+    filter 900ms;
+}
+.ld-apps [data-at="0"] {
+  z-index: 3;
+}
+.ld-apps [data-at="1"] {
+  z-index: 2;
+  translate: 0 -30px;
+  scale: 0.9;
+  filter: brightness(0.9);
+}
+.ld-apps [data-at="2"] {
+  z-index: 1;
+  translate: 0 -56px;
+  scale: 0.81;
+  filter: brightness(0.8);
+  transition: opacity 500ms 300ms;
+}
+.ld-apps [data-at="3"] {
+  z-index: 4;
+  translate: 0 120%;
+  opacity: 0;
+  transition:
+    translate 760ms cubic-bezier(0.6, 0, 0.8, 0.4),
+    opacity 1ms 760ms;
+}
+/* Three by three, with one place empty. */
+.ld-puzzle {
+  --w: 176px;
+  --h: 134px;
+  --gap: 12px;
+  position: absolute;
+  top: 50%;
+  right: -110px;
+  width: calc(var(--w) * 3 + var(--gap) * 2);
+  height: calc(var(--h) * 3 + var(--gap) * 2);
+  translate: 0 -50%;
+}
+.ld-puzzle span {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 18px 30px -20px rgb(0 30 60 / 0.55);
+  translate: calc((var(--w) + var(--gap)) * var(--x)) calc((var(--h) + var(--gap)) * var(--y));
+  transition: translate 620ms var(--ld-move);
+}
+.ld-puzzle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+/* The talk with an agent: what is asked, what it does, and the screen that comes of it. */
+.ld-agent {
+  position: absolute;
+  inset: 0;
+}
+.ld-agent-words {
+  position: absolute;
+  inset: auto 214px 92px 28px;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ld-agent-words p {
+  width: max-content;
+  max-width: 100%;
+  padding: 11px 16px;
+  border-radius: 20px 20px 20px 6px;
+  color: #101522;
+  background: white;
+}
+.ld-agent-words p span {
+  display: block;
+  white-space: nowrap;
+  animation: ld-typed calc(var(--letters) * 45ms) 250ms steps(var(--letters)) both;
+}
+.ld-agent-words ul {
+  display: grid;
+  gap: 9px;
+  font-size: 13.5px;
+}
+.ld-agent-words li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  animation: ld-answer 420ms 1400ms var(--motion-out) both;
+}
+.ld-agent-words li:last-child {
+  animation-delay: 2100ms;
+}
+.ld-agent-words li svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ld-agent-logos {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  display: flex;
+  gap: 6px;
+}
+.ld-agent-logos span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  color: #101522;
+  background: rgb(255 255 255 / 0.3);
+  transition: background-color 400ms;
+}
+.ld-agent-logos [data-on] {
+  background: white;
+}
+.ld-agent-logos svg {
+  width: 21px;
+  height: 21px;
+}
+.ld-agent-phone {
+  position: absolute;
+  right: 28px;
+  bottom: -86px;
+  width: 158px;
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #14141a;
+  box-shadow:
+    0 0 0 5px #14141a,
+    0 28px 44px -20px rgb(20 10 50 / 0.6);
+}
+.ld-agent-phone img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 100%);
+}
+.ld-agent-phone [data-show="before"] {
+  clip-path: inset(0);
+}
+/* The new screen comes down over the last one, right after the agent has added it. */
+.ld-agent-phone [data-show="now"] {
+  z-index: 1;
+  clip-path: inset(0);
+  animation: ld-comes 800ms 2300ms var(--ld-move) backwards;
+}
+@keyframes ld-comes {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes ld-typed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ld-answer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Nothing starts before someone is there to see it. */
+.ld-agent[data-wait] * {
+  animation-play-state: paused;
+}
+@media (max-width: 639px) {
+  .ld-art:has(.ld-phones) {
+    mask-image: linear-gradient(transparent 104px, black 150px);
+  }
+  .ld-phones {
+    width: 440px;
+  }
+  .ld-live {
+    inset-inline: 18px;
+    gap: 10px;
+  }
+  .ld-live > div {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ld-live > div:last-child {
+    zoom: 0.54;
+  }
+  .ld-live [data-slot="compare-photos"] {
+    height: 196px;
+  }
+  .ld-icons {
+    inset-inline: 20px;
+    gap: 7px;
+  }
+  .ld-icons span {
+    height: 48px;
+    border-radius: 15px;
+  }
+  .ld-apps img {
+    right: -120px;
+    width: 440px;
+    bottom: -20px;
+  }
+  .ld-puzzle {
+    --w: 150px;
+    --h: 116px;
+    top: auto;
+    right: -70px;
+    bottom: -146px;
+    translate: none;
+  }
+  .ld-agent-words {
+    inset: auto 168px 92px 22px;
+    font-size: 14px;
+  }
+  .ld-agent-words ul {
+    font-size: 12.5px;
+  }
+  .ld-agent-logos {
+    bottom: 22px;
+    left: 22px;
+    gap: 4px;
+  }
+  .ld-agent-logos span {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .ld-agent-logos span:last-child {
+    display: none;
+  }
+  .ld-agent-phone {
+    right: 20px;
+    bottom: -40px;
+    width: 138px;
+    border-radius: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-art *,
+  .ld-art ::before,
+  .ld-art ::after,
+  .ld-step,
+  .ld-step img {
+    animation: none !important;
+  }
+  .ld-say b:first-child {
+    opacity: 1;
+  }
+  .ld-does :is([class^="ld-"], [class^="ld-"] *),
+  .ld-wheel > div {
+    animation: none;
+  }
+  .ld-window::after,
+  html:not([data-member]) .ld-bar::before,
+  .ld-end-name[data-in] span,
+  .ld-ask-more .ld-plus i {
+    transition: none;
+  }
+}

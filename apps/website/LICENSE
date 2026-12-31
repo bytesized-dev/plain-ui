@@ -1,0 +1,31 @@
+License of the Plain UI website
+
+Copyright (c) 2026 CJ Jutba
+
+This license covers the folder apps/website: the code, the text, the pictures
+and the design of the website at https://plainui.dev and of its MCP server. It
+does not cover the free kit. Everything outside this folder has the MIT license
+in the LICENSE file at the root of the repository, and a copy of a file of the
+kit that a script puts into this folder keeps that license.
+
+You may:
+
+- read this code and learn from it
+- fork the repository on GitHub, and run and change the website on your own
+  computer, to try it or to send us a change
+
+You may not, without our written permission:
+
+- publish or host the website, or a changed version of it, as a site of your own
+- use its code, text, pictures or design in another website or product
+- sell it, or pass it on in any other way than a fork on GitHub
+
+When you send us a change, you say that it is yours to give, and you let us use,
+change and publish it as a part of Plain UI, under any license.
+
+The name Plain UI, the name Plain Pro and the logo are not licensed: see
+TRADEMARK.md at the root of the repository. Parts that come from other projects
+keep their own terms: see THIRD_PARTY_NOTICES.md in this folder.
+
+The website is provided "as is", without warranty of any kind. The authors are
+not liable for any claim or damage that comes from it or from its use.

@@ -7,7 +7,7 @@ import { ParleyArticle } from "@/components/parley/blocks/article";
 import { ParleyArticles } from "@/components/parley/blocks/articles";
 import { ParleyAskHelp } from "@/components/parley/blocks/ask-help";
 import { ParleyNews } from "@/components/parley/blocks/news";
-import { ParleyTwoStep, type ParleySecondStep } from "@/components/parley/blocks/two-step";
+import { ParleyTwoStep } from "@/components/parley/blocks/two-step";
 import { ParleyArticleScreen } from "@/components/parley/screens/article-screen";
 import { ParleyHelpScreen } from "@/components/parley/screens/help-screen";
 import { ParleyLostScreen } from "@/components/parley/screens/lost-screen";
@@ -17,7 +17,7 @@ import { ParleyTwoStepScreen } from "@/components/parley/screens/two-step-screen
 import { Keeps, nothing, Opens, soon, Still, type Demos } from "./parley-parts";
 
 const hrefOf = () => "#";
-const step = { email: "jo@example.com", onBack: nothing, onCode: async ({ code }: ParleySecondStep) => (await soon(), { error: code === "246810" ? "This is only a sample, and that code is right." : "That code is not right. Try 246810." }) };
+const step = { email: "jo@example.com", onBack: nothing, onCode: async () => (await soon(), { error: "That code is not right. Wait for the next one, and try again." }) };
 const reading = { article: ARTICLES.find((one) => one.id === "send")!, onNavigate: nothing, onRate: soon, onAsk: nothing };
 
 export const HELP_DEMOS: Demos = {

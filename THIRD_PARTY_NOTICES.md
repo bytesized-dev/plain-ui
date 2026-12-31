@@ -1,7 +1,8 @@
 # Third party notices
 
-Plain UI is MIT licensed (see [LICENSE](LICENSE)). These parts of the repo come
-from other projects and keep their own terms.
+The kit, which is everything outside `apps/website`, is MIT licensed (see [LICENSE](LICENSE)). The website has a
+license of its own: [apps/website/LICENSE](apps/website/LICENSE). The parts below come from other projects and keep
+their own terms.
 
 ## Provider logos
 

@@ -1,0 +1,616 @@
+/*
+ * The styles of every page but the previews. The screens only
+ * run inside /view, and their own classes are most of globals.css, so a page
+ * of the site leaves them out. /view loads all of globals.css.
+ */
+@import "./globals.css";
+
+@source not "../components/screens";
+@source not "../components/docs/screen-demos";
+/* These hold copies of the same code, as text. */
+@source not "../public";
+@source not "../tests";
+@source not "../e2e";
+@source not "../docs";
+/* Icon data, encoded sound files and catalog descriptions contain no utility classes. */
+@source not "../components/icons";
+@source not "../content";
+@source not "../registry.json";
+@source not "../lib/icons.ts";
+@source not "../scripts";
+@source not "../.changes";
+@source not "../.claude";
+@source not "../.agents";
+@source not "../*.md";
+
+/*
+ * The dark of the website is a soft gray, as on the landing page, and not the black of the kit. Remove this block to go back
+ * to black: nothing else has to change. A screen shows in /view, which is marked data-view and keeps the colours of the kit,
+ * so it looks as it does once installed.
+ * The last selector is the library in the window of the landing page, which shows the app as it looks.
+ */
+html.dark:not(:has([data-view])),
+html.dark:not(:has([data-view])) .dark,
+html.dark .ld-loop {
+  --canvas: #141414;
+  --page: #1a1a1a;
+  --surface: #212121;
+  --field: #141414;
+  --fill: #2a2a2a;
+  --hover: #323232;
+  --raised: #383838;
+  --line: rgb(255 255 255 / 0.09);
+  --line-soft: #222222;
+  --line-strong: #404040;
+  --line-field: #484848;
+  --edge: #767676;
+  --ink-2: #b4b4b4;
+  --ink-3: #969696;
+}
+
+/*
+ * The menu on a small screen grows out of the button that opens it, and goes back
+ * into it. It is cut to the shape of the button and uncut, so nothing in it is
+ * stretched. The numbers are the button's: 36px, 6px from the edges.
+ */
+@keyframes phone-menu-in {
+  from {
+    clip-path: inset(6px 6px calc(100% - 42px) calc(100% - 42px) round 18px);
+  }
+  to {
+    clip-path: inset(0 round 24px);
+  }
+}
+@keyframes phone-menu-out {
+  from {
+    clip-path: inset(0 round 24px);
+  }
+  to {
+    clip-path: inset(6px 6px calc(100% - 42px) calc(100% - 42px) round 18px);
+  }
+}
+.phone-menu[data-state="open"] {
+  animation: phone-menu-in var(--motion-slow) var(--motion-out);
+}
+.phone-menu[data-state="closed"] {
+  animation: phone-menu-out var(--motion-base) var(--motion-out) forwards;
+}
+@keyframes phone-menu-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes phone-menu-hide {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-menu[data-state="open"] {
+    animation: phone-menu-show var(--motion-base);
+  }
+  .phone-menu[data-state="closed"] {
+    animation: phone-menu-hide var(--motion-base) forwards;
+  }
+}
+
+/*
+ * bar-away.ts writes these at each step of a scroll, and only the element they are written on reads them.
+ * Handed down, everything inside the bar would get its styles worked out again at each step. There is no
+ * first value, so until they are written the ones in nav.tsx and filter-row.tsx count.
+ */
+@property --bar-end {
+  syntax: "*";
+  inherits: false;
+}
+@property --bar-room {
+  syntax: "*";
+  inherits: false;
+}
+@property --bar-time {
+  syntax: "*";
+  inherits: false;
+}
+@property --bar-way {
+  syntax: "*";
+  inherits: false;
+}
+
+/* A bar at the top that was left half way goes the rest by itself (components/site/bar-away.ts). */
+@keyframes bar-glide {
+  from {
+    translate: 0 var(--bar-way);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-glides] {
+    animation: bar-glide var(--motion-slow) var(--motion-out);
+  }
+}
+
+/*
+ * The drawings in the library at the top move for as long as their tile is
+ * pointed at (main-nav.tsx). A round takes as long as a swing of the icons and
+ * has their curve. It starts and ends at rest: it goes round without a jump, and
+ * stops at the end of a round.
+ */
+[data-tile] svg * {
+  transform-box: fill-box;
+}
+.art-page-far,
+.art-page-near,
+.art-bar-a,
+.art-bar-b,
+.art-bar-main {
+  transform-origin: bottom;
+}
+.art-row-a,
+.art-row-b,
+.art-row-c,
+.art-word {
+  transform-origin: left;
+}
+.art-ring-a,
+.art-ring-b {
+  transform-origin: bottom right;
+}
+.art-bell {
+  transform-origin: top;
+}
+.art-dot {
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-play] svg * {
+    animation-duration: var(--art-round);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  [data-play] .art-page-far {
+    animation-name: art-page-far;
+  }
+  [data-play] .art-page-near {
+    animation-name: art-page-near;
+  }
+  [data-play] .art-bar-a {
+    animation-name: art-bar-a;
+  }
+  [data-play] .art-bar-b {
+    animation-name: art-bar-b;
+  }
+  [data-play] .art-bar-main {
+    animation-name: art-bar-main;
+  }
+  [data-play] .art-pick {
+    animation-name: art-pick;
+  }
+  [data-play] .art-row-a {
+    animation-name: art-row-a;
+  }
+  [data-play] .art-row-b {
+    animation-name: art-row-b;
+  }
+  [data-play] .art-row-c {
+    animation-name: art-row-c;
+  }
+  [data-play] .art-word {
+    animation-name: art-word;
+  }
+  [data-play] .art-on {
+    animation-name: art-on;
+  }
+  [data-play] .art-knob {
+    animation-name: art-knob;
+  }
+  [data-play] .art-check {
+    animation-name: art-check;
+  }
+  [data-play] .art-tick-a {
+    animation-name: art-tick-a;
+  }
+  [data-play] .art-tick-b {
+    animation-name: art-tick-b;
+  }
+  [data-play] .art-ring-a {
+    animation-name: art-ring-a;
+  }
+  [data-play] .art-ring-b {
+    animation-name: art-ring-b;
+  }
+  [data-play] .art-bell {
+    animation-name: art-bell;
+  }
+  [data-play] .art-clapper {
+    animation-name: art-clapper;
+  }
+  [data-play] .art-dot {
+    animation-name: art-dot;
+  }
+}
+@keyframes art-page-far {
+  52% {
+    translate: 2px -3px;
+    rotate: 12deg;
+  }
+}
+@keyframes art-page-near {
+  46% {
+    translate: 1px -1.5px;
+    rotate: 6deg;
+  }
+}
+@keyframes art-bar-a {
+  34% {
+    scale: 1 1.45;
+  }
+  68% {
+    scale: 1 0.7;
+  }
+}
+@keyframes art-bar-b {
+  30% {
+    scale: 1 0.6;
+  }
+  66% {
+    scale: 1 1.35;
+  }
+}
+@keyframes art-bar-main {
+  38% {
+    scale: 1 1.32;
+  }
+  72% {
+    scale: 1 0.75;
+  }
+}
+@keyframes art-pick {
+  28% {
+    translate: 0 12px;
+  }
+  70% {
+    translate: 0 -12px;
+  }
+}
+@keyframes art-row-a {
+  44% {
+    scale: 1 1;
+  }
+  70% {
+    scale: 1.3 1;
+  }
+}
+@keyframes art-row-b {
+  28%,
+  70% {
+    scale: 0.8 1;
+  }
+  49% {
+    scale: 1 1;
+  }
+}
+@keyframes art-row-c {
+  28% {
+    scale: 1.5 1;
+  }
+  54% {
+    scale: 1 1;
+  }
+}
+@keyframes art-word {
+  26% {
+    scale: 0.35 1;
+  }
+  74% {
+    scale: 1.2 1;
+  }
+}
+@keyframes art-on {
+  34%,
+  50% {
+    opacity: 0;
+  }
+  84% {
+    opacity: 1;
+  }
+}
+@keyframes art-knob {
+  34%,
+  50% {
+    translate: -13px 0;
+  }
+  84% {
+    translate: 0 0;
+  }
+}
+@keyframes art-check {
+  30% {
+    stroke-dashoffset: 1;
+  }
+  72% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-tick-a {
+  14% {
+    stroke-dashoffset: 1;
+  }
+  38% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-tick-b {
+  22% {
+    stroke-dashoffset: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-ring-a {
+  40% {
+    scale: 1.12;
+  }
+  80% {
+    scale: 1;
+  }
+}
+@keyframes art-ring-b {
+  26% {
+    scale: 1.14;
+  }
+  66% {
+    scale: 1;
+  }
+}
+@keyframes art-bell {
+  14% {
+    rotate: 13deg;
+  }
+  34% {
+    rotate: -12deg;
+  }
+  54% {
+    rotate: 9deg;
+  }
+  74% {
+    rotate: -6deg;
+  }
+}
+@keyframes art-clapper {
+  18% {
+    translate: -4px 0;
+  }
+  38% {
+    translate: 4px 0;
+  }
+  58% {
+    translate: -3px 0;
+  }
+  78% {
+    translate: 2px 0;
+  }
+}
+@keyframes art-dot {
+  24% {
+    scale: 1.2;
+  }
+  48% {
+    scale: 1;
+  }
+  72% {
+    scale: 1.2;
+  }
+}
+
+/*
+ * The Pro badge (components/site/pro-badge.tsx). Its ground is solid, so it reads the same on a
+ * picture.
+ */
+/* How wide the sidebar of the app shell is, and the margin the panel keeps when it is out (lib/rail.ts). A small window has none. */
+[data-shell],
+[data-icons] {
+  --rail: 0px;
+}
+@media (min-width: 64rem) {
+  [data-shell],
+  [data-icons] {
+    --rail: 264px;
+  }
+  [data-rail="closed"] :is([data-shell], [data-icons]) {
+    --rail: 8px;
+  }
+  [data-sidebar] {
+    transition:
+      translate var(--motion-slow) var(--motion-out),
+      visibility var(--motion-slow);
+  }
+  /* Out of sight is out of reach of the keyboard too. */
+  [data-rail="closed"] [data-sidebar] {
+    translate: -100% 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sidebar] {
+    transition: none !important;
+  }
+}
+
+@layer components {
+  /* The cards on /components are dozens of previews at once, so what goes round in one waits until someone is on it. */
+  [data-item]:not(:hover, :focus-within) [data-preview] :is(.animate-spin, .animate-pulse, [class*="_infinite"]) {
+    animation-play-state: paused;
+  }
+
+  .pro-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    /* Taller than the words beside it, and it must not push their line. */
+    margin-block: -4px;
+    padding-inline: 9px;
+    border: 1px solid color-mix(in oklab, var(--brand) 60%, var(--surface));
+    border-radius: 999px;
+    background: linear-gradient(color-mix(in oklab, var(--brand) 12%, var(--surface)), color-mix(in oklab, var(--brand) 32%, var(--surface)));
+    box-shadow: 0 0 12px -1px color-mix(in oklab, var(--brand) 42%, transparent);
+    color: color-mix(in oklab, var(--brand) 88%, var(--ink));
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .pro-badge[data-pro="small"] {
+    height: 18px;
+    padding-inline: 6px;
+    box-shadow: none;
+    font-size: 11px;
+  }
+  /* It says what has to be paid for, so someone who has Pro doesn't see it. Where it is a name, it stays. */
+  html[data-member="pro"] .pro-badge:not([data-name]) {
+    display: none;
+  }
+  /* A picture of an icon of Pro (components/docs/pro-icon.tsx): one cell of it, in the colour of the text. */
+  .pro-icon {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    container-type: size;
+  }
+  .pro-icon > span {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    mask: var(--picture) calc(var(--at-x) * -100cqw) calc(var(--at-y) * -100cqw) / calc(var(--columns) * 100cqw) auto no-repeat;
+    print-color-adjust: exact;
+  }
+  .pro-icon > span[data-look="accent-stone"] {
+    background: var(--icon-accent, var(--brand));
+  }
+  @media (forced-colors: active) {
+    .pro-icon > span {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+  /* The New badge (components/site/new-badge.tsx): as large as the one for Pro beside it, and quiet. On a picture it is solid, so it reads on any. */
+  .new-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: 22px;
+    margin-block: -4px;
+    padding-inline: 9px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .new-badge[data-on-picture] {
+    margin-block: 0;
+    background: var(--ink);
+    color: var(--page);
+    box-shadow: 0 0 0 2px var(--page);
+  }
+}
+
+
+/*
+ * What a browser shows past the first or the last line of the app shell is the window's colour.
+ */
+html:has([data-shell]) {
+  background-color: var(--canvas);
+}
+
+/*
+ * A short page doesn't scroll and a long one does. Room for the scrollbar is kept on both, so nothing moves
+ * sideways between them. A window that locks the page would make that room a second time.
+ */
+html:has([data-shell]) {
+  scrollbar-gutter: stable;
+}
+html:has([data-shell]) body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
+/* The bar for a picked icon lies over the end of the page, so the page has room for it. */
+[data-shell]:has([data-icons]) main {
+  padding-bottom: 4.5rem;
+}
+
+/* Standalone asset detail pages keep the distraction-free playground layout without the sidebar, top bar, or frame. */
+html:has([data-item-page="here"]) {
+  background-color: var(--page);
+}
+[data-shell]:has([data-item-page="here"]) {
+  --rail: 0px;
+  background-color: var(--page);
+}
+[data-shell]:has([data-item-page="here"]) [data-sidebar],
+[data-shell]:has([data-item-page="here"]) [data-site-bar],
+[data-shell]:has([data-item-page="here"]) [data-panel-frame] {
+  display: none;
+}
+[data-shell]:has([data-item-page="here"]) [data-panel-body] {
+  padding: 0;
+  /* It is so from the start. Sliding there would move the preview while it loads. */
+  transition: none;
+}
+
+/* Keep embedded examples on their own styles. Only the viewer's Code tab uses these. */
+[data-item-code] [data-slot="code-block"] {
+  background: var(--fill);
+  border: 0;
+  box-shadow: none;
+}
+[data-item-code] [data-slot="code-block"] > div:first-child {
+  border: 0;
+}
+[data-item-code] :is([role="tablist"], button, [data-slot="tabs-indicator"]) {
+  border-radius: var(--radius-pill);
+}
+[data-item-code] [data-slot="code-block-code"] {
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+}
+[data-item-code] [data-slot="code-block"] > button + [data-slot="code-block-code"] {
+  margin-inline-end: 2.75rem;
+}
+[data-item-code] .shiki .s {
+  color: color-mix(in srgb, var(--brand) 45%, var(--ink));
+}
+[data-item-code] .shiki .c {
+  color: var(--ink-2);
+}
+
+/*
+ * A page in the app shell is as wide as it can be beside the open sidebar, and at most 1280px. It keeps that width
+ * when the sidebar goes out, so it only slides to the middle and nothing in it moves or changes size.
+ */
+@media (min-width: 64rem) {
+  /* The room beside the sidebar, less what a scrollbar may take. */
+  [data-panel-body] {
+    /* Never call this --page: that is the colour of the page, and everything in here reads it. */
+    --page-width: min(1280px, 100vw - 288px);
+  }
+  [data-panel-body] > div > main {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+  }
+  [data-shell]:has([data-item-page="here"]) [data-panel-body] > div > main {
+    max-width: none;
+  }
+}
+
+/* The outline for the focus is for who is going through the page by keyboard (lib/keys.ts). */
+html:not([data-keyboard]) * {
+  --focus: transparent !important;
+}
