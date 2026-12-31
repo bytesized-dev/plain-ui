@@ -44,12 +44,14 @@ type NavProps = {
   docs?: NavIndex;
   /** The pages of the section you are in, for the phone menu. The library above them is then a short list. */
   menu?: React.ReactNode;
+  /** The way to the code, from github-link.tsx. */
+  github?: React.ReactNode;
 };
 
 /* The phone menu comes when someone reaches for it. A wide screen never needs it. */
 const loadMenu = () => import("./phone-menu").then((m) => m.PhoneMenu);
 
-function Bar({ path, library: kinds, docs, menu }: NavProps & { path: string }) {
+function Bar({ path, library: kinds, docs, menu, github }: NavProps & { path: string }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const [Menu, want] = useOnDemand(loadMenu, close);
@@ -107,6 +109,7 @@ function Bar({ path, library: kinds, docs, menu }: NavProps & { path: string }) 
               {!docs && <Search className="visitor:hidden" />}
               {/* "Join free" needs the room on a small phone. The menu has the themes then. */}
               <ThemeButton className={cn(ACCOUNTS_ON && "max-[359px]:hidden")} />
+              {github}
               <NavAccount className={cn("max-sm:hidden", !docs && "lg:max-xl:hidden")}>
                 <Button asChild className={cn("hidden sm:inline-flex lg:hidden", !docs && "xl:inline-flex")}>
                   <Link href="/docs/installation" data-beam-from="">
