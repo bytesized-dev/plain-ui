@@ -207,10 +207,13 @@ export function ItemCards({ kind, items, onReach, visited: shared, className, ch
         flushSync(() => setShown(undefined));
         motion.stop();
         moving.current = undefined;
-        card?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
+        /* In a window of another size its row can have fewer cards, and then the focus goes to the one before it. */
+        let at = items.findIndex((one) => one.name === name);
+        while (at > 0 && !cardOf(items[at].name)) at--;
+        cardOf(items[at]?.name)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
       });
     },
-    [cardOf, giveBack, fill, sizeOf, shrunk],
+    [cardOf, giveBack, fill, sizeOf, shrunk, items],
   );
 
   /* A link to a part of the page leads to an address with nothing from Next in it. A card opened from there writes over it, and Next then loads the whole page again on the way back. So it gets what the list came with. */

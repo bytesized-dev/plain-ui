@@ -88,7 +88,7 @@ export function FilterRow<A extends string, B extends string>({
   wraps = false,
   end,
 }: {
-  /** Choices that have to show at every size: first in the row, and on a phone a line of their own under it. */
+  /** Choices that have to show at every size: first in the row, and where the row has no room for all, a line of their own. */
   pills?: Group<string>;
   before?: React.ReactNode;
   show?: Group<A>;
@@ -104,17 +104,20 @@ export function FilterRow<A extends string, B extends string>({
   return (
     <div data-row-stays={stays ? (pills ? "two" : true) : undefined} /* bar-away.ts can set its room before React gets here. */ suppressHydrationWarning className={cn("flex items-center justify-between", stays ? cn("py-2 sm:gap-6 sm:py-2.5", STUCK, GUTTER) : "sm:flex-wrap sm:gap-x-1 sm:gap-y-3", wraps && "gap-2 sm:flex-wrap sm:gap-2", pills && "flex-wrap")}>
       {pills && <Choices group={pills} className={cn(FADES, TO_THE_SIDE, "max-sm:order-last max-sm:-me-5 max-sm:w-full max-sm:grow")} />}
-      <div className={cn("flex max-w-full min-w-0 items-center gap-1 sm:gap-2", wraps && "flex-1 sm:flex-wrap")}>
-        {before}
-        {show && <Choices group={show} className={cn(FADES, !before && TO_THE_SIDE, wraps && "max-sm:hidden")} />}
-      </div>
-      <div className={cn("flex shrink-0 items-center gap-2", wraps && "sm:ms-auto")}>
-        <div className="sm:hidden">{phone}</div>
-        <div className="hidden items-center gap-2 sm:flex">
-          {also && <Choices group={also} />}
-          {after}
+      {/* With those it goes to the next line as a whole. */}
+      <div className={pills ? "flex min-w-full flex-1 items-center gap-2 sm:min-w-96" : "contents"}>
+        <div className={cn("flex max-w-full min-w-0 items-center gap-1 sm:gap-2", wraps && "flex-1", wraps && !pills && "sm:flex-wrap")}>
+          {before}
+          {show && <Choices group={show} className={cn(FADES, !before && TO_THE_SIDE, wraps && "max-sm:hidden")} />}
         </div>
-        {end}
+        <div className={cn("flex shrink-0 items-center gap-2", wraps && "sm:ms-auto")}>
+          <div className="sm:hidden">{phone}</div>
+          <div className="hidden items-center gap-2 sm:flex">
+            {also && <Choices group={also} />}
+            {after}
+          </div>
+          {end}
+        </div>
       </div>
     </div>
   );

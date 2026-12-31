@@ -1251,7 +1251,7 @@ import { Toaster } from "@/components/ui/toast"
 import { toast } from "@/components/ui/toast"
 
 toast.success("Invoice sent", {
-  description: "INV-2041 went to billing@acme.co",
+  description: "INV-2041 went to billing@plainui.dev",
   action: { label: "Undo", onClick: () => undoSend() },
 })`,
     notes: [
@@ -1290,7 +1290,7 @@ export function DeleteWorkspace({ onDelete }: { onDelete: () => void }) {
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete Acme?</AlertDialogTitle>
+          <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
           <AlertDialogDescription>This removes 12 projects. It cannot be undone.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

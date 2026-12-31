@@ -7,6 +7,8 @@ export function useColumns<T extends HTMLElement>(/** The address is the one of 
   useEffect(() => {
     if (!here) return;
     const sizes = new ResizeObserver(([{ contentRect }]) => {
+      /* The address follows a moment after it opened. */
+      if (document.querySelector("[data-item-view=open]")) return;
       const room = contentRect.width / parseFloat(getComputedStyle(document.documentElement).fontSize);
       setColumns(room >= 56 ? 3 : room >= 32 ? 2 : 1);
     });

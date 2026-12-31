@@ -174,11 +174,13 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
     </Link>
   );
   const choices = group === "plain-ui" ? categories.map(({ id, label }) => ({ id, label, count: of(id).length })) : group === "products" ? products.map(({ id, short, logo }) => ({ id, label: short, logo, count: of(id).length })) : undefined;
+  const narrow = choices && { label: group === "products" ? "Product" : "Category", picked: at, choices: [{ id: group, label: group === "products" ? "All products" : "All categories" }, ...choices.filter(({ id, count }) => id === at || count)], onPick: pick };
   return (
     <div ref={bar} className="[overflow-anchor:none]">
       <CollectionBar
         groups={{ label: "Kind of component", picked: group || "all", choices: [{ id: "all", label: "All", count: open.length }, ...COMPONENT_GROUPS.map(({ id, label }) => ({ id, label, count: inGroup(id).length }))], onPick: pick }}
-        category={choices && { label: group === "products" ? "Product" : "Category", picked: at, choices: [{ id: group, label: group === "products" ? "All products" : "All categories" }, ...choices.filter(({ id, count }) => id === at || count)], onPick: pick }}
+        category={narrow}
+        onPhone={narrow && [{ ...narrow, usual: group }]}
         search={{ value: query, label: "Search components", onChange: setQuery }}
         filters={[{ label: "Access", picked: show, usual: "all", choices: ACCESS, onPick: (id) => setShow(id as Access) }]}
       />

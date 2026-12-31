@@ -35,6 +35,7 @@ export function CollectionBar({
   category,
   search,
   filters = [],
+  onPhone = [],
   end,
 }: {
   /** The large groups of the list, which show at every size. On a phone they take the place of the category. */
@@ -43,6 +44,8 @@ export function CollectionBar({
   category?: Category;
   search?: { value: string; onChange: (words: string) => void; /** What it looks in, as "Search screens". */ label: string };
   filters?: FilterGroup[];
+  /** More for the button of a phone, such as the category where the groups take its place. */
+  onPhone?: FilterGroup[];
   end?: React.ReactNode;
 }) {
   const mark = useRef<HTMLDivElement>(null);
@@ -53,6 +56,7 @@ export function CollectionBar({
     if (mark.current && mark.current.getBoundingClientRect().top < 0) mark.current.scrollIntoView({ behavior: "instant" });
   };
   const groups = filters.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
+  const more = onPhone.map((filter) => ({ ...filter, onPick: (id: string) => (filter.onPick(id), toTop()) }));
   return (
     <>
       <div ref={mark} className="scroll-mt-[-4rem]" />
@@ -69,7 +73,7 @@ export function CollectionBar({
           </>
         }
         after={groups.map(({ label, choices, picked, usual, onPick }) => <FilterMenu key={label} label={label} align="end" choices={choices} picked={picked} usual={usual} onPick={onPick} />)}
-        phone={groups.length > 0 && <FilterButton groups={groups} />}
+        phone={groups.length > 0 && <FilterButton groups={[...more, ...groups]} />}
         end={end}
       />
     </>

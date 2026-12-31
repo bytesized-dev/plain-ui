@@ -2103,6 +2103,21 @@ test("a press on See all by keyboard goes on in the new list, and no card is beh
   }
 });
 
+test("a phone picks a category of the components behind the filter button, and the row stays two lines high", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components#plain-ui");
+  const main = page.getByRole("main");
+  await main.getByRole("button", { name: "Filter" }).click();
+  await page.getByRole("menuitemradio", { name: "Forms" }).click();
+  await expect(page).toHaveURL(/#forms$/);
+  await expect(main.locator("[data-item=input]")).toBeVisible();
+  await expect(main.locator("[data-item=button]")).toHaveCount(0);
+  for (const width of [390, 640, 820, 1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("main [data-row-stays]").evaluate((row) => row.clientHeight), `${width}`).toBeLessThanOrEqual(104);
+  }
+});
+
 test("a component stays open when the window turns and its list has other rows", async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
   await open(page, "/components");
@@ -2117,6 +2132,8 @@ test("a component stays open when the window turns and its list has other rows",
   await page.goBack();
   await expect(view).toHaveCount(0);
   await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]")).toHaveCount(3);
+  /* Its card is gone, so the one before it has the focus. */
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").last()).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
 });
 
@@ -2128,8 +2145,9 @@ test("Forward opens a block again after the blocks were sorted another way", asy
   const href = (await link.getAttribute("href"))!;
   await link.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator("[data-item-view=open]")).toBeFocused();
   await page.goBack();
-  await expect(page.locator("[data-item-view=open]")).toHaveCount(0);
+  await expect(link).toBeFocused();
   await pickFrom(page, "Sort", "By product");
   await expect(page).toHaveURL(/\/blocks$/);
   await page.goForward();

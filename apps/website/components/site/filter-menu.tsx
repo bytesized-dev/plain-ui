@@ -35,26 +35,28 @@ export function FilterMenu<T extends string>({ label, choices, picked, usual, on
         onCloseAutoFocus={(e) => document.activeElement !== document.body && e.preventDefault()}
       >
         <DropdownMenuRadioGroup value={picked} onValueChange={(id) => onPick?.(id as T)}>
-          {choices.map(({ id, label, href, pro, count, logo }) =>
-            href ? (
+          {choices.map(({ id, label, href, pro, count, logo }) => {
+            const words = (
+              <>
+                {logo && <LogoTile logo={logo} className="size-5" />}
+                {label}
+                {pro && <ProBadge small />}
+                {count !== undefined && <> <span className="ms-auto ps-3 text-ink-2 tabular-nums">{count.toLocaleString("en")}</span></>}
+              </>
+            );
+            return href ? (
               <DropdownMenuItem key={id} asChild>
                 <Link href={href} aria-current={id === picked ? "page" : undefined}>
-                  {logo && <LogoTile logo={logo} className="size-5" />}
-                  {label}
-                  {pro && <ProBadge small />}
-                  {count !== undefined && <> <span className="ms-auto ps-3 text-ink-2 tabular-nums">{count.toLocaleString("en")}</span></>}
+                  {words}
                   {id === picked && <CheckIcon play="none" className="ms-auto text-ink!" />}
                 </Link>
               </DropdownMenuItem>
             ) : (
               <DropdownMenuRadioItem key={id} value={id}>
-                {logo && <LogoTile logo={logo} className="size-5" />}
-                {label}
-                {pro && <ProBadge small />}
-                {count !== undefined && <> <span className="ms-auto ps-3 text-ink-2 tabular-nums">{count.toLocaleString("en")}</span></>}
+                {words}
               </DropdownMenuRadioItem>
-            ),
-          )}
+            );
+          })}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
