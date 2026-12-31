@@ -1715,6 +1715,18 @@ test("the old address of an icon goes to its page, and one that does not exist i
   expect(await (await page.request.get("/icons/lock.md")).text()).toContain("@plain-ui/icon-lock");
 });
 
+/** Pastes the way a reader does, so the clipboard itself is what is checked. Only Chrome lets a test read it. */
+async function paste(page: Page) {
+  await page.evaluate(() => {
+    const field = document.createElement("textarea");
+    field.setAttribute("aria-label", "Paste here");
+    field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
+    document.body.append(field);
+    field.focus();
+  });
+  await page.keyboard.press("ControlOrMeta+v");
+}
+
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`the install command copies, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
@@ -1724,15 +1736,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     await box.getByRole("button", { name: /^Copy/ }).click();
     await expect(box.getByRole("button", { name: "Copied" })).toBeVisible();
 
-    /* Paste it the way a reader does, so the clipboard itself is what is checked. */
-    await page.evaluate(() => {
-      const field = document.createElement("textarea");
-      field.setAttribute("aria-label", "Paste here");
-      field.style.cssText = "position:fixed;inset:0 auto auto 0;z-index:9999";
-      document.body.append(field);
-      field.focus();
-    });
-    await page.keyboard.press("ControlOrMeta+v");
+    await paste(page);
     await expect(page.getByLabel("Paste here")).toHaveValue(/shadcn@latest add @plain-ui\/button$/);
   });
 }
@@ -2814,7 +2818,9 @@ test("every skill comes with Pro, shows two real pages, and an old address still
   await expect(button("Copy command")).toHaveCount(0);
   await page.evaluate(() => (document.documentElement.dataset.member = "pro"));
   await button("Copy command").click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npx shadcn@latest add @plain-pro/skills");
+  await expect(button("Copied")).toBeVisible();
+  await paste(page);
+  await expect(page.getByLabel("Paste here")).toHaveValue("npx shadcn@latest add @plain-pro/skills");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(SIZES.phone.width);
 });
 
