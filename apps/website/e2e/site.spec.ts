@@ -1425,7 +1425,7 @@ test("the blocks can be only the free ones, and an old address and the menu open
   const { groups, cards, menu } = listOf(page);
   await expect(cards.first()).toBeVisible();
   await pickFrom(page, "Access", "Free");
-  await expect(cards.filter({ hasText: "Player" }).first()).toBeVisible();
+  await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([/^Forms/]);
   await expect(cards.getByText("Pro", { exact: true })).toHaveCount(0);
   await pickFrom(page, "Access", "All access");
   await expect(cards.getByText("Pro", { exact: true }).first()).toBeVisible();
@@ -1458,7 +1458,8 @@ test("the search of a list looks through all of it, and the open menu goes away 
 
 test("Back comes to the same card of a list that grew, and Shift and Tab never go behind the row", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
-  await open(page, "/blocks");
+  /* With all of them by name. By product the page has a few of each. */
+  await open(page, "/blocks?sort=name");
   const { search: field, cards } = listOf(page);
   await cards.last().scrollIntoViewIfNeeded();
   await page.mouse.move(SIZES.desktop.width / 2, SIZES.desktop.height / 2);
@@ -1470,7 +1471,7 @@ test("Back comes to the same card of a list that grew, and Shift and Tab never g
   await page.waitForURL("**/products/**");
   await expect(page.getByRole("region", { name, exact: true })).toBeVisible();
   await page.goBack();
-  await page.waitForURL("**/blocks");
+  await page.waitForURL(/\/blocks\?sort=name$/);
   await expect(card).toBeInViewport();
   /* Up the page with the keyboard, each name stands under the row. */
   await card.focus();
@@ -1521,7 +1522,7 @@ const cardIn = (page: Page) => async (name: string) => {
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`a component is only to look at in its card, and works once it is open, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await open(page, "/components");
+    await open(page, "/components#plain-ui");
     const card = cardIn(page);
     const view = page.locator("[data-item-view=open]");
     const setting = (await card("switch")).locator("[role=switch]").first();
@@ -1738,16 +1739,16 @@ test("a tab has an outline for the keyboard, and none after a press", async ({ p
   await open(page, "/components/tabs");
   const tab = (name: string) => page.getByRole("tab", { name, exact: true });
   const outline = (name: string) => tab(name).evaluate((node) => getComputedStyle(node).outlineStyle);
-  for (const name of ["Members", "General"]) {
+  for (const name of ["Code", "Preview"]) {
     await tab(name).click();
     await expect(tab(name)).toBeFocused();
     expect(await outline(name), name).toBe("none");
   }
   await page.keyboard.press("ArrowRight");
-  await expect(tab("Members")).toBeFocused();
-  expect(await outline("Members")).toBe("solid");
-  await tab("Members").click();
-  expect(await outline("Members")).toBe("none");
+  await expect(tab("Code")).toBeFocused();
+  expect(await outline("Code")).toBe("solid");
+  await tab("Code").click();
+  expect(await outline("Code")).toBe("none");
 });
 
 test("the code of a screen comes when its tab opens, and a dropped connection can be tried again", async ({ page, problems }) => {
@@ -2193,6 +2194,8 @@ test("the group of components is in the address, and a search finds one by anoth
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
   await main.getByRole("button", { name: /^Category: / }).click();
   await page.getByRole("menuitemradio", { name: "All categories" }).click();
+  await expect(page).toHaveURL(/\/components#plain-ui$/);
+  await main.getByRole("button", { name: /^All\b/ }).or(main.getByRole("radio", { name: /^All\b/ })).first().click();
   await expect(page).toHaveURL(/\/components$/);
   await main.getByRole("textbox", { name: "Search components" }).or(main.getByRole("searchbox", { name: "Search components" })).fill("modal");
   await expect(main.locator("[data-item=dialog]")).toBeVisible();
@@ -2206,6 +2209,149 @@ test("the group of components is in the address, and a search finds one by anoth
   await page.reload();
   await expect(main.locator("[data-item=dialog]")).toBeVisible();
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
+});
+
+test("the components stand in three groups, and See all, Back and an old address open the right one", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  const heading = (name: RegExp) => main.getByRole("heading", { level: 2, name });
+  const total = main.getByRole("status").filter({ hasText: /^\d+ components?$/ });
+  const count = async () => parseInt(await total.innerText());
+  const all = await count();
+  await expect(heading(/^Plain UI/)).toBeVisible();
+  await expect(heading(/^Animated/)).toBeVisible();
+  await expect(heading(/^From products/)).toBeVisible();
+
+  /* The three groups are all there is. */
+  let sum = 0;
+  for (const name of ["Plain UI", "Animated", "From products"]) {
+    await main.getByRole("link", { name: `See all of ${name}` }).click();
+    await expect(page).toHaveURL(/#/);
+    await expect(total).not.toHaveText(`${all} components`);
+    sum += await count();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/components$/);
+    await expect(total).toHaveText(`${all} components`);
+  }
+  expect(sum).toBe(all);
+
+  /* A product has all of its parts, and the way to its app. */
+  await main.getByRole("link", { name: /^AI assistant/ }).press("Enter");
+  await expect(page).toHaveURL(/#ai-assistant-app$/);
+  await expect(main.getByRole("link", { name: "See the app" })).toHaveAttribute("href", "/products/ai-assistant-app");
+  await main.locator("[data-item-link]").first().press("Enter");
+  const view = page.locator("[data-item-view=open]");
+  await expect(view.getByRole("link", { name: /AI assistant/ }).first()).toHaveAttribute("href", "/products/ai-assistant-app");
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveCount(0);
+
+  /* Links from before there were groups. */
+  await open(page, "/components?type=animated");
+  await expect(main.locator("[data-item=quiet-dial]")).toBeVisible();
+  await expect(main.locator("[data-item=button]")).toHaveCount(0);
+});
+
+test("a Back right after See all stays in the overview", async ({ page }) => {
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  /* A slow machine: the address of the group is due to be written at the very moment Back is on its way. */
+  await page.evaluate(() => {
+    const busy = () => {
+      for (const until = performance.now() + 300; performance.now() < until; );
+    };
+    window.addEventListener("popstate", busy, true);
+  });
+  await main.getByRole("link", { name: "See all of Animated" }).click();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toHaveCount(0);
+  await page.goBack();
+  await expect(main.getByRole("link", { name: "See all of Animated" })).toBeVisible();
+  await settled(page);
+  await expect(page).toHaveURL(/\/components$/);
+});
+
+test("a press on See all by keyboard goes on in the new list, and no card is behind the row on a phone", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "See all of Animated" }).press("Enter");
+  await expect(main.getByRole("button", { name: /^Animated/ })).toBeFocused();
+  const card = main.locator("[data-item-link]").nth(8);
+  await card.scrollIntoViewIfNeeded();
+  await card.focus();
+  for (let n = 0; n < 5; n++) {
+    await page.keyboard.press("Shift+Tab");
+    await expect
+      .poll(() => page.evaluate(() => document.activeElement!.getBoundingClientRect().top - document.querySelector("main [data-row-stays]")!.getBoundingClientRect().bottom))
+      .toBeGreaterThanOrEqual(0);
+  }
+});
+
+test("a phone picks a category of the components behind the filter button, and the row stays two lines high", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/components#plain-ui");
+  const main = page.getByRole("main");
+  await main.getByRole("button", { name: "Filter" }).click();
+  await page.getByRole("menuitemradio", { name: "Forms" }).click();
+  await expect(page).toHaveURL(/#forms$/);
+  await expect(main.locator("[data-item=input]")).toBeVisible();
+  await expect(main.locator("[data-item=button]")).toHaveCount(0);
+  for (const width of [390, 640, 820, 1100, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.locator("main [data-row-stays]").evaluate((row) => row.clientHeight), `${width}`).toBeLessThanOrEqual(104);
+  }
+});
+
+test("a component stays open when the window turns and its list has other rows", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await open(page, "/components");
+  const view = page.locator("[data-item-view=open]");
+  const fourth = page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").nth(3);
+  await expect(fourth).toBeVisible();
+  await fourth.press("Enter");
+  await expect(view).toBeFocused();
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await settled(page);
+  await expect(view).toBeVisible();
+  await page.goBack();
+  await expect(view).toHaveCount(0);
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]")).toHaveCount(3);
+  /* Its card is gone, so the one before it has the focus. */
+  await expect(page.locator("section[aria-labelledby=group-plain-ui] [data-item-link]").last()).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+});
+
+test("Forward opens a block again after the blocks were sorted another way", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/blocks?sort=name");
+  const { cards } = listOf(page);
+  const link = cards.nth(5).getByRole("link");
+  const href = (await link.getAttribute("href"))!;
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator("[data-item-view=open]")).toBeFocused();
+  await page.goBack();
+  await expect(link).toBeFocused();
+  await pickFrom(page, "Sort", "By product");
+  await expect(page).toHaveURL(/\/blocks$/);
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.getByRole("link", { name: "See all blocks of the AI assistant app" })).toHaveCount(0);
+});
+
+test("the blocks have a row for each product, with the way to all of its blocks", async ({ page }) => {
+  await page.setViewportSize(SIZES.desktop);
+  await open(page, "/blocks");
+  const { main, search } = listOf(page);
+  const rows = main.getByRole("heading", { level: 2 });
+  expect(await rows.count()).toBeGreaterThan(5);
+  await main.getByRole("link", { name: "See all blocks of the AI assistant app" }).click();
+  await page.waitForURL("**/blocks/ai-assistant-app");
+  await page.goBack();
+  /* A search is one list again. */
+  await search.fill("sidebar");
+  await expect(page).toHaveURL(/\?q=sidebar$/);
+  await expect(rows).toHaveCount(0);
 });
 
 test("what is in the preview of a component keeps its links, its keys and its popups to itself", async ({ page }) => {
@@ -2245,7 +2391,7 @@ test("what is in the preview of a component keeps its links, its keys and its po
 
 test("the arrows go on to a component further down than the list was drawn, and closing leads to its card", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
-  await open(page, "/components");
+  await open(page, "/components#plain-ui");
   const main = page.getByRole("main");
   const view = page.locator("[data-item-view=open]");
   const drawn = main.locator("[data-item] [data-item-link]");

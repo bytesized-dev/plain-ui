@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-import { PencilIcon } from "@/components/icons/pencil";
+import { SlidersIcon } from "@/components/icons/sliders";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,23 +15,23 @@ export default function SheetDemo() {
     <Sheet>
       <SheetTrigger asChild>
         <Button variant="outline">
-          <PencilIcon />
-          Edit issue
+          <SlidersIcon />
+          Edit page
         </Button>
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit issue</SheetTitle>
+          <SheetTitle>Edit page</SheetTitle>
           <SheetDescription>Changes save when you press Save.</SheetDescription>
         </SheetHeader>
         <SheetBody className="grid content-start gap-4">
           <div className="grid gap-1.5">
             <Label htmlFor={`${id}-t`}>Title</Label>
-            <Input id={`${id}-t`} defaultValue="Export invoices as CSV" />
+            <Input id={`${id}-t`} defaultValue="Welcome to the docs" />
           </div>
           <div className="grid gap-1.5">
-            <Label htmlFor={`${id}-d`}>Notes</Label>
-            <Textarea id={`${id}-d`} placeholder="Add a note" />
+            <Label htmlFor={`${id}-d`}>Description</Label>
+            <Textarea id={`${id}-d`} placeholder="Who is it for?" />
           </div>
         </SheetBody>
         <SheetFooter>

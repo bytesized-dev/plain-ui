@@ -10,12 +10,12 @@ import { Label } from "@/components/ui/label";
 export default function DialogDemo() {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState("Website redesign");
+  const [name, setName] = useState("Sign in parts");
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">Rename project</Button>
+        <Button variant="outline">Rename collection</Button>
       </DialogTrigger>
       <DialogContent>
         <form
@@ -27,7 +27,7 @@ export default function DialogDemo() {
           }}
         >
           <DialogHeader>
-            <DialogTitle>Rename project</DialogTitle>
+            <DialogTitle>Rename collection</DialogTitle>
             <DialogDescription>Links to it keep working.</DialogDescription>
           </DialogHeader>
           <DialogBody className="grid gap-1.5">

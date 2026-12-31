@@ -11,11 +11,11 @@ import { Switch } from "@/components/ui/switch";
 export default function CollapsibleDemo() {
   const id = useId();
   return (
-    <Collapsible className="w-full max-w-[300px] rounded-xl border border-line bg-surface shadow-card">
+    <Collapsible defaultOpen className="w-full max-w-[300px] rounded-xl border border-line bg-surface shadow-card">
       <div className="flex items-center justify-between gap-3 py-2 pr-2 pl-4">
-        <p className="font-medium">Advanced</p>
+        <p className="font-medium">Preview options</p>
         <CollapsibleTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="Show advanced settings">
+          <Button variant="ghost" size="icon-sm" aria-label="Show preview options">
             <ChevronsUpDownIcon />
           </Button>
         </CollapsibleTrigger>
@@ -23,11 +23,11 @@ export default function CollapsibleDemo() {
       <CollapsibleContent>
         <div className="grid gap-3 border-t border-line px-4 py-3.5">
           <div className="flex items-center justify-between gap-4">
-            <Label htmlFor={`${id}-a`}>Auto-archive after 30 days</Label>
+            <Label htmlFor={`${id}-a`}>Play sounds</Label>
             <Switch id={`${id}-a`} size="sm" defaultChecked />
           </div>
           <div className="flex items-center justify-between gap-4">
-            <Label htmlFor={`${id}-b`}>Allow guest comments</Label>
+            <Label htmlFor={`${id}-b`}>Less motion</Label>
             <Switch id={`${id}-b`} size="sm" />
           </div>
         </div>

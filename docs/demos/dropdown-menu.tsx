@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 
-import { ArchiveIcon } from "@/components/icons/archive";
-import { CopyIcon } from "@/components/icons/copy";
+import { ExpandIcon } from "@/components/icons/expand";
+import { LinkIcon } from "@/components/icons/link";
 import { MoreIcon } from "@/components/icons/more";
-import { PencilIcon } from "@/components/icons/pencil";
+import { CodeIcon } from "@/components/icons/code";
 import { TrashIcon } from "@/components/icons/trash";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,39 +19,39 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function DropdownMenuDemo() {
-  const [pinned, setPinned] = useState(true);
+  const [saved, setSaved] = useState(true);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">
           <MoreIcon />
-          Actions
+          More
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-52">
         <DropdownMenuItem>
-          <PencilIcon />
-          Rename
-          <DropdownMenuShortcut>R</DropdownMenuShortcut>
+          <CodeIcon />
+          Copy code
+          <DropdownMenuShortcut>C</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <CopyIcon />
-          Duplicate
-          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+          <LinkIcon />
+          Copy link
+          <DropdownMenuShortcut>L</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          <ArchiveIcon />
-          Archive
-          <DropdownMenuShortcut>A</DropdownMenuShortcut>
+          <ExpandIcon />
+          Open in a new tab
+          <DropdownMenuShortcut>O</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuCheckboxItem inset checked={pinned} onCheckedChange={setPinned}>
-          Pin to sidebar
+        <DropdownMenuCheckboxItem inset checked={saved} onCheckedChange={setSaved}>
+          Save for later
         </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">
           <TrashIcon />
-          Delete
+          Remove from history
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

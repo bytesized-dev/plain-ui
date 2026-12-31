@@ -92,7 +92,7 @@ export function WorkspaceSidebar() {
 
   return (
     <div className="flex h-[340px] w-[264px] max-w-full overflow-hidden rounded-xl border border-line">
-      <Sidebar aria-label="Acme workspace" className="w-full border-r-0">
+      <Sidebar aria-label="Plain UI workspace" className="w-full border-r-0">
         <SidebarHeader>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -100,12 +100,12 @@ export function WorkspaceSidebar() {
                 <Avatar size="sm">
                   <AvatarFallback>AC</AvatarFallback>
                 </Avatar>
-                <span className="font-medium text-ink">Acme</span>
+                <span className="font-medium text-ink">Plain UI</span>
                 <ChevronsUpDownIcon className="ml-auto size-3.5" />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-              <DropdownMenuItem>Acme</DropdownMenuItem>
+              <DropdownMenuItem>Plain UI</DropdownMenuItem>
               <DropdownMenuItem>Northwind</DropdownMenuItem>
               <DropdownMenuItem>Create workspace</DropdownMenuItem>
             </DropdownMenuContent>
@@ -133,7 +133,7 @@ export function WorkspaceSidebar() {
             </Avatar>
             <div className="min-w-0 leading-tight">
               <p className="truncate font-medium">Jo Rivera</p>
-              <p className="truncate text-[12.5px] text-ink-2">jo@acme.dev</p>
+              <p className="truncate text-[12.5px] text-ink-2">jo@plainui.dev</p>
             </div>
           </div>
         </SidebarFooter>

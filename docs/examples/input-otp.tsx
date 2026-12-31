@@ -32,7 +32,7 @@ export function CheckOnComplete() {
           ))}
         </InputOTPGroup>
       </InputOTP>
-      <FieldDescription>We sent a code to sam@acme.co. Try 482913.</FieldDescription>
+      <FieldDescription>We sent a code to sam@plainui.dev. Try 482913.</FieldDescription>
       <FieldError>{wrong && "That code is not right. Check the message and try again."}</FieldError>
       {state === "right" && <p className="text-[13px] text-ok-ink">Code accepted.</p>}
     </Field>

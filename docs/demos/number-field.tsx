@@ -6,8 +6,8 @@ import { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncreme
 export default function NumberFieldDemo() {
   return (
     <div className="flex flex-wrap items-end justify-center gap-6">
-      <NumberField defaultValue={5} min={1} max={50} id="number-seats">
-        <Label htmlFor="number-seats">Seats</Label>
+      <NumberField defaultValue={3} min={1} max={12} id="number-columns">
+        <Label htmlFor="number-columns">Columns</Label>
         <NumberFieldGroup>
           <NumberFieldDecrement />
           <NumberFieldInput />

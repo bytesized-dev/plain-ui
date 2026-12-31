@@ -21,7 +21,7 @@ export function CustomLabels() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <CopyButton
-        value="https://app.acme.dev/invite/7Hq2"
+        value="https://app.plainui.dev/invite/7Hq2"
         variant="secondary"
         size="default"
         copiedLabel="Link copied"
@@ -39,7 +39,7 @@ export function CustomLabels() {
 export function InAList() {
   const invoices = [
     { id: "INV-2041", customer: "Northwind", amount: "$2,400" },
-    { id: "INV-2040", customer: "Acme", amount: "$960" },
+    { id: "INV-2040", customer: "Harbor Books", amount: "$960" },
     { id: "INV-2039", customer: "Globex", amount: "$5,120" },
   ]
 
