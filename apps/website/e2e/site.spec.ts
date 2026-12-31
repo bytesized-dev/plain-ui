@@ -21,29 +21,28 @@ async function signIn(page: Page, url: string) {
 test.describe("desktop", () => {
   test.use({ viewport: SIZES.desktop });
 
-  test("the links at the top open their pages", async ({ page }) => {
+  const LINKS = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
+  /* A link in the library has its count after its name. */
+  const linkTo = (page: Page, name: string) => page.getByRole("navigation", { name: "Main" }).getByRole("link", LINKS.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
+
+  /* open.spec.ts opens the page of each. */
+  test("the links at the top have the addresses of their pages", async ({ page }) => {
     await open(page, "/");
-    const nav = page.getByRole("navigation", { name: "Main" });
-    const library = nav.getByRole("button", { name: "Library" });
-    const names = { listed: ["Products", "Screens", "Blocks", "Components", "Icons", "Skills"], bar: ["Pro", "Pricing", "Docs"] };
-    /* A link in the library has its count after its name. */
-    const linkTo = (name: string) => nav.getByRole("link", names.bar.includes(name) ? { name, exact: true } : { name: new RegExp(`^${name}`) });
-    await library.click();
-    for (const name of [...names.listed, ...names.bar]) await expect(linkTo(name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
-    /* open.spec.ts opens the page of each. */
-    await page.keyboard.press("Escape");
-    for (const name of ["Components", "Pricing", "Docs"]) {
-      if (names.listed.includes(name)) await library.click();
-      const link = linkTo(name);
-      const href = (await link.getAttribute("href"))!;
+    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+    for (const name of [...LINKS.listed, ...LINKS.bar]) await expect(linkTo(page, name)).toHaveAttribute("href", `/${name.toLowerCase()}`);
+  });
+
+  for (const name of ["Components", "Pricing", "Docs"])
+    test(`the link ${name} at the top opens its page`, async ({ page }) => {
+      await open(page, "/");
+      if (LINKS.listed.includes(name)) await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Library" }).click();
+      const link = linkTo(page, name);
       /* It opens in the same tab. */
       await expect(link).not.toHaveAttribute("target");
       await link.click();
-      await page.waitForURL(`**${href}`);
+      await page.waitForURL(`**/${name.toLowerCase()}`);
       await expect(page.getByRole("heading", { level: 1 }).filter({ visible: true })).toHaveCount(1);
-      await open(page, "/");
-    }
-  });
+    });
 
   /* Resting on a card loads its page ahead, unless it opens over the list. The copy on Cloudflare asks for that in a way of its own, so test-site.yml runs this there too. */
   const LISTS = { "/products": "/products/" };
