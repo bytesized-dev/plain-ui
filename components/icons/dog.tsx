@@ -8,12 +8,13 @@ const drawing: IconDrawing = [
   { part: "ears", as: "body", d: "M11.4 3.2c1-.85 2.85-.3 3.05 1.2L14.5 8c0 1.5-1.9 1.9-2.4.5-.6-1.7-.35-3.5-.7-5.3Z", over: true, stone: true },
 ]
 
-/* It tilts its head. */
+/* It tilts its head, its ears fly and it blinks twice. */
+const tilting = swing(11, "8px 14px")
 const motion: IconMotion = {
-  head: swing(9, "8px 14px"),
-  nose: swing(9, "8px 14px"),
-  ears: swing(9, "8px 14px", { delay: 40 }),
-  eyes: [swing(9, "8px 14px"), blink("8px 7.25px")],
+  head: tilting,
+  nose: tilting,
+  ears: [tilting, swing(6, "8px 3px", { delay: 40 })],
+  eyes: [tilting, blink("8px 7.25px")],
 }
 
 function DogIcon(props: IconProps) {

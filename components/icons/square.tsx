@@ -6,7 +6,7 @@ const drawing: IconDrawing = [
 
 /* It presses in and springs back out. */
 const motion: IconMotion = {
-  square: pop(0.82),
+  square: pop(0.68),
 }
 
 function SquareIcon(props: IconProps) {

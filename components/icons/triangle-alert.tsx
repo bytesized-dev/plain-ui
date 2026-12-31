@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The mark shakes its head, less each time. */
 const motion: IconMotion = {
-  mark: swing(14, "8px 10.5px"),
-  dot: pop(0.6, "8px 10.8px"),
-  sign: settle(0.3),
+  mark: swing(21, "8px 10.5px"),
+  dot: pop(0.45, "8px 10.8px"),
+  sign: settle(0.8),
 }
 
 function TriangleAlertIcon(props: IconProps) {

@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The brackets part, the slash leans further over, and they spring back. */
 const motion: IconMotion = {
-  left: nudge(-0.8, 0),
-  right: nudge(0.8, 0),
-  slash: swing(13),
+  left: nudge(-1.4, 0),
+  right: nudge(1.4, 0),
+  slash: swing(20),
 }
 
 function CodeIcon(props: IconProps) {

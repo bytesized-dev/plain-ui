@@ -1,4 +1,4 @@
-import { Icon, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, stretch, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "tip", as: "line", d: "M8 1.25v1" },
@@ -8,11 +8,10 @@ const drawing: IconDrawing = [
 ]
 
 /* It opens and gives in the wind. */
+const opening = stretch(0.25, "8px 8.75px")
 const motion: IconMotion = {
-  tip: swing(7, "8px 13px"),
-  canopy: swing(7, "8px 13px"),
-  ribs: swing(7, "8px 13px"),
-  handle: swing(7, "8px 13px"),
+  canopy: opening,
+  ribs: opening,
 }
 
 function UmbrellaIcon(props: IconProps) {

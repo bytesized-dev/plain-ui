@@ -1,4 +1,4 @@
-import { Icon, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, hop, stretchY, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "handle", as: "line", d: "M5.5 4.75V4c0-1.15.6-1.75 1.75-1.75h1.5c1.15 0 1.75.6 1.75 1.75v.75" },
@@ -7,13 +7,13 @@ const drawing: IconDrawing = [
   { part: "latch", as: "body", d: "M6.7 7.75h2.6c.43 0 .7 .27 .7 .7v1.1c0 .43-.27 .7-.7 .7h-2.6c-.43 0-.7-.27-.7-.7v-1.1c0-.43 .27-.7 .7-.7Z", cut: true, joined: true, stone: true },
 ]
 
-/* The lid rattles. */
-const resting = settle(0.4)
+/* It is picked up and dropped, and everything in it rattles. */
+const landing = hop(1.5, "8px 13.75px")
 const motion: IconMotion = {
-  handle: [resting, stretchY(1.25, "8px 4.75px")],
-  box: resting,
-  seam: resting,
-  latch: resting,
+  handle: [...landing, stretchY(1.2, "8px 4.75px")],
+  box: landing,
+  seam: landing,
+  latch: [...landing, hop(0.7, "8px 10.3px", { delay: 90 })[0]],
 }
 
 function ToolboxIcon(props: IconProps) {

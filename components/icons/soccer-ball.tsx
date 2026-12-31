@@ -1,4 +1,4 @@
-import { Icon, turn, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, bounce, turn, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "ball", as: "body", d: "M14.5 8a6.5 6.5 0 1 1 -13 0a6.5 6.5 0 1 1 13 0Z", low: true, joined: true },
@@ -6,11 +6,12 @@ const drawing: IconDrawing = [
   { part: "patch", as: "body", d: "M7.68 5.74C7.88 5.59 8.12 5.59 8.32 5.74L10.05 6.99C10.25 7.14 10.33 7.37 10.25 7.61L9.59 9.64C9.52 9.88 9.32 10.02 9.07 10.02L6.93 10.02C6.68 10.02 6.48 9.88 6.41 9.64L5.75 7.61C5.67 7.37 5.75 7.14 5.95 6.99Z", cut: true, stone: true },
 ]
 
-/* It rolls and comes back. */
+/* It is kicked up, spins and bounces. */
+const kicked = [bounce(2.4), turn(72)]
 const motion: IconMotion = {
-  ball: turn(72),
-  seams: turn(72),
-  patch: turn(72),
+  ball: kicked,
+  seams: kicked,
+  patch: kicked,
 }
 
 function SoccerBallIcon(props: IconProps) {

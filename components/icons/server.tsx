@@ -11,8 +11,8 @@ const drawing: IconDrawing = [
 
 /* The two machines give a start and their lights blink. */
 const motion: IconMotion = {
-  top: nudge(-0.7, 0),
-  bottom: nudge(0.7, 0, { delay: 60 }),
+  top: nudge(-1.6, 0),
+  bottom: nudge(1.6, 0, { delay: 60 }),
 }
 
 function ServerIcon(props: IconProps) {

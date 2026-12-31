@@ -9,10 +9,11 @@ const drawing: IconDrawing = [
 ]
 
 /* The parcel is set down with a bump. */
+const landing = hop(1.8, "8px 14.5px")
 const motion: IconMotion = {
-  box: hop(1, "8px 14.5px"),
-  seam: hop(1, "8px 14.5px"),
-  tape: hop(1, "8px 14.5px"),
+  box: landing,
+  seam: landing,
+  tape: landing,
 }
 
 function PackageIcon(props: IconProps) {

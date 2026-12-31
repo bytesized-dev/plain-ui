@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* The rings close in on the middle, the inner one first, and spring back out. */
 const motion: IconMotion = {
-  dot: pop(0.4),
-  inner: pop(0.8, "8px 8px", { delay: 50 }),
-  outer: pop(0.92, "8px 8px", { delay: 100 }),
+  dot: pop(2),
+  inner: pop(0.62, "8px 8px", { delay: 50 }),
+  outer: pop(0.8, "8px 8px", { delay: 100 }),
 }
 
 function TargetIcon(props: IconProps) {

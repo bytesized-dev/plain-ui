@@ -9,8 +9,8 @@ const drawing: IconDrawing = [
 /* The line is drawn across again, and the eye narrows behind it. */
 const motion: IconMotion = {
   slash: draw(),
-  eye: stretchY(0.75, "8px 8px", { delay: 100 }),
-  pupil: stretchY(0.75, "8px 8px", { delay: 100 }),
+  eye: stretchY(0.45, "8px 8px", { delay: 100 }),
+  pupil: stretchY(0.45, "8px 8px", { delay: 100 }),
 }
 
 function EyeOffIcon(props: IconProps) {

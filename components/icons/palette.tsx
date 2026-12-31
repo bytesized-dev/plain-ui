@@ -8,11 +8,12 @@ const drawing: IconDrawing = [
 ]
 
 /* The palette tips one way and the other, less each time. */
+const tipping = swing(-17)
 const motion: IconMotion = {
-  palette: swing(-10),
-  one: pop(0.4, "4.9px 8.6px"),
-  two: pop(0.4, "6.3px 5.2px", { delay: 60 }),
-  three: pop(0.4, "10.2px 5.3px", { delay: 120 }),
+  palette: tipping,
+  one: [tipping, pop(0.3, "4.9px 8.6px")],
+  two: [tipping, pop(0.3, "6.3px 5.2px", { delay: 60 })],
+  three: [tipping, pop(0.3, "10.2px 5.3px", { delay: 120 })],
 }
 
 function PaletteIcon(props: IconProps) {

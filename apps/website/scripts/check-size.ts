@@ -20,8 +20,9 @@ const GOAL = 200;
 /** KB for every page under an address, or for one page alone when it ends with $. The first match counts. Lower one when its pages get smaller. docs/TARGETS.md says when to bring them closer. */
 const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
-  ["/blocks/", 256],
-  ["/screens/", 280],
+  /* The moves of the icon families come with every icon, which is 0.5 to 0.7 KB on each of these pages. */
+  ["/blocks/", 257],
+  ["/screens/", 282],
   ["/view/", 365],
   ["/try/", 200],
   ["/icons/", 275],

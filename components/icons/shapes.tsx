@@ -11,9 +11,9 @@ const drawing: IconDrawing = [
  * off and back.
  */
 const motion: IconMotion = {
-  triangle: hop(1.2, "8px 7px"),
-  square: swing(-14, "4.3px 14px", { delay: 50 }),
-  circle: nudge(1.1, 0, { delay: 90 }),
+  triangle: hop(1.8, "8px 7px"),
+  square: swing(-20, "4.3px 14px", { delay: 50 }),
+  circle: nudge(1.3, 0, { delay: 90 }),
 }
 
 function ShapesIcon(props: IconProps) {
