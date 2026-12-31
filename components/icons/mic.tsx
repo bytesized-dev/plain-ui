@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The head jumps with the voice, less each time, and lands back in the stand. */
 const motion: IconMotion = {
-  head: hop(1.3, "8px 9px"),
-  stand: settle(0.5, { delay: 340 }),
+  head: hop(2, "8px 9px"),
+  stand: settle(0.9, { delay: 520, duration: 560 }),
 }
 
 function MicIcon(props: IconProps) {

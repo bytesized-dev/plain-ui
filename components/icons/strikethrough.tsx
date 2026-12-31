@@ -8,7 +8,7 @@ const drawing: IconDrawing = [
 /* The line is drawn through the letter again and pulls it along a little. */
 const motion: IconMotion = {
   line: draw(),
-  letter: nudge(0.7, 0, { delay: 90 }),
+  letter: nudge(1.5, 0, { delay: 90 }),
 }
 
 function StrikethroughIcon(props: IconProps) {

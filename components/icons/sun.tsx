@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The rays turn on by two, run a little past and rock into place while the middle glows. */
 const motion: IconMotion = {
-  rays: turn(90, "8px 8px", { duration: 700 }),
-  sun: pop(0.75),
+  rays: [turn(90, "8px 8px", { duration: 900 }), pop(1.16)],
+  sun: pop(0.72),
 }
 
 function SunIcon(props: IconProps) {

@@ -9,12 +9,12 @@ const drawing: IconDrawing = [
   { part: "three", as: "line", d: "M9.59 4.6l2.67-.67", cut: true },
 ]
 
-/* The last book leans over. */
+/* The last book falls over against the others and rocks back. */
 const motion: IconMotion = {
-  one: settle(0.3),
-  two: settle(0.3),
-  lines: settle(0.3),
-  three: swing(5, "13px 14px"),
+  one: settle(0.7),
+  two: settle(0.7, { delay: 50 }),
+  lines: settle(0.7),
+  three: swing(9, "13px 14px"),
 }
 
 function LibraryIcon(props: IconProps) {

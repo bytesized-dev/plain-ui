@@ -11,8 +11,8 @@ const drawing: IconDrawing = [
 
 /* The two rows slip past each other and spring back, like something being moved. */
 const motion: IconMotion = {
-  left: nudge(0, 1.1),
-  right: nudge(0, -1.1),
+  left: nudge(0, 1.9),
+  right: nudge(0, -1.9),
 }
 
 function GripVerticalIcon(props: IconProps) {

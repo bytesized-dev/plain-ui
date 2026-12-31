@@ -8,9 +8,9 @@ const drawing: IconDrawing = [
 
 /* It leans further open and springs back. */
 const motion: IconMotion = {
-  front: lean(-8, "3px 13.5px"),
-  stone: lean(-11, "3px 13.5px"),
-  back: settle(0.3, { delay: 260 }),
+  front: lean(-15, "3px 13.5px"),
+  stone: lean(-19, "3px 13.5px"),
+  back: settle(0.7, { delay: 260 }),
 }
 
 function FolderOpenIcon(props: IconProps) {

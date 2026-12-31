@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-thermometer",
   "title": "Thermometer icon",
-  "description": "The line climbs up the glass.",
+  "description": "It is shaken, the line drops and climbs up the glass again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/thermometer.tsx",
-      "content": "import { Icon, settle, stretchY, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"glass\", as: \"body\", d: \"M6 8.7V3.5a2 2 0 0 1 4 0v5.2a3.25 3.25 0 1 1-4 0Z\", low: true },\n  { part: \"level\", as: \"line\", d: \"M8 5v6.25\", cut: true, stone: true },\n]\n\n/* The line climbs up the glass. */\nconst motion: IconMotion = {\n  glass: settle(0.3),\n  level: stretchY(0.45, \"8px 11.25px\"),\n}\n\nfunction ThermometerIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"thermometer\" {...props} />\n}\n\nexport { ThermometerIcon }\n",
+      "content": "import { Icon, jiggle, stretchY, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"glass\", as: \"body\", d: \"M6 8.7V3.5a2 2 0 0 1 4 0v5.2a3.25 3.25 0 1 1-4 0Z\", low: true },\n  { part: \"level\", as: \"line\", d: \"M8 5v6.25\", cut: true, stone: true },\n]\n\n/* It is shaken, the line drops and climbs up the glass again. */\nconst shaking = jiggle(16, \"8px 11.25px\")\nconst motion: IconMotion = {\n  glass: shaking,\n  level: [shaking, stretchY(0.3, \"8px 11.25px\")],\n}\n\nfunction ThermometerIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"thermometer\" {...props} />\n}\n\nexport { ThermometerIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/thermometer.tsx"
     }

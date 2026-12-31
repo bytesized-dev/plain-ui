@@ -7,7 +7,7 @@ const drawing: IconDrawing = [
 
 /* It takes a knock, gives a little and stands firm. */
 const motion: IconMotion = {
-  shield: pop(0.86),
+  shield: pop(0.8),
   tick: draw(),
 }
 

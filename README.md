@@ -35,7 +35,7 @@ part to try, is at https://plainui.dev, and its code is here too, in [apps/websi
   take its parts one by one.
 - **300 icons.** Drawn for Plain in six styles, and they move when they are
   used. Install one with `@plain-ui/icon-<name>`, or all of them with `@plain-ui/icons`.
-  Each has its own sound, which is off until you turn it on: see
+  Each has a sound, which is off until you turn it on: see
   [Sound for the icons](#sound-for-the-icons).
 - **Two densities.** `data-density="compact"` on `<html>` or any container.
 - **An MCP server.** `https://plainui.dev/mcp` gives a coding agent
@@ -160,25 +160,7 @@ const { on } = useIconSounds()
 replaces a sound by its name with a file of yours, or silences it with `false`.
 `data-silent` keeps a part of the page quiet, and `playIconSound("check")` plays
 one without an icon. The code in your page is about 1 KB. Once sound is on, the player loads
-each effect on demand, about 10 KB each.
-
-## A skill for your agent
-
-[Test like a real user](skills/test-like-a-user/SKILL.md) teaches a coding agent to try a page in a real
-browser before it says the page is done: with the keyboard, on a phone, in light and dark, and with a
-network that fails. It works in any web project, with or without Plain.
-
-```bash
-npx skills add bytesized-dev/plain-ui --skill test-like-a-user
-```
-
-Or copy the folder into the place your agent reads, which is `.claude/skills` for Claude Code. Its script
-needs Playwright once in the project, and also works without an agent:
-
-```bash
-npm i -D playwright && npx playwright install chromium
-node .claude/skills/test-like-a-user/scripts/walk.mjs http://localhost:3000
-```
+the few recordings an icon needs on demand, about 3 KB each.
 
 ## Work on the kit
 
@@ -209,7 +191,6 @@ registry.json          what each install brings. pnpm registry:build writes publ
 public/r/              the install files
 docs/                  a live demo and examples of each component, and the demos of the screens
 preview/               the preview app
-skills/                a skill for coding agents that tests a page like a person
 apps/website/          the website and its MCP server, with a license of its own
 tests/, e2e/           the tests, and the browser tests
 scripts/               the check of the lists, and the install test

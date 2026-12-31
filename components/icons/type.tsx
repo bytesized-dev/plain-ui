@@ -7,8 +7,8 @@ const drawing: IconDrawing = [
 
 /* The bar is pressed down on the stem and springs up. */
 const motion: IconMotion = {
-  bar: nudge(0, 1.54),
-  stem: stretchY(0.86, "8px 13.5px"),
+  bar: nudge(0, 2.4),
+  stem: stretchY(0.782, "8px 13.5px"),
 }
 
 function TypeIcon(props: IconProps) {
