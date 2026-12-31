@@ -1,33 +1,43 @@
 /* The sounds of the icons as files: every name is there, and every file is an MP3 of a sensible size. They are heard in e2e/icon-sounds.spec.ts. */
-import { readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
 import { SOUNDS, hush, play, prepare, setVolume } from "@/components/icons/icon-player";
-import { ICONS } from "@/lib/icons";
+import { SCORES } from "@/components/icons/icon-scores";
+import { LICENSE } from "@/components/icons/sounds/LICENSE";
 import registry from "@/registry.json";
 
-test("every icon has its own sound", () => {
-  const used = ICONS.flatMap(({ name }) => readFileSync(`components/icons/${name}.tsx`, "utf8").match(/data-sound="([^"]+)"/)?.[1] ?? []);
-  expect(used).toHaveLength(ICONS.length);
-  const clips = used.map((name) => readFileSync(`components/icons/sounds/${name}.ts`, "utf8").match(/mp3: "([^"]+)"/)?.[1]);
-  expect(clips).not.toContain(undefined);
-  expect(new Set(clips).size).toBe(ICONS.length);
-  expect(used.sort()).toEqual(Object.keys(SOUNDS).sort());
-});
+/* The sounds that were a file for each icon. Their names now stand for a recording that is shared. */
+const OLD_NAMES = readdirSync("components/icons/sounds").map((file) => file.replace(/\.ts$/, "")).filter((name) => name !== "LICENSE" && !(name in SOUNDS));
+const files = registry.items.find((item) => item.name === "sounds")?.files.map((file) => file.path);
 
 test.each(Object.keys(SOUNDS))("%s is an MP3 that installs", async (name) => {
-  const { at, mp3 } = await SOUNDS[name]();
+  const { at, hit = at, mp3 } = await SOUNDS[name]();
   const bytes = Buffer.from(mp3, "base64");
   /* The first bits of every frame of an MP3. */
   expect([bytes[0], bytes[1] & 0xe0]).toEqual([0xff, 0xe0]);
   expect(bytes.length).toBeLessThan(20_000);
-  /* Later than this and it no longer belongs to the press. */
   expect(at).toBeGreaterThan(0);
-  expect(at).toBeLessThan(700);
-  const files = registry.items.find((item) => item.name === "sounds")?.files.map((file) => file.path);
+  expect(hit).toBeGreaterThanOrEqual(at);
   expect(files).toContain(`components/icons/sounds/${name}.ts`);
-  expect(files).toContain("components/icons/sounds/LICENSE.ts");
+  /* Everyone who made one is named. */
+  expect(LICENSE).toMatch(new RegExp(`^- ${name}: .+ by .+ \\(CC0 1\\.0\\), <https://`, "m"));
+});
+
+test("an install brings the player, the scores and the license, and no recording that is gone", () => {
+  for (const file of ["icon-player.ts", "icon-scores.ts", "sounds/LICENSE.ts"]) expect(files).toContain(`components/icons/${file}`);
+  expect(files?.filter((path) => path.includes("/sounds/")).sort()).toEqual([...Object.keys(SOUNDS), ...OLD_NAMES, "LICENSE"].map((name) => `components/icons/sounds/${name}.ts`).sort());
+});
+
+test("every sound that had a file of its own can still be imported, and is a recording of its icon", async () => {
+  /* Version 1 came with these 300. A name can only go in a new major version. */
+  expect(OLD_NAMES).toHaveLength(300);
+  for (const name of OLD_NAMES) {
+    const old = (await import(`../components/icons/sounds/${name}.ts`))[`${name.replace(/-(.)/g, (_, letter) => letter.toUpperCase())}Sound`];
+    const played = await Promise.all(SCORES[name].map(({ sound }) => SOUNDS[sound]()));
+    expect(played, name).toContain(old);
+  }
 });
 
 test("on a server there is no sound, and asking for one does no harm", async () => {

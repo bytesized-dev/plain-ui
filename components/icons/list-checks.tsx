@@ -10,7 +10,7 @@ const drawing: IconDrawing = [
 const motion: IconMotion = {
   one: draw(),
   two: draw({ delay: 110 }),
-  rows: nudge(0.6, 0),
+  rows: nudge(1.4, 0),
 }
 
 function ListChecksIcon(props: IconProps) {

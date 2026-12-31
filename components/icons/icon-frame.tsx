@@ -78,12 +78,25 @@ function follow(move: IconMove): Keyframe[] {
   return frames
 }
 
-/* Whether a part gets larger or smaller as a whole, and not flatter. */
-const grows = ({ to }: IconMove) => Boolean(to?.scaleX) && to!.scaleX === to!.scaleY
+/* Whether a part gets larger or smaller as a whole, or a lot wider or taller. A small squash leaves the line as it is. */
+const evenly = ({ to: { scaleX = 0, scaleY = 0 } = {} }: IconMove) => scaleX !== 0 && scaleX === scaleY
+const grows = (move: IconMove) => evenly(move) || Math.max(move.to?.scaleX ?? 0, move.to?.scaleY ?? 0) > 0.4
 
-/* A part that grows keeps its line as thin as it was. One that shrinks away takes its line with it. */
-const thin = (move: IconMove, width: number): Keyframe[] =>
-  values(move).map((value) => ({ strokeWidth: `${(width / Math.max(0.7, 1 + move.to!.scaleX! * value)).toFixed(4)}px` }))
+/* A straight line that gets longer is no thicker for it. */
+const isFlat = (part: SVGElement) => {
+  const { width = 1, height = 1 } = (part as SVGGraphicsElement).getBBox?.() ?? {}
+  return Math.min(width, height) < 0.5
+}
+
+/* A part that grows keeps its line about as thin as it was. One that shrinks away takes its line with it. */
+const thin = (move: IconMove, width: number): Keyframe[] => {
+  const { scaleX = 0, scaleY = 0 } = move.to!
+  const least = evenly(move) ? 0.7 : 1
+  return values(move).map((value) => {
+    const size = Math.sqrt(Math.max(0, 1 + scaleX * value) * Math.max(0, 1 + scaleY * value))
+    return { strokeWidth: `${(width / Math.max(least, size)).toFixed(4)}px` }
+  })
+}
 
 /* Moves every part of the svg that has a motion. */
 function animate(svg: SVGSVGElement, motion: IconMotion, appeared: boolean) {
@@ -91,7 +104,8 @@ function animate(svg: SVGSVGElement, motion: IconMotion, appeared: boolean) {
     const moves = [motion[part.dataset.part!] ?? []].flat() as IconMove[]
     /* A class may set the line, so ask the browser. All are read before the first one moves, or each would be worked out again. */
     const width = part.getAttribute("stroke") !== "none" && moves.some(grows) ? Number.parseFloat(getComputedStyle(part).strokeWidth) : NaN
-    return moves.map((move) => ({ part, move, width }))
+    const flat = Boolean(width) && moves.some((move) => grows(move) && !evenly(move)) && isFlat(part)
+    return moves.map((move) => ({ part, move, width: flat && !evenly(move) ? NaN : width }))
   })
   return parts.flatMap(({ part, move, width }) => {
     const { origin = "8px 8px", duration = DURATION, delay = 0, easing = "ease-in-out" } = move

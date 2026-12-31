@@ -5,9 +5,9 @@ const drawing: IconDrawing = [
   { part: "tick", as: "line", d: "M5.25 8.25l2 2L11 6", cut: true, stone: true },
 ]
 
-/* The ring takes a breath as the tick is drawn again. */
+/* The ring squeezes and springs open around the tick, which is drawn as in the check icon. */
 const motion: IconMotion = {
-  ring: pop(0.93),
+  ring: pop(0.86),
   tick: draw(),
 }
 

@@ -1,4 +1,4 @@
-import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, act, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "cart", as: "line", d: "M1.25 2h1c.75 0 1.25.4 1.4 1.15L4 5", low: true },
@@ -7,10 +7,10 @@ const drawing: IconDrawing = [
   { part: "wheels", as: "dot", d: "M12.75 13.6a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z", stone: true },
 ]
 
-/* It is pulled back, rolls off and comes home. */
+/* It is pulled back, rushes off on its back wheels and comes home. */
 const motion: IconMotion = {
-  cart: nudge(1.6, 0),
-  wheels: nudge(1.6, 0, { delay: 45 }),
+  cart: act({ x: 2.4, rotate: -5 }, "7px 12px"),
+  wheels: nudge(2.4, 0, { delay: 45 }),
 }
 
 function ShoppingCartIcon(props: IconProps) {

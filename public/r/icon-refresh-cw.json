@@ -2,14 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-refresh-cw",
   "title": "Refresh icon",
-  "description": "Both arrows chase each other once round.",
+  "description": "It winds back, both arrows draw in as they chase each other once round, and they spring out as they stop.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
   "files": [
     {
       "path": "components/icons/refresh-cw.tsx",
-      "content": "import { Icon, turn, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"arrows\", as: \"line\", d: \"M1.5 8A6.5 6.5 0 0 1 13.4 4.4M14 1.75v2.5c0 .5-.25.75-.75.75h-2.5\" },\n  { part: \"arrows\", as: \"line\", d: \"M14.5 8A6.5 6.5 0 0 1 2.6 11.6M2 14.25v-2.5c0-.5.25-.75.75-.75h2.5\", stone: true },\n]\n\n/* Both arrows chase each other once round. */\nconst motion: IconMotion = {\n  arrows: turn(360, \"8px 8px\", { duration: 850 }),\n}\n\nfunction RefreshCwIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"refresh-cw\" {...props} />\n}\n\nexport { RefreshCwIcon }\n",
+      "content": "import { Icon, pop, turn, type IconDrawing, type IconMotion, type IconProps } from \"@/components/icons/icon\"\n\nconst drawing: IconDrawing = [\n  { part: \"arrows\", as: \"line\", d: \"M1.5 8A6.5 6.5 0 0 1 13.4 4.4M14 1.75v2.5c0 .5-.25.75-.75.75h-2.5\" },\n  { part: \"arrows\", as: \"line\", d: \"M14.5 8A6.5 6.5 0 0 1 2.6 11.6M2 14.25v-2.5c0-.5.25-.75.75-.75h2.5\", stone: true },\n]\n\n/* It winds back, both arrows draw in as they chase each other once round, and they spring out as they stop. */\nconst motion: IconMotion = {\n  arrows: [turn(360), pop(0.86)],\n}\n\nfunction RefreshCwIcon(props: IconProps) {\n  return <Icon drawing={drawing} motion={motion} data-sound=\"refresh-cw\" {...props} />\n}\n\nexport { RefreshCwIcon }\n",
       "type": "registry:component",
       "target": "@components/icons/refresh-cw.tsx"
     }

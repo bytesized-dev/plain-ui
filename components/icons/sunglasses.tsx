@@ -1,4 +1,4 @@
-import { Icon, nudge, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, hop, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "arms", as: "line", d: "M1.75 7l1-2.6c.3-.8.8-1.15 1.6-1.15M14.25 7l-1-2.6c-.3-.8-.8-1.15-1.6-1.15" },
@@ -7,11 +7,12 @@ const drawing: IconDrawing = [
   { part: "bridge", as: "line", d: "M7.25 7h1.5" },
 ]
 
-/* They drop into place. */
+/* They are flicked up and drop onto the nose. */
+const put = [...hop(2.2, "8px 12.3px"), swing(-7)]
 const motion: IconMotion = {
-  arms: nudge(0, 1),
-  lenses: nudge(0, 1),
-  bridge: nudge(0, 1),
+  arms: put,
+  lenses: put,
+  bridge: put,
 }
 
 function SunglassesIcon(props: IconProps) {

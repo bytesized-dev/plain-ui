@@ -1,4 +1,4 @@
-import { Icon, act, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, open, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "needle", as: "line", d: "M6.74 9.38l-2.75 3.93", low: true, stone: true },
@@ -6,7 +6,7 @@ const drawing: IconDrawing = [
 ]
 
 /* It is pulled out and pressed back in. */
-const pulling = act({ x: 0.9, y: -1.25 })
+const pulling = open({ x: 1.6, y: -2.2 })
 const motion: IconMotion = {
   pin: pulling,
   needle: pulling,

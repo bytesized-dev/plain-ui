@@ -1,4 +1,4 @@
-import { Icon, pop, settle, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
+import { Icon, jiggle, swing, type IconDrawing, type IconMotion, type IconProps } from "@/components/icons/icon"
 
 const drawing: IconDrawing = [
   { part: "dial", as: "line", d: "M3.4 13A6.5 6.5 0 1 1 12.6 13" },
@@ -7,12 +7,13 @@ const drawing: IconDrawing = [
   { part: "ticks", as: "line", d: "M5.5 13h5" },
 ]
 
-/* The needle swings up and settles. */
+/* The needle swings up as the dial shakes with it, and settles. */
+const revving = jiggle(5)
 const motion: IconMotion = {
-  dial: pop(0.96),
-  needle: swing(-32, "8px 8.5px"),
-  hub: pop(0.9, "8px 8.5px"),
-  ticks: settle(0.3),
+  dial: revving,
+  needle: [revving, swing(-55, "8px 8.5px")],
+  hub: revving,
+  ticks: revving,
 }
 
 function GaugeIcon(props: IconProps) {
