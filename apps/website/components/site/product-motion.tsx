@@ -277,16 +277,16 @@ export function ProductMotion() {
         }
         /* A card brings its own picture. Without one the page before waits for the still, so the preview is never empty. */
         if (view && !card && still !== "there") {
-          const img = still ? undefined : [...view.querySelectorAll<HTMLImageElement>("[data-item-stage] img")].find(seen);
-          /* Another tab is open, or the preview is on its way. */
-          if (!still && !img && (location.hash || now - gone > SEARCH)) still = "there";
-          else if (img) {
+          const img = [...view.querySelectorAll<HTMLImageElement>("[data-item-stage] img")].find(seen);
+          /* A lazy one can wait until nothing lies over it. */
+          if (img) img.loading = "eager";
+          if (!still && img?.complete) {
             still = "comes";
-            /* A lazy one can wait until nothing lies over it. */
-            img.loading = "eager";
             const come = () => void (still = "there");
             img.decode().then(come, come);
           }
+          /* Another tab is open, or the preview is on its way. */
+          if (!img && (location.hash || now - gone > SEARCH)) still = "there";
           if (now - gone < STILL && still !== "there") return;
         }
         cancelAnimationFrame(frame);
