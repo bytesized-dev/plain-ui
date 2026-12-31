@@ -739,6 +739,74 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /AI assistant app/ })).toBeVisible();
   });
 
+  test("a product grows out of its card and Back puts it into the same card", async ({ page }) => {
+    /* What moves, in the order it starts: into the page, or out of it and into a card. */
+    await page.addInitScript(() => {
+      const moves: string[] = ((window as unknown as { moves: string[] }).moves = []);
+      const { animate } = Element.prototype;
+      Element.prototype.animate = function (...how) {
+        if (this.matches("[data-item-stage]")) moves.push(this.closest("[data-page-copy]") ? "out" : "in");
+        return animate.apply(this, how);
+      };
+    });
+    const moves = () => page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
+    const still = async () => {
+      await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+      await expect(page.locator('main [style*="visibility"]')).toHaveCount(0);
+    };
+    const card = (name: string) => page.getByRole("main").getByRole("link", { name });
+    await open(page, "/products");
+    await card("Payments app").press("Enter");
+    await page.waitForURL("**/products/payments-app");
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    const more = page.getByRole("region", { name: "More products" }).getByRole("link");
+    const next = (await more.first().getAttribute("href"))!;
+    await more.first().click();
+    await page.waitForURL(`**${next}`);
+    await expect.poll(moves).toEqual(["in"]);
+    await still();
+    /* Its card is in the row at the foot of the page before. */
+    await page.goBack();
+    await page.waitForURL("**/products/payments-app");
+    await expect(page.getByRole("region", { name: "More products" }).getByRole("link").first()).toBeFocused();
+    await page.evaluate(() => scrollTo(0, 0));
+    await moves();
+    await page.goBack();
+    await expect(card("Payments app")).toBeFocused();
+    await expect(card("Payments app")).toBeInViewport();
+    expect(await moves()).toEqual(["out"]);
+    await still();
+    /* A link from the side has no card, so the pages only fade. */
+    await page.locator("[data-sidebar]").getByRole("link", { name: "Booking", exact: true }).click();
+    await page.waitForURL("**/products/booking-app");
+    await still();
+    expect(await moves()).toEqual([]);
+  });
+
+  test("View preview gives a product the whole window, at an address of its own", async ({ page }) => {
+    await open(page, "/products/booking-app#flows");
+    const whole = page.getByRole("dialog", { name: "Booking app, preview" });
+    const link = page.getByRole("link", { name: "View preview" });
+    await link.press("Enter");
+    await expect(whole).toBeFocused();
+    await expect(page).toHaveURL(/\/try\/booking-app$/);
+    /* Nothing behind it can be reached. */
+    await expect(link).toHaveCount(0);
+    await page.keyboard.press("Tab");
+    await expect(whole.getByRole("button", { name: "Back to the page of the Booking app" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(whole).toHaveCount(0);
+    await expect(link).toBeFocused();
+    await expect(page).toHaveURL(/\/products\/booking-app$/);
+    await page.goForward();
+    await expect(whole).toBeVisible();
+    /* The same address on its own is a page. */
+    await page.reload();
+    await ready(page);
+    await expect(page.getByRole("heading", { level: 1, name: "Booking app" })).toBeVisible();
+  });
+
   test("a product is new for 14 days, and nothing says so after that", async ({ page }) => {
     const main = page.getByRole("main");
     const badge = main.locator(".new-badge");

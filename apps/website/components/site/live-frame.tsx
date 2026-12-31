@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,8 @@ export function LiveFrame({ item, title, width, onReady, onFailed, onHeight, cla
   useLayoutEffect(() => frame.next(place.current!, { live, pro, part, mode }), [frame, live, pro, part, mode]);
 
   useLayoutEffect(() => {
-    const watch = new ResizeObserver(([{ contentRect }]) => setBox({ width: contentRect.width, height: contentRect.height }));
+    /* At once, so what runs has its new size in the same frame as its box. A preview that grows to the whole window would show an empty edge. */
+    const watch = new ResizeObserver(([{ contentRect }]) => flushSync(() => setBox({ width: contentRect.width, height: contentRect.height })));
     watch.observe(place.current!);
     return () => watch.disconnect();
   }, []);
