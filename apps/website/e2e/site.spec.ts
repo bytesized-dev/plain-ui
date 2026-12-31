@@ -800,7 +800,7 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /AI assistant app/ })).toBeVisible();
   });
 
-  test("a product grows out of its card and Back puts it into the same card", async ({ page }) => {
+  test("a product grows out of its card and Back puts it into the same card", { tag: "@films" }, async ({ page }) => {
     /* What moves, in the order it starts: into the page, or out of it and into a card. */
     await page.addInitScript(() => {
       const moves: string[] = ((window as unknown as { moves: string[] }).moves = []);
@@ -1075,7 +1075,7 @@ test.describe("desktop", () => {
     }
   });
 
-  test("the video of a product plays, and its icon shows only for the mouse, the keyboard and a press", async ({ page }) => {
+  test("the video of a product plays, and its icon shows only for the mouse, the keyboard and a press", { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, "/products/ai-assistant-app");
     const preview = page.getByRole("group", { name: "Preview of the AI assistant app" });
@@ -1117,7 +1117,7 @@ test.describe("desktop", () => {
     await expect(icon).toHaveCSS("opacity", "1");
   });
 
-  test("the preview of a product is a still for less motion", async ({ page }) => {
+  test("the preview of a product is a still for less motion", { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "/products/ai-assistant-app");
     const preview = page.getByRole("group", { name: "Preview of the AI assistant app" });
@@ -1127,7 +1127,7 @@ test.describe("desktop", () => {
   });
 
   for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
-    test(`the video of a card plays on in the preview and back in its card, on ${size}`, async ({ page }) => {
+    test(`the video of a card plays on in the preview and back in its card, on ${size}`, { tag: "@films" }, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width, height: 900 });
       await open(page, "/products");
@@ -1135,7 +1135,7 @@ test.describe("desktop", () => {
       if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
       const card = page.getByRole("main").getByRole("listitem").filter({ has: page.locator('a[href="/products/ai-assistant-app"]') });
       const at = (place: Locator) => place.locator("video[data-shows]").first().evaluate((el: HTMLVideoElement) => el.currentTime);
-      await expect.poll(() => at(card)).toBeGreaterThan(0.3);
+      await expect.poll(() => at(card)).toBeGreaterThan(1);
       /* Its place and its moment, in every frame. It never starts over and never goes away. */
       await page.evaluate(() => {
         const wrong: string[] = ((window as unknown as { wrong: string[] }).wrong = []);
@@ -1146,8 +1146,8 @@ test.describe("desktop", () => {
           if (document.querySelector("main canvas")) return;
           const film = document.querySelector<HTMLVideoElement>('video[data-film="loft"][data-shows]');
           if (!film) return wrong.push("no film");
-          /* On a slow computer the large one may be a few pictures behind the small one. */
-          if (film.currentTime < last - 0.2) wrong.push(`from ${last} to ${film.currentTime}`);
+          /* On a slow computer the large one may be a few pictures behind the small one, and Safari's engine can lose some when it moves. */
+          if (film.currentTime < last - 0.4) wrong.push(`from ${last} to ${film.currentTime}`);
           last = film.currentTime;
         };
         frame();
@@ -2245,7 +2245,7 @@ for (const path of ["/products/ai-assistant-app", "/pro", "/pricing"]) {
   });
 }
 
-test("the video of a product goes on from where it was after a reload", async ({ page }) => {
+test("the video of a product goes on from where it was after a reload", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/products/ai-assistant-app");
   if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
@@ -2291,7 +2291,7 @@ test("someone can leave the page of a product just as its video starts", async (
 
 /* The films of the products on their cards (lib/films.ts). */
 for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
-  test(`the films on the cards play where someone looks, on ${size}`, async ({ page }) => {
+  test(`the films on the cards play where someone looks, on ${size}`, { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize({ width, height: 900 });
     await open(page, "/products");
@@ -2338,7 +2338,7 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
   });
 }
 
-test("the cards show only stills for less motion", async ({ page }) => {
+test("the cards show only stills for less motion", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/products");
   await expect(page.locator("main [data-item-box] img").first()).toBeVisible();
