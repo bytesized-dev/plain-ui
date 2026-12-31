@@ -31,7 +31,7 @@ function ParleyJoinScreen({ state, homeHref, onRetry, onNavigate, ...join }: { s
             {state === "failed" ? (
               <ParleyEmpty title="The invite did not load" action={<ParleyButton kind="outline" onClick={onRetry}>Try again</ParleyButton>}>Check your connection.</ParleyEmpty>
             ) : state === "declined" ? (
-              <ParleyEmpty title="You said no" art={<ParleyArt src="art:waves" />} action={home}>Nothing was made for you. You can close this page.</ParleyEmpty>
+              <ParleyEmpty title="You said no" art={<ParleyArt src="art:tiles" />} action={home}>Nothing was made for you. You can close this page.</ParleyEmpty>
             ) : (
               <ParleyEmpty title="This invite does not work any more" art={<ParleyArt src="art:tiles" />} action={home}>It was used, or taken back. Ask for a new one.</ParleyEmpty>
             )}

@@ -3,12 +3,13 @@
 import * as React from "react"
 
 import type { FormTheme } from "@/lib/form-model"
+import { cn } from "@/lib/utils"
 import { AlignCenterIcon } from "@/components/icons/align-center"
 import { AlignLeftIcon } from "@/components/icons/align-left"
 import { XIcon } from "@/components/icons/x"
 import { ParleyLogoField } from "@/components/parley/blocks/logo-field"
 import { ParleyPictures } from "@/components/parley/blocks/pictures"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyColor } from "@/components/parley/ui/color"
 import { ParleySegment } from "@/components/parley/ui/segment"
@@ -55,12 +56,12 @@ function ParleyThemeFields({ theme, onEdit, swatches, name, onUpload }: { theme:
       </ParleyFieldGroup>
       <ParleyFieldGroup title="Picture">
         <div className="flex flex-wrap items-center gap-3">
-          {theme.picture && <span className="block h-14 w-20 shrink-0 overflow-hidden rounded-[10px]"><ParleyArt src={theme.picture} /></span>}
+          {theme.picture && <span className={cn("block h-14 w-20 shrink-0 overflow-hidden rounded-[10px]", lostBox)}><ParleyArt src={theme.picture} /></span>}
           <Popover>
             <PopoverTrigger asChild>
               <ParleyButton kind="outline">{theme.picture ? "Change the picture" : "Add a picture"}</ParleyButton>
             </PopoverTrigger>
-            <ParleyPictures value={theme.picture} onValueChange={(picture) => onEdit({ picture }, "picture")} />
+            <ParleyPictures onUpload={onUpload} value={theme.picture} onValueChange={(picture) => onEdit({ picture }, "picture")} />
           </Popover>
           {theme.picture && (
             <ParleyButton kind="quiet" aria-label="Take the picture out" onClick={() => onEdit({ picture: undefined })}>

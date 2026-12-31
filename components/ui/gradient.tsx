@@ -355,6 +355,8 @@ function Gradient({
   size = 1,
   softness = 0.5,
   brightness = 1,
+  drawnAt,
+  clock,
   calm,
   ...props
 }: React.ComponentProps<"div"> & {
@@ -377,12 +379,20 @@ function Gradient({
   softness?: number
   /** How bright the light is. The background stays as it is. */
   brightness?: number
+  /**
+   * The width in pixels that the surface was made for. The ribs, the dots and the grain then grow and shrink with the box,
+   * so a small one and a large one show the same picture. Without it they keep their size, and a large box has more of them.
+   */
+  drawnAt?: number
+  /** How far it has moved, in seconds. Two that share one show the same moment, such as a card and what it opens into. */
+  clock?: React.RefObject<number>
   /** The side where words lie. The first colour covers it, so they stay easy to read. */
   calm?: keyof typeof CALM
 }) {
   const ref = React.useRef<HTMLCanvasElement>(null)
   /* Kept between changes, so a new colour does not make the picture jump. */
-  const clock = React.useRef(0)
+  const own = React.useRef(0)
+  const moment = clock ?? own
   /** What is on the canvas now, so the next look knows if it has to fade in over it. */
   const shown = React.useRef("")
   const few = colors.length ? colors.slice(0, MOST) : COLORS
@@ -418,7 +428,9 @@ function Gradient({
     const show = (now = performance.now()) => {
       if (!width || !height) return
       const first = !shown.current
-      const drawn = draw(canvas, { width, height, scale, code, colors: palette, numbers: { ...numbers, time: clock.current } })
+      /* How large one pixel of the surface is here. */
+      const unit = drawnAt && drawnAt > 0 ? width / drawnAt : 1
+      const drawn = draw(canvas, { width: width / unit, height: height / unit, scale: scale * unit, code, colors: palette, numbers: { ...numbers, time: moment.current } })
       /* What is there stays until the new surface is ready. */
       waits = drawn === "later"
       if (drawn !== true) return
@@ -441,7 +453,7 @@ function Gradient({
     const loop = (now: number) => {
       /* It moves slowly, so half the frames of a screen are enough. A fade gets them all. */
       if (old || waits || now - last >= 30) {
-        if (moves()) clock.current += (Math.min(now - last, 100) / 1000) * speed
+        if (moves()) moment.current += (Math.min(now - last, 100) / 1000) * speed
         last = now
         show(now)
       }
@@ -499,7 +511,7 @@ function Gradient({
       still.removeEventListener("change", run)
       onPage.delete(run)
     }
-  }, [shape, code, list, texture, speed, seed, angle, size, softness, brightness])
+  }, [shape, code, list, texture, speed, seed, angle, size, softness, brightness, drawnAt, moment])
 
   const back = list.split("\n")
   return (

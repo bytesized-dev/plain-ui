@@ -37,7 +37,8 @@ function dice(seed: number) {
 }
 
 /** The sign-up can be answered in Spanish too. */
-const signUp = (content = template("class-signup")): FormContent => ({ ...content, translations: { es: sampleTranslation(content, "es") } })
+const spring = () => ({ ...template("class-signup"), theme: { ...template("class-signup").theme, picture: `${SAMPLE_FOLDER}/wheel.webp` } })
+const signUp = (content = spring()): FormContent => ({ ...content, translations: { es: sampleTranslation(content, "es") } })
 
 const CLAY: FormContent = {
   ...emptyContent(),
@@ -60,7 +61,7 @@ const NEXT: FormContent = {
   ...emptyContent(),
   theme: themeOf("cobalt"),
   questions: [
-    { id: "pick", kind: "picture", title: "Which one should we make next?", text: "You can pick two.", required: true, many: true, most: 2, options: [{ id: "a", label: "Night bowl", picture: `${SAMPLE_FOLDER}/night-bowl.webp` }, { id: "b", label: "Leaf plate", picture: `${SAMPLE_FOLDER}/leaf-plate.webp` }, { id: "c", label: "Tall vase", picture: `${SAMPLE_FOLDER}/tall-vase.webp` }, { id: "d", label: "Morning cup", picture: "art:cup" }] },
+    { id: "pick", kind: "picture", title: "Which one should we make next?", text: "You can pick two.", required: true, many: true, most: 2, options: [{ id: "a", label: "Night bowl", picture: `${SAMPLE_FOLDER}/night-bowl.webp` }, { id: "b", label: "Leaf plate", picture: `${SAMPLE_FOLDER}/leaf-plate.webp` }, { id: "c", label: "Tall vase", picture: `${SAMPLE_FOLDER}/tall-vase.webp` }, { id: "d", label: "Morning cup", picture: `${SAMPLE_FOLDER}/cup.webp` }] },
     { id: "price", kind: "number", title: "What would you pay for it, in dollars?", min: 5, max: 500 },
     { id: "mail", kind: "email", title: "Shall we tell you when it is ready?", text: "Leave this empty if not." },
   ],

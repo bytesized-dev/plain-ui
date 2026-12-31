@@ -22,7 +22,7 @@ const LITTLE: FormKit = {
   colours: ["#7c2f4a", "#f2b33d", "#fff4ea"],
   updatedAt: new Date(Date.now() - 20 * 86_400_000).toISOString(),
   theme: {
-    ...START_THEME, font: "bricolage", page: "#fff4ea", ink: "#5a1f3a", answer: "#a3371a", button: "#7c2f4a", corners: "round", align: "center", picture: "art:sun",
+    ...START_THEME, font: "bricolage", page: "#fff4ea", ink: "#5a1f3a", answer: "#a3371a", button: "#7c2f4a", corners: "round", align: "center", picture: "/samples/parley/dusk.webp",
     logo: { src: HANDS, alt: "Little Hands" },
   },
 }

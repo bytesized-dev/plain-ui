@@ -19,7 +19,7 @@ function ParleyLandingsScreen({ newHref, ...list }: React.ComponentProps<typeof 
   )
   return (
     <ParleyPage wide title="Pages" description="A page around a form: what it is about first, then the form." action={list.pages.length > 0 && start}>
-      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title="No pages yet" art={<ParleyArt src="art:hills" />} action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}
+      {list.pages.length ? <ParleyLandings {...list} /> : <ParleyEmpty title="No pages yet" art={<ParleyArt src="art:tiles" />} action={start}>Tell people what they sign up for, and they answer more often. Start from a ready-made page.</ParleyEmpty>}
     </ParleyPage>
   )
 }
