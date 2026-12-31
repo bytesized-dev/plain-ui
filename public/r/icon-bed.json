@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bed",
   "title": "Bed icon",
-  "description": "Someone turns over under the blanket.",
+  "description": "Someone falls into it: the mattress gives and the pillow jumps.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

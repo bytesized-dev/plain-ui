@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-info",
   "title": "Info icon",
-  "description": "The dot squats, hops off the stem and lands on it.",
+  "description": "The dot squats, hops high off the stem and lands on it, and the sign gives.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

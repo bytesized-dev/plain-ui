@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-toolbox",
   "title": "Toolbox icon",
-  "description": "The lid rattles.",
+  "description": "It is picked up and dropped, and everything in it rattles.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-lock",
   "title": "Lock icon",
-  "description": "It rattles and stays shut.",
+  "description": "It swings from the top of its bow, the heavy body a little later, and stays shut.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

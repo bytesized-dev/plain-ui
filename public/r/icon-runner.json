@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-runner",
   "title": "Runner icon",
-  "description": "Off they go.",
+  "description": "Off they go: they lean back, sprint and stop.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

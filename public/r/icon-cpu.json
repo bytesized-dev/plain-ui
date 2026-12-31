@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-cpu",
   "title": "CPU icon",
-  "description": "The chip hums and its pins spark.",
+  "description": "The chip draws in and springs out, and its core turns.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

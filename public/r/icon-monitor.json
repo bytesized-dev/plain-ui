@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-monitor",
   "title": "Monitor icon",
-  "description": "The screen dips on its stand, which spreads under the weight.",
+  "description": "The screen is pushed down on its stand and springs up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

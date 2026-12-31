@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-gauge",
   "title": "Gauge icon",
-  "description": "The needle swings up and settles.",
+  "description": "The needle swings up as the dial shakes with it, and settles.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

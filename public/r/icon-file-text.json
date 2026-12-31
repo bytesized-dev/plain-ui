@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-file-text",
   "title": "File text icon",
-  "description": "The words are written in again.",
+  "description": "The page is picked up and laid down, and the words are written in again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

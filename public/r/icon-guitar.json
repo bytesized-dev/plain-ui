@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-guitar",
   "title": "Guitar icon",
-  "description": "The strings are strummed.",
+  "description": "It is strummed and shakes to the beat.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

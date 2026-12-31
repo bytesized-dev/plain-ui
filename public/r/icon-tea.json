@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-tea",
   "title": "Tea icon",
-  "description": "The tea bag is dipped.",
+  "description": "The tea bag is dipped and pulled up again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

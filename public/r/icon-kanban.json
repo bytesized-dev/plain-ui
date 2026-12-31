@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-kanban",
   "title": "Board icon",
-  "description": "The cards change length in turn, as if work moves along the board.",
+  "description": "The cards change length in turn as the board tips.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

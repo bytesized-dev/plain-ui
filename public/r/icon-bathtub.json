@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bathtub",
   "title": "Bathtub icon",
-  "description": "The water runs in.",
+  "description": "The tap swings and the tub gives as the water runs in.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

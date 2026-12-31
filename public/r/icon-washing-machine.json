@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-washing-machine",
   "title": "Washing machine icon",
-  "description": "It shakes and the water swings.",
+  "description": "It spins so fast that it walks, and the water is thrown about.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

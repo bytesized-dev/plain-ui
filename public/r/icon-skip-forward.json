@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-skip-forward",
   "title": "Skip forward icon",
-  "description": "The arrow runs into the bar.",
+  "description": "The arrow darts forward and knocks the bar on.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

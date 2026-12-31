@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-pizza",
   "title": "Pizza icon",
-  "description": "The slice is pulled away.",
+  "description": "The slice is pulled out and swings, and the toppings slide.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

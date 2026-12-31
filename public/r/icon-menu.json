@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-menu",
   "title": "Menu icon",
-  "description": "The lines come together and spring apart.",
+  "description": "The lines are pressed together and spring apart, and the short one runs on.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

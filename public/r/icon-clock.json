@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-clock",
   "title": "Clock icon",
-  "description": "The hands sweep once round, run a little past the hour and tick back.",
+  "description": "The hands tick to one side and tock to the other, and the clock rocks with them.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

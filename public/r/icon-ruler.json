@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-ruler",
   "title": "Ruler icon",
-  "description": "The marks are counted off.",
+  "description": "It is flicked on the edge of a table and shakes until it is still.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

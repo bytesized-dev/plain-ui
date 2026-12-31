@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-accessibility",
   "title": "Accessibility icon",
-  "description": "The rider leans in and rolls forward, and the wheel turns with them.",
+  "description": "The rider sets off, does a wheelie and lands.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

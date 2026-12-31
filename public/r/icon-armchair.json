@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-armchair",
   "title": "Armchair icon",
-  "description": "The cushion sinks and comes back up.",
+  "description": "Someone drops into it: it gets flat and springs back up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

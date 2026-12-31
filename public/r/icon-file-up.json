@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-file-up",
   "title": "File upload icon",
-  "description": "The arrow dips and lifts off the page.",
+  "description": "The page is picked up and laid down, and the arrow shoots up on it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-share",
   "title": "Share icon",
-  "description": "What was shared moves out to the others, and the sender kicks back.",
+  "description": "What is shared runs from the sender out to the others, and each one swells as it gets there.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

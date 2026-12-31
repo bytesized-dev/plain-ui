@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-school",
   "title": "School icon",
-  "description": "The flag waves on the roof.",
+  "description": "The flag waves on the roof as the bell calls everyone in.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

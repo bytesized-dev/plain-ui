@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-cloud-sun",
   "title": "Partly cloudy icon",
-  "description": "The sun lights up and comes out from behind the cloud.",
+  "description": "The sun climbs out from behind the cloud and its rays turn.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

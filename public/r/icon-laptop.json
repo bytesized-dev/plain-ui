@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-laptop",
   "title": "Laptop icon",
-  "description": "The lid opens a little wider.",
+  "description": "The lid claps shut and springs open again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

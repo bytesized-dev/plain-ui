@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-file-code",
   "title": "File code icon",
-  "description": "The brackets spring apart on the page.",
+  "description": "The page is picked up and laid down, and its brackets spring apart.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

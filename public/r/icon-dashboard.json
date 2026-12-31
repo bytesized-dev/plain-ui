@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-dashboard",
   "title": "Dashboard icon",
-  "description": "The numbers come in.",
+  "description": "The bars drop to nothing and shoot up as the numbers come in.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

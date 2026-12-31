@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bot",
   "title": "Bot icon",
-  "description": "It blinks twice and the light on top bounces.",
+  "description": "It nods, blinks twice, and the light on top shoots up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

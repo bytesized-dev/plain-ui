@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-wine",
   "title": "Wine icon",
-  "description": "The wine swirls in the glass.",
+  "description": "The glass is swirled, and the wine stays level.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

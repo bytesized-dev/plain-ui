@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-chevrons-right",
   "title": "Chevrons right icon",
-  "description": "Both arrows nudge to the right and spring back, the front one first and further.",
+  "description": "Both arrows dart to the right and spring back, one push after the other.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

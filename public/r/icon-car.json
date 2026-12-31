@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-car",
   "title": "Car icon",
-  "description": "It pulls off with a little bounce.",
+  "description": "The engine shakes it awake, the lights flash, and it rears up and drives at you.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

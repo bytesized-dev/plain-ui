@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-coffee",
   "title": "Coffee icon",
-  "description": "The steam rises from the cup.",
+  "description": "The cup is lifted and set down with its weight, and the steam bends one curl after the other.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

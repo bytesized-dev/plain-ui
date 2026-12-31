@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-atom",
   "title": "Atom icon",
-  "description": "The electrons run round their orbits.",
+  "description": "The electrons race round their orbits, each its own way, and the core beats.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

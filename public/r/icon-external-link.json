@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-external-link",
   "title": "External link icon",
-  "description": "It opens somewhere else.",
+  "description": "The arrow shoots out of the corner of its box.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

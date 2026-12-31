@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-trending-down",
   "title": "Trending down icon",
-  "description": "The line is drawn again and the tip shoots down.",
+  "description": "The line runs on and its tip shoots down.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-activity",
   "title": "Activity icon",
-  "description": "The pulse runs along the line.",
+  "description": "The pulse runs along the line and kicks.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

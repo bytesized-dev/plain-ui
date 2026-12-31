@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-basketball",
   "title": "Basketball icon",
-  "description": "It bounces.",
+  "description": "It bounces, twice, lower each time.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-lamp",
   "title": "Lamp icon",
-  "description": "The chain is pulled.",
+  "description": "The chain is pulled, and the lamp sways.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

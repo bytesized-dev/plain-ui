@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-type",
   "title": "Type icon",
-  "description": "The letter hops, and its bar bends as it lands.",
+  "description": "The bar is pressed down on the stem and springs up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

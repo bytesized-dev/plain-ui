@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-skip-back",
   "title": "Skip back icon",
-  "description": "The arrow runs into the bar.",
+  "description": "The arrow darts back and knocks the bar on.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

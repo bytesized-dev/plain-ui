@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-hard-hat",
   "title": "Hard hat icon",
-  "description": "It is put on.",
+  "description": "It is thrown up and lands on the head with a knock.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

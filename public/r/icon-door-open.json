@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-door-open",
   "title": "Open door icon",
-  "description": "The door swings open.",
+  "description": "The door falls shut, its handle dips and it swings open again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

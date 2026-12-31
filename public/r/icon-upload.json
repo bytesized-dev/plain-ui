@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-upload",
   "title": "Upload icon",
-  "description": "The arrow and the tray dip together, then the arrow lifts off and both spring back.",
+  "description": "The arrow pushes off from the tray and shoots up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

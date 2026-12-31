@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-plus",
   "title": "Plus icon",
-  "description": "Half a turn that runs a little past and rocks back, which leaves a plus where it was.",
+  "description": "It winds back, gathers itself in half a turn and springs out where it was.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

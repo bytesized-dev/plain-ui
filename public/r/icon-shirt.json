@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-shirt",
   "title": "Shirt icon",
-  "description": "The print is lifted off and stamped on the front again, and the shirt gives.",
+  "description": "It hangs on a line and swings in the wind.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

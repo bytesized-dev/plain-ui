@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-dice",
   "title": "Dice icon",
-  "description": "It rolls.",
+  "description": "It is thrown, turns over in the air and bounces.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

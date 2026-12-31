@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-map",
   "title": "Map icon",
-  "description": "It folds in a little and springs flat.",
+  "description": "It is folded up and springs flat.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

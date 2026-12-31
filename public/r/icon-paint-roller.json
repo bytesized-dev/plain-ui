@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-paint-roller",
   "title": "Paint roller icon",
-  "description": "It rolls up and down.",
+  "description": "It rolls up and down the wall, less each time.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

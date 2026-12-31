@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-git-branch",
   "title": "Branch icon",
-  "description": "The branch is drawn again and its tip pops out at the end.",
+  "description": "The root swells, and the swell runs up the branch into the tip.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

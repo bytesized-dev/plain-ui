@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-image",
   "title": "Image icon",
-  "description": "The sun dips towards the hill and springs back up.",
+  "description": "The picture tips on its nail, and the sun rolls over the hill and back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

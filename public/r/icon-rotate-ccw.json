@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-rotate-ccw",
   "title": "Rotate icon",
-  "description": "It winds forward, then goes one full turn back to where it began.",
+  "description": "It winds forward, draws in as it goes once round the other way, and springs out as it stops.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

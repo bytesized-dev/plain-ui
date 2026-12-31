@@ -266,8 +266,13 @@ async function read(name: string, file: string | undefined): Promise<Ready> {
 /** Gets a sound ready, so a press plays it at once. `file` is the address of one of your own. */
 function prepare(name: string, file?: string): Promise<Note[]> | undefined {
   if (!canPlay()) return
-  if (file || !Object.hasOwn(SCORES, name)) return one(name, file)?.then((ready) => [ready])
-  return Promise.all(SCORES[name].map(async (cue) => ({ ...(await one(cue.sound)!), cue })))
+  const ready =
+    file || !Object.hasOwn(SCORES, name)
+      ? one(name, file)?.then((only) => [only])
+      : Promise.all(SCORES[name].map(async (cue) => ({ ...(await one(cue.sound)!), cue })))
+  /* Whoever plays it hears of a failure. Whoever only gets it ready need not. */
+  ready?.catch(() => {})
+  return ready
 }
 
 /** Reads one recording, once. */

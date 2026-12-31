@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-id-card",
   "title": "ID card icon",
-  "description": "The card tilts and its lines are written.",
+  "description": "It hangs from a string and swings until it is still.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

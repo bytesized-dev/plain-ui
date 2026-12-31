@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-expand",
   "title": "Expand icon",
-  "description": "The corners pinch in, then pull away from each other.",
+  "description": "The corners are squeezed together, then shoot away from each other.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

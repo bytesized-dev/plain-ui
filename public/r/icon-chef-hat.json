@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-chef-hat",
   "title": "Chef hat icon",
-  "description": "The hat puffs up.",
+  "description": "It is squeezed and puffs up tall.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

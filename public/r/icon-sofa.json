@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-sofa",
   "title": "Sofa icon",
-  "description": "The cushions sink and come back up.",
+  "description": "Someone drops into it: it gets flat and springs back up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

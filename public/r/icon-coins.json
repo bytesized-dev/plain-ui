@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-coins",
   "title": "Coins icon",
-  "description": "The coin in front is tossed and lands.",
+  "description": "The coin in front is tossed, turns over twice and lands on the other one, which gives.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

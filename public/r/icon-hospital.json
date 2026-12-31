@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-hospital",
   "title": "Hospital icon",
-  "description": "The cross lights up above the door.",
+  "description": "The cross beats above the door.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

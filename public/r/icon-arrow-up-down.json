@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-arrow-up-down",
   "title": "Arrow up down icon",
-  "description": "One arrow darts up as the other darts down, a beat apart.",
+  "description": "One arrow shoots up as the other shoots down, a beat apart.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

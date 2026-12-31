@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-fireworks",
   "title": "Fireworks icon",
-  "description": "They burst.",
+  "description": "The sparks are sucked in to one point and burst out.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

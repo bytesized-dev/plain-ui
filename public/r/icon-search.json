@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-search",
   "title": "Search icon",
-  "description": "The lens looks round in a loop and the handle trails after it.",
+  "description": "The glass looks round in a loop, and the handle is late on every turn.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-component",
   "title": "Component icon",
-  "description": "The parts come together.",
+  "description": "The parts pull together, change places and spring apart.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

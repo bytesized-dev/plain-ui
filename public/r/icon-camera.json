@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-camera",
   "title": "Camera icon",
-  "description": "The lens shuts and opens, and the body gives with the click.",
+  "description": "The lens snaps shut and open, and the body jerks with it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-calendar-check",
   "title": "Calendar check icon",
-  "description": "The tick is drawn on the day as the page gives.",
+  "description": "The rings lift, the page gives as they land, and the tick is drawn on the day.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

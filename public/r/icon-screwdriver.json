@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-screwdriver",
   "title": "Screwdriver icon",
-  "description": "It is turned.",
+  "description": "It is pushed in and turned, a bit at a time.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

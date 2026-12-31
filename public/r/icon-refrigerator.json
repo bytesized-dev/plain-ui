@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-refrigerator",
   "title": "Refrigerator icon",
-  "description": "The door opens a crack.",
+  "description": "The door swings open and falls shut.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

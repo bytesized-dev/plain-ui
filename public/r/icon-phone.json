@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-phone",
   "title": "Phone icon",
-  "description": "It jumps as it rings and shakes, less each time.",
+  "description": "It rings: it shakes, takes a breath and shakes again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -85,6 +85,29 @@ test("many fast presses share one context, never pile up and are all cleaned up"
   await expect.poll(async () => { const now = await heard(page); return now.started - now.ended; }).toBe(0);
 });
 
+test("a recording that can't be read fails quietly, also when it is pressed twice", async ({ page }) => {
+  const errors: Error[] = [];
+  page.on("pageerror", (error) => errors.push(error));
+  await listen(page);
+  await open(page);
+  const { started } = await heard(page);
+  const tries = await page.evaluate(async () => {
+    let tries = 0;
+    OfflineAudioContext.prototype.decodeAudioData = () => (tries++, Promise.reject(new Error("Not a sound")));
+    const button = document.querySelector<HTMLElement>('button[aria-label="Heart"]')!;
+    /* The same icon in two places, so the second press is not taken for the first one. */
+    const other = button.cloneNode(true) as HTMLElement;
+    button.after(other);
+    button.click();
+    other.click();
+    await new Promise((next) => setTimeout(next, 300));
+    return tries;
+  });
+  expect(tries).toBeGreaterThan(0);
+  expect((await heard(page)).started).toBe(started);
+  expect(errors).toEqual([]);
+});
+
 test("every icon is heard on its movement", async ({ page }) => {
   /* Set before the page opens, because the first sound can take long on a busy machine. */
   test.setTimeout(180_000);

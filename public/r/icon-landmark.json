@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-landmark",
   "title": "Landmark icon",
-  "description": "The roof is lifted off its columns and drops back, and the columns give a little.",
+  "description": "The roof comes down on the columns, which give and stand up again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

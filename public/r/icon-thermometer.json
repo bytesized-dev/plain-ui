@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-thermometer",
   "title": "Thermometer icon",
-  "description": "The line climbs up the glass.",
+  "description": "It is shaken, the line drops and climbs up the glass again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

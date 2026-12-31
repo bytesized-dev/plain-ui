@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-lock-open",
   "title": "Lock open icon",
-  "description": "The shackle swings open and falls back.",
+  "description": "The shackle flies open and falls back, and the body gives.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

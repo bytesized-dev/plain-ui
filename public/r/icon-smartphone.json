@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-smartphone",
   "title": "Smartphone icon",
-  "description": "It buzzes, less each time.",
+  "description": "It buzzes, takes a breath and buzzes again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-soccer-ball",
   "title": "Football icon",
-  "description": "It rolls and comes back.",
+  "description": "It is kicked up, spins and bounces.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

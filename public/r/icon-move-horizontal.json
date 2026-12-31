@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-move-horizontal",
   "title": "Move horizontally icon",
-  "description": "It pulls both ways.",
+  "description": "It is squeezed from both ends and springs wide. The line stretches between the two heads.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-droplet",
   "title": "Drop icon",
-  "description": "It drips and wobbles.",
+  "description": "It jumps off the water, lands and wobbles.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-sliders",
   "title": "Sliders icon",
-  "description": "The two knobs slide past each other and spring back.",
+  "description": "The two knobs slide past each other, and their lines go with them.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-blocks",
   "title": "Blocks icon",
-  "description": "The loose block lifts, clicks into its corner and lets go. The rest feels the click.",
+  "description": "The loose block is pulled off its corner and snaps back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

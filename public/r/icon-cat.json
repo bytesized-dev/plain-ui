@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-cat",
   "title": "Cat icon",
-  "description": "Its ears twitch and it blinks.",
+  "description": "It tilts its head and blinks twice.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

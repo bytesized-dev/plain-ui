@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-download",
   "title": "Download icon",
-  "description": "The arrow winds up and drops. The tray gives under it and both spring back.",
+  "description": "The arrow draws back and drops. The tray gives under it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

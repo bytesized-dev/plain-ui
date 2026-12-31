@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bell",
   "title": "Bell icon",
-  "description": "The bell swings from its top and dies down. The clapper trails behind and swings wider.",
+  "description": "The bell winds up, swings from its top and dies down. The clapper is late, swings on and rests last.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

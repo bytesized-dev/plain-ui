@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-chevrons-up-down",
   "title": "Chevrons up down icon",
-  "description": "The two arrows squeeze together and spring apart, the way a list opens from the middle.",
+  "description": "The two arrows are squeezed together and spring apart, the way a list opens from the middle.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

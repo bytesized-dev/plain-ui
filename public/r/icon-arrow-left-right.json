@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-arrow-left-right",
   "title": "Arrow left right icon",
-  "description": "The two arrows pass each other.",
+  "description": "The two arrows are pressed together and shoot past each other.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

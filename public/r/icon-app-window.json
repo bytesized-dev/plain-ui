@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-app-window",
   "title": "App window icon",
-  "description": "The page loads. The dot blinks and the address is typed in.",
+  "description": "The window opens, the page loads along its bar and the dots jump one after the other.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

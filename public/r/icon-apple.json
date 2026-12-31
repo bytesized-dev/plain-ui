@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-apple",
   "title": "Apple icon",
-  "description": "It drops, and the leaf flutters.",
+  "description": "It jumps, lands with its weight, and the leaf flutters after it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

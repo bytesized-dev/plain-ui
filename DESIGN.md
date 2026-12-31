@@ -229,7 +229,8 @@ An icon can have a sound. It is cut from real recordings, never from an oscillat
 - Every icon is heard in the same small room. Its echo is over in less than half a second.
 - Every movement has its part of the sound. An icon that goes out and comes back is heard twice,
   the second time softer, and the hit is within 35 milliseconds of the moment the part gets there.
-  Measure the motion, don't guess it. `tests/icon-scores.test.ts` does.
+  Measure the motion, don't guess it. `tests/icon-scores.test.ts` finds a hit that is far from every movement, and only
+  a measured or slowed down look shows that it is the right one.
 - It goes left and right with the icon. It lasts about a second, with nothing harsh, and all sounds are equally loud.
 - Hold it to a phone: a tone under 200 Hz needs something above it, or a small speaker plays nothing.
 - Less motion is not less sound. The icon stands still, and the sound starts at once.

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-check-check",
   "title": "Check all icon",
-  "description": "Both ticks are drawn again, the second a beat after the first.",
+  "description": "The first tick is drawn, and the second as soon as the first is there.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-stethoscope",
   "title": "Stethoscope icon",
-  "description": "The chest piece is pressed down and listens.",
+  "description": "It swings round your neck and the chest piece listens.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-first-aid-kit",
   "title": "First aid kit icon",
-  "description": "The lid jumps and the cross pops up.",
+  "description": "It is picked up, dropped with a knock, and the cross lights up.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

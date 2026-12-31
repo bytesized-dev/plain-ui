@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-shopping-cart",
   "title": "Shopping cart icon",
-  "description": "It is pulled back, rolls off and comes home.",
+  "description": "It is pulled back, rushes off on its back wheels and comes home.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

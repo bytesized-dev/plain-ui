@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-ticket",
   "title": "Ticket icon",
-  "description": "The stub tears a little and closes again.",
+  "description": "It is shown, shaken and torn.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

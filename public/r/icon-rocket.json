@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-rocket",
   "title": "Rocket icon",
-  "description": "It crouches, lifts off with the flame flaring, and lands again.",
+  "description": "It crouches and shakes, lifts off with the flame flaring, and lands again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

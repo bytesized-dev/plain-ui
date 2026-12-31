@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-party-hat",
   "title": "Party hat icon",
-  "description": "It is put on.",
+  "description": "It is thrown up and lands, and its bobble wags.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

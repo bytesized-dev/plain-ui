@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-desk",
   "title": "Desk icon",
-  "description": "The drawer slides out.",
+  "description": "The drawers slide out towards you and are pushed shut.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

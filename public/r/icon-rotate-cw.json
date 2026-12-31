@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-rotate-cw",
   "title": "Rotate right icon",
-  "description": "It turns once, clockwise.",
+  "description": "It winds back, draws in as it goes once round, and springs out as it stops.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

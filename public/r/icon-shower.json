@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-shower",
   "title": "Shower icon",
-  "description": "The water falls.",
+  "description": "The water falls and more comes after it.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

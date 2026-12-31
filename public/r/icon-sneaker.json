@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-sneaker",
   "title": "Sneaker icon",
-  "description": "It taps its toe.",
+  "description": "It taps its toe, twice.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

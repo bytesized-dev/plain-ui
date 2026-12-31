@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bell-off",
   "title": "Bell off icon",
-  "description": "The line is drawn across again, and it drags the bell along a little.",
+  "description": "The line is drawn across again and holds the bell: it swings half as far and stops.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-cloud-rain",
   "title": "Rain icon",
-  "description": "The rain falls from the cloud.",
+  "description": "The cloud squeezes, the drops fall out of sight, and new ones come down after them.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-database",
   "title": "Database icon",
-  "description": "The lid lifts off the stack, the middle follows, and both drop back.",
+  "description": "Something is stored: the stack is pressed down and springs back, ring after ring.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

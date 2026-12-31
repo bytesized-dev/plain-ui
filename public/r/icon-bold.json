@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bold",
   "title": "Bold icon",
-  "description": "The letter swells and gets heavier, then slims back.",
+  "description": "The letter is struck by its key: it gets fat and springs back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

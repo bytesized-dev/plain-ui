@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-truck",
   "title": "Truck icon",
-  "description": "It rolls back, pulls away with the wheels a beat behind, and comes home.",
+  "description": "It rolls back, pulls away with its nose up and the wheels a beat behind, and comes home.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

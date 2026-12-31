@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-flower",
   "title": "Flower icon",
-  "description": "It turns to the sun.",
+  "description": "It closes, turns to the sun and opens.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

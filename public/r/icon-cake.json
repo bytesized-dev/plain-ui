@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-cake",
   "title": "Cake icon",
-  "description": "The flame flickers on the candle.",
+  "description": "Someone blows: the flame ducks and dances, and stays on.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

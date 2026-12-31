@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-chevron-down",
   "title": "Chevron down icon",
-  "description": "A nudge the way it points, and a spring back.",
+  "description": "It draws back, folds as it goes and springs home.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

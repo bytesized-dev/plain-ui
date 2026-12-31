@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-dog",
   "title": "Dog icon",
-  "description": "It tilts its head.",
+  "description": "It tilts its head, its ears fly and it blinks twice.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

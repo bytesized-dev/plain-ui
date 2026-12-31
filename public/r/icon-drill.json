@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-drill",
   "title": "Drill icon",
-  "description": "It buzzes into the wall.",
+  "description": "It buzzes and bites into the wall.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

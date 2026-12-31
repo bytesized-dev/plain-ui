@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-bell-ring",
   "title": "Bell ringing icon",
-  "description": "The bell swings and the sound pulses out with each stroke.",
+  "description": "The bell swings, and the sound jumps out to both sides with the first stroke.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

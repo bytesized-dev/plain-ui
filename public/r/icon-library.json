@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-library",
   "title": "Library icon",
-  "description": "The last book leans over.",
+  "description": "The last book falls over against the others and rocks back.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

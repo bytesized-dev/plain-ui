@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-minus",
   "title": "Minus icon",
-  "description": "The line draws in to its middle and springs back out.",
+  "description": "The line draws in to its middle and springs out past its ends.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

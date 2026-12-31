@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-sunglasses",
   "title": "Sunglasses icon",
-  "description": "They drop into place.",
+  "description": "They are flicked up and drop onto the nose.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

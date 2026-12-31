@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-ring",
   "title": "Ring icon",
-  "description": "The stone sparkles.",
+  "description": "It is tossed, lands and rings, and the stone flashes.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

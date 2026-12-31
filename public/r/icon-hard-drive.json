@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-hard-drive",
   "title": "Hard drive icon",
-  "description": "The light blinks as it reads.",
+  "description": "It is pressed into its slot, and the light blinks twice as it reads.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

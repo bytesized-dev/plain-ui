@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-heart",
   "title": "Heart icon",
-  "description": "It beats twice, the second time softer.",
+  "description": "It draws in, beats, and beats again softer.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

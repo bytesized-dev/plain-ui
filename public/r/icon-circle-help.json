@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-circle-help",
   "title": "Help icon",
-  "description": "The question mark tilts its head, waits, and tilts it the other way.",
+  "description": "The question mark tilts its head both ways as its dot jumps.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

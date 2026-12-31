@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-user",
   "title": "User icon",
-  "description": "A nod: the head dips and the shoulders follow.",
+  "description": "A nod with a little sway: the head dips and the shoulders follow.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-git-merge",
   "title": "Git merge icon",
-  "description": "The tip pops and the branch runs from it into the trunk again.",
+  "description": "The root swells, and the swell runs down the branch into the tip.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

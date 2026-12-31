@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-circle-check",
   "title": "Circle check icon",
-  "description": "The ring takes a breath as the tick is drawn again.",
+  "description": "The ring squeezes and springs open around the tick as it is drawn again.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

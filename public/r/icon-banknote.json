@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-banknote",
   "title": "Banknote icon",
-  "description": "The note is counted out and springs back.",
+  "description": "The note is snapped straight between two hands and waves.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],

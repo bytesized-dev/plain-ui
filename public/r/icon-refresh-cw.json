@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-refresh-cw",
   "title": "Refresh icon",
-  "description": "Both arrows chase each other once round.",
+  "description": "It winds back, both arrows draw in as they chase each other once round, and they spring out as they stop.",
   "registryDependencies": [
     "@plain-ui/icon"
   ],
