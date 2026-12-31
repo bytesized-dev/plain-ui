@@ -25,6 +25,7 @@ import { SaveButton } from "@/components/site/account/save-button";
 import { FilterMenu } from "@/components/site/filter-menu";
 import { WIDTH } from "@/components/site/frame";
 import { Seg, useLook } from "@/components/site/look";
+import { gradientParts } from "@/components/site/gradients/ready-parts";
 import { ProBadge } from "@/components/site/pro-badge";
 import { UnlockPro } from "@/components/site/unlock-pro";
 import { Button } from "@/components/ui/button";
@@ -50,11 +51,20 @@ const ItemSkill = later(skill, undefined, dynamic(skill));
 const stage = () => import("@/components/site/gradients/stage").then((m) => m.GradientStage);
 /* The picture of its card holds the place, or the view would stay on the one before it until the file is here. */
 // eslint-disable-next-line shadcn/no-inline-styles -- the picture is another one for each gradient
-const GradientStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
+const LaterStage = later(stage, ({ small }) => <div data-item-thing className="size-full bg-fill" style={small ? { background: `center / cover url(${small})` } : undefined} />, dynamic(stage));
+/** Drawn at once where a list has brought it, because the card grows into it. Its own page has it in the HTML. */
+function GradientStage(props: React.ComponentProps<typeof LaterStage>) {
+  const [Stage] = useState(() => gradientParts()?.Stage ?? LaterStage);
+  return <Stage {...props} />;
+}
 const saves = () => import("@/components/site/gradients/stage").then((m) => m.GradientDownload);
 const GradientDownload = later(saves, undefined, dynamic(saves));
 const controls = () => import("@/components/site/gradients/controls").then((m) => m.GradientControls);
-const GradientControls = later(controls, undefined, dynamic(controls));
+const LaterControls = later(controls, undefined, dynamic(controls));
+function GradientControls(props: React.ComponentProps<typeof LaterControls>) {
+  const [Controls] = useState(() => gradientParts()?.Controls ?? LaterControls);
+  return <Controls {...props} />;
+}
 const copies = () => import("@/components/site/gradients/controls").then((m) => m.GradientCopies);
 const GradientCopies = later(copies, undefined, dynamic(copies));
 /** What the view needs at once, before the rest has come. */
@@ -99,7 +109,7 @@ type Props = {
 };
 
 /* These have use for more room than their card gives them. The others keep the width they have there, so they only move. */
-const ROOMY = new Set(["kill-ai-slop", "table", "data-table", "data-grid", "code-editor", "log-view", "diff-view", "sidebar", "resizable", "carousel", "menubar", "navigation-menu", "stepper", "pagination"]);
+const ROOMY = new Set(["table", "data-table", "data-grid", "code-editor", "log-view", "diff-view", "sidebar", "resizable", "carousel", "menubar", "navigation-menu", "stepper", "pagination"]);
 
 /* A quiet round control, in the inspector and in the bar at the bottom. */
 const ROUND = "size-8 shrink-0 rounded-full text-ink-2 hover:bg-hover hover:text-ink aria-expanded:not-hover:bg-transparent aria-pressed:bg-hover aria-pressed:text-ink";
@@ -268,7 +278,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
         failedLabel="Not copied"
         onCopyError={() => toast.error("Could not reach the clipboard")}
         disabled={installPending}
-        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden", /* The files of a skill are copied by hand. */ kind === "skill" && "hidden")}
+        className={cn("min-w-0 flex-1 px-4 text-primary-foreground", item.pro && "not-pro:hidden")}
       >
         Copy command
       </CopyButton>
@@ -304,9 +314,9 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const showTheme = !demos || !closed || !!product || !!(view?.pictures?.light && view.pictures.dark);
   const inspectorBody =
     kind === "skill" ? (
-      <SkillOptions name={item.name} example={example} onChange={setExample} />
+      <ItemSkill name={item.name} asked />
     ) : isGradient ? (
-      !item.pro && <GradientControls key={item.name} name={item.name} />
+      <GradientControls key={item.name} name={item.name} />
     ) : screen ? (
       <ScreenOptions
         views={views}
@@ -399,14 +409,15 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
       <div
         data-item-panel
         className={cn(
-          "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height] duration-(--motion-base) ease-plain motion-reduce:transition-none",
-          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot. */
+          "relative grid grid-cols-[minmax(0,1fr)] transition-[grid-template-columns,column-gap,height,max-width] duration-(--motion-base) ease-plain motion-reduce:transition-none",
+          /* The preview has the shape of the pictures (PAGE_SIZES), so all of the page is there. A low window cuts it off at its foot, but a gradient gets smaller there, so it is always the picture of its card. */
+          isGradient && ["@5xl/viewer:mx-auto", inspectorOpen ? "@5xl/viewer:max-w-[min(100%,max(440px,100dvh-5rem)*1.6+316px)]" : "@5xl/viewer:max-w-[min(100%,max(320px,100dvh-6rem)*1.6)]"],
           inspectorOpen
             ? "@5xl/viewer:h-[max(440px,min(100dvh-5rem,(100cqw-316px)*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_304px] @5xl/viewer:gap-x-3"
             : "@5xl/viewer:h-[max(320px,min(100dvh-6rem,100cqw*0.625))] @5xl/viewer:grid-cols-[minmax(0,1fr)_0px]",
         )}
       >
-        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
+        <div ref={stageRef} data-item-stage className={cn("group/stage scroll-mt-4 @container/stage relative isolate z-1 min-w-0 overflow-hidden bg-canvas sm:rounded-[28px] dark:bg-surface fullscreen:rounded-none fullscreen:h-dvh fullscreen:bg-canvas @5xl/viewer:h-auto", isWholePage ? ["h-[min(100svh-4.25rem,200cqw)]", /* A phone on a tablet needs more height than a page. */ viewport === "phone" ? "sm:h-[min(100svh-6rem,820px)]" : "sm:h-[min(100svh-6rem,62.5cqw)]"] : isGradient ? /* It covers its stage. A background would show around it when the movement drops a frame. */ "h-[62.5cqw] bg-transparent dark:bg-transparent" : framed ? /* On a phone the button to get it fits over the bar at the foot of the window. */ "h-[min(50svh,540px)] sm:h-[min(64svh,540px)]" : "h-[min(64svh,540px)]")}>
           <div
             data-item-room
             inert={tab === "code"}
@@ -423,20 +434,20 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
           >
             {(kind === "component" || kind === "skill") && !framed && (
               <>
-                <div key={`slot ${item.name}`} data-item-slot hidden={!lent || !!example} className={cn("grid w-full grid-cols-1 place-items-center", ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-(--card-thing,420px)")} />
+                <div key={`slot ${item.name}`} data-item-slot hidden={!lent || !!example} className={cn("grid w-full grid-cols-1 place-items-center", kind === "skill" || ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-(--card-thing,420px)")} />
                 {!lent && state !== "ready" && (
-                  <div data-item-thing hidden={!!example} key={`own ${item.name}`} className={cn("grid w-full grid-cols-1 place-items-center", ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-[420px]")}>
+                  <div data-item-thing hidden={!!example} key={`own ${item.name}`} className={cn("grid w-full grid-cols-1 place-items-center", kind === "skill" || ROOMY.has(item.name) ? "max-w-[680px]" : "max-w-[420px]")}>
                     {kind === "skill" ? <ItemSkill name={item.name} /> : <ItemDemo name={item.name} />}
                   </div>
                 )}
                 {example && (
                   <div key={example} data-item-thing className="grid w-full max-w-[640px] animate-in grid-cols-1 place-items-center duration-(--motion-slow) fade-in-0">
-                    {kind === "skill" ? <SkillExample name={item.name} example={example} /> : <ItemDemo name={item.name} example={example} />}
+                    <ItemDemo name={item.name} example={example} />
                   </div>
                 )}
               </>
             )}
-            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} />}
+            {isGradient && state !== "ready" && <GradientStage key={item.name} name={item.name} title={item.title} pro={item.pro} small={item.picture} leaving={state === "leaving"} />}
             {product && closed ? (
               <div data-item-thing className="size-full overflow-auto pb-16">
                 <p className="py-5 text-center text-[13px] text-ink-2">Linked screenshots</p>
@@ -698,33 +709,6 @@ function ScreenOptions({
   );
 }
 
-/* Examples already shipped with the kit illustrate the checks in each skill. */
-const CHECKS: Record<string, { title: string; component: string; id: string }[]> = {
-  "design-rules": [{ title: "Form layout", component: "field", id: "BillingDetails" }],
-  "build-a-screen": [
-    { title: "Loading", component: "skeleton", id: "LoadedSwap" },
-    { title: "Validation", component: "field", id: "ErrorOnBlur" },
-  ],
-  "test-like-a-real-user": [{ title: "Keyboard checkout", component: "stepper", id: "CheckoutFlow" }],
-};
-
-function SkillOptions({ name, example, onChange }: { name: string; example: string; onChange: (id: string) => void }) {
-  const checks = CHECKS[name];
-  if (!checks) return null;
-  return (
-    <div role="group" aria-label="Examples" className="-mx-2.5 grid gap-0.5">
-      {[{ title: "Illustration", id: "" }, ...checks].map(({ title, id }) => (
-        <button key={id} type="button" className={PICK} aria-pressed={id === example} onClick={() => onChange(id)}>{title}</button>
-      ))}
-    </div>
-  );
-}
-
-function SkillExample({ name, example }: { name: string; example: string }) {
-  const check = CHECKS[name]?.find(({ id }) => id === example);
-  return check && <ItemDemo name={check.component} example={check.id} />;
-}
-
 function ComponentOptions({ mode, setMode, density, setDensity, showTheme, demos, data, example, onExample }: {
   mode: Mode;
   setMode: (mode: Mode) => void;
@@ -861,8 +845,6 @@ function About({ item, data, screen, onAgain }: { item: ViewItem; data?: ItemDat
         )}
       </div>
 
-      {data.does && <DocRow title="What the skill checks"><List items={data.does} /><ItemSkill className="text-ink" /></DocRow>}
-
       {/* API reference stays directly scannable at a comfortable width for long types */}
       {(!!data.props?.length || data.takes) && (
         <section className="min-w-0 text-[14px] text-ink-2 [&_td]:align-top [&_td]:[overflow-wrap:anywhere]">
@@ -903,6 +885,12 @@ function About({ item, data, screen, onAgain }: { item: ViewItem; data?: ItemDat
       {/* Progressive disclosure rows in a clean, readable single column */}
       {hasDisclosures && (
         <div className="grid grid-cols-1">
+          {data.does && (
+            <DocRow title="What the skill does" open>
+              <List items={data.does} />
+              <ItemSkill className="mt-8 text-ink" />
+            </DocRow>
+          )}
           {usageLists.length > 0 && (
             <DocRow title={usageLists.length === 1 ? usageLists[0].title : "Usage guidance"}>
               {usageLists.map(({ title, items }) => (

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { BookmarkIcon } from "@/components/icons/bookmark";
-import { UserIcon } from "@/components/icons/user";
 import { SparklesIcon } from "@/components/icons/sparkles";
 import { SettingsIcon } from "@/components/icons/settings";
 import { KeyIcon } from "@/components/icons/key";
@@ -45,13 +44,12 @@ const FindWindow = later(() => import("./windows").then((m) => m.FindWindow));
 const DeleteWindow = later(() => import("./windows").then((m) => m.DeleteWindow));
 
 const TABS = [
-  { id: "profile", label: "Profile", text: "Who you are here.", Drawn: UserIcon },
   { id: "news", label: "What's new", text: "The products added last.", Drawn: SparklesIcon },
   { id: "saved", label: "Saved", text: "What you bookmarked.", Drawn: BookmarkIcon },
   { id: "pro", label: "License", text: "Your key and how to install with it.", Drawn: KeyIcon },
   { id: "billing", label: "Billing", text: "Your plan and receipts.", Drawn: CreditCardIcon },
   { id: "downloads", label: "Downloads", text: "Files and addresses to take with you.", Drawn: DownloadIcon },
-  { id: "settings", label: "Settings", text: "Emails, privacy and your account.", Drawn: SettingsIcon },
+  { id: "settings", label: "Settings", text: "Who you are here, emails and privacy.", Drawn: SettingsIcon },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -99,7 +97,8 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
   }, []);
 
   useEffect(() => {
-    const read = () => setTab(TABS.find(({ id }) => `#${id}` === window.location.hash)?.id ?? null);
+    /* The profile had a part of its own. A link to it from before still finds it. */
+    const read = () => setTab(window.location.hash === "#profile" ? "settings" : (TABS.find(({ id }) => `#${id}` === window.location.hash)?.id ?? null));
     read();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- it asks the server, and the answer comes later
     void load();
@@ -178,9 +177,6 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
             <h2 className="text-[20px] font-medium tracking-[-0.02em]">{page.label}</h2>
             <p className="mt-0.5 text-[14px] text-ink-2">{page.text}</p>
           </div>
-          <TabsContent value="profile">
-            <Profile person={person} saved={savedNow(person.saved, chosen).length} />
-          </TabsContent>
           <TabsContent value="news">
             <News latest={latest} />
           </TabsContent>
@@ -198,7 +194,8 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
           <TabsContent value="downloads">
             <DownloadList downloads={downloads} bought={person.bought} />
           </TabsContent>
-          <TabsContent value="settings">
+          <TabsContent value="settings" className="grid gap-4">
+            <Profile person={person} saved={savedNow(person.saved, chosen).length} />
             <Settings
               person={person}
               onNews={(news) => change({ news })}

@@ -17,6 +17,9 @@ import { useCallOff, useOnDemand } from "./on-demand";
 /* The phone menu comes when someone reaches for it. A wide window never needs it. */
 const loadMenu = () => import("./phone-menu").then((m) => m.PhoneMenu);
 
+/** The size of the logo in the bar of the app shell. */
+export const MARK = "size-5";
+
 export function AppMenu({ nav, themeRow }: { nav: AppNav; themeRow?: string }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -48,7 +51,7 @@ export function AppMenu({ nav, themeRow }: { nav: AppNav; themeRow?: string }) {
         <MenuIcon />
       </Button>
       {PhoneMenu && (
-        <PhoneMenu open={open} onOpenChange={setOpen} from={from} button={button} library={[]} pages={[]} themeRow={themeRow}>
+        <PhoneMenu open={open} onOpenChange={setOpen} from={from} button={button} library={[]} pages={[]} themeRow={themeRow} mark={MARK}>
           <div className="px-3 py-3">
             <AppNavList nav={nav} />
             <OfferCard className="mt-4" />

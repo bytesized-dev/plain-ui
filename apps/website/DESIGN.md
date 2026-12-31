@@ -331,7 +331,7 @@ the same rules, plus a few of its own:
   sheet, under the page links, with 40px rows. Here the bar and the sidebar keep their hairlines.
 - The sidebar of the app shell lists the guides, the prices and every section of the library. Under a section are
   its groups with their counts, never every item: the apps of Products, the kinds of Screens, the products of
-  Blocks, the categories of Components and Icons, and the surfaces of Gradients. Skills has none. One section is
+  Blocks, the categories of Components and Icons, and the kinds of Gradients. Skills has none. One section is
   open at a time, the one you are in, and its arrow opens another. A group that narrows its page is in the address,
   and the sidebar and the row on the page always agree.
 - Every page of the library opens the same way: a title, one line that counts what is there, and under them

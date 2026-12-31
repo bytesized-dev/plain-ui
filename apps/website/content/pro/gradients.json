@@ -118,5 +118,420 @@
   "name": "signal",
   "title": "Signal",
   "surface": "pixel"
+ },
+ {
+  "name": "atoll",
+  "title": "Atoll",
+  "surface": "caustics"
+ },
+ {
+  "name": "grotto",
+  "title": "Grotto",
+  "surface": "caustics"
+ },
+ {
+  "name": "citrine",
+  "title": "Citrine",
+  "surface": "caustics"
+ },
+ {
+  "name": "shallows",
+  "title": "Shallows",
+  "surface": "caustics"
+ },
+ {
+  "name": "carrara",
+  "title": "Carrara",
+  "surface": "marble"
+ },
+ {
+  "name": "onyx",
+  "title": "Onyx",
+  "surface": "marble"
+ },
+ {
+  "name": "verdite",
+  "title": "Verdite",
+  "surface": "marble"
+ },
+ {
+  "name": "rosso",
+  "title": "Rosso",
+  "surface": "marble"
+ },
+ {
+  "name": "canyon",
+  "title": "Canyon",
+  "surface": "cutout"
+ },
+ {
+  "name": "fjord",
+  "title": "Fjord",
+  "surface": "cutout"
+ },
+ {
+  "name": "meadow",
+  "title": "Meadow",
+  "surface": "cutout"
+ },
+ {
+  "name": "parchment",
+  "title": "Parchment",
+  "surface": "cutout"
+ },
+ {
+  "name": "cathedral",
+  "title": "Cathedral",
+  "surface": "rays"
+ },
+ {
+  "name": "abyss",
+  "title": "Abyss",
+  "surface": "rays"
+ },
+ {
+  "name": "canopy",
+  "title": "Canopy",
+  "surface": "rays"
+ },
+ {
+  "name": "curtain",
+  "title": "Curtain",
+  "surface": "rays"
+ },
+ {
+  "name": "pond",
+  "title": "Pond",
+  "surface": "ripple"
+ },
+ {
+  "name": "quicksilver",
+  "title": "Quicksilver",
+  "surface": "ripple"
+ },
+ {
+  "name": "koi",
+  "title": "Koi",
+  "surface": "ripple"
+ },
+ {
+  "name": "echo",
+  "title": "Echo",
+  "surface": "ripple"
+ },
+ {
+  "name": "amethyst",
+  "title": "Amethyst",
+  "surface": "crystal"
+ },
+ {
+  "name": "iceberg",
+  "title": "Iceberg",
+  "surface": "crystal"
+ },
+ {
+  "name": "garnet",
+  "title": "Garnet",
+  "surface": "crystal"
+ },
+ {
+  "name": "obsidian",
+  "title": "Obsidian",
+  "surface": "crystal"
+ },
+ {
+  "name": "boulevard",
+  "title": "Boulevard",
+  "surface": "bokeh"
+ },
+ {
+  "name": "fireflies",
+  "title": "Fireflies",
+  "surface": "bokeh"
+ },
+ {
+  "name": "caviar",
+  "title": "Caviar",
+  "surface": "beads"
+ },
+ {
+  "name": "dew",
+  "title": "Dew",
+  "surface": "beads"
+ },
+ {
+  "name": "gumball",
+  "title": "Gumball",
+  "surface": "beads"
+ },
+ {
+  "name": "bluebird",
+  "title": "Bluebird",
+  "surface": "beads"
+ },
+ {
+  "name": "origami",
+  "title": "Origami",
+  "surface": "fan"
+ },
+ {
+  "name": "palmetto",
+  "title": "Palmetto",
+  "surface": "fan"
+ },
+ {
+  "name": "deco",
+  "title": "Deco",
+  "surface": "fan"
+ },
+ {
+  "name": "parasol",
+  "title": "Parasol",
+  "surface": "fan"
+ },
+ {
+  "name": "rattan",
+  "title": "Rattan",
+  "surface": "weave"
+ },
+ {
+  "name": "indigo",
+  "title": "Indigo",
+  "surface": "weave"
+ },
+ {
+  "name": "linen",
+  "title": "Linen",
+  "surface": "weave"
+ },
+ {
+  "name": "impasto",
+  "title": "Impasto",
+  "surface": "brush"
+ },
+ {
+  "name": "wheat",
+  "title": "Wheat",
+  "surface": "brush"
+ },
+ {
+  "name": "tempest",
+  "title": "Tempest",
+  "surface": "brush"
+ },
+ {
+  "name": "peony",
+  "title": "Peony",
+  "surface": "brush"
+ },
+ {
+  "name": "spectrum",
+  "title": "Spectrum",
+  "surface": "prism"
+ },
+ {
+  "name": "glacial",
+  "title": "Glacial",
+  "surface": "prism"
+ },
+ {
+  "name": "ruby",
+  "title": "Ruby",
+  "surface": "prism"
+ },
+ {
+  "name": "pistachio",
+  "title": "Pistachio",
+  "surface": "prism"
+ },
+ {
+  "name": "magma",
+  "title": "Magma",
+  "surface": "liquid"
+ },
+ {
+  "name": "absinthe",
+  "title": "Absinthe",
+  "surface": "liquid"
+ },
+ {
+  "name": "mercurial",
+  "title": "Mercurial",
+  "surface": "liquid"
+ },
+ {
+  "name": "sorbet",
+  "title": "Sorbet",
+  "surface": "liquid"
+ },
+ {
+  "name": "orion",
+  "title": "Orion",
+  "surface": "nebula"
+ },
+ {
+  "name": "pillars",
+  "title": "Pillars",
+  "surface": "nebula"
+ },
+ {
+  "name": "andromeda",
+  "title": "Andromeda",
+  "surface": "nebula"
+ },
+ {
+  "name": "cinder",
+  "title": "Cinder",
+  "surface": "nebula"
+ },
+ {
+  "name": "taxi",
+  "title": "Taxi",
+  "surface": "rain"
+ },
+ {
+  "name": "monsoon",
+  "title": "Monsoon",
+  "surface": "rain"
+ },
+ {
+  "name": "midtown",
+  "title": "Midtown",
+  "surface": "rain"
+ },
+ {
+  "name": "greenhouse",
+  "title": "Greenhouse",
+  "surface": "rain"
+ },
+ {
+  "name": "terminal",
+  "title": "Terminal",
+  "surface": "glyph"
+ },
+ {
+  "name": "telex",
+  "title": "Telex",
+  "surface": "glyph"
+ },
+ {
+  "name": "cipher",
+  "title": "Cipher",
+  "surface": "glyph"
+ },
+ {
+  "name": "labyrinth",
+  "title": "Labyrinth",
+  "surface": "maze"
+ },
+ {
+  "name": "coral",
+  "title": "Coral",
+  "surface": "maze"
+ },
+ {
+  "name": "circuit",
+  "title": "Circuit",
+  "surface": "maze"
+ },
+ {
+  "name": "doodle",
+  "title": "Doodle",
+  "surface": "maze"
+ },
+ {
+  "name": "mermaid",
+  "title": "Mermaid",
+  "surface": "scales"
+ },
+ {
+  "name": "pangolin",
+  "title": "Pangolin",
+  "surface": "scales"
+ },
+ {
+  "name": "dragon",
+  "title": "Dragon",
+  "surface": "scales"
+ },
+ {
+  "name": "moth",
+  "title": "Moth",
+  "surface": "scales"
+ },
+ {
+  "name": "hologram",
+  "title": "Hologram",
+  "surface": "foil"
+ },
+ {
+  "name": "wrapper",
+  "title": "Wrapper",
+  "surface": "foil"
+ },
+ {
+  "name": "gilt",
+  "title": "Gilt",
+  "surface": "foil"
+ },
+ {
+  "name": "tinsel",
+  "title": "Tinsel",
+  "surface": "foil"
+ },
+ {
+  "name": "maelstrom",
+  "title": "Maelstrom",
+  "surface": "vortex"
+ },
+ {
+  "name": "agate",
+  "title": "Agate",
+  "surface": "vortex"
+ },
+ {
+  "name": "matcha",
+  "title": "Matcha",
+  "surface": "vortex"
+ },
+ {
+  "name": "sierra",
+  "title": "Sierra",
+  "surface": "ridge"
+ },
+ {
+  "name": "tidal",
+  "title": "Tidal",
+  "surface": "ridge"
+ },
+ {
+  "name": "atlas",
+  "title": "Atlas",
+  "surface": "ridge"
+ },
+ {
+  "name": "nectar",
+  "title": "Nectar",
+  "surface": "bloom"
+ },
+ {
+  "name": "lichen",
+  "title": "Lichen",
+  "surface": "bloom"
+ },
+ {
+  "name": "dusk",
+  "title": "Dusk",
+  "surface": "bloom"
+ },
+ {
+  "name": "sherbet",
+  "title": "Sherbet",
+  "surface": "bloom"
+ },
+ {
+  "name": "bonfire",
+  "title": "Bonfire",
+  "surface": "bloom"
  }
 ]
