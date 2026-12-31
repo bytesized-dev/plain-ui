@@ -1,0 +1,3 @@
+# Codex reads this. A release starts only when someone asks for it by name.
+policy:
+  allow_implicit_invocation: false

@@ -90,7 +90,7 @@ function ParleyFormsScreen({
       }
     >
       {forms.length === 0 ? (
-        <ParleyEmpty title="No forms here yet" art={<ParleyArt src="art:vase" />} action={onNew && <ParleyButton onClick={onNew}>Make a form</ParleyButton>}>
+        <ParleyEmpty title="No forms here yet" art={<ParleyArt src="art:tiles" />} action={onNew && <ParleyButton onClick={onNew}>Make a form</ParleyButton>}>
           {onNew ? "Start from a template, paste your questions, or say what you want to know." : "Nobody shared one with you. Ask an admin to let you into a space."}
         </ParleyEmpty>
       ) : (

@@ -134,7 +134,7 @@ function ParleyAnswersScreen({
   if (!every.length)
     return (
       <ParleyPage title="Answers" wide>
-        <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:hills" />} action={empty}>
+        <ParleyEmpty title="No answers yet" art={<ParleyArt src="art:tiles" />} action={empty}>
           They show up here as soon as someone starts the form.
         </ParleyEmpty>
       </ParleyPage>

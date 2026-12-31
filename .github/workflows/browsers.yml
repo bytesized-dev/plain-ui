@@ -1,202 +1,108 @@
 name: Browsers
 
-# Opens the built preview app in the engines of Chrome, Safari and Firefox and uses it
-# the way a person would (e2e/). A pull request opens what it
-# changes, in Chrome. A risky one, such as a change to a part
-# that many screens share, opens it in all three. At night every step of
-# everything opens on main in all three, and so does a release. To run that by hand, press "Run
-# workflow" on this page. A night that fails opens one issue labelled
-# nightly-browsers, or comments on the open one; a night that passes closes it.
-
+# Opens the kit's preview app and the website in the engines of Chrome, Safari and Firefox and uses them the way a
+# person would (e2e/ and apps/website/e2e/). A pull request opens what it changes, in Chrome. A risky one, such as a
+# change to a part that many screens share, opens it in all three. browser-tests.yml has the steps.
+#
+# A push to release/<numbers> or hotfix/<numbers> tries every step of the website in three browsers, with the kit in it.
+# Publishing asks for that run and stops without it (apps/website/scripts/release-tested.ts). The pull request of such
+# a branch tests nothing again: the check it needs is the one of that push.
+#
+# At night every step of both opens on main in all three. To run that by hand, press "Run workflow" on this page. A
+# night that fails opens one issue labelled nightly-browsers, or comments on the open one; a night that passes closes it.
 on:
+  push:
+    branches: ["release/[0-9]+.[0-9]+.[0-9]+", "hotfix/[0-9]+.[0-9]+.[0-9]+"]
   pull_request:
     branches: [main, production]
+    # Edited, because a pull request can get another base.
+    types: [opened, synchronize, reopened, edited]
   schedule:
     - cron: "30 19 * * *" # 03:30 in Manila
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: browsers-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: browsers-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref_name) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
 
 permissions:
   contents: read
 
-env:
-  E2E_STEPS: ${{ (github.event_name != 'pull_request') && 'all' || 'changed' }}
-  # The checkout is the pull request merged into its base. The first parent
-  # is the base it was merged with.
-  E2E_BASE: HEAD^1
-
 jobs:
-  build:
-    name: Build the preview
+  plan:
+    name: What to open
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     outputs:
-      playwright: ${{ steps.playwright.outputs.version }}
-      browsers: ${{ steps.plan.outputs.browsers }}
-      parts: ${{ steps.plan.outputs.parts }}
+      kit: ${{ steps.plan.outputs.kit }}
+      site: ${{ steps.plan.outputs.site }}
+      release: ${{ steps.plan.outputs.release }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 2
 
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-          cache: pnpm
+          package-manager-cache: false
 
-      - run: pnpm install --frozen-lockfile
-
-      - name: Which browsers, and why
-        id: plan
-        run: pnpm exec tsx scripts/browser-plan.ts >> "$GITHUB_OUTPUT"
-
-      - uses: actions/cache/restore@v6
-        if: steps.plan.outputs.browsers != '[]'
-        with:
-          path: preview/.next/cache
-          key: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-
-
-      - run: pnpm build
-        if: steps.plan.outputs.browsers != '[]'
-
-      - run: tar --exclude=preview/.next/cache -c preview/.next | gzip -1 > site.tar.gz
-        if: steps.plan.outputs.browsers != '[]'
-
-      - uses: actions/upload-artifact@v7
-        if: steps.plan.outputs.browsers != '[]'
-        with:
-          name: site
-          path: site.tar.gz
-          compression-level: 0
-          retention-days: 1
-
-      # The browsers have to be the ones this version of Playwright expects.
-      - id: playwright
-        run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
-
-  use:
-    name: ${{ matrix.browser }} ${{ matrix.part }}
-    needs: build
-    if: needs.build.outputs.browsers != '[]'
-    # Not latest, which is 26.04 now: there Safari's engine writes _ for each space in the name of a download.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: ${{ fromJSON(needs.build.outputs.browsers) }}
-        part: ${{ fromJSON(needs.build.outputs.parts) }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      # The Mac worker already has the OS libraries. No nested Docker daemon.
-      - uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: pw-24.04-${{ runner.arch }}-${{ needs.build.outputs.playwright }}-${{ matrix.browser }}
-      - name: Install the matching engine
+      - id: plan
         env:
-          BROWSER: ${{ matrix.browser }}
-        run: |
-          if [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]; then
-            pnpm exec playwright install --with-deps "$BROWSER"
-          else
-            pnpm exec playwright install "$BROWSER"
-          fi
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        # With this shell a script that fails is not hidden by the pipe.
+        shell: bash
+        run: node --no-warnings apps/website/scripts/ci-plan.ts | tee -a "$GITHUB_OUTPUT"
 
-      - uses: actions/download-artifact@v8
-        with:
-          name: site
+  kit:
+    name: Kit
+    needs: plan
+    if: needs.plan.outputs.kit && !needs.plan.outputs.release && github.event_name != 'push'
+    uses: ./.github/workflows/browser-tests.yml
+    with:
+      half: kit
+      steps: ${{ github.event_name == 'pull_request' && 'changed' || 'all' }}
 
-      - run: tar -xzf site.tar.gz
+  site:
+    name: Website
+    needs: plan
+    if: needs.plan.outputs.site && !needs.plan.outputs.release
+    uses: ./.github/workflows/browser-tests.yml
+    with:
+      half: website
+      steps: ${{ github.event_name == 'pull_request' && 'changed' || 'all' }}
 
-      # Firefox starts no sound at all on a machine without a sound card. This is one that plays into nothing.
-      # It has no WebGL without a screen either, so it gets one that nobody sees, and a driver that draws in software.
-      - if: matrix.browser == 'firefox'
-        run: |
-          if [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends pulseaudio libegl1 libgl1 libgl1-mesa-dri
-          fi
-          pulseaudio --daemonize --exit-idle-time=-1
-          nohup Xvfb :99 -screen 0 1280x1024x24 > /dev/null 2>&1 &
-          echo "DISPLAY=:99" >> "$GITHUB_ENV"
-
-      - name: Test
-        id: test
-        run: pnpm test:browsers --project=${{ matrix.browser }} --shard=${{ matrix.part }}
-
-      # An agent in the cloud can read this log, and can't download the files below.
-      - name: What was on the page
-        if: failure() && steps.test.outcome == 'failure'
-        run: find test-results -name error-context.md | head -10 | xargs -I{} head -c 12000 {}
-
-      # Recording slows every test down, so only what failed is run again to be
-      # recorded. It can't turn the job green.
-      - name: Record what failed
-        if: failure() && steps.test.outcome == 'failure'
-        continue-on-error: true
-        run: |
-          cp -r test-results first-run
-          pnpm test:browsers --project=${{ matrix.browser }} --last-failed --trace=on --max-failures=10 --reporter=list
-
-      - name: Name the pictures and recordings
-        if: failure()
-        id: name
-        env:
-          PART: ${{ matrix.part }}
-        run: echo "part=${PART%/*}" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: browsers-${{ matrix.browser }}-${{ steps.name.outputs.part }}
-          path: |
-            first-run
-            test-results
-          retention-days: 7
-
-  # One name for all of them, so the check that main can require stays the same
-  # when a browser or a part is added.
+  # One name for all of them, so the check that main requires stays the same when a browser or a part is added. The
+  # pull request of a release has another name here, so that only the run of its branch can answer.
   passed:
-    name: Works in every browser
-    needs: [build, use]
+    name: ${{ needs.plan.outputs.release && 'The run of this branch has the answer' || 'Works in every browser' }}
+    needs: [plan, kit, site]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      BUILD: ${{ needs.build.result }}
-      BROWSERS: ${{ needs.build.outputs.browsers }}
-      RESULT: ${{ needs.use.result }}
+      PLAN: ${{ needs.plan.result }}
+      RELEASE: ${{ needs.plan.outputs.release }}
+      WANT_KIT: ${{ github.event_name != 'push' && needs.plan.outputs.kit || '' }}
+      WANT_SITE: ${{ needs.plan.outputs.site }}
+      KIT: ${{ needs.kit.result }}
+      SITE: ${{ needs.site.result }}
     steps:
       - run: |
-          echo "Build: $BUILD. Browsers: ${BROWSERS:-not known}. Tests: $RESULT."
-          [ "$BUILD" = success ] || exit 1
-          # Nothing in the change can be seen in a browser.
-          [ "$BROWSERS" = "[]" ] && [ "$RESULT" = skipped ] && exit 0
-          [ "$RESULT" = success ]
+          echo "Plan: $PLAN. Kit: ${WANT_KIT:-no}, $KIT. Website: ${WANT_SITE:-no}, $SITE. Pull request of a release: ${RELEASE:-no}."
+          [ "$PLAN" = success ] || exit 1
+          if [ "$RELEASE" = 1 ]; then exit 0; fi
+          [ -n "$WANT_KIT$WANT_SITE" ] || exit 1
+          if [ -n "$WANT_KIT" ]; then [ "$KIT" = success ] || exit 1; fi
+          if [ -n "$WANT_SITE" ]; then [ "$SITE" = success ] || exit 1; fi
 
   report:
     name: Open or close the issue
-    needs: use
-    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: passed
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -205,12 +111,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      RESULT: ${{ needs.use.result }}
+      RESULT: ${{ needs.passed.result }}
     steps:
       - name: Open, update or close the nightly-browsers issue
         run: |
           open=$(gh issue list --label nightly-browsers --state open --json number --jq '.[0].number // empty')
-          if [ "$RESULT" = "cancelled" ]; then exit 0; fi
           if [ "$RESULT" = "success" ]; then
             if [ -n "$open" ]; then
               gh issue close "$open" --comment "Every step works in every browser again: $RUN_URL"
@@ -223,5 +128,5 @@ jobs:
             gh label create nightly-browsers --color 000000 --description "A screen does not work in one of the browsers" --force
             gh issue create --title "Nightly browser test is failing" --label nightly-browsers --body "The nightly browser test failed ($RESULT): $RUN_URL
 
-          It opens every step of every screen in the engines of Chrome, Safari and Firefox. The names of the jobs say which browser it is, and each failed job uploads pictures and recordings."
+          It opens every step of every screen of the kit and the website in the engines of Chrome, Safari and Firefox. The names of the jobs say which browser it is, and each failed job uploads pictures and recordings."
           fi

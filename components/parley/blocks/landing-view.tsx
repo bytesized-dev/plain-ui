@@ -6,7 +6,7 @@ import type { FormLandingContent, FormLandingSection } from "@/lib/form-landing"
 import type { FormTheme } from "@/lib/form-model"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyLogo } from "@/components/parley/ui/logo"
 import { themeStyle } from "@/components/parley/ui/theme"
 
@@ -49,14 +49,14 @@ function ParleyLandingView({ content, theme, form, main = true, selected, onSele
     if (section.kind === "top") {
       const Title = n === top ? First : "h2"
       return (
-        <div className={cn("grid items-center gap-8", section.picture && "@3xl:grid-cols-[1.1fr_1fr] @3xl:gap-14", center && !section.picture && "justify-items-center text-center")}>
+        <div className={cn("grid items-center gap-8", section.picture && "@3xl:grid-cols-[1.1fr_1fr] @3xl:gap-14 has-[[data-lost]]:grid-cols-1", center && !section.picture && "justify-items-center text-center")}>
           <div className={cn("grid gap-5", center && !section.picture && "justify-items-center")}>
             {n === top && theme.logo && <ParleyLogo logo={theme.logo} className="mb-2" />}
             <Title className="max-w-[18ch] text-[36px] leading-[1.06] font-medium tracking-[-0.03em] text-balance wrap-anywhere @2xl:text-[54px]">{section.title || (onSelect && "Your title")}</Title>
             {section.text && <p className="max-w-[52ch] text-[18px] leading-relaxed text-pretty whitespace-pre-line text-ink-2">{section.text}</p>}
             {section.button && here >= 0 && <button type="button" onClick={goToForm} className={cn(button, "mt-2")}>{section.button}</button>}
           </div>
-          {section.picture && <div className="aspect-[4/3] overflow-hidden rounded-(--corner)"><ParleyArt src={section.picture} alt={section.alt} /></div>}
+          {section.picture && <div className={cn("aspect-[4/3] overflow-hidden rounded-(--corner)", lostBox)}><ParleyArt src={section.picture} alt={section.alt} /></div>}
         </div>
       )
     }

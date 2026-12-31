@@ -1,0 +1,258 @@
+/*
+ * One search over the whole kit: components, screens and icons. The
+ * MCP server uses it, so an agent that asks for a sign in finds the screen and
+ * does not build one from inputs.
+ *
+ * Words match as whole words. "shipping" does not find what "pin" is for.
+ */
+import { ICONS_ORIGIN } from "@/lib/addresses";
+import { COMPONENTS } from "@/lib/catalog";
+import { single } from "@/lib/find";
+import { ALL_ICONS, isPro, searchAllIcons } from "@/lib/all-icons";
+import { iconStyles } from "@/lib/icons";
+import { SCREENS } from "@/lib/screens";
+import { SITE_URL } from "@/lib/site";
+
+export type HitKind = "component" | "screen" | "icon";
+
+export type Hit = {
+  /** Registry name. An icon is icon-<name>. */
+  name: string;
+  title: string;
+  kind: HitKind;
+  category: string;
+  description: string;
+  url: string;
+  score: number;
+};
+
+/** What people call things, by the registry names it should find, best first. The filter in the docs sidebar reads it too. */
+export const ALIASES: Record<string, string[]> = {
+  /* actions and overlays */
+  modal: ["dialog", "alert-dialog", "sheet"],
+  popup: ["popover", "dialog", "hover-card"],
+  "pop up": ["popover", "dialog", "hover-card"],
+  confirm: ["alert-dialog"],
+  "confirm delete": ["alert-dialog"],
+  dropdown: ["dropdown-menu", "select", "combobox"],
+  menu: ["dropdown-menu", "context-menu", "menubar", "navigation-menu"],
+  "right click": ["context-menu"],
+  snackbar: ["toast"],
+  notification: ["toast", "alert"],
+  banner: ["alert"],
+  drawer: ["drawer", "sheet"],
+  "side panel": ["sheet", "drawer"],
+  "bottom sheet": ["drawer"],
+  "command palette": ["command"],
+  cmdk: ["command"],
+  shortcut: ["kbd"],
+  hotkey: ["kbd"],
+  hint: ["tooltip"],
+  clipboard: ["copy-button"],
+  /* forms */
+  typeahead: ["autocomplete", "combobox"],
+  autosuggest: ["autocomplete", "combobox"],
+  picker: ["select", "combobox", "date-picker"],
+  datepicker: ["date-picker", "calendar"],
+  date: ["date-picker", "calendar"],
+  "date range": ["date-picker", "calendar"],
+  otp: ["input-otp"],
+  pin: ["input-otp"],
+  "verification code": ["input-otp"],
+  "two factor": ["input-otp"],
+  "2fa": ["input-otp"],
+  textbox: ["input", "textarea"],
+  "text field": ["input", "textarea"],
+  "email input": ["input", "field"],
+  "password input": ["input", "field"],
+  "number input": ["number-field"],
+  range: ["slider"],
+  radio: ["radio-group"],
+  upload: ["file-upload", "upload-tray"],
+  uploading: ["file-upload", "upload-tray"],
+  dropzone: ["file-upload"],
+  "file picker": ["file-upload"],
+  "api key": ["key-reveal"],
+  secret: ["key-reveal"],
+  checklist: ["setup-steps"],
+  validation: ["form", "field"],
+  error: ["field", "form", "alert"],
+  search: ["search-field", "command", "combobox"],
+  chip: ["badge", "tag-input"],
+  tag: ["badge", "tag-input"],
+  pill: ["badge", "tabs"],
+  "segmented control": ["tabs", "toggle-group"],
+  /* data and layout */
+  loader: ["spinner", "skeleton", "progress"],
+  loading: ["spinner", "skeleton", "progress"],
+  placeholder: ["skeleton", "empty-state"],
+  grid: ["data-table", "table"],
+  datagrid: ["data-table"],
+  wizard: ["stepper", "focus-onboarding-screen"],
+  steps: ["stepper"],
+  splitter: ["resizable"],
+  panes: ["resizable"],
+  slideshow: ["carousel"],
+  slider: ["slider", "carousel"],
+  gauge: ["meter", "progress"],
+  status: ["badge", "avatar", "timeline"],
+  kpi: ["stat"],
+  metric: ["stat"],
+  "file tree": ["tree-view"],
+  divider: ["separator"],
+  "no results": ["empty-state"],
+  snippet: ["code-block"],
+  expand: ["accordion", "collapsible"],
+  expandable: ["accordion", "collapsible", "tree-view"],
+  faq: ["accordion"],
+  profile: ["avatar"],
+  "page numbers": ["pagination"],
+  "next page": ["pagination"],
+  "load more": ["pagination", "spinner"],
+  nav: ["sidebar", "navigation-menu", "breadcrumb"],
+  navbar: ["navigation-menu", "menubar"],
+  /* parts of an app and whole pages */
+  "sign in": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  signin: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "log in": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  login: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  authentication: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  auth: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "sign up": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  signup: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  register: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  registration: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "create account": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "reset password": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "password reset": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  "magic link": ["panel-auth-screen", "lilac-auth-screen"],
+  oauth: ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  sso: ["grid-auth-screen", "panel-auth-screen"],
+  "social login": ["pill-auth-screen", "grid-auth-screen", "panel-auth-screen"],
+  kanban: ["wallpaper-board-screen"],
+  "kanban board": ["wallpaper-board-screen"],
+  chart: ["trend-chart", "stat"],
+  graph: ["trend-chart"],
+  dashboard: ["stat", "meadow-home-screen"],
+  chat: ["composer"],
+  message: ["composer", "linen-support-screen"],
+  "message input": ["composer"],
+  "message box": ["composer"],
+  prompt: ["composer"],
+  schedule: ["pastel-calendar-screen"],
+  scheduling: ["date-picker", "pastel-calendar-screen"],
+  event: ["pastel-calendar-screen"],
+  agenda: ["pastel-calendar-screen"],
+  layout: ["sidebar", "navigation-menu"],
+  shell: ["sidebar"],
+  chatbot: ["composer"],
+  discussion: ["thread-issue-screen"],
+  "audit log": ["timeline"],
+  activity: ["timeline"],
+  feed: ["timeline"],
+  history: ["timeline"],
+  filter: ["data-table"],
+  ticket: ["thread-issue-screen", "linen-support-screen"],
+  task: ["meadow-home-screen", "wallpaper-board-screen", "thread-issue-screen"],
+  todo: ["checkbox"],
+  "issue tracker": ["thread-issue-screen"],
+  "bug tracker": ["thread-issue-screen"],
+  "getting started": ["focus-onboarding-screen", "setup-steps"],
+  "project management": ["meadow-home-screen"],
+  crm: ["record-crm-screen"],
+  "help desk": ["linen-support-screen"],
+  helpdesk: ["linen-support-screen"],
+  "customer support": ["linen-support-screen"],
+  "file manager": ["stone-files-screen", "tree-view"],
+  "file browser": ["stone-files-screen", "tree-view"],
+  spreadsheet: ["data-table"],
+  ecommerce: ["counter-orders-screen"],
+  "order management": ["counter-orders-screen"],
+  "404": ["empty-state"],
+  "not found": ["empty-state"],
+};
+
+/* These also describe a part with a name of its own. "Toast message" is a toast and "status badge" is a badge. */
+const LOOSE = new Set(["message", "status"]);
+
+/* Words that say nothing about what is wanted. They still count inside an alias, as "in" does in "sign in". */
+const FILLER = new Set("a an and are as at be by can for from i in into is it me my need of on or our out page should some that the their this to ui up use want we when with you component components block blocks screen screens".split(" "));
+
+/* "Messages" and "message" are one word, and so are "uploading" and "upload". */
+const stem = (word: string) => single(word).replace(/^(\w{4,})ing$/, "$1");
+const wordsOf = (text: string) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem);
+const contains = (words: string[], phrase: string[]) => words.some((_, at) => phrase.every((p, n) => words[at + n] === p));
+
+type Entry = Omit<Hit, "score"> & { names: string[][]; meanings: Set<string>; about: Set<string>; notes: Set<string> };
+
+const entry = (hit: Omit<Hit, "score">, notes: string[] = [], meanings = ""): Entry => ({
+  ...hit,
+  names: [wordsOf(hit.name.replace(/-screen$/, "")), wordsOf(hit.title)],
+  meanings: new Set(wordsOf(meanings)),
+  about: new Set(wordsOf(`${hit.description} ${hit.category}`)),
+  notes: new Set(wordsOf(notes.join(" "))),
+});
+
+/* Components, then screens, then icons: the order of a tie. */
+const ENTRIES: Entry[] = [
+  ...COMPONENTS.map((c) =>
+    entry({ name: c.name, title: c.title, kind: "component", category: c.category, description: c.description, url: `${SITE_URL}/components/${c.name}` }, [...c.notes, ...(c.styling ?? [])]),
+  ),
+  ...SCREENS.map((s) => entry({ name: s.name, title: s.title, kind: "screen", category: s.category, description: s.description, url: `${SITE_URL}/screens/${s.name}` }, s.notes)),
+  ...ALL_ICONS.map((i) =>
+    entry({ name: `icon-${i.name}`, title: i.title, kind: "icon", category: i.category, description: `An animated icon, in ${iconStyles()}.${isPro(i) ? " Paid, with Plain Pro." : ""} Also found as ${i.words.split(" ").join(", ")}.`, url: `${ICONS_ORIGIN}/icons/${i.name}` }, [], i.words),
+  ),
+];
+
+/* These name a part, but in a longer question they describe a page: "login screen with password input". */
+const WHOLE = new Set(["email input", "password input"]);
+
+const ALIAS_LIST = Object.entries(ALIASES).map(([phrase, names]) => ({ phrase: wordsOf(phrase), loose: LOOSE.has(phrase), names }));
+
+/** Everything in the kit that fits a few words, best first. A name beats another name for it, and both beat a description. */
+export function searchKit(query: string, limit = 8): Hit[] {
+  const asked = wordsOf(query);
+  if (!asked.length) return [];
+  const words = asked.filter((w) => !FILLER.has(w));
+  const wantsIcon = words.includes("icon");
+  const exact = asked.join(" ");
+
+  const boosted = new Map<string, number>();
+  for (const { phrase, loose, names } of ALIAS_LIST)
+    if (contains(asked, phrase) && !(WHOLE.has(phrase.join(" ")) && words.length > phrase.length)) names.forEach((name, at) => boosted.set(name, Math.max(boosted.get(name) ?? 0, (loose && asked.length > 1 ? 20 : 60) + phrase.length * 10 - at * 8)));
+
+  const score = (e: Entry) => {
+    if (e.kind === "icon") {
+      /* An icon only when it is asked for, or when its own name is. Otherwise all of them would crowd out the parts. */
+      const named = words.filter((w) => w !== "icon" && e.names[0].includes(w)).length;
+      const meant = words.filter((w) => w !== "icon" && e.about.has(w)).length;
+      if (wantsIcon) return named * 90 + meant * 30;
+      if (e.names.some((n) => n.slice(n[0] === "icon" ? 1 : 0).join("") === asked.join(""))) return 50;
+      /* What it means, "logout" or "gear", after everything else that fits. */
+      return words.length === 1 && e.meanings.has(words[0]) ? 1 : 0;
+    }
+    let total = boosted.get(e.name) ?? 0;
+    if (e.names.some((n) => n.join(" ") === exact)) total += 200;
+    else if (words.length > 1 && e.names.some((n) => contains(n, words))) total += 80;
+    for (const w of words) {
+      if (e.names.some((n) => n.includes(w))) total += 40;
+      else if (w.length > 3 && e.names.some((n) => n.some((part) => part.startsWith(w)))) total += 20;
+      if (e.about.has(w)) total += 10;
+      if (e.notes.has(w)) total += 4;
+    }
+    return total;
+  };
+
+  const scored = ENTRIES.map((e) => ({ e, s: score(e) })).sort((a, b) => b.s - a.s);
+  /* A tenth of the best score is a word in passing, not an answer. */
+  const floor = (scored[0]?.s ?? 0) / 10;
+  const found = scored.filter((x) => x.s > 0 && (x.s >= floor || x.e.kind === "icon"));
+  /* Nothing in words of ours, so ask the icon search, which also takes the start of a word. */
+  if (!found.length) {
+    const near = new Set(searchAllIcons(words.join(" ") || query, limit).map((i) => `icon-${i.name}`));
+    found.push(...scored.filter((x) => near.has(x.e.name)).map((x) => ({ ...x, s: 1 })));
+  }
+  return found
+    .slice(0, limit)
+    .map(({ e: { name, title, kind, category, description, url }, s }) => ({ name, title, kind, category, description, url, score: s }));
+}

@@ -6,15 +6,15 @@ import type { FormCard, FormContent } from "@/lib/form-model"
 import { cardOf } from "@/lib/form-share"
 import { cn } from "@/lib/utils"
 import { XIcon } from "@/components/icons/x"
-import { ParleyPictures } from "@/components/parley/blocks/pictures"
-import { ParleyArt } from "@/components/parley/ui/art"
+import { ParleyPictures, type ParleyUpload } from "@/components/parley/blocks/pictures"
+import { lostBox, ParleyArt } from "@/components/parley/ui/art"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleyField, ParleyTextArea } from "@/components/parley/ui/field"
 import { ParleySwitchRow } from "@/components/parley/ui/switch-row"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 
 /** Writes what a chat, a post or a search result shows for the link, and draws the three beside it. */
-function ParleyLinkCard({ name, content, link, card = {}, onChange, className }: { /** The name of the form. */ name: string; /** What people see. It fills the parts you leave empty. */ content: FormContent; link: string; card?: FormCard; onChange: (card: FormCard) => void; className?: string }) {
+function ParleyLinkCard({ name, content, link, card = {}, onChange, onUpload, className }: { /** Keeps a picture, and answers its address. */ onUpload?: ParleyUpload; /** The name of the form. */ name: string; /** What people see. It fills the parts you leave empty. */ content: FormContent; link: string; card?: FormCard; onChange: (card: FormCard) => void; className?: string }) {
   const ours = cardOf(name, content)
   const shown = cardOf(name, content, card)
   const pick = React.useRef<HTMLButtonElement>(null)
@@ -37,12 +37,12 @@ function ParleyLinkCard({ name, content, link, card = {}, onChange, className }:
         <div role="group" aria-label="Picture" className="grid justify-items-start gap-2">
           <p className="text-[13.5px] font-medium">Picture</p>
           <div className="flex flex-wrap items-center gap-3">
-            {shown.picture && <span className="block h-14 w-24 shrink-0 overflow-hidden rounded-[10px]"><ParleyArt src={shown.picture} /></span>}
+            {shown.picture && <span className={cn("block h-14 w-24 shrink-0 overflow-hidden rounded-[10px]", lostBox)}><ParleyArt src={shown.picture} /></span>}
             <Popover>
               <PopoverTrigger asChild>
                 <ParleyButton ref={pick} kind="outline">{shown.picture ? "Change it" : "Add a picture"}</ParleyButton>
               </PopoverTrigger>
-              <ParleyPictures value={card.picture} onValueChange={(picture) => edit({ picture })} />
+              <ParleyPictures onUpload={onUpload} value={card.picture} onValueChange={(picture) => edit({ picture })} />
             </Popover>
             {card.picture && (
               <ParleyButton
@@ -65,14 +65,14 @@ function ParleyLinkCard({ name, content, link, card = {}, onChange, className }:
         <figure className="grid grid-cols-[minmax(0,1fr)] gap-2">
           <figcaption className="text-[13px] text-ink-2">In a chat</figcaption>
           <div className="w-full max-w-72 justify-self-end overflow-hidden rounded-[18px] rounded-ee-[5px] bg-(--tint)">
-            {shown.picture && <span className="block aspect-[1.91]"><ParleyArt src={shown.picture} /></span>}
+            {shown.picture && <span className={cn("block aspect-[1.91]", lostBox)}><ParleyArt src={shown.picture} /></span>}
             {words("line-clamp-1")}
           </div>
         </figure>
         <figure className="grid grid-cols-[minmax(0,1fr)] gap-2">
           <figcaption className="text-[13px] text-ink-2">In a post</figcaption>
           <div className="overflow-hidden rounded-[14px] border border-line bg-surface">
-            {shown.picture && <span className="block aspect-[1.91]"><ParleyArt src={shown.picture} /></span>}
+            {shown.picture && <span className={cn("block aspect-[1.91]", lostBox)}><ParleyArt src={shown.picture} /></span>}
             {words("line-clamp-2")}
           </div>
         </figure>

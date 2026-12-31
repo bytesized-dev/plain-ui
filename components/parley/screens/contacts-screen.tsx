@@ -134,7 +134,7 @@ function ParleyContactsScreen({ contacts, groups, fields, forms = [], group: gro
       {here.length === 0 ? (
         <ParleyEmpty
           title={group ? "Nobody is in this group yet" : "No contacts yet"}
-          art={<ParleyArt src="art:leaves" />}
+          art={<ParleyArt src="art:tiles" />}
           action={
             group && contacts.length > 0 ? (
               <ParleyButton asChild kind="outline">

@@ -1,0 +1,143 @@
+name: Live website
+
+# Puts the newest commit of main live at https://plainui.dev (docs/CLOUDFLARE.md). It never starts
+# by itself after a merge: someone presses "Run workflow", or a release or a hotfix calls it (release.yml). Nobody approves it
+# after that, so an agent starts it only when the maintainer asks for a release in his own words. Everything is tried in three
+# browsers first: a release or a hotfix on its branch (browsers.yml), and it goes live only if that passed on the same
+# files. A run started by hand tries it here. The live site is looked at after.
+#
+# The production branch moves to the commit just before it is published. If a later step fails, visitors still see
+# the build before it: run the failed job again.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer run waits until this one is done, so none is stopped halfway through publishing.
+concurrency:
+  group: live-site
+
+jobs:
+  build:
+    name: Build
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production'
+    uses: ./.github/workflows/build-site.yml
+    with:
+      address: https://plainui.dev
+
+  tested:
+    name: Did the complete browser test pass on these files
+    if: github.event_name != 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - run: node --no-warnings apps/website/scripts/release-tested.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  browsers:
+    name: Browsers
+    if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production')
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    uses: ./.github/workflows/browsers.yml
+
+  publish:
+    name: Publish
+    needs: [build, tested, browsers]
+    # One of the two before it is always skipped, so this says itself what has to be green.
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      ((github.event_name == 'workflow_dispatch' && needs.browsers.result == 'success') ||
+      (github.event_name != 'workflow_dispatch' && needs.tested.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://plainui.dev
+    permissions:
+      contents: write
+    steps:
+      - name: Is the key there
+        env:
+          KEY: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DATABASE: ${{ vars.EMAILS_DATABASE_ID }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$ACCOUNT" ] && [ -n "$DATABASE" ] || { echo "::error::The environment production has no CLOUDFLARE_API_TOKEN, no CLOUDFLARE_ACCOUNT_ID or no EMAILS_DATABASE_ID. docs/CLOUDFLARE.md says how to add them."; exit 1; }
+
+      # The key that may push stays out of the folder, because the next steps run code of packages.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Without force this only moves forward, so it can't drop a hotfix. GitHub also refuses a commit whose checks failed.
+      - name: Move the production branch
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA:refs/heads/production" || {
+            echo "::error::production did not move, so nothing is live. If it has commits that main does not, merge production back into main first (docs/RELEASING.md). If a check of this commit is not green yet, wait for it and run this job again."
+            exit 1
+          }
+
+      # An old run that is started again must not put old code back.
+      - name: Is this still the newest hotfix
+        if: github.ref == 'refs/heads/production'
+        run: |
+          git fetch --quiet origin production
+          [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ] || { echo "::error::production has a newer commit. Run the release of that one."; exit 1; }
+
+      - uses: ./.github/actions/website
+        with:
+          pictures: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: ${{ runner.temp }}
+
+      - name: Unpack
+        working-directory: apps/website
+        run: tar --extract --use-compress-program="zstd -d --long=27" --file="$RUNNER_TEMP/site.tar.zst"
+
+      # Stops when the variable is missing or wrong, before anything is published.
+      - name: The database of the live site
+        working-directory: apps/website
+        env:
+          EMAILS_DATABASE_ID: ${{ vars.EMAILS_DATABASE_ID }}
+        run: node --no-warnings scripts/wrangler-ids.ts
+
+      - name: Publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: apps/website
+        run: |
+          # On sale, the live site also passes accounts and buying on to plain-pro-live, which has to be deployed already.
+          target=live
+          if grep -q '^export const ON_SALE = true;' lib/pricing.ts; then target=live-sale; fi
+          pnpm exec wrangler deploy --env "$target" --message "$(git log -1 --format=%s | cut -c 1-100)"
+
+      - name: Does the live site work
+        working-directory: apps/website
+        run: node --no-warnings scripts/live-check.ts https://plainui.dev

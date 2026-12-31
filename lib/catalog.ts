@@ -2806,8 +2806,8 @@ export function Workspace() {
     name: "gradient",
     title: "Gradient",
     category: "display",
-    description: "A background of colour in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colours and keeps words on it easy to read.",
-    summary: "A background of colour with a surface, still or moving.",
+    description: "A background of color in six shapes and four surfaces, still or slowly moving: clean, grain, ribbed glass and dither. It takes your own colors and keeps words on it easy to read.",
+    summary: "A background of color with a surface, still or moving.",
     usage: `import { Gradient } from "@/components/ui/gradient"
 
 export function Hero() {
@@ -2825,15 +2825,15 @@ export function Hero() {
 }`,
     notes: [
       "Give it a height, or put something in it. It fills the width of its parent.",
-      "List the colours from the background to the brightest light. Two are enough, and six is the most.",
-      "Set calm to the side where your words are. The first colour then covers that side.",
+      "List the colors from the background to the brightest light. Two are enough, and six is the most.",
+      "Set calm to the side where your words are. The first color then covers that side.",
       "It stands still unless you set speed. If it moves beside something people read, give them a way to stop it.",
       "Without colors it uses the accent of your app, --brand.",
     ],
     props: [
       ["shape", '"corner" | "linear" | "orb" | "horizon" | "ribbon" | "mesh"', '"corner"', "Where the light is."],
       ["surface", '"clean" | "grain" | "ribbed" | "dither" | GradientSurface', '"grain"', "What the light falls on. Pass { name, code } for one of your own, in GLSL."],
-      ["colors", "string[]", "from --brand", "Two to six CSS colours, dark to light or the other way round. The first is the background."],
+      ["colors", "string[]", "from --brand", "Two to six CSS colors, dark to light or the other way round. The first is the background."],
       ["texture", "number", "0.4", "How strong the grain is, or how large the ribs and the dots are, 0 to 1."],
       ["speed", "number", "0", "0 stands still, 1 drifts slowly."],
       ["seed", "number", "1", "Another number is another picture. The same number is always the same one."],
@@ -2841,7 +2841,9 @@ export function Hero() {
       ["size", "number", "1", "How large the shape is. 2 is twice as large."],
       ["softness", "number", "0.5", "How far the light fades out, 0 to 1."],
       ["brightness", "number", "1", "How bright the light is. The background stays as it is."],
-      ["calm", '"start" | "end" | "top" | "bottom" | "center"', "", "The side where words lie. It is covered by the first colour."],
+      ["drawnAt", "number", "", "The width in pixels the surface was made for. The ribs, the dots and the grain then grow with the box, so a card and a full page show the same picture."],
+      ["clock", "RefObject<number>", "", "How far it has moved, in seconds. Two that share one show the same moment."],
+      ["calm", '"start" | "end" | "top" | "bottom" | "center"', "", "The side where words lie. It is covered by the first color."],
     ],
   },
 

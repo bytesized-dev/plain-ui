@@ -43,6 +43,7 @@ function LandingPage() {
       onNavigate={(href) => router.push(href)}
       {...(edits && {
         ...actions,
+        onUpload: store.api.sendPicture,
         onChange: (change: Parameters<typeof store.changeLanding>[1]) => store.changeLanding(id, change),
         onPublish: () => store.publishLanding(id, true),
         onSlug: (slug: string) => store.setLandingSlug(id, slug),

@@ -1,15 +1,24 @@
 # Plain UI
 
 Plain UI is a white and black UI kit (tokens, components, screens and icons), shipped as a
-shadcn registry and built on Radix. This repository is the free kit and nothing else. The
-website at https://plainui.dev and its MCP server are made from it, and their code is
-not here.
+shadcn registry and built on Radix. The kit is at the root of this repository. The website at
+https://plainui.dev and its MCP server are in `apps/website/`, with packages, checks and an `AGENTS.md` of their own: read
+that one too before you change something there.
 
 Read `DESIGN.md` before building or restyling anything. `README.md` has the folders and
 the commands.
 
 `preview/` runs on a version of Next.js that is newer than what you may know. Read the guide in
 `node_modules/next/dist/docs/` before you change how it works.
+
+## The kit and the website
+
+- The kit never uses anything from `apps/`, and no item of `registry.json` comes from there. A test holds that.
+- The website uses copies of the kit's files, which git ignores there. So change a component, a screen, an icon or a list here,
+  and the website has it.
+- The kit has the MIT license. The website has one of its own, `apps/website/LICENSE`: people may read it and improve it, not
+  publish it as their own. So never move code from the website into the kit without the maintainer.
+- A change that touches both is one pull request.
 
 ## Where things live
 
@@ -38,6 +47,7 @@ the commands.
 - `docs/demos/`: one live demo for each component. `docs/examples/`: two to four examples of
   each. `docs/screen-demos/`: the demo of each screen, with its sample data in `docs/samples/`.
 - `docs/icon-drawings.ts`: maps the name of each icon to its drawing.
+- `.changes/`: a note for each change since the last release, of the kit and of the website.
 - `preview/`: a small app to try the parts in. It has no design and is never deployed.
 
 ## Rules
@@ -70,8 +80,8 @@ the commands.
   branch names or pull requests. No name, logo, picture, copy or paid font of another company ships.
 - A screen never ships sample people, bills or messages. Its data props start empty, and the
   samples live in `docs/samples/`. The brand on it is Plain.
-- Only the free kit goes here. Plain Pro is a separate, private product, and none of its code
-  belongs in this repository, on any branch.
+- Plain Pro is a separate, private product, and none of its code belongs in this repository, on any branch. The website has
+  only its names, texts and the addresses of its pictures.
 - Plain words and sentence case in everything people read. No em or en dashes.
 - The brand is Plain UI, two words. Write it in titles, headings, the logo and the first mention on a
   page. "Plain" is fine after that. The app name a screen shows is "Plain UI" too, and its sample
