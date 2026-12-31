@@ -24,7 +24,7 @@ const SORTS = [
 ] as const;
 type Sort = (typeof SORTS)[number]["id"];
 
-export type ListedProduct = ShowcaseItem & { /** The film of it (lib/films.ts). */ film?: string; screens: number;
+export type ListedProduct = ShowcaseItem & { screens: number;
   /** What it does, in a few words. */
   line: string; kinds: string[]; added: string; /** It is new until then (lib/new.ts). */ newUntil?: number };
 

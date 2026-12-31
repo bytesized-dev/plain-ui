@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { stageOf } from "@/components/docs/pro-page";
 import { EyeIcon } from "@/components/icons/eye";
 import { SaveButton } from "@/components/site/account/save-button";
 import { GUTTER } from "@/components/site/frame";
@@ -50,8 +49,9 @@ async function Content({ params }: Props) {
   const product = findProduct(slug);
   if (!product) notFound();
   const home = `/products/${slug}`;
-  const { line, video, added } = SHOWCASE[slug];
+  const { line, added } = SHOWCASE[slug];
   const until = newUntil(added);
+  const card = PRODUCT_CARDS.find((one) => one.slug === slug)!;
   const start = startOf(product);
   const item = `@${product.free ? "plain-ui" : "plain-pro"}/${product.name}-app`;
 
@@ -86,7 +86,7 @@ async function Content({ params }: Props) {
             </>
           }
           tabs={[
-            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} live={start.live} {...stageOf(product)} start={start.id} video={video} still={PRODUCT_CARDS.find((card) => card.slug === slug)!.pictures} others={PRODUCT_CARDS.filter((card) => card.slug !== slug).map((card) => card.pictures)} /> },
+            { id: "preview", label: "Preview", content: <ProductPreview slug={slug} title={product.title} film={card.film} still={card.pictures} others={PRODUCT_CARDS.filter((other) => other !== card).map((other) => other.pictures)} /> },
             { id: "flows", label: "Flows", count: product.flows.length, content: <Flows product={product} /> },
             ...(["screen", "block", "component"] as const).map((kind) => ({ id: `${kind}s`, label: { screen: "Screens", block: "Blocks", component: "Components" }[kind], count: partsOfKind(product, kind).length, content: <Parts product={product} kind={kind} /> })),
           ]}

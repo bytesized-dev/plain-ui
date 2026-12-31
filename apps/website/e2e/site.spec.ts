@@ -800,7 +800,7 @@ test.describe("desktop", () => {
     await expect(page.getByRole("heading", { level: 1, name: /AI assistant app/ })).toBeVisible();
   });
 
-  test("a product grows out of its card and Back puts it into the same card", async ({ page }) => {
+  test("a product grows out of its card and Back puts it into the same card", { tag: "@films" }, async ({ page }) => {
     /* What moves, in the order it starts: into the page, or out of it and into a card. */
     await page.addInitScript(() => {
       const moves: string[] = ((window as unknown as { moves: string[] }).moves = []);
@@ -813,7 +813,7 @@ test.describe("desktop", () => {
     const moves = () => page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
     const still = async () => {
       await expect(page.locator("[data-page-copy]")).toHaveCount(0);
-      await expect(page.locator('main [style*="visibility"]')).toHaveCount(0);
+      await expect(page.locator('main [data-item-box][style*="opacity"]')).toHaveCount(0);
     };
     const card = (name: string) => page.getByRole("main").getByRole("link", { name });
     await open(page, "/products");
@@ -1036,7 +1036,7 @@ test.describe("desktop", () => {
   });
 
   test("the pictures of a product can be clicked through like the app, at both sizes", async ({ page }) => {
-    /* Every product shows its video on its page, so its pictures are at /try where Plain Pro isn't open. */
+    /* The page of a product plays its film, so the pictures are at /try, where Plain Pro isn't open. */
     const through = async (inside: Locator) => {
       const now = inside.locator("p[role=status]");
       const first = (await now.textContent())!;
@@ -1075,15 +1075,19 @@ test.describe("desktop", () => {
     }
   });
 
-  test("the video of a product plays, and its icon shows only for the mouse, the keyboard and a press", async ({ page }) => {
+  test("the video of a product plays, and its icon shows only for the mouse, the keyboard and a press", { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, "/products/ai-assistant-app");
-    const preview = page.getByRole("tabpanel", { name: "Preview" });
-    const video = preview.locator("video");
-    const plays = () => video.evaluate((one: HTMLVideoElement) => !one.paused && one.currentTime > 0);
-    await expect(preview.getByRole("img", { name: "A look around the AI assistant app" })).toBeVisible();
+    const preview = page.getByRole("group", { name: "Preview of the AI assistant app" });
+    const video = preview.locator("video[data-shows]");
+    const plays = () => preview.locator("video").evaluateAll((all: HTMLVideoElement[]) => all.some((one) => !one.paused && one.currentTime > 0));
+    await expect(preview.locator("img").filter({ visible: true }).first()).toBeVisible();
+    /* The app itself only opens in its own tab. */
+    await expect(page.locator("iframe")).toHaveCount(0);
     /* Not every browser that runs the tests can play this kind of file. The still stays there. */
     if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
+    /* It ends as the sharp one. */
+    await expect.poll(() => video.last().evaluate((one: HTMLVideoElement) => one.videoWidth)).toBe(1920);
     const button = preview.getByRole("button", { name: /^(Pause|Play) the video$/ });
     const icon = button.locator("span");
     await expect.poll(plays).toBe(true);
@@ -1113,17 +1117,54 @@ test.describe("desktop", () => {
     await expect(icon).toHaveCSS("opacity", "1");
   });
 
-  test("the video of a product waits for a press for less motion", async ({ page }) => {
+  test("the preview of a product is a still for less motion", { tag: "@films" }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "/products/ai-assistant-app");
-    const preview = page.getByRole("tabpanel", { name: "Preview" });
-    if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
-    const video = preview.locator("video");
-    await expect(video).not.toHaveAttribute("src");
-    await expect(preview.getByRole("button", { name: "Play the video" }).locator("span")).toHaveCSS("opacity", "1");
-    await preview.getByRole("button", { name: "Play the video" }).click();
-    await expect.poll(() => video.evaluate((one: HTMLVideoElement) => !one.paused && one.currentTime > 0)).toBe(true);
+    const preview = page.getByRole("group", { name: "Preview of the AI assistant app" });
+    await expect(preview.locator("img").filter({ visible: true }).first()).toBeVisible();
+    await expect(preview.getByRole("button")).toHaveCount(0);
+    await expect(preview.locator("video")).toHaveCount(0);
   });
+
+  for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
+    test(`the video of a card plays on in the preview and back in its card, on ${size}`, { tag: "@films" }, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, "/products");
+      await expect(page.locator("html[data-product-motion]")).toBeAttached();
+      if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
+      const card = page.getByRole("main").getByRole("listitem").filter({ has: page.locator('a[href="/products/ai-assistant-app"]') });
+      const at = (place: Locator) => place.locator("video[data-shows]").first().evaluate((el: HTMLVideoElement) => el.currentTime);
+      await expect.poll(() => at(card)).toBeGreaterThan(1);
+      /* Its place and its moment, in every frame. It never starts over and never goes away. */
+      await page.evaluate(() => {
+        const wrong: string[] = ((window as unknown as { wrong: string[] }).wrong = []);
+        let last = 0;
+        const frame = () => {
+          requestAnimationFrame(frame);
+          /* In Safari's engine its last picture lies over it until it goes on. */
+          if (document.querySelector("main canvas")) return;
+          const film = document.querySelector<HTMLVideoElement>('video[data-film="loft"][data-shows]');
+          if (!film) return wrong.push("no film");
+          /* On a slow computer the large one may be a few pictures behind the small one, and Safari's engine can lose some when it moves. */
+          if (film.currentTime < last - 0.4) wrong.push(`from ${last} to ${film.currentTime}`);
+          last = film.currentTime;
+        };
+        frame();
+      });
+      await card.getByRole("link").first().click();
+      await page.waitForURL("**/products/ai-assistant-app");
+      const preview = page.getByRole("group", { name: "Preview of the AI assistant app" });
+      await expect(preview.locator("video[data-shows]").first()).toBeVisible();
+      await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+      /* The sharp one takes over there. */
+      if (width > 640) await expect.poll(() => preview.locator("video[data-shows]").last().evaluate((one: HTMLVideoElement) => one.videoWidth)).toBe(1920);
+      await page.goBack();
+      await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+      await expect(card.locator("video[data-shows]")).toBeVisible();
+      expect(await page.evaluate(() => (window as unknown as { wrong: string[] }).wrong)).toEqual([]);
+    });
+  }
 
   test("a page of a product with no links on it has a button to the next one", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -2208,34 +2249,38 @@ test("the video of a product goes on from where it was after a reload", { tag: "
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/products/ai-assistant-app");
   if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
-  const video = page.locator("main video");
+  const preview = page.locator("[data-item-stage]");
+  const video = preview.locator("video[data-shows]").last();
   const at = () => video.evaluate((el: HTMLVideoElement) => (el.seeking || el.paused ? 0 : el.currentTime));
   /* A page keeps the picture of a film that was seen. It is a moment later there than the place is right, and nobody reloads in between. */
   const plays = async () => {
-    await expect.poll(at).toBeGreaterThan(8);
+    await expect.poll(at).toBeGreaterThan(4.5);
     await expect(video).toBeVisible();
   };
   await video.scrollIntoViewIfNeeded();
   await expect.poll(at).toBeGreaterThan(0);
   /* The first time it starts at the beginning. */
-  expect(await at()).toBeLessThan(8);
-  await video.evaluate((el: HTMLVideoElement) => void (el.currentTime = 8));
+  expect(await at()).toBeLessThan(4);
   await plays();
   await page.reload();
   /* Its last picture stands there until it plays again. */
-  await expect(video.locator("xpath=preceding-sibling::div[1]")).toHaveCSS("background-image", /^url\("data:image\/jpeg/);
-  await plays();
+  await expect(preview.locator("div[aria-hidden]")).toHaveCSS("background-image", /^url\("data:image\/jpeg/);
+  await expect.poll(at).toBeGreaterThan(0);
+  expect(await at()).toBeGreaterThan(4.5);
+  await expect(video).toBeVisible();
   /* The picture is never taken away while the page starts. */
   await page.addInitScript(() => {
     const gone: string[] = ((window as unknown as { gone: string[] }).gone = []);
     new MutationObserver((all) => all.forEach(({ target }) => target instanceof HTMLElement && target.style.backgroundImage === "none" && gone.push("none"))).observe(document, { subtree: true, attributeFilter: ["style"] });
   });
   await page.reload();
-  await expect.poll(at).toBeGreaterThan(8);
+  await expect.poll(at).toBeGreaterThan(0);
+  expect(await at()).toBeGreaterThan(4.5);
   expect(await page.evaluate(() => (window as unknown as { gone: string[] }).gone)).toEqual([]);
 });
 
-test("someone can leave the page of a product just as its video starts", { tag: "@films" }, async ({ page }) => {
+/* No @films. Safari's engine on Linux now and then has an "internal error" of its own when pages are left this quickly, also between two pages without a film. */
+test("someone can leave the page of a product just as its video starts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   /* Firefox never finished the next page when a video had just begun to load, which takes about a tenth of a second. */
   for (let wait = 70; wait <= 130; wait += 6) {
@@ -3215,11 +3260,11 @@ for (const width of [1512, 3024])
 
 /* Zooming out makes the window wider for the page, and zooming in makes it narrower. */
 for (const width of [1008, 1512, 3024])
-  test(`the fallback video fills the product preview at ${width}`, async ({ page }) => {
+  test(`the preview of a product fills its place at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: Math.round((width * 860) / 1512) });
     await open(page, "/products/ai-assistant-app");
     const main = page.getByRole("main");
-    const picture = main.getByRole("tabpanel").getByRole("img").first();
+    const picture = main.getByRole("tabpanel").locator("img").filter({ visible: true }).first();
     const title = (await main.getByRole("heading", { level: 1 }).boundingBox())!;
     const size = (await picture.boundingBox())!;
     const card = (await main.getByRole("tabpanel").boundingBox())!;

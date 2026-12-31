@@ -15,7 +15,6 @@ import type { ViewItem } from "./item-view";
 
 type Props = {
   item: ViewItem;
-  product?: string;
   /** What runs, for something of Plain Pro. Left out until that is known. */
   view?: NonNullable<ItemData["views"]>[number];
   mode?: Mode;
@@ -24,8 +23,6 @@ type Props = {
   /** It is a component or a block, which stands in the middle and is not a page made smaller. */
   part?: boolean;
   there: boolean;
-  /** Its picture at the size of this box, over the one of the card. It is there from the start, however someone came. */
-  still?: React.ReactNode;
   /** It is on its way back into its card. */
   leaving?: boolean;
   onReady?: () => void;
@@ -40,14 +37,14 @@ export function ItemFrame({ part, ...props }: Props) {
 }
 
 /** What runs, and how far it is. */
-function useRuns({ item, product, view, onReady }: Props) {
+function useRuns({ item, view, onReady }: Props) {
   const [ready, setReady] = useState("");
   /* Next keeps a page that someone left, hidden, and by the time they are back the frame has run something else. */
   useLayoutEffect(() => () => setReady(""), []);
   /* A part of a product runs in the live demos, also one that is free. */
-  const demos = !!(product || item.pro || item.of);
+  const demos = !!(item.pro || item.of);
   const closed = useProClosed() && demos;
-  const live = demos ? (product ?? view?.live) : `/view/${item.name}`;
+  const live = demos ? view?.live : `/view/${item.name}`;
   /* The card shows the first page of it. */
   const [first, setFirst] = useState({ of: item.name, live });
   if (first.of !== item.name || (!first.live && live)) setFirst({ of: item.name, live });
@@ -81,7 +78,7 @@ const PHONE = "m-auto h-fit rounded-[28px] shadow-pop aspect-[390/780] w-[min(39
  * each other all the way. A box that is lower than that shape shows less of its foot.
  */
 function PageFrame(props: Props) {
-  const { item, view, mode, viewport = "desktop", there, leaving, still, outside, onMenu } = props;
+  const { item, view, mode, viewport = "desktop", there, leaving, outside, onMenu } = props;
   const { closed, live, asCard, drawn, demos, frame } = useRuns(props);
   /* Where the cards change to the picture at phone size too (screen-picture.tsx). */
   const small = useSmall();
@@ -101,11 +98,10 @@ function PageFrame(props: Props) {
           {closed && view && drawn && <ProPicture pictures={((phone || small) && pictures?.phone ? phonePictures(pictures) : pictures) ?? {}} mode={mode} alt={`${item.title}, ${view.label}`} />}
           {closed && !drawn && !item.picture && NOTHING}
         </div>
-        {(item.picture || still) && (
+        {item.picture && (
           <div key={item.name} data-item-cover className={cn("pointer-events-none absolute inset-0", (gone || leaving) && "transition-opacity duration-(--motion-base) motion-reduce:transition-none", !covers && "opacity-0")}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the one of the card, made at this size already */}
-            {item.picture && <img src={item.picture} alt="" decoding="sync" className="absolute inset-x-0 top-0 w-full" />}
-            {still && <div className="absolute inset-0">{still}</div>}
+            <img src={item.picture} alt="" decoding="sync" className="absolute inset-x-0 top-0 w-full" />
           </div>
         )}
       </div>
