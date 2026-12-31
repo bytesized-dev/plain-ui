@@ -6,7 +6,7 @@ import { LogoTile } from "./logo-tile";
 /** The name over one part of a list: what it is, how many it has, and at the end the way to all of them. */
 export function ListHeading({ id, title, count, logo, children, className }: { id: string; title: string; count?: number; /** Of the product it is about. */ logo?: ProductLogo; /** A link. */ children?: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("mb-3.5 flex min-h-7 items-center gap-2.5", className)}>
+    <div className={cn("mb-4 flex min-h-7 items-center gap-2.5", className)}>
       {logo && <LogoTile logo={logo} className="size-7" />}
       <h2 id={id} className="min-w-0 truncate text-[18px] font-medium tracking-[-0.01em]">
         {title}

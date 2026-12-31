@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,6 @@ import { find } from "@/lib/find";
 import type { LibraryCard } from "@/lib/latest";
 import { isOnList } from "@/lib/list-match";
 import { setListPage, writeListQuery, type ListPage } from "@/lib/list-query";
-import type { ProductLogo } from "@/lib/product-logos";
 import { useLibrary } from "@/lib/use-library";
 import { upTo } from "./more-on-scroll";
 import { useListParams } from "@/lib/use-list-params";
@@ -20,18 +18,18 @@ import { GALLERY, GUTTER } from "./frame";
 import { ItemCards } from "./item/item-cards";
 import { useKeptPlace } from "./keep-place";
 import { LibraryCardItem, cardPlaceholders, nameOf } from "./library-card";
-import { HEADING_LINK, ListHeading } from "./list-heading";
 import { ListNote } from "./list-note";
+import { Listed, type ListGroups } from "./listed";
 import { MoreOnScroll } from "./more-on-scroll";
-import { useColumns } from "./use-columns";
 
 type ListProps = ListPage & {
   /** Every card of the page, the newest first. */
   cards: LibraryCard[];
-  /** The groups, each with a page of its own. */
-  groups: { id: string; label: string; title: string; href: string; pro: boolean; /** Free and Pro. */ mixed?: boolean; /** Of the product it is. */ logo?: ProductLogo }[];
+  groups: ListGroups;
   /** The group whose page this is. Left out, it is the page with all of them. */
   at?: string;
+  /** How the page shows them until someone searches or sorts them by name, in place of one long list. */
+  rows?: React.ReactNode;
 };
 type Asked = { query: string; show: Access; sort: "latest" | "name" };
 
@@ -39,7 +37,7 @@ const SORT = [
   { id: "latest", label: "Latest" },
   { id: "name", label: "A to Z" },
 ] as const;
-/* All blocks stand by their product. */
+/* With rows, each product has one. */
 const SORT_PRODUCTS = [{ id: "latest", label: "By product" }, SORT[1]] as const;
 
 /** How many it shows at first, and how many more come at a time. It is whole rows, whatever fits in one. */
@@ -47,10 +45,6 @@ const STEP = 24;
 
 /* The list that grew last, and how far. It is kept outside the page, so that going back to it finds the same place. */
 let kept = { what: "", count: STEP };
-
-/* The ones that can be read at the size of a card come first in a row, before a bar as wide as a page. */
-const isEasy = ({ pictures }: LibraryCard) => !!pictures?.light && pictures.light.width <= 800 && pictures.light.height >= 260;
-const easyFirst = (cards: LibraryCard[]) => [...cards.filter(isEasy), ...cards.filter((card) => !isEasy(card))];
 
 /** What the address asks for: ?show=free, ?sort=name and the words of the search in ?q=. */
 const read = (params: { get(name: string): string | null }): Asked => ({
@@ -77,7 +71,7 @@ function Live(props: ListProps) {
   return <List {...props} {...read(useListParams(home))} />;
 }
 
-function List({ kind, group, cards, groups, at, query, show, sort }: ListProps & Asked) {
+function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListProps & Asked) {
   const { entries, failed, want } = useLibrary();
   /* The field has what was typed, spaces and all. The address has it trimmed, and the search of the site writes it too. */
   const [typed, setTyped] = useState(query);
@@ -106,13 +100,7 @@ function List({ kind, group, cards, groups, at, query, show, sort }: ListProps &
   /* A block has a plain name, such as "Sign in form", so a list with the ones of every product says which each is from. */
   const many = kind === "block" && !at;
   const productOf = ({ href }: LibraryCard) => (many ? groups.find(({ id }) => href.startsWith(`/products/${id}/`)) : undefined);
-  /* Without a search each product has a row of its own, with the way to all of its blocks. */
-  const [box, columns] = useColumns<HTMLElement>();
-  const rows =
-    many && !query && sort === "latest"
-      ? groups.map((group) => ({ group, all: listed.filter((card) => productOf(card) === group) })).filter(({ all }) => all.length).map(({ group, all }) => ({ group, count: all.length, cards: easyFirst(all).slice(0, columns === 2 ? 4 : 3) }))
-      : undefined;
-  const open = rows?.flatMap(({ cards }) => cards) ?? listed;
+  const byProduct = rows && !query && sort === "latest";
 
   function pick(asked: Partial<Record<"show" | "sort", string>>) {
     const url = new URL(window.location.href);
@@ -147,40 +135,25 @@ function List({ kind, group, cards, groups, at, query, show, sort }: ListProps &
         search={{ value: typed, label: `Search ${noun}`, onChange: (words) => (setTyped(words), writeListQuery(words)) }}
         filters={[
           ...(mixed ? [{ label: "Access", picked: show, usual: "all", choices: ACCESS, onPick: (show: string) => pick({ show }) }] : []),
-          { label: "Sort", picked: sort, usual: "latest", choices: many ? SORT_PRODUCTS : SORT, onPick: (sort: string) => pick({ sort }) },
+          { label: "Sort", picked: sort, usual: "latest", choices: rows ? SORT_PRODUCTS : SORT, onPick: (sort: string) => pick({ sort }) },
         ]}
       />
-      <section ref={box} aria-label={query ? `Matches for ${query}` : `Every ${kind}`} className={cn(GUTTER, "@container pt-4")}>
+      <section aria-label={query ? `Matches for ${query}` : `Every ${kind}`} className={cn(GUTTER, "@container pt-4")}>
         <p role="status" className={cn("text-[14px] text-ink-2 tabular-nums", query ? "mb-4" : "sr-only")}>
           {(!query || entries) && `${listed.length} ${listed.length === 1 ? kind : noun}`}
         </p>
-        {listed.length > 0 ? (
+        {listed.length > 0 && byProduct ? (
+          <Listed value={listed}>{rows}</Listed>
+        ) : listed.length > 0 ? (
           <>
-            <ItemCards kind={kind === "screen" ? "screen" : "part"} items={open.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(open.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
-              {rows ? (
-                rows.map(({ group, count, cards }, row) => (
-                  <section key={group.id} aria-labelledby={`group-${group.id}`} className={cn(row > 0 && "mt-12")}>
-                    <ListHeading id={`group-${group.id}`} title={group.title.replace(/ blocks$/, "")} count={count} logo={group.logo}>
-                      <Link href={group.href} className={HEADING_LINK}>
-                        See all<span className="sr-only"> blocks of the {group.title.replace(/ blocks$/, "")}</span>
-                      </Link>
-                    </ListHeading>
-                    <ul role="list" className={GALLERY}>
-                      {cards.map((card, n) => (
-                        <LibraryCardItem key={card.href} card={card} eager={row === 0 && n < 3} logo={group.logo} />
-                      ))}
-                    </ul>
-                  </section>
-                ))
-              ) : (
-                <ul role="list" className={GALLERY}>
-                  {listed.slice(0, count).map((card, n) => (
-                    <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
-                  ))}
-                </ul>
-              )}
+            <ItemCards kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
+              <ul role="list" className={GALLERY}>
+                {listed.slice(0, count).map((card, n) => (
+                  <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
+                ))}
+              </ul>
             </ItemCards>
-            {!rows && listed.length > STEP && (
+            {listed.length > STEP && (
               <MoreOnScroll
                 key={what}
                 shown={Math.min(count, listed.length)}

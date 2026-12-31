@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { ArrowRightIcon } from "@/components/icons/arrow-right";
+import { EyeIcon } from "@/components/icons/eye";
 import { CardStage, NearDemo } from "@/components/docs/near";
 import { Button } from "@/components/ui/button";
-import { Gradient } from "@/components/ui/gradient";
 import { Skeleton } from "@/components/ui/skeleton";
-import { FREE_GRADIENTS } from "@/lib/gradients";
+import { later } from "@/lib/later";
 import type { Pictures } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
@@ -27,19 +28,34 @@ const SMALLEST = 0.75;
 const WIDE = new Set(["table", "data-table", "data-grid", "code-editor", "log-view", "diff-view", "sidebar", "resizable"]);
 const WIDE_AT = 480;
 
-/* A demo with every variant is a lot to take in at this size. These cards show a few, and the view has the demo. */
-export const CURATED: Record<string, React.ReactNode> = {
+/* A demo with every variant is a lot to take in at the size of a card, so these have a card of their own. The view has the demo. */
+const CURATED: Record<string, React.ReactNode> = {
   button: (
-    <div className="flex max-w-[260px] flex-wrap items-center justify-center gap-2.5">
-      <Button>Default</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex gap-2.5">
+        <Button size="lg" className="px-5">
+          Unlock Pro <ArrowRightIcon />
+        </Button>
+        <Button size="lg" variant="secondary" className="px-5">
+          <EyeIcon /> View preview
+        </Button>
+      </div>
+      <div className="flex gap-1.5">
+        <Button variant="outline">All icons</Button>
+        <Button variant="ghost">Not now</Button>
+        <Button variant="destructive">Sign out</Button>
+      </div>
     </div>
   ),
-  gradient: <Gradient {...FREE_GRADIENTS[0].look} speed={0} className="aspect-[16/10] w-full max-w-[320px] rounded-(--card-radius)" />,
 };
+/* What opens would show only its button, so its card has it drawn open. A gradient fills its card. */
+const OPENS = ["dialog", "alert-dialog", "sheet", "drawer", "popover", "dropdown-menu", "context-menu", "menubar", "navigation-menu", "tooltip", "toast", "hover-card", "gradient"] as const;
+export type OpenCard = (typeof OPENS)[number];
+const opens = (name: string): name is OpenCard => (OPENS as readonly string[]).includes(name);
+const OpenCard = later(() => import("./component-cards"));
+
+/** Its card shows something else than its demo. */
+export const hasOwnCard = (name: string) => name in CURATED || opens(name);
 
 /**
  * A component on its card, as large as it is wherever it fits and drawn a little smaller where it does not,
@@ -93,7 +109,7 @@ export function ComponentPreview({ name, now, tall }: { name: string; /** Drawn 
       <CardStage className="absolute inset-0">
         <div ref={stage} inert data-preview className={cn("absolute top-1/2 left-1/2 w-[calc(100%-2rem)] -translate-1/2", !drawn && "opacity-0")}>
           <div data-item-thing className="grid w-full grid-cols-1 place-items-center">
-            {CURATED[name] ?? <NearDemo name={name} now={now} />}
+            {opens(name) ? <OpenCard name={name} /> : (CURATED[name] ?? <NearDemo name={name} now={now} />)}
           </div>
         </div>
       </CardStage>
@@ -131,8 +147,9 @@ export function ProductSample({ sample }: { sample: Pictures[] }) {
       {sample[0] && <PictureGround pictures={sample[0]} />}
       {sample.map((pictures, n) => (
         /* It goes a little over the next one, by most of the empty room a picture has around its part. */
-        <span key={n} className="relative -my-(--room) block" style={{ width: `min(${pictures.light!.width * 0.9}px, 100cqw)`, "--room": `min(18px, ${2000 / pictures.light!.width}cqw)` } as React.CSSProperties}>
-          <ProPicture pictures={pictures} sizes="420px" alt="" className="[clip-path:inset(12%_1%)]" />
+        // eslint-disable-next-line shadcn/no-inline-styles -- how far depends on the width of the picture
+        <span key={n} className="relative block" style={{ width: `min(${pictures.light!.width * 0.9}px, 100cqw)`, marginBlock: `max(-18px, ${-2000 / pictures.light!.width}cqw)`, clipPath: "inset(12% 1%)" }}>
+          <ProPicture pictures={pictures} sizes="420px" alt="" />
         </span>
       ))}
     </span>

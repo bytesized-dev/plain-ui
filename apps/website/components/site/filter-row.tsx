@@ -103,7 +103,7 @@ export function FilterRow<A extends string, B extends string>({
 }) {
   return (
     <div data-row-stays={stays || undefined} /* bar-away.ts can set its room before React gets here. */ suppressHydrationWarning className={cn("flex items-center justify-between", stays ? cn("py-2 sm:gap-6 sm:py-2.5", STUCK, GUTTER) : "sm:flex-wrap sm:gap-x-1 sm:gap-y-3", wraps && "gap-2 sm:flex-wrap sm:gap-2", pills && "flex-wrap")}>
-      {pills && <Choices group={pills} className={cn(FADES, TO_THE_SIDE, "max-sm:order-last max-sm:-me-5 max-sm:w-[calc(100%+2.5rem)] max-sm:shrink-0")} />}
+      {pills && <Choices group={pills} className={cn(FADES, TO_THE_SIDE, "max-sm:order-last max-sm:-me-5 max-sm:w-full max-sm:grow")} />}
       <div className={cn("flex max-w-full min-w-0 items-center gap-1 sm:gap-2", wraps && "flex-1 sm:flex-wrap")}>
         {before}
         {show && <Choices group={show} className={cn(FADES, !before && TO_THE_SIDE, wraps && "max-sm:hidden")} />}

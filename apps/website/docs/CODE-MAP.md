@@ -94,15 +94,21 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   scrolls uses it.
 - `components/site/tips.tsx`, with what it does in `tips-run.ts`: the names of buttons that are only an icon, for the whole page. Give the button `data-tip` and an `aria-label`, never a `title`.
 - `components/site/list-note.tsx`: what a list says when nothing fits or it did not load. `round.ts` gives a segmented switch of the kit the round ends of `Seg`.
-- `components/site/component-list.tsx`: every component on `/components`, with what narrows them. `component-preview.tsx` is what
-  stands on a card. The one in a card moves into the view and back, and is never drawn twice. The category is in the address
-  (`/components#forms`), and so are the type (`#animated`, or `?type=animated` beside a category), `?show=` and `?q=`.
+- `components/site/component-list.tsx`: every component on `/components`, in three groups: Plain UI, Animated and From products. With no
+  group picked it shows a few of each and a card for each product. `lib/component-groups.ts` names the groups, for the page, its search
+  and the sidebar. What is picked is in the address, a group (`#plain-ui`), a category (`#forms`) or a product (`#ai-assistant-app`), beside
+  `?show=` and `?q=`. Older links have `?type=animated`, which still works. `component-preview.tsx` is what
+  stands on a card. The one in a card moves into the view and back, and is never drawn twice. `component-cards.tsx` has what is drawn for a
+  card instead, where the demo shows only a button that opens something. Keep it in step with the demo.
+- `components/site/list-heading.tsx`: the name over a group in a list, with its number, the logo of a product and a link to all of it.
+  `use-columns.ts` says how many cards fit in a row, so the first rows are whole.
 - `lib/use-list-params.ts`: what the address asks of a list, also while something of the list is open over it.
 - `components/site/library-card.tsx`: a picture with its name under it, on the home page and on the pages with
   every screen or block.
 - `components/site/list-page.tsx`: the page with every screen or block, and the page
   of one group (`/screens/auth`, `/blocks/ai-assistant-app`), which is a line in the menu of the first. 
   `library-list.tsx` is the list on them, 24 cards at a time, and keeps what it shows in the address (`?show=`, `?sort=` and `?q=`).
+  `/blocks` has a row for each product instead (`block-rows.tsx`), until someone searches or sorts it by name.
   `lib/list-groups.ts` says what the groups
   hold. A group never has the name of a screen, because they share one
   address. A product's screens are only on its own page.

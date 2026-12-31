@@ -85,7 +85,7 @@ async function run() {
             await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), mode === "dark");
             await page.addStyleTag({ content: "[data-react-grab], nextjs-portal, header { display: none !important }" });
             /* The part of the card above its name. */
-            const stage = page.locator(`${skills.has(name) || gradients.has(name) ? "" : '[aria-labelledby="group-found"] '}[data-item="${name.replace(/^gradient-/, "")}"] ${gradients.has(name) ? "" : "[data-item-box]"}`.trim());
+            const stage = page.locator(`[data-item="${name.replace(/^gradient-/, "")}"] ${gradients.has(name) ? "" : "[data-item-box]"}`.trim());
             await stage.scrollIntoViewIfNeeded();
             await page.waitForFunction((box) => box!.querySelector("[data-item-thing] > :not([hidden])") !== null, await stage.elementHandle());
             await page.waitForTimeout(500);

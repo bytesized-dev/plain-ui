@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 import { GALLERY, GUTTER } from "./frame";
 import { ACCESS, CollectionBar, type Access } from "./collection-bar";
-import { CURATED, ComponentPreview, PREVIEW, ProPreview, ProductSample } from "./component-preview";
+import { ComponentPreview, hasOwnCard, PREVIEW, ProPreview, ProductSample } from "./component-preview";
 import { ItemCards } from "./item/item-cards";
 import { CardName } from "./library-card";
 import { HEADING_LINK, ListHeading } from "./list-heading";
@@ -177,7 +177,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
         <p role="status" className="sr-only">
           {total} {total === 1 ? "component" : "components"}
         </p>
-        <ItemCards kind="component" items={listed.map((card) => ({ name: nameOf(card), title: card.title, pro: card.pro, own: card.name in CURATED, size: card.pictures?.light, of: groupOf(card) === "products" ? ("component" as const) : undefined }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex((card) => nameOf(card) === name), STEP) })}>
+        <ItemCards kind="component" items={listed.map((card) => ({ name: nameOf(card), title: card.title, pro: card.pro, own: hasOwnCard(card.name), size: card.pictures?.light, of: groupOf(card) === "products" ? ("component" as const) : undefined }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex((card) => nameOf(card) === name), STEP) })}>
           {drawn.map((part, n) => (
             <section key={part.id} aria-labelledby={part.label ? `group-${part.id}` : undefined} aria-label={part.label ? undefined : "Animated"} className={cn(n > 0 && "mt-12")}>
               {part.label && (
@@ -220,7 +220,7 @@ export function ComponentList({ cards, categories, products }: { cards: Componen
                   <ProductSample sample={sample} />
                   <Link href={`#${id}`} onClick={stay} prefetch={false} className="mt-3 flex items-center gap-2 text-[14px] outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:focus-outline">
                     <LogoTile logo={logo} className="size-6" />
-                    <span className="min-w-0 sm:truncate">{short}</span>
+                    <span className="min-w-0">{short}</span>
                     {pro && <ProBadge small />}
                     <span className="ms-auto text-ink-2 tabular-nums max-sm:hidden">{count}</span>
                   </Link>

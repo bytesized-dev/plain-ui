@@ -6,7 +6,7 @@ export default function MeterDemo() {
   return (
     <div className="grid w-full max-w-[300px] gap-6">
       <Meter value={42}>
-        <MeterLabel>Seats</MeterLabel>
+        <MeterLabel>Projects</MeterLabel>
         <MeterValue>{() => "21 of 50"}</MeterValue>
         <MeterTrack />
       </Meter>

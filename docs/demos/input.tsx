@@ -10,12 +10,12 @@ export default function InputDemo() {
   return (
     <div className="grid w-full max-w-[280px] gap-4">
       <div className="grid gap-1.5">
-        <Label htmlFor={`${id}-name`}>Project name</Label>
-        <Input id={`${id}-name`} defaultValue="Website redesign" />
+        <Label htmlFor={`${id}-name`}>Name</Label>
+        <Input id={`${id}-name`} defaultValue="Jo Rivera" />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor={`${id}-mail`}>Billing email</Label>
-        <Input id={`${id}-mail`} type="email" defaultValue="billing@acme" aria-invalid aria-describedby={`${id}-err`} />
+        <Label htmlFor={`${id}-mail`}>Email</Label>
+        <Input id={`${id}-mail`} type="email" defaultValue="jo@plainui" aria-invalid aria-describedby={`${id}-err`} />
         <p id={`${id}-err`} className="text-[12.5px] text-danger-ink">
           Enter a full email address.
         </p>
