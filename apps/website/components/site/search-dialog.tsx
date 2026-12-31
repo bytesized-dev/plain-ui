@@ -704,7 +704,7 @@ function Body({ open, entered, scope: home = "all", onOpenChange, query, onQuery
                     </p>
                     <div role="presentation" className={LAYOUT.words}>
                       {all.map((one) => (
-                        <div key={one} {...optionProps(optionId(key, one))} onClick={() => (change(one), small && input.current?.blur())} className={WORD}>
+                        <div key={one} {...optionProps(optionId(key, one))} onClick={() => (change(one), window.matchMedia("(pointer: coarse)").matches && input.current?.blur())} className={WORD}>
                           {key === "recent" && <SearchIcon play="none" className="size-3.5 shrink-0 text-ink-2" />}
                           <span className="truncate">{one}</span>
                         </div>

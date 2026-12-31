@@ -42,11 +42,13 @@ function placeOf(button: HTMLButtonElement | null): Place | undefined {
 }
 
 /* A phone brings its keyboard only while it handles a press, and the field of the window comes later. This one has the focus until then. Smaller letters would make the phone zoom in. */
-function holdKeys() {
+function holdKeys(type: (letters: string) => void) {
   if (!matchMedia("(pointer: coarse)").matches) return;
   const held = document.createElement("input");
   held.className = "sr-only held text-[16px]";
   held.onblur = () => held.remove();
+  /* Some phones write without a key that can be heard. */
+  held.oninput = (e) => type((e as InputEvent).data ?? "");
   document.body.append(held);
   held.focus({ preventScroll: true });
 }
@@ -77,6 +79,8 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
   const turn = useCallback((next: boolean) => {
     setFrom(placeOf(button.current));
     setOpen(next);
+    /* Called off before the window came. */
+    if (!next && document.activeElement?.matches(".held")) button.current?.focus({ preventScroll: true });
   }, []);
   const close = useCallback(() => turn(false), [turn]);
   const [Dialog, want] = useOnDemand(loadDialog, close);
@@ -147,7 +151,7 @@ export function Search({ scope = "all", field = false, className }: { scope?: Sc
   return (
     <>
       {/* It is the window while that is open (data-away), and is back when the window has landed on it (app/search.css). A field on every window is named by the words in it. */}
-      <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => (holdKeys(), show())}>
+      <Button ref={button} variant="ghost" size="icon" aria-label={field === "full" ? undefined : name} data-away={open && Dialog ? "" : undefined} className={cn(look, "search-button", className)} onPointerEnter={want} onFocus={want} onClick={() => (holdKeys((letters) => change((q) => q + letters)), show())}>
         {inside}
       </Button>
 
