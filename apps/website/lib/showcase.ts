@@ -37,24 +37,20 @@ type Show = {
   start?: ProFlow["id"];
   /** The free screen it starts from, which has the same look. The page of that screen links to the product. */
   signIn?: Screen["name"];
-  /**
-   * It has a video, which its Preview tab shows in place of the pictures. `lib/films.ts` says which files it needs in public/pro/.
-   */
-  video?: boolean;
 };
 
 export const SHOWCASE: Record<ProProduct["slug"], Show> = {
-  "ai-assistant-app": { line: "Chat, projects, pictures, plans and settings.", added: "2026-12-24T11:00Z", kinds: ["ai", "creative"], cover: "pictures", signIn: "pill-auth-screen", video: true },
-  "developer-cloud": { line: "Put apps online from their code.", added: "2026-12-24T18:46Z", kinds: ["developers"], cover: "deploy", signIn: "grid-auth-screen", video: true },
-  "forms-and-surveys-app": { line: "Make forms people finish, and read the answers.", added: "2026-12-24T18:20Z", kinds: ["business"], cover: "answer", start: "forms", signIn: "panel-auth-screen", video: true },
-  "product-analytics-app": { line: "See what people do in your app.", added: "2026-12-24T17:52Z", kinds: ["business", "developers"], cover: "home", signIn: "sky-auth-screen", video: true },
-  "business-account-app": { line: "A complete money app for a small business.", added: "2026-12-24T18:31Z", kinds: ["money"], cover: "overview", signIn: "lilac-auth-screen", video: true },
-  "user-accounts-app": { line: "Sign in and user accounts for your app.", added: "2026-12-24T16:23Z", kinds: ["developers"], cover: "overview", signIn: "circuit-auth-screen", video: true },
-  "inspiration-gallery": { line: "Save, collect and find pictures, alone or together.", added: "2026-12-24T16:58Z", kinds: ["creative"], cover: "look-around", signIn: "gallery-auth-screen", video: true },
-  "code-review-app": { line: "Finds problems in code changes and suggests fixes.", added: "2026-12-24T17:16Z", kinds: ["ai", "developers"], cover: "overview", signIn: "lattice-auth-screen", video: true },
-  "clinic-notes-app": { line: "Turns a clinic visit into checked notes.", added: "2026-12-24T17:30Z", kinds: ["ai", "business"], cover: "check", signIn: "dialog-auth-screen", video: true },
-  "payments-app": { line: "Take payments, send invoices, get paid out.", added: "2026-12-24T19:03Z", kinds: ["money"], cover: "take", signIn: "wave-auth-screen", video: true },
-  "booking-app": { line: "Bookings, clients, checkout and pay for a salon.", added: "2026-12-26T09:24Z", kinds: ["business"], cover: "calendar", video: true },
+  "ai-assistant-app": { line: "Chat, projects, pictures, plans and settings.", added: "2026-12-24T11:00Z", kinds: ["ai", "creative"], cover: "pictures", signIn: "pill-auth-screen" },
+  "developer-cloud": { line: "Put apps online from their code.", added: "2026-12-24T18:46Z", kinds: ["developers"], cover: "deploy", signIn: "grid-auth-screen" },
+  "forms-and-surveys-app": { line: "Make forms people finish, and read the answers.", added: "2026-12-24T18:20Z", kinds: ["business"], cover: "answer", start: "forms", signIn: "panel-auth-screen" },
+  "product-analytics-app": { line: "See what people do in your app.", added: "2026-12-24T17:52Z", kinds: ["business", "developers"], cover: "home", signIn: "sky-auth-screen" },
+  "business-account-app": { line: "A complete money app for a small business.", added: "2026-12-24T18:31Z", kinds: ["money"], cover: "overview", signIn: "lilac-auth-screen" },
+  "user-accounts-app": { line: "Sign in and user accounts for your app.", added: "2026-12-24T16:23Z", kinds: ["developers"], cover: "overview", signIn: "circuit-auth-screen" },
+  "inspiration-gallery": { line: "Save, collect and find pictures, alone or together.", added: "2026-12-24T16:58Z", kinds: ["creative"], cover: "look-around", signIn: "gallery-auth-screen" },
+  "code-review-app": { line: "Finds problems in code changes and suggests fixes.", added: "2026-12-24T17:16Z", kinds: ["ai", "developers"], cover: "overview", signIn: "lattice-auth-screen" },
+  "clinic-notes-app": { line: "Turns a clinic visit into checked notes.", added: "2026-12-24T17:30Z", kinds: ["ai", "business"], cover: "check", signIn: "dialog-auth-screen" },
+  "payments-app": { line: "Take payments, send invoices, get paid out.", added: "2026-12-24T19:03Z", kinds: ["money"], cover: "take", signIn: "wave-auth-screen" },
+  "booking-app": { line: "Bookings, clients, checkout and pay for a salon.", added: "2026-12-26T09:24Z", kinds: ["business"], cover: "calendar" },
 };
 
 /** The product that starts from this screen. */

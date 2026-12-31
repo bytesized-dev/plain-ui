@@ -1,8 +1,8 @@
 /*
  * What the page of a product and the movement to it tell each other: the picture of the card it came out of,
- * which stays over the preview until that runs.
+ * which stands in the preview until that has its own.
  */
-type Cover = { slug: string; /** The file its card showed. */ picture: string; /** It has grown to its place. */ there: boolean };
+type Cover = { slug: string; /** The file its card showed. */ picture: string };
 
 let cover: Cover | undefined;
 const listeners = new Set<() => void>();

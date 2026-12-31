@@ -20,6 +20,8 @@ type Film = {
   goal?: { at: number; tries: number };
   /** The large one, on its way over the small one. */
   next?: HTMLVideoElement;
+  /** Its last picture and moment, over it while it comes to another place. */
+  held?: { at: number; last: HTMLCanvasElement };
   /** It could not load. The still stays. */
   broken: Set<Size>;
 };
@@ -31,6 +33,7 @@ const PAUSED = "plain-films-paused";
 const RESTS = 150;
 /** How wide the picture is that stands there after a reload. It shows for a moment. */
 const KEPT_WIDTH = 640;
+const FRAME = "pointer-events-none absolute inset-0 size-full object-cover";
 const LOOK = "pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-(--motion-base) data-shows:opacity-100";
 
 const media = (query: string) => (typeof window === "undefined" ? undefined : matchMedia(query));
@@ -114,7 +117,9 @@ function make(film: Film, size: Size, shows: (video: HTMLVideoElement) => void) 
     }
   };
   video.addEventListener("error", () => fail());
-  whole(`${filmFile(film.name, size)}.mp4`).then(
+  const address = `${filmFile(film.name, size)}.mp4`;
+  /* Safari's engine can fail on a large one from memory. */
+  (size === "large" ? Promise.resolve(address) : whole(address)).then(
     (src) => {
       if (film.video !== video && film.next !== video) return;
       video.src = src;
@@ -152,14 +157,17 @@ function begin(film: Film, size: Size) {
   film.size = size;
   const video = make(film, size, (el) => {
     if (film.video !== el || el.dataset.shows === "") return;
-    if (film.goal && Math.abs(el.currentTime - film.goal.at) > 1 && film.goal.tries-- > 0) {
+    if (film.goal && (el.currentTime < film.goal.at - 0.3 || el.currentTime > film.goal.at + 2) && film.goal.tries-- > 0) {
       el.currentTime = film.goal.at;
       return;
     }
     film.goal = undefined;
+    el.hidden = false;
     el.dataset.shows = "";
     update(film);
   });
+  /* Safari's engine can take seconds to go to another moment of a large film that is drawn, and the whole page waits. */
+  video.hidden = !!film.goal;
   video.addEventListener("loadedmetadata", () => {
     if (!film.goal) return;
     /* Its last moment is as good as its beginning, because it goes round. */
@@ -170,31 +178,65 @@ function begin(film: Film, size: Size) {
   film.place!.append(video);
 }
 
-/** The small one plays until the large one is at the same moment. */
+/**
+ * The small one plays until the large one is at the very same picture. A mouse that moves would show twice, or jump, when one of
+ * them is a tenth of a second late. So the large one waits a little ahead, and starts when the small one comes by. Going faster or
+ * slower for a moment would be easier, but Safari's engine stops for each change of that.
+ */
 function sharpen(film: Film) {
   const from = film.video!;
-  let tries = 3;
-  film.next = make(film, "large", (el) => {
+  const el = (film.next = make(film, "large", () => {}));
+  /* Nothing is seen of how it comes. While it is hidden it can go to another moment quickly in every browser (begin). */
+  el.style.transition = "none";
+  el.hidden = true;
+  let step: "loads" | "waits" | "runs" = "loads";
+  /** How long it takes to start, which the first try finds out. */
+  let lead = 0;
+  let tries = 0;
+  let since = 0;
+  const waits = () => {
+    step = "waits";
+    el.pause();
+    el.currentTime = (from.currentTime + 0.4 + lead) % el.duration;
+  };
+  const look = (now: number) => {
     if (film.next !== el) return;
     if (film.video !== from) return el.remove();
-    if (Math.abs(el.currentTime - from.currentTime) > 0.12 && tries-- > 0) {
-      el.currentTime = from.currentTime + 0.05;
+    requestAnimationFrame(look);
+    if (el.readyState < 3 || el.seeking || from.seeking || from.paused || film.held) return;
+    const late = from.currentTime - el.currentTime;
+    if (step === "loads") return waits();
+    if (step === "waits") {
+      if (late < -1 || late > 0.1) waits();
+      else if (late + lead >= 0) {
+        step = "runs";
+        since = now;
+        play(el);
+      }
       return;
+    }
+    if (now - since < 150) return;
+    /* A slow computer never gets that close, so each try may be a little further away. */
+    if (Math.abs(late) > Math.min(0.025 + tries * 0.02, 0.1)) {
+      tries++;
+      if (Math.abs(late) < 0.4) lead = Math.max(0, lead + late);
+      return waits();
     }
     film.next = undefined;
     film.video = el;
     film.size = "large";
+    el.hidden = false;
     el.dataset.shows = "";
-    /* When the large one has come in over it. */
+    /* The large one is over it from the next picture on. */
     setTimeout(() => {
       from.remove();
       from.removeAttribute("src");
       from.load();
-    }, 400);
-  });
-  film.next.addEventListener("loadedmetadata", (e) => ((e.currentTarget as HTMLVideoElement).currentTime = from.currentTime + 0.1));
-  film.place!.append(film.next);
-  play(film.next);
+    }, 100);
+  };
+  film.place!.append(el);
+  play(el);
+  requestAnimationFrame(look);
 }
 
 /* A browser that saves power can say no, and then the still stays. */
@@ -264,6 +306,46 @@ function picture({ video }: Film, width: number) {
   canvas.height = Math.round((canvas.width * video.videoHeight) / video.videoWidth);
   canvas.getContext("2d")!.drawImage(video, 0, 0, canvas.width, canvas.height);
   return canvas;
+}
+
+/**
+ * Brings a film that shows to its new place. Safari's engine can show its first picture for a moment then, or go on from the beginning.
+ * So its last picture lies over it until it goes on from there. A browser that can move a part of a page as it is has `moveBefore`.
+ */
+function move(film: Film, place: HTMLElement) {
+  const el = film.video!;
+  /* It can move again before it went on. */
+  const held = film.held;
+  const at = held?.at ?? el.currentTime;
+  const last = held?.last ?? ("moveBefore" in place || el.paused ? undefined : picture(film, 1920));
+  place.append(el);
+  if (!last) return;
+  last.setAttribute("class", FRAME);
+  place.append(last);
+  const now = (film.held = { at, last });
+  const begun = performance.now();
+  /** Since when it goes on. */
+  let right: number | undefined;
+  const look = (time: number) => {
+    if (film.held !== now) return;
+    const past = time - begun;
+    /* It can say for a while that it is where it was, and lose that then. Near its end it goes round. */
+    const goes = !el.seeking && (at > el.duration - 2.5 ? el.currentTime !== at : el.currentTime > at + 0.02);
+    right = goes ? (right ?? time) : undefined;
+    const other = film.video !== el;
+    if ((right && time - right > 200) || past > 8000 || filmsNow() !== "play" || !film.place || (other ? film.video?.dataset.shows === "" : el.paused)) {
+      film.held = undefined;
+      return last.remove();
+    }
+    /* It stands still, or began again. A fresh one goes on from there. */
+    if (past > 1000 && !goes && !other) {
+      drop(film);
+      film.goal = { at, tries: 3 };
+      update(film);
+    }
+    requestAnimationFrame(look);
+  };
+  requestAnimationFrame(look);
 }
 
 function keep(film: Film) {
@@ -338,7 +420,8 @@ export function filmFor(name: string) {
       film.place = place;
       film.sharp = sharp;
       places.set(place, film);
-      for (const el of [film.video, film.next]) if (el && el.parentElement !== place) place.append(el);
+      if (film.video && film.video.parentElement !== place) move(film, place);
+      if (film.next && film.next.parentElement !== place) place.append(film.next);
       watch.observe(place);
       if (film.video) update(film);
     },
@@ -356,7 +439,7 @@ export function filmFor(name: string) {
     /** What shows now as a canvas, for a copy of the page. Nothing while the still shows. */
     frame() {
       const canvas = picture(film, 1920);
-      canvas?.setAttribute("class", "absolute inset-0 size-full object-cover");
+      canvas?.setAttribute("class", FRAME);
       return canvas;
     },
   };

@@ -25,13 +25,12 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/product-motion.tsx`: how a product opens. Its card grows into the preview on the page of the product, and Back puts it into
   its card again, with the movement of the library (`item/grow.ts`). From product to product the next preview pushes the one before out. A still copy of the page before stays for that. `app-shell.tsx` loads it after the page. A card needs a link to
   the product in an `li` with `data-item-box` around its picture. `product-preview.tsx` is that preview,
-  and `product-cover.ts` what they tell each other. A preview starts on the page its card shows (`startOf` in `lib/showcase.ts`).
+  and `product-cover.ts` what they tell each other. The preview plays the film of the card, and the same video goes along both ways.
+  No app runs on that page: "View preview" opens it, on the page the card shows (`startOf` in `lib/showcase.ts`).
 - `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview". A free product shows the command to everyone, one of Pro only to someone who has Pro.
-- `components/site/product-video.tsx`: the fallback video in the Preview tab of a product. When demos are open, the active tab uses ItemFrame. `video` in
-  `lib/showcase.ts` turns it on and says which files it needs.
 - `lib/films.ts`: which products have a film for their cards, and its files and stills. `components/site/product-film.ts` has the one video of
   each product, which moves from its card to its page and plays on. `film-of.tsx` is the place it stands in, and the button that pauses them all.
-- `components/site/film-place.tsx`: why a film that goes round carries on after a reload. Every such video uses it.
+- `components/site/film-place.tsx`: the last picture of a film, which stands there after a reload until the film plays.
 - `lib/screens.ts`: every screen (category, description, usage, notes, props), with its own
   categories in `SCREEN_CATEGORIES`. The screens page, the search
   and the MCP server group them by it. The live demos are in `components/docs/screen-demos/` and link
