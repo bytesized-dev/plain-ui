@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
     "/api/markdown/pages/**": ["./content/releases/*", "./.changes/**/*.md"],
     "/api/docs-search": ["./content/releases/*", "./.changes/**/*.md"],
     "/llms.txt": ["./registry/plain/tokens.css"],
+    /* The screens in the pictures of shared links. */
+    "/opengraph-image": ["./public/pro/*-loop.avif"],
+    "/products/*/opengraph-image*": ["./public/pro/*-loop.avif"],
   },
   /*
    * Nothing here is private, so these are the plain defaults: no guessing at

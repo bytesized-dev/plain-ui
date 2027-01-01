@@ -5,6 +5,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { cacheLife } from "next/cache";
+
 export type Shot = { src: string; width: number; height: number };
 
 /**
@@ -14,6 +16,8 @@ export type Shot = { src: string; width: number; height: number };
 export async function shotOf(of: string | undefined, width: number, height?: number): Promise<Shot | undefined> {
   /* Made while the site is built, as the picture it goes in. Without this a server would make both for every visit. */
   "use cache";
+  /* A picture changes only with a new build, so a server never has to paint it again. */
+  cacheLife("max");
   if (!of) return;
   const file = join(/*turbopackIgnore: true*/ process.cwd(), "public", of);
   if (!existsSync(file)) return;
