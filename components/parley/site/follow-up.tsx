@@ -38,6 +38,8 @@ function ParleySiteFollowUp() {
   /* What someone changed in the steps, for as long as the days stay the same. */
   const [changed, setChanged] = React.useState<{ wait: number; plan: Plan }>()
   const plan = React.useMemo(() => (changed?.wait === wait ? changed.plan : planFor(wait)), [changed, wait])
+  const sends = plan.steps.findIndex((one) => one.kind === "mail")
+  const hours = plan.steps.slice(0, Math.max(sends, 0)).reduce((sum, one) => sum + (one.kind === "wait" ? one.amount * (one.unit === "days" ? 24 : 1) : 0), 0)
   const first = plan.steps.find((one) => one.kind === "mail") ?? mailAfter(wait)
   return (
     <>
@@ -51,13 +53,13 @@ function ParleySiteFollowUp() {
       />
       <section className="mt-16 bg-fill md:mt-24">
         <div className={cn(room, "grid items-start gap-x-16 gap-y-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]")}>
-          <SiteNear soon className="min-h-[330px] lg:sticky lg:top-36"><Days days={wait} /></SiteNear>
+          <SiteNear soon className="min-h-[330px] lg:sticky lg:top-36"><Days hours={hours} sends={sends >= 0} /></SiteNear>
           <SiteNear soon className="min-h-[640px]"><Steps key={wait} plan={plan} onChange={(change) => setChanged({ wait, plan: { ...plan, ...change } })} /></SiteNear>
         </div>
       </section>
 
       <SiteSection className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-        <SiteNear className="min-h-[480px] max-lg:order-2"><Person subject={first.subject} days={wait} /></SiteNear>
+        <SiteNear className="min-h-[480px] max-lg:order-2"><Person subject={first.subject} days={Math.round(hours / 24)} /></SiteNear>
         <div>
           <SiteTitle>You remember everyone.</SiteTitle>
           <SiteText className="mt-5">Each answer finds its person. When Ada comes back, you know what brought them here the first time.</SiteText>
@@ -77,14 +79,15 @@ const dayIn = (days: number) => {
 }
 
 /* The days from now on, and the one it goes out. */
-function Days({ days }: { days: number }) {
+function Days({ hours, sends }: { hours: number; /** Every email can be taken out. */ sends: boolean }) {
+  const days = Math.round(hours / 24)
   return (
     <div>
       <SiteTitle className="max-w-[16ch]">Write it once. It goes on by itself.</SiteTitle>
-      <p role="status" className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-ink-2">{days ? `Ada hears from you on ${wholeDay.format(dayIn(days))}.` : "Ada hears from you before the tab is closed."} Open a step and change it, also the words of the email.</p>
+      <p role="status" className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-ink-2">{!sends ? "No email goes out now." : days ? `Ada hears from you on ${wholeDay.format(dayIn(days))}.` : hours ? "Ada hears from you today." : "Ada hears from you before the tab is closed."} Open a step and change it, also the words of the email.</p>
       <ol aria-hidden className="mt-10 flex gap-1.5">
         {Array.from({ length: DAYS + 1 }, (_, n) => (
-          <li key={n} className={cn("min-w-0 flex-1 rounded-[10px] border border-line pt-2 pb-8 text-center transition-colors duration-300 md:pt-3 md:pb-14", n <= days && "bg-(--tint)", n === days && "border-brand bg-brand text-brand-ink")}>
+          <li key={n} className={cn("min-w-0 flex-1 rounded-[10px] border border-line pt-2 pb-8 text-center transition-colors duration-300 md:pt-3 md:pb-14", sends && n <= days && "bg-(--tint)", sends && n === days && "border-brand bg-brand text-brand-ink")}>
             <span className="block text-[13px]">{dayName.format(dayIn(n))[0]}</span>
             <span className="block text-[17px] font-medium tabular-nums md:text-[20px]">{dayIn(n).getDate()}</span>
           </li>

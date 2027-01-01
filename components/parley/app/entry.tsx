@@ -7,7 +7,7 @@ import { problemIn } from "@/lib/block-hooks"
 import { ParleyWaiting } from "@/components/parley/app/gate"
 import { FITS, USES } from "@/components/parley/app/options"
 import { nextPath, paths } from "@/components/parley/app/paths"
-import { takePlan } from "@/components/parley/site/visit"
+import { keepNext, takeNext } from "@/components/parley/site/visit"
 import { useParley } from "@/components/parley/app/store"
 import { TEMPLATES } from "@/components/parley/app/templates"
 import { ParleyWelcomeScreen } from "@/components/parley/screens/welcome-screen"
@@ -43,7 +43,17 @@ function SignIn() {
   }, [looking, api, store])
 
   React.useEffect(() => {
-    if (data && !entering) router.replace(data.account.welcomed === false ? paths.welcome : nextPath(window.location.search))
+    if (!data || entering) return
+    const next = nextPath(window.location.search)
+    if (data.account.welcomed === false) {
+      /* A new account answers a few questions first, and then goes on to what it came for. */
+      keepNext(next === paths.home ? undefined : next)
+      return router.replace(paths.welcome)
+    }
+    /* Someone who pays already changes their plan. They don't buy a second one. */
+    const buys = next.startsWith(paths.checkout("", "").split("?")[0]) && data.billing.renewsAt
+    const wanted = new URLSearchParams(next.split("?")[1])
+    router.replace(buys ? paths.changePlan(wanted.get("plan") ?? "", wanted.get("cycle") ?? "") : next)
   }, [data, entering, router])
 
   if (!ready || failed || (data && !entering)) return <ParleyWaiting />
@@ -119,8 +129,8 @@ function WelcomePage() {
         if ("error" in made) return made
         const saved = problemIn(await store.saveAccount({ name, welcomed: true }))
         if (saved) return { error: saved }
-        /* A plan they picked on the website comes first. */
-        router.replace(takePlan() ?? paths.form(made.id))
+        /* What they came for, such as a plan from the website, comes first. */
+        router.replace(takeNext() ?? paths.form(made.id))
       }}
     />
   )

@@ -45,18 +45,18 @@ export function useVisit() {
   return [visit, say] as const
 }
 
-/* The plan they picked on the website, so it is still picked after the sign up. */
-const PLAN = "parley-plan"
-export const keepPlan = (href?: string) => {
+/* Where someone was going when they signed up, such as a plan or a template. The questions after a new account come first. */
+const NEXT = "parley-next"
+export const keepNext = (href?: string) => {
   try {
-    if (href) sessionStorage.setItem(PLAN, href)
-    else sessionStorage.removeItem(PLAN)
+    if (href) sessionStorage.setItem(NEXT, href)
+    else sessionStorage.removeItem(NEXT)
   } catch {}
 }
-export const takePlan = () => {
+export const takeNext = () => {
   try {
-    const href = sessionStorage.getItem(PLAN)
-    sessionStorage.removeItem(PLAN)
+    const href = sessionStorage.getItem(NEXT)
+    sessionStorage.removeItem(NEXT)
     return href ?? undefined
   } catch {
     return undefined

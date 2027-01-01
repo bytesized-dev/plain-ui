@@ -157,6 +157,16 @@ if (touchedProduct("parley"))
       await page.getByRole("button", { name: "Get Studio" }).click();
       await expect(page).toHaveURL(/\/parley\/sign-in\?step=sign-up&next=/);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(/sign up|account/i);
-      expect(await page.evaluate(() => sessionStorage.getItem("parley-plan"))).toBe("/parley/checkout?plan=studio&cycle=monthly");
+      await page.getByRole("button", { name: "Sign up with email" }).click();
+      await page.getByRole("textbox", { name: "Email" }).fill("ada@plainui.dev");
+      await page.getByRole("textbox", { name: "Password" }).fill("a Long passw0rd!");
+      await page.getByRole("checkbox").first().check();
+      await page.getByRole("button", { name: "Create my account" }).click();
+      await page.getByRole("textbox", { name: "Your name" }).fill("Ada Park");
+      await page.getByRole("button", { name: "Go on" }).click();
+      await page.getByRole("button", { name: "Hearing from customers" }).click();
+      await page.getByRole("button", { name: "Go on" }).click();
+      await page.getByRole("main").getByRole("listitem").getByRole("button").first().click();
+      await expect(page).toHaveURL(/\/parley\/checkout\?plan=studio&cycle=monthly$/);
     });
   });

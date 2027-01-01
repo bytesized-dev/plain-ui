@@ -10,10 +10,10 @@ import { CheckIcon } from "@/components/icons/check"
 import { PLANS, PLAN_LIMITS, PLAN_QUESTIONS } from "@/components/parley/app/options"
 import { paths } from "@/components/parley/app/paths"
 import { monthlyPrice, price, type ParleyCycle, type ParleyPlan } from "@/components/parley/blocks/plans"
-import { signUp } from "@/components/parley/site/frame"
+import { signUp, signUpTo } from "@/components/parley/site/frame"
 import { SITE_PAGES, sitePath } from "@/components/parley/site/pages"
 import { bigButton, room, SiteAsk, SiteSection, SiteText, SiteTitle, voice } from "@/components/parley/site/parts"
-import { keepPlan, useVisit } from "@/components/parley/site/visit"
+import { useVisit } from "@/components/parley/site/visit"
 import { ParleyButton } from "@/components/parley/ui/button"
 import { ParleySegment } from "@/components/parley/ui/segment"
 
@@ -31,8 +31,7 @@ function ParleySitePrices() {
 
   function pick(plan: ParleyPlan) {
     const next = plan.id === "free" ? undefined : paths.checkout(plan.id, cycle)
-    keepPlan(next)
-    router.push(next ? `${signUp}&next=${encodeURIComponent(next)}` : signUp)
+    router.push(next ? signUpTo(next) : signUp)
   }
 
   return (

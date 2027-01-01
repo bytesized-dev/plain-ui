@@ -16,6 +16,8 @@ import { ParleyMark } from "@/components/parley/ui/mark"
 import { themeStyle } from "@/components/parley/ui/theme"
 
 const signUp = `${paths.signIn}?step=sign-up`
+/** Signs up first, and then goes on there. Someone who is in already goes there at once. */
+const signUpTo = (href: string) => `${signUp}&next=${encodeURIComponent(href)}`
 const numberOf = (page: SitePage) => SITE_PAGES.indexOf(page) + 1
 
 /** Around every page of the website: the bar with its menu, the line that fills with each answer, and the end. */
@@ -164,7 +166,7 @@ function Foot(props: React.ComponentProps<"footer">) {
                 <h3 className="text-[#a8a0ab]">{group}</h3>
                 <ul className="mt-3 grid gap-1">
                   {SITE_PAGES.filter((one) => one.group === group).map((one) => <li key={one.id}><FootLink href={sitePath(one.id)}>{one.name}</FootLink></li>)}
-                  {group === "Make" && <li><FootLink href={paths.templates}>Templates</FootLink></li>}
+                  {group === "Make" && <li><FootLink href={signUpTo(paths.templates)}>Templates</FootLink></li>}
                   {group === "Read" && <li><FootLink href={sitePath("prices")}>Prices</FootLink></li>}
                 </ul>
               </div>
@@ -178,4 +180,4 @@ function Foot(props: React.ComponentProps<"footer">) {
 }
 const FootLink = (props: React.ComponentProps<typeof Link>) => <Link className="inline-flex min-h-8 items-center rounded-[6px] underline-offset-4 hover:underline focus-ring" {...props} />
 
-export { ParleySiteFrame, signUp }
+export { ParleySiteFrame, signUp, signUpTo }

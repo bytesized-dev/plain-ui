@@ -8,6 +8,7 @@ import { readQuestions, type FormContent, type FormKind, type FormQuestion } fro
 import { cn } from "@/lib/utils"
 import { paths } from "@/components/parley/app/paths"
 import { TEMPLATES } from "@/components/parley/app/templates"
+import { signUpTo } from "@/components/parley/site/frame"
 import { THEMES } from "@/components/parley/app/themes"
 import { asForm, room, SiteAsk, SiteNear, SiteNext, SiteSection, SiteText, SiteTitle } from "@/components/parley/site/parts"
 import { useVisit } from "@/components/parley/site/visit"
@@ -91,7 +92,7 @@ function ParleySiteQuestions() {
         <ul tabIndex={0} aria-label="Templates" className="mt-12 flex snap-x scroll-px-4.5 gap-4 overflow-x-auto px-4.5 pt-1 pb-6 focus-ring-inset md:scroll-px-[30px] md:px-[30px]">
           {TEMPLATES.map((one) => (
             <li key={one.id} className="snap-start">
-              <Link href={paths.template(one.id)} style={themeStyle(one.content.theme)} className="flex h-[380px] w-[300px] flex-col justify-between rounded-[24px] p-7 shadow-[inset_0_0_0_1px_var(--line)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--focus)">
+              <Link href={signUpTo(paths.template(one.id))} style={themeStyle(one.content.theme)} className="flex h-[380px] w-[300px] flex-col justify-between rounded-[24px] p-7 shadow-[inset_0_0_0_1px_var(--line)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--focus)">
                 <span>
                   <span className="block text-[25px] leading-[1.18] font-medium text-balance">{(first(one.content).title).replace(/,? ?\{\{[^}]+\}\}/g, "")}</span>
                   <Way question={first(one.content)} />
