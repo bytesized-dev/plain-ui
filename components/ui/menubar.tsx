@@ -7,6 +7,7 @@ import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
 import { menuItemClasses, menuPanelClasses } from "@/components/ui/dropdown-menu"
+import { useTapsOutside } from "@/components/ui/portal-container"
 
 /*
  * A row of menus, as at the top of a desktop app: File, Edit, View. Once
@@ -52,10 +53,12 @@ function MenubarContent({
   alignOffset = -4,
   sideOffset = 8,
   onFocusOutside,
+  onEscapeKeyDown,
   ref,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
+  const tapsOutside = useTapsOutside<HTMLDivElement>(setBox)
   React.useImperativeHandle(ref, () => box!, [box])
 
   /* A menu you come back to while it is still fading out opens again without a mount, so it would not get the focus. */
@@ -71,7 +74,7 @@ function MenubarContent({
   return (
     <MenubarPrimitive.Portal>
       <MenubarPrimitive.Content
-        ref={setBox}
+        ref={tapsOutside}
         data-slot="menubar-content"
         align={align}
         alignOffset={alignOffset}
@@ -80,6 +83,13 @@ function MenubarContent({
         onFocusOutside={(event) => {
           onFocusOutside?.(event)
           if ((event.target as Element).closest("[data-slot=menubar-content]")) event.preventDefault()
+        }}
+        /* One that is fading out can still get Escape before the one that is open. It presses that one's button, which closes it. */
+        onEscapeKeyDown={(event) => {
+          onEscapeKeyDown?.(event)
+          if (event.defaultPrevented || box?.dataset.state !== "closed") return
+          const button = box.ownerDocument.querySelector("[data-slot=menubar-trigger][data-state=open]")
+          button?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
         }}
         className={cn(menuPanelClasses, "max-h-(--radix-menubar-content-available-height) max-w-(--radix-menubar-content-available-width) min-w-48 origin-(--radix-menubar-content-transform-origin)", className)}
         {...props}

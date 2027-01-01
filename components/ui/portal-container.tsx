@@ -30,6 +30,33 @@ function hand<T>(ref: React.Ref<T> | undefined, node: T) {
   }
 }
 
+/*
+ * Radix closes a popup on the click that a tap outside ends in. Safari sends no click for a tap where nothing
+ * listens for one. While a menu is open Radix switches off the page behind it, so a tap lands on <html>, where
+ * nothing does, and the menu would stay open. So <html> listens while a popup is open. Answers how to stop.
+ */
+function hearTaps(page: Document) {
+  const heard = () => {}
+  page.documentElement.addEventListener("click", heard)
+  return () => page.documentElement.removeEventListener("click", heard)
+}
+
+/** A ref for a popup that closes on a tap outside. Dialogs and popovers have this from usePortalHost. */
+function useTapsOutside<T extends HTMLElement>(ref?: React.Ref<T>) {
+  return React.useCallback(
+    (node: T | null) => {
+      if (!node) return
+      const done = hand(ref, node)
+      const stop = hearTaps(node.ownerDocument)
+      return () => {
+        stop()
+        done()
+      }
+    },
+    [ref]
+  )
+}
+
 /* For each open element, what had the focus before it. A dialog that opens the next one and closes leaves its own behind. */
 const openedFrom = new WeakMap<Element, Element | null>()
 
@@ -96,6 +123,7 @@ function usePortalHost(
   const fromRef = React.useRef<Element | null>(null)
   const left = React.useRef(false)
   const popups = React.useRef(new Set<HTMLElement>())
+  const leaveRef = React.useRef<() => void>(undefined)
   const track = React.useCallback((popup: HTMLElement) => {
     const open = popups.current
     open.add(popup)
@@ -103,10 +131,11 @@ function usePortalHost(
   }, [])
   const host = React.useMemo(() => ({ fromRef, container, track }), [container, track])
 
-  /* Stable, so the element is not taken out and put back on every render. */
+  /* Stable, so the element is not taken out and put back on every render. React runs what it answers when the element
+     goes, but the package behind Drawer hands over null instead. */
   const attach = React.useCallback(
     (node: HTMLDivElement | null) => {
-      if (!node) return
+      if (!node) return leaveRef.current?.()
       setContainer(node)
       openedFrom.set(node, fromRef.current)
       const done = hand(ref, node)
@@ -119,12 +148,17 @@ function usePortalHost(
       const again = () => void (left.current = false)
       page.addEventListener("pointerdown", again, true)
       page.addEventListener("focusin", again, true)
-      return () => {
+      const stop = hearTaps(page)
+      const leave = () => {
+        leaveRef.current = undefined
+        stop()
         page.removeEventListener("pointerdown", again, true)
         page.removeEventListener("focusin", again, true)
         setContainer(null)
         done()
       }
+      leaveRef.current = leave
+      return leave
     },
     [ref]
   )
@@ -235,4 +269,4 @@ function useScrollStop(ref: React.Ref<HTMLDivElement> | undefined) {
   return { ref: box, tabIndex: stop ? 0 : undefined }
 }
 
-export { PortalHost, usePortalContainer, usePortalHost, useScrollStop, wasSpared }
+export { PortalHost, usePortalContainer, usePortalHost, useScrollStop, useTapsOutside, wasSpared }
