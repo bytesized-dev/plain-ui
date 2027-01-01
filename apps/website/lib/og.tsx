@@ -8,6 +8,7 @@ import { ImageResponse } from "next/og";
 import { colourOf } from "./design-tokens";
 import { MARK } from "@/components/blocks/plain-mark";
 import { kept } from "./og-kept";
+import type { Shot } from "./og-shot";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -49,9 +50,60 @@ async function painted(drawings: string[]) {
 /* `drawings` are svg files in currentColor, shown above the title. `row` is a picture in their place. */
 type Picture = { kind: string; title: string; text: string; foot: string; drawings?: string[]; row?: { width: number; height: number; src: string } };
 
+/* Real screens under a smaller title, cut off by the bottom edge. */
+type Screens = { kind: string; title: string; text: string; shots: Shot[] };
+
+/** The room at the sides, and between two screens. */
+export const EDGE = 72;
+export const BETWEEN = 24;
+/** How wide each is when `count` of them share the picture. */
+export const shotWidth = (count: number) => Math.floor((OG_SIZE.width - 2 * EDGE - (count - 1) * BETWEEN) / count);
+
 /** The picture as an answer. A build paints it once and the next builds take it from there. */
 export function ogImage(picture: Picture) {
   return kept(picture, () => paint(picture));
+}
+
+function Top({ kind }: { kind: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 32 }}>
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <svg width={52} height={52} viewBox="0 0 32 32" style={{ marginRight: 16 }}>
+          <path d={MARK.body} fill={INK} />
+          <path d={MARK.stone} fill={BRAND} />
+        </svg>
+        Plain UI
+      </div>
+      <div style={{ display: "flex", color: INK_2 }}>{kind}</div>
+    </div>
+  );
+}
+
+/** The picture with screens in it. Without one, which is only on a computer that has not brought them, it is the title alone. */
+export function ogScreens(picture: Screens) {
+  return kept(picture, async () => paintScreens(picture));
+}
+
+function paintScreens({ kind, title, text, shots }: Screens) {
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAGE, color: INK, padding: `56px ${EDGE}px 0`, overflow: "hidden" }}>
+        <Top kind={kind} />
+        {/* Nothing here shrinks: a tall screen would squeeze the words into each other. */}
+        <div style={{ display: "flex", flexShrink: 0, marginTop: 40, fontSize: 60, lineHeight: 1.1, letterSpacing: "-0.04em" }}>{title}</div>
+        <div style={{ display: "flex", flexShrink: 0, marginTop: 18, fontSize: 28, lineHeight: 1.4, color: INK_2 }}>{short(text)}</div>
+        <div style={{ display: "flex", flexShrink: 0, gap: BETWEEN, marginTop: 40 }}>
+          {shots.map((shot, at) => (
+            <div key={at} style={{ display: "flex", width: shot.width, height: shot.height, border: `1px solid ${LINE}`, borderRadius: 14, overflow: "hidden" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+              <img width={shot.width - 2} height={shot.height - 2} src={shot.src} />
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    OG_SIZE,
+  );
 }
 
 async function paint({ kind, title, text, foot, drawings = [], row: ready }: Picture) {
@@ -59,16 +111,7 @@ async function paint({ kind, title, text, foot, drawings = [], row: ready }: Pic
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: PAGE, color: INK, padding: 72 }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 32 }}>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <svg width={52} height={52} viewBox="0 0 32 32" style={{ marginRight: 16 }}>
-              <path d={MARK.body} fill={INK} />
-              <path d={MARK.stone} fill={BRAND} />
-            </svg>
-            Plain UI
-          </div>
-          <div style={{ display: "flex", color: INK_2 }}>{kind}</div>
-        </div>
+        <Top kind={kind} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           {icons && (
             // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text

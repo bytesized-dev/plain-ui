@@ -294,7 +294,9 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   `lib/whole-screen.ts`: the site gives a screen with all its parts in one file, so an
   install doesn't ask for them one by one. `public/r/` keeps them apart.
   `lib/kit-search.ts`: the search behind the MCP server, with its aliases.
-  `lib/og.tsx`: the picture a shared link shows.
+  `lib/og.tsx`: the picture a shared link shows. A page without its own has the one of `app/opengraph-image.tsx`, whose words
+  are the ones at the top of the home page, so change them together. `lib/og-shot.ts` puts real screens of the apps in it and
+  in the picture of each product.
 - `components/docs/example.tsx`: loads the examples of one component. Add a line
   for each new component. It and the three demo `index.tsx` files stay client
   components, or a page would download every demo.
