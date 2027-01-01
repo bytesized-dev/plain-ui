@@ -202,6 +202,23 @@ function SelectTrigger({
   )
 }
 
+/* Radix leaves the open list without a name, so a screen reader can't say what it picks. It takes its button's. */
+function nameList(inside: HTMLDivElement | null) {
+  const list = inside?.closest("[role=listbox]")
+  if (!list || list.hasAttribute("aria-label") || list.hasAttribute("aria-labelledby")) return
+  const button = list.ownerDocument.querySelector<HTMLButtonElement>(`[aria-controls="${list.id}"]`)
+  const by = button?.getAttribute("aria-labelledby")
+  if (by) return list.setAttribute("aria-labelledby", by)
+  /* A <label> can be around the button too, so the words of the controls in it are left out. */
+  const words = Array.from(button?.labels ?? []).flatMap((label) => {
+    const copy = label.cloneNode(true) as HTMLElement
+    copy.querySelectorAll("button, select, [aria-hidden=true]").forEach((part) => part.remove())
+    return Array.from(copy.childNodes, (part) => part.textContent)
+  })
+  const name = button?.getAttribute("aria-label") || words.join(" ").replace(/\s+/g, " ").trim() || button?.title
+  if (name) list.setAttribute("aria-label", name)
+}
+
 function SelectContent({
   className,
   children,
@@ -247,7 +264,7 @@ function SelectContent({
         {...props}
       >
         <SelectScrollUpButton />
-        <SelectPrimitive.Viewport className="p-1">
+        <SelectPrimitive.Viewport ref={nameList} className="p-1">
           {mode && mode !== "all" && clear ? <React.Fragment key={key}>{picked}</React.Fragment> : children}
         </SelectPrimitive.Viewport>
         <SelectScrollDownButton />

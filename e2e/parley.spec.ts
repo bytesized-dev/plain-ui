@@ -1051,7 +1051,10 @@ walk({
     await press(bar.getByRole("button", { name: "Move to the bin" }));
     await expect(main.getByRole("link", { name: "Wholesale enquiry" })).toHaveCount(0);
     await press(main.getByRole("link", { name: "Bin" }));
-    await press(page.getByRole("checkbox", { name: "Pick all 2" }), "Space");
+    const all = page.getByRole("checkbox", { name: "Pick all 2" });
+    /* Chrome takes no name from the words beside it, as they are a status, and the names Playwright works out do not show that. */
+    await expect(all).toHaveAttribute("aria-label", "Pick all 2");
+    await press(all, "Space");
     await press(page.getByRole("button", { name: "Bring back", exact: true }));
     await expect(page.getByText("The bin is empty")).toBeVisible();
     await press(main.getByRole("link", { name: "All forms" }));

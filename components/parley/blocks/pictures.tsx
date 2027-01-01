@@ -64,7 +64,7 @@ function ParleyPictures({ value, onValueChange, onUpload }: { value?: string; on
   }
 
   return (
-    <PopoverContent align="start" className={cn(parleyLook, "grid w-72 gap-3 rounded-[14px] p-3")}>
+    <PopoverContent aria-label="Pick a picture" align="start" className={cn(parleyLook, "grid w-72 gap-3 rounded-[14px] p-3")}>
       {onUpload && (
         <span
           onDragOver={(event) => event.preventDefault()}

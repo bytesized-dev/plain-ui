@@ -38,7 +38,7 @@ function ParleyBin({ items, onRestore, onDelete }: { items: ParleyBinned[]; onRe
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div className="flex min-h-(--control) flex-wrap items-center gap-2">
         <label className="me-auto flex min-h-(--control) cursor-pointer items-center gap-3 ps-4 text-ink-2">
-          <Checkbox checked={picked.length === items.length ? true : picked.length ? "indeterminate" : false} onCheckedChange={(on) => setMarked(on === true ? items.map((one) => one.id) : [])} />
+          <Checkbox aria-label={`Pick all ${items.length}`} checked={picked.length === items.length ? true : picked.length ? "indeterminate" : false} onCheckedChange={(on) => setMarked(on === true ? items.map((one) => one.id) : [])} />
           <span role="status">{picked.length ? `${picked.length} picked` : `Pick all ${items.length}`}</span>
         </label>
         {picked.length > 0 && (
