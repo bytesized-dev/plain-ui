@@ -484,6 +484,17 @@ test.describe("desktop", () => {
     await expect(search.getByRole("combobox")).toBeFocused();
   });
 
+  test("the website of a product has the name of that product in what was viewed, and the page behind stays clear", async ({ page }) => {
+    await open(page, "/landing-pages");
+    /* Saved by an earlier visit. */
+    await page.evaluate(() => localStorage.setItem("plain-recent", JSON.stringify(["/products/ai-assistant-app/flow-landing", "/products/booking-app/flow-landing"])));
+    await page.reload();
+    await page.keyboard.press("ControlOrMeta+k");
+    const search = page.getByRole("dialog", { name: "Search" });
+    await expect(search.getByRole("group", { name: "Recently viewed" }).locator("a")).toHaveText([/^AI assistant/, /^Booking/]);
+    await expect(page.locator(".search-shade")).toHaveCSS("backdrop-filter", "none");
+  });
+
   test("a long name leaves room for its badge on the smallest phone, and an icon of Pro is drawn once", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await open(page, "/icons/bezier");
