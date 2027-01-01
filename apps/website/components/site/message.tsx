@@ -20,7 +20,8 @@ export function Message({ code, title, text, action }: { code?: string; title: s
       <div className="mt-8 flex flex-wrap gap-2.5">
         {action}
         <Button asChild size="lg" variant={action ? "outline" : "default"}>
-          <Link href="/">Go to the home page</Link>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a whole load, so MEMBER_SCRIPT sends who is signed in to the library before anything shows */}
+          <a href="/">Go to the home page</a>
         </Button>
       </div>
       <ul className="mt-12 grid gap-3 sm:grid-cols-2">

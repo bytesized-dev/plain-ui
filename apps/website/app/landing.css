@@ -13,6 +13,10 @@
   }
 }
 
+/* On the way to the library (MEMBER_SCRIPT) nothing of this page shows, its bar too. member-home.tsx takes this away again. */
+html[data-going-home] body {
+  visibility: hidden;
+}
 /* A softer black than the app, so the light of the beam has something to fall on. */
 html.dark:not([data-member]):has([data-landing]) {
   --page: #1a1a1a;

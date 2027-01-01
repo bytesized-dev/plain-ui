@@ -205,14 +205,14 @@ function Landing() {
 }
 
 /*
- * The landing page is for a visitor. Someone who is signed in goes to the library (member-home.tsx), and `member-away:` in
- * globals.css keeps the landing page from showing on the way, unless they asked for it (LANDING in lib/accounts.ts), so the page stays a file with no server behind it.
+ * The landing page is only for a visitor. Someone who is signed in goes to the library (member-home.tsx), and `member:hidden`
+ * keeps the landing page from showing on the way, so the page stays a file with no server behind it. docs/ACCOUNTS.md has the rule.
  */
 export default function Home() {
   return (
     <>
       <MemberHome />
-      <div className="member-away:hidden">
+      <div className="member:hidden">
         <Landing />
       </div>
     </>

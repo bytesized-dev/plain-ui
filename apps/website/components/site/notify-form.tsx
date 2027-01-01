@@ -9,6 +9,7 @@ import { JOIN_LIST, LEAVE_LIST } from "@/lib/accounts";
 import { call } from "./account/api";
 import { LINK, TextButton } from "./account/box";
 import { AskForm } from "./account/email-form";
+import { HomeLink } from "./home-link";
 
 const ROW = "flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px]";
 const send = <T,>(address: string, body: unknown) => call<T>(address.slice("/api/".length), "POST", body);
@@ -91,9 +92,9 @@ export function LeaveForm() {
     return (
       <Frame done title="You left the list" line={`We don't keep ${left} any more.`}>
         <p className={ROW}>
-          <Link href="/" className={LINK}>
+          <HomeLink className={LINK}>
             Back to Plain UI
-          </Link>
+          </HomeLink>
         </p>
       </Frame>
     );

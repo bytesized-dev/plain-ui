@@ -25,12 +25,11 @@ export const NOTIFY = !ACCOUNTS_ON && !ON_SALE;
 export const WHO_COOKIE = /(?:^|; )plain_account=(free|pro)(?:;|$)/;
 
 /*
- * Someone who is signed in has the library for a home page, so MEMBER_SCRIPT leads them there from "/" before
- * anything shows. The home page is a file that runs no code on the server. The main menu of the app shell has the landing page itself for them, at an address that stays.
+ * Someone who is signed in has the library for a home page and never sees the landing page, so MEMBER_SCRIPT leads them
+ * there from "/" before anything shows. The home page is a file that runs no code on the server. docs/ACCOUNTS.md has the
+ * rule, with everything that keeps it. "/?landing" showed the landing page to them once, and is now like "/".
  */
 export const MEMBER_HOME = "/library";
-export const LANDING = "/?landing";
-export const asksLanding = (search: string) => new URLSearchParams(search).has("landing");
 
 export const FACE_KEY = "plain-face";
 

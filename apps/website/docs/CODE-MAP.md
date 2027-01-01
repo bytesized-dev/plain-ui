@@ -201,10 +201,10 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   closing section (`landing/finale.tsx`) and footer of the landing page. `desk.tsx` is the desktop with its wallpaper and dock, `apps.tsx` the window on it with every app and its screens, `try-first.tsx` the same desktop with an icon for each live app, `what-if.tsx` the hard cases, `shelf.tsx` the
   single screens, `also.tsx` the rest of Pro, `backend.tsx` what someone connects, `compare.tsx` free next
   to Pro, with a switch that takes Pro away, and `questions.tsx` the questions. Every number in them is counted from the lists. What they show is picked in the two `page.tsx`.
-- `components/site/use-home.ts`: the address of the home page, which is `/library` for someone who is signed in. The logo of every bar takes it.
+- `components/site/use-home.ts`: the address of the home page, which is `/library` for someone who is signed in. The logo of every bar takes it, and `home-link.tsx` is a link there. Never link to `/` by hand.
 - `app/(site)/page.tsx`: the landing page. Someone who is signed in has the library for a home page, at `/library` in the app
   shell. `MEMBER_SCRIPT` in `lib/member-script.ts` sets `data-member` on `<html>` before the first paint and sends them there,
-  and `components/site/member-home.tsx` for a link inside the site. The sidebar and the phone menu have a row for the landing page itself then, at `LANDING` in `lib/accounts.ts`. The library has no login: every page of it is open.
+  and `components/site/member-home.tsx` for a link inside the site. Nothing leads them to the landing page: `docs/ACCOUNTS.md` has the rule. The library has no login: every page of it is open.
 - `app/(app)/library/`, `components/site/library-page.tsx` (also behind the window at `/signin`), `library-grid.tsx`, `member-library.tsx` and `library-home.tsx`: that library, with its tabs and
   pictures. The last one has the columns of names that the window on the landing page shows. `lib/latest.ts` has the order
   of "Latest" and what the other tabs show. Add a new set of
