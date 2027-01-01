@@ -16816,7 +16816,10 @@
         "@plain-ui/product-tools",
         "@plain-ui/sample-store",
         "@plain-ui/use-ahead",
-        "@plain-ui/later"
+        "@plain-ui/later",
+        "@plain-ui/icon-arrow-right",
+        "@plain-ui/icon-check",
+        "@plain-ui/icon-chevron-down"
       ],
       "files": [
         {
@@ -17478,6 +17481,146 @@
           "path": "routes/app/parley/welcome/page.tsx",
           "type": "registry:page",
           "target": "app/parley/welcome/page.tsx"
+        },
+        {
+          "path": "components/parley/site/answers.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/answers.tsx"
+        },
+        {
+          "path": "components/parley/site/bookings.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/bookings.tsx"
+        },
+        {
+          "path": "components/parley/site/follow-up.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/follow-up.tsx"
+        },
+        {
+          "path": "components/parley/site/frame.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/frame.tsx"
+        },
+        {
+          "path": "components/parley/site/home-more.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/home-more.tsx"
+        },
+        {
+          "path": "components/parley/site/home-stage.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/home-stage.tsx"
+        },
+        {
+          "path": "components/parley/site/home.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/home.tsx"
+        },
+        {
+          "path": "components/parley/site/languages.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/languages.tsx"
+        },
+        {
+          "path": "components/parley/site/looks.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/looks.tsx"
+        },
+        {
+          "path": "components/parley/site/pages.ts",
+          "type": "registry:component",
+          "target": "@components/parley/site/pages.ts"
+        },
+        {
+          "path": "components/parley/site/parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/parts.tsx"
+        },
+        {
+          "path": "components/parley/site/paths.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/paths.tsx"
+        },
+        {
+          "path": "components/parley/site/prices.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/prices.tsx"
+        },
+        {
+          "path": "components/parley/site/questions.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/questions.tsx"
+        },
+        {
+          "path": "components/parley/site/sample.ts",
+          "type": "registry:component",
+          "target": "@components/parley/site/sample.ts"
+        },
+        {
+          "path": "components/parley/site/sharing.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/sharing.tsx"
+        },
+        {
+          "path": "components/parley/site/visit.ts",
+          "type": "registry:component",
+          "target": "@components/parley/site/visit.ts"
+        },
+        {
+          "path": "routes/app/parley/landing/layout.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/layout.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/answers/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/answers/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/bookings/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/bookings/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/follow-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/follow-up/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/languages/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/languages/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/looks/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/looks/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/paths/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/paths/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/prices/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/prices/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/questions/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/questions/page.tsx"
+        },
+        {
+          "path": "routes/app/parley/landing/sharing/page.tsx",
+          "type": "registry:page",
+          "target": "app/parley/landing/sharing/page.tsx"
         }
       ]
     },

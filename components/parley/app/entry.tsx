@@ -7,6 +7,7 @@ import { problemIn } from "@/lib/block-hooks"
 import { ParleyWaiting } from "@/components/parley/app/gate"
 import { FITS, USES } from "@/components/parley/app/options"
 import { nextPath, paths } from "@/components/parley/app/paths"
+import { takePlan } from "@/components/parley/site/visit"
 import { useParley } from "@/components/parley/app/store"
 import { TEMPLATES } from "@/components/parley/app/templates"
 import { ParleyWelcomeScreen } from "@/components/parley/screens/welcome-screen"
@@ -112,7 +113,8 @@ function WelcomePage() {
         if ("error" in made) return made
         const saved = problemIn(await store.saveAccount({ name, welcomed: true }))
         if (saved) return { error: saved }
-        router.replace(paths.form(made.id))
+        /* A plan they picked on the website comes first. */
+        router.replace(takePlan() ?? paths.form(made.id))
       }}
     />
   )

@@ -26,6 +26,7 @@ the commands. At the root, `pnpm dev` starts the website, which is where the kit
 - `components/blocks/`: what several screens share, which is the sign in buttons and the logo.
 - `components/parley/`: the free forms app, with its `ui/`, `blocks/`, `screens/` and `app/`. Its pages are in
   `routes/app/parley/`, and an install puts them in `app/parley/`. `lib/form-*.ts` is what it knows about forms.
+  Its `site/` is the website that sells it, at `/parley/landing`: a page asks one question, and `site/pages.ts` lists them.
 - `lib/product-parley.ts`: the flows and parts of that app, and `lib/free-products.ts` lists the free apps. The demos of
   its parts are in `docs/product-demos/`, and the website on your computer shows each at `/parts/<name>`.
 - `components/icons/`: the animated icons, one file each. An icon is one list of shapes and a
