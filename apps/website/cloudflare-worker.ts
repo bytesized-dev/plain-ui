@@ -5,7 +5,7 @@
  * kept in packs (lib/packs.ts). So are the videos, which Safari asks for in parts (lib/ranges.ts). The kit's sources ride along as files, which node:fs reads under /bundle.
  */
 import { DELETE, GET, OPTIONS, POST } from "@/app/mcp/route.server";
-import { asksLanding, forwardedPath, JOIN_LIST, LEAVE_LIST, MEMBER_HOME, WHO_COOKIE } from "@/lib/accounts";
+import { forwardedPath, JOIN_LIST, LEAVE_LIST } from "@/lib/accounts";
 import { answerAccounts } from "@/lib/address-account";
 import { otherAddress, retiredAddress } from "@/lib/addresses";
 import { answerList, type EmailList } from "@/lib/email-list";
@@ -26,13 +26,11 @@ const worker = {
     /*
      * The docs and the icons have addresses of their own (lib/addresses.ts). Only a visit is redirected: what a
      * page asks for behind the scenes stays, because a browser stops it from following to another address.
-     * The names they once had lead to the site in the same way.
+     * The names they once had lead to the site in the same way. The pages that are files never come here: a script in
+     * <head> does it there (addressScript in lib/addresses.ts, and lib/moved-script.ts).
      */
     const moved = (request.method === "GET" || request.method === "HEAD") && request.headers.get("Sec-Fetch-Dest") !== "empty" && (otherAddress(url) || retiredAddress(url));
     if (moved) return Response.redirect(moved, url.pathname === "/" ? 307 : 308);
-    /* The home page of someone who is signed in. It only saves them a page that is not for them: what a page asks for behind the scenes stays as it is. */
-    if (url.pathname === "/" && request.method === "GET" && request.headers.get("Sec-Fetch-Dest") !== "empty" && !asksLanding(url.search) && WHO_COOKIE.test(request.headers.get("Cookie") ?? ""))
-      return new Response(null, { status: 302, headers: { Location: `${MEMBER_HOME}${url.search}`, "Cache-Control": "no-store" } });
     const forwarded = forwardedPath(url.pathname);
     if (url.pathname === JOIN_LIST || url.pathname === LEAVE_LIST) {
       const { EMAILS, TRIES } = env;

@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
 
-import { addressScript, otherAddress, partsAt, retiredAddress } from "@/lib/addresses";
+import { addressScript, otherAddress, partsAt, retiredAddress, retiredScript } from "@/lib/addresses";
 
 const SITE = "https://staging.example.com";
 const DOCS = "https://docs.staging.example.com";
@@ -157,4 +157,16 @@ test("the old names of the docs and the icons lead to the site", () => {
   expect(to(`${ICONS}/r/icon-heart.json`)).toBeUndefined();
   expect(to(`${SITE}/docs`)).toBeUndefined();
   expect(to(`${DOCS}/`, PARTS)).toBeUndefined();
+});
+
+test("a page that is a file leaves the old names by itself, as the Worker does", () => {
+  const to = (from: string, parts = partsAt("", "")) => {
+    const replace = vi.fn();
+    const { hostname, pathname, search, hash } = new URL(from);
+    new Function("location", retiredScript(SITE, parts))({ hostname, pathname, search, hash, replace });
+    return replace.mock.calls[0]?.[0];
+  };
+  for (const from of [`${DOCS}/`, `${ICONS}/`, `${DOCS}/docs/theming?tab=npm#use`, `${ICONS}/icons/heart?style=duotone`, `${DOCS}/view/wave-auth-screen`, `${SITE}/docs`, `${SITE}/`, "http://localhost:3000/docs"]) expect(to(from), from).toBe(retiredAddress(new URL(from), SITE, partsAt("", "")));
+  expect(to(`${DOCS}/docs`, PARTS)).toBeUndefined();
+  expect(retiredScript("http://localhost:3000", [])).toBe("");
 });

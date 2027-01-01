@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Someone who is signed in has the library for a home page. The Worker or MEMBER_SCRIPT sends them there when "/" is
+ * Someone who is signed in has the library for a home page. MEMBER_SCRIPT sends them there when "/" is
  * loaded, useHome (use-home.ts) leads there at once, and this does it for any other way inside the site to "/". LANDING stays.
  */
 import { useLayoutEffect } from "react";

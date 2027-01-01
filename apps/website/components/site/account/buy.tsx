@@ -40,6 +40,7 @@ export function BuyForm({ plan, className, children }: { plan: Plan; className?:
 
 const WORDS: Record<string, string> = {
   failed: "The checkout didn't open. Nothing was charged. Try again in a minute.",
+  busy: "Many checkouts were opened from your network. Nothing was charged. Try again in ten minutes.",
   ended: `The sale has ended, so paying once is now $${PRICE.full}. Nothing was charged.`,
   closed: "You can't buy this one right now.",
 };

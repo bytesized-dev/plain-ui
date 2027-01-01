@@ -11,7 +11,7 @@ Staging has a "Staging" sign in the corner and in the title of its tab, and sear
 Its accounts and buying are in test mode.
 
 Every page is a file, made once in the build. Cloudflare sends files for free with
-no daily limit. Only `/mcp`, the home page, the docs, the videos, the pages of the icons and those of the parts of a product run code, in `cloudflare-worker.ts`. That Worker also passes the
+no daily limit. Only `/mcp`, the videos, the pages of the icons and those of the parts of a product run code, in `cloudflare-worker.ts`. That Worker also passes the
 addresses of accounts and buying on to the Worker `plain-pro`, which has to be deployed
 first (`docs/ACCOUNTS.md`).
 
@@ -62,7 +62,7 @@ server, so `scripts/cloudflare.ts` does those parts:
   Worker answers for the videos (`lib/ranges.ts`). A new folder with videos needs a line in `wrangler.jsonc`.
   The small films of the products go past the Worker: `components/site/product-film.ts` loads each one whole. The large one on the page of a product comes in parts.
 - The free plan runs the Worker 100,000 times a day for all sites of the account together. After that, what runs code answers 429
-  until midnight UTC, the home page too. So what a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
+  until midnight UTC. The home page, the docs and `/icons` are files and stay up, and a test holds that. What a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
   that start with `!` in `wrangler.jsonc`. A new product with parts needs its line there, and a test says so.
 - A cloud machine whose network writes `!` as `%21` sees redirects that go round for those files. People don't get them (checked in
   three browsers from another network), so count the requests of a visit from a machine of GitHub.
@@ -109,7 +109,8 @@ for this: that also takes the account pages off the live site.
 
 The docs and the icons are at the site's own address, `/docs` and `/icons`. The build takes an address of their own for
 either (`NEXT_PUBLIC_DOCS_URL` and `NEXT_PUBLIC_ICONS_URL`, `lib/addresses.ts`), and nothing sets one. The names they
-once had, `docs.` and `icons.` in front of the site's, lead to the same page of the site while they point at the Worker.
+once had, `docs.` and `icons.` in front of the site's, lead to the same page of the site while they point at the Worker: a script in `<head>` does it (`retiredScript`), and the
+Worker for the pages in packs.
 
 The names `plainui.dev` and `www.plainui.dev` are set in Cloudflare by hand, in the Worker's Settings under Domains &
 Routes. `www` leads to `plainui.dev` by a redirect rule of the domain.
