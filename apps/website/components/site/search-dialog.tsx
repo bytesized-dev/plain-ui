@@ -824,12 +824,16 @@ function Result({ hit: { entry, view }, layout, query, small, tall, phone }: { h
     );
   if (layout === "cards") {
     /* There is no room for where it comes from, and the website of every product is called "Website". */
-    const name = entry.kind === "flow" && entry.href.endsWith("/flow-landing") ? entry.from.replace(/ app$/, "") : entry.title;
+    const website = entry.kind === "flow" && entry.href.endsWith("/flow-landing");
     return (
       <span className="block p-2">
         <span className={cn("block aspect-[1.5] overflow-hidden rounded-lg border border-line bg-page max-sm:rounded-xl", tall && "max-sm:aspect-[4/5]")}>{picture}</span>
         <span className="mt-2 flex items-center gap-1.5">
-          <span className="truncate text-[13px] max-sm:text-[15px]">{name}</span>
+          <span className="truncate text-[13px] max-sm:text-[15px]">
+            {website ? entry.from.replace(/ app$/, "") : entry.title}
+            {/* Its picture says so to the eye. */}
+            {website && <span className="sr-only"> website</span>}
+          </span>
           {entry.pro && <ProBadge small />}
         </span>
       </span>

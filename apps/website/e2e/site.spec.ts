@@ -488,10 +488,10 @@ test.describe("desktop", () => {
     await open(page, "/landing-pages");
     /* Saved by an earlier visit. */
     await page.evaluate(() => localStorage.setItem("plain-recent", JSON.stringify(["/products/ai-assistant-app/flow-landing", "/products/booking-app/flow-landing"])));
-    await page.reload();
+    await open(page, "/landing-pages");
     await page.keyboard.press("ControlOrMeta+k");
     const search = page.getByRole("dialog", { name: "Search" });
-    await expect(search.getByRole("group", { name: "Recently viewed" }).locator("a")).toHaveText([/^AI assistant/, /^Booking/]);
+    await expect(search.getByRole("group", { name: "Recently viewed" }).locator("a")).toHaveText([/^AI assistant website/, /^Booking website/]);
     await expect(page.locator(".search-shade")).toHaveCSS("backdrop-filter", "none");
   });
 
