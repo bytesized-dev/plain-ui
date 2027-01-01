@@ -17,8 +17,6 @@ type Parts = {
   /** The words are never under the beam, so it keeps its full size. It is in the middle then, and the same on both sides. */
   beside?: boolean;
   /** The beam has reached the window. */
-  /** Lies behind the button and keeps the light off it. The button stays in the window and the beam does not, so this can't be part of the beam. */
-  shade?: HTMLElement;
   onLand: () => void;
   /** This browser can't draw it. */
   onPlain: () => void;
@@ -26,7 +24,7 @@ type Parts = {
   onNoCard?: () => void;
 };
 
-export function makeBeam(canvas: HTMLCanvasElement, { source, target, words, beside, shade, onLand, onPlain, onNoCard }: Parts) {
+export function makeBeam(canvas: HTMLCanvasElement, { source, target, words, beside, onLand, onPlain, onNoCard }: Parts) {
   const FRAG = `precision highp float;
 uniform vec2 size; uniform vec4 button, box, words; uniform vec3 brand, mouse;
 uniform float scale, time, fall, run, settle, grow, bloom, day, narrow, gain, low, even;
@@ -250,7 +248,6 @@ void main(){
       /* Where the beam would run over the words it is thin and passes behind them, dimmed. */
       narrow: beside ? 0 : h.width < 761 || r > (b0 ? (b0[0] + b0[2]) / 2 : w[2] - 135) - 70 ? 1 : 0,
     };
-    if (shade && b0) Object.assign(shade.style, { left: `${b0[0]}px`, width: `${b0[2] - b0[0]}px`, height: `${b0[3] - b0[1]}px`, top: `${b0[1]}px`, marginTop: `${b0[1]}px` });
     host.style.setProperty("--x", (place.button[0] + place.button[2]) / 2 + "px"); host.style.setProperty("--y", w[1] + "px");
     /* As sharp as the page itself, up to a size a small computer still draws in time. */
     scale = soft * Math.min(1, Math.sqrt(3.2e6 / (h.width * h.height)));
@@ -278,8 +275,6 @@ void main(){
     const t = calm ? 40 : clock, u = Math.min(1, Math.max(0, (t - 0.2) / 0.92)), top = beside ? button[3] - 20 : -70, fall = top + (box[1] + 300 - top) * (0.45 * u + 0.55 * u * u * (3 - 2 * u));
     const after = fall > box[1] + 30 ? (hit ??= t, t - hit) : 0;
     if (!landed && (calm || fall > box[1] - 30)) { landed = true; onLand(); }
-    /* It comes as the light goes by the button. */
-    if (shade) shade.style.opacity = String(Math.min(1, Math.max(0, (fall - button[1]) / 120)));
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.size, ...size); gl.uniform4f(U.box, ...box); gl.uniform4f(U.button, ...button); gl.uniform4f(U.words, ...w);
     gl.uniform1f(U.scale, canvas.width / size[0]); gl.uniform1f(U.time, calm ? 9 : clock + 3);
