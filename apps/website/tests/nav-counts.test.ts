@@ -14,6 +14,8 @@ test("the library counts what its pages list", () => {
   const cards = (groups: { cards: unknown[] }[]) => groups.reduce((sum, group) => sum + group.cards.length, 0);
   expect(navCounts()).toEqual({
     "/products": Object.keys(SHOWCASE).length,
+    /* Every product comes with one. */
+    "/landing-pages": PRO_PRODUCTS.length,
     "/screens": cards(screenGroups()),
     "/blocks": cards(blockGroups()),
     "/components": COMPONENTS.length + PRO_COMPONENTS.length + PRO_PRODUCTS.flatMap((product) => partsOfKind(product, "component")).length,

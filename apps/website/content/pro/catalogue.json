@@ -9,6 +9,25 @@
    "cover": "loft-chat-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "The pages that sell it, where people can already ask.",
+     "words": "landing page marketing website home hero menu footer pricing business news voice",
+     "parts": [
+      "loft-web-home-screen",
+      "loft-landing-screen",
+      "loft-web-voice-screen",
+      "loft-web-pictures-screen",
+      "loft-web-jobs-screen",
+      "loft-web-business-screen",
+      "loft-web-prices-screen",
+      "loft-web-stories-screen",
+      "loft-web-story-screen",
+      "loft-website"
+     ],
+     "href": "/loft/landing"
+    },
+    {
      "id": "sign-up",
      "title": "Sign up",
      "text": "Email, name and password, the code from the email, and in.",
@@ -1410,6 +1429,83 @@
        "words": "faq knowledge base list"
       },
       {
+       "name": "loft-sphere",
+       "slug": "sphere",
+       "title": "Voice ball",
+       "description": "The ball it talks with, in the color of the voice.",
+       "words": "voice orb speaking listening animation"
+      },
+      {
+       "name": "loft-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "A menu as wide as the window, and a footer.",
+       "words": "header navigation mega menu footer landing"
+      },
+      {
+       "name": "loft-stories",
+       "slug": "stories",
+       "title": "Stories",
+       "description": "News and stories, as pictures or as rows.",
+       "words": "blog articles cards news list"
+      },
+      {
+       "name": "loft-landing-play",
+       "slug": "landing-play",
+       "title": "Script for a page",
+       "description": "Plays something by itself while someone sees it.",
+       "words": "animation demo typing loop scroll"
+      },
+      {
+       "name": "loft-landing-film",
+       "slug": "landing-film",
+       "title": "App at work",
+       "description": "The words of a title, and the real app doing each.",
+       "words": "landing hero demo loop typing autoplay"
+      },
+      {
+       "name": "loft-landing-studio",
+       "slug": "landing-studio",
+       "title": "Pictures on a page",
+       "description": "One without a frame, a before and after, and a wall.",
+       "words": "landing image gallery compare slider masonry"
+      },
+      {
+       "name": "loft-landing-jobs",
+       "slug": "landing-jobs",
+       "title": "A job on a page",
+       "description": "The app does what the text beside it says.",
+       "words": "landing scroll story sticky steps timeline"
+      },
+      {
+       "name": "loft-landing-voice",
+       "slug": "landing-voice",
+       "title": "Talk on a page",
+       "description": "A talk where it happens, and voices to pick.",
+       "words": "landing voice speech orb captions"
+      },
+      {
+       "name": "loft-landing-pictures",
+       "slug": "landing-pictures",
+       "title": "Pictures as wide as the window",
+       "description": "Ask for one, and see what came out in each style.",
+       "words": "landing gallery images prompt style"
+      },
+      {
+       "name": "loft-landing-work",
+       "slug": "landing-work",
+       "title": "Screens by name",
+       "description": "What the app does, by name, with the real screen.",
+       "words": "landing features tabs product window"
+      },
+      {
+       "name": "loft-landing-phones",
+       "slug": "landing-phones",
+       "title": "Phone",
+       "description": "A phone with a real screen in it.",
+       "words": "landing device frame mobile mockup"
+      },
+      {
        "name": "loft-public-page",
        "slug": "public-page",
        "title": "A page for everyone",
@@ -2134,6 +2230,69 @@
        "words": "changelog release notes"
       },
       {
+       "name": "loft-web-home-screen",
+       "slug": "web-home-screen",
+       "title": "Website home",
+       "description": "A question to ask, then what it does and the news.",
+       "words": "landing marketing home hero"
+      },
+      {
+       "name": "loft-landing-screen",
+       "slug": "landing-screen",
+       "title": "All of the app",
+       "description": "Sells the app with the app itself.",
+       "words": "landing marketing product hero pictures phones"
+      },
+      {
+       "name": "loft-web-voice-screen",
+       "slug": "web-voice-screen",
+       "title": "Page about voice",
+       "description": "Talks where they happen, and six voices.",
+       "words": "landing marketing speech audio"
+      },
+      {
+       "name": "loft-web-pictures-screen",
+       "slug": "web-pictures-screen",
+       "title": "Page about pictures",
+       "description": "One fills the window, and anyone can ask for the next.",
+       "words": "landing marketing image generation gallery before after"
+      },
+      {
+       "name": "loft-web-jobs-screen",
+       "slug": "web-jobs-screen",
+       "title": "Page about long jobs",
+       "description": "A job from the first word to the booked table.",
+       "words": "landing marketing agent scroll story tasks"
+      },
+      {
+       "name": "loft-web-business-screen",
+       "slug": "web-business-screen",
+       "title": "Page for teams",
+       "description": "What each team does, and what admins decide.",
+       "words": "landing marketing enterprise business"
+      },
+      {
+       "name": "loft-web-prices-screen",
+       "slug": "web-prices-screen",
+       "title": "Prices",
+       "description": "The plans, and what people ask first.",
+       "words": "landing marketing pricing plans faq"
+      },
+      {
+       "name": "loft-web-stories-screen",
+       "slug": "web-stories-screen",
+       "title": "News and stories",
+       "description": "All of them, the newest one large.",
+       "words": "blog articles list landing"
+      },
+      {
+       "name": "loft-web-story-screen",
+       "slug": "web-story-screen",
+       "title": "One story",
+       "description": "To read, with what comes next.",
+       "words": "blog article post landing"
+      },
+      {
        "name": "loft-get-screen",
        "slug": "get-screen",
        "title": "Get the app",
@@ -2637,6 +2796,20 @@
    "href": "/gantry",
    "cover": "gantry-service-screen",
    "flows": [
+    {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages of running copies that you can push to and break.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "gantry-site-home-screen",
+      "gantry-site-page-screen",
+      "gantry-website",
+      "gantry-website-parts",
+      "gantry-fleet"
+     ],
+     "href": "/gantry/landing"
+    },
     {
      "id": "sign-up",
      "title": "Sign up",
@@ -3542,6 +3715,57 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "The pages that sell the app, with parts of it to try.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "gantry-site-home-screen",
+       "slug": "site-home-screen",
+       "title": "Website home",
+       "description": "The title among the copies that run, and the app under it.",
+       "words": "landing page hero marketing home"
+      },
+      {
+       "name": "gantry-site-page-screen",
+       "slug": "site-page-screen",
+       "title": "Website page",
+       "description": "One thing to try, right after the title.",
+       "words": "landing page feature product marketing"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame, the sections, and the squares.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "gantry-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "The bar, its menus, the phone menu and the footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "gantry-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, a link, a browser, and a window with the app.",
+       "words": "landing feature product window section browser"
+      },
+      {
+       "name": "gantry-fleet",
+       "slug": "fleet",
+       "title": "Fleet",
+       "description": "Copies as squares that break, come back and change version.",
+       "words": "instances replicas rollout hero canvas grid"
+      }
+     ]
+    },
     {
      "id": "buttons",
      "title": "Buttons and choices",
@@ -5259,6 +5483,18 @@
    "href": "/parley",
    "cover": "parley-form-screen",
    "flows": [
+    {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages that sell it, and each one asks a question.",
+     "words": "landing page marketing website home pricing features saas",
+     "parts": [
+      "parley-player",
+      "parley-builder-screen",
+      "parley-plans"
+     ],
+     "href": "/parley/landing"
+    },
     {
      "id": "sign-up",
      "title": "Sign up",
@@ -7191,6 +7427,21 @@
    "cover": "vane-home-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages that measure your own visit while you read them.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "vane-site-home-screen",
+      "vane-site-page-screen",
+      "vane-website",
+      "vane-website-parts",
+      "vane-horizon",
+      "vane-visit-line"
+     ],
+     "href": "/vane/landing"
+    },
+    {
      "id": "sign-in",
      "title": "Sign in and sign up",
      "text": "Password, code, company login or provider, and a new password when forgotten.",
@@ -7758,6 +8009,71 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "The pages that sell the app, with parts of it to try.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "vane-site-home-screen",
+       "slug": "site-home-screen",
+       "title": "Website home",
+       "description": "A live line in the sky, and the app under it.",
+       "words": "landing page hero marketing home"
+      },
+      {
+       "name": "vane-site-page-screen",
+       "slug": "site-page-screen",
+       "title": "Website page",
+       "description": "One thing to try, right after the title.",
+       "words": "landing page feature product marketing"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame, the sections, and the lines of a visit.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "vane-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "The bar, its menus, the phone menu and the footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "vane-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, a link, and a window with the app.",
+       "words": "landing feature product window section"
+      },
+      {
+       "name": "vane-horizon",
+       "slug": "horizon",
+       "title": "Horizon",
+       "description": "What one person does right now, as a line that moves.",
+       "words": "live realtime line hero activity"
+      },
+      {
+       "name": "vane-visit-line",
+       "slug": "visit-line",
+       "title": "Visit line",
+       "description": "A whole visit, to drag along from page to page.",
+       "words": "timeline session scrubber journey"
+      },
+      {
+       "name": "vane-visit",
+       "slug": "visit",
+       "title": "Visit words",
+       "description": "What a visit is made of, and how to say it.",
+       "words": "session types helpers"
+      }
+     ]
+    },
     {
      "id": "charts",
      "title": "Charts",
@@ -8960,6 +9276,23 @@
    "cover": "coffer-home-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages that sell it, with the real app in them.",
+     "words": "landing page marketing website home hero menu footer pricing story security",
+     "parts": [
+      "coffer-web-home-screen",
+      "coffer-web-page-screen",
+      "coffer-web-prices-screen",
+      "coffer-web-story-screen",
+      "coffer-website",
+      "coffer-website-parts",
+      "coffer-website-month",
+      "coffer-rings"
+     ],
+     "href": "/coffer/landing"
+    },
+    {
      "id": "sign-in",
      "title": "Sign in",
      "text": "Email and password, a new account, or a forgotten password.",
@@ -9600,6 +9933,13 @@
        "title": "Mark",
        "description": "The mark, with or without the name.",
        "words": "logo brand"
+      },
+      {
+       "name": "coffer-rings",
+       "slug": "rings",
+       "title": "Rings of a business",
+       "description": "One ring for each month, as wide as what it left.",
+       "words": "tree rings chart slider history months landing"
       }
      ]
     },
@@ -9609,6 +9949,27 @@
      "text": "The way in, the menus and the search.",
      "kind": "block",
      "parts": [
+      {
+       "name": "coffer-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "A green bar with its menu, and a footer to start from.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "coffer-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A title, a part beside its words, and a green band.",
+       "words": "landing feature split band product window"
+      },
+      {
+       "name": "coffer-website-month",
+       "slug": "website-month",
+       "title": "A month, day by day",
+       "description": "What happens in a month, beside a ring that closes.",
+       "words": "landing scroll story sticky steps timeline"
+      },
       {
        "name": "coffer-sign-in-form",
        "slug": "sign-in-form",
@@ -10068,6 +10429,34 @@
      "text": "Whole pages, before they are joined to data.",
      "kind": "screen",
      "parts": [
+      {
+       "name": "coffer-web-home-screen",
+       "slug": "web-home-screen",
+       "title": "Website home",
+       "description": "The months of a business as rings, then the app itself.",
+       "words": "landing marketing home hero"
+      },
+      {
+       "name": "coffer-web-page-screen",
+       "slug": "web-page-screen",
+       "title": "Website page",
+       "description": "Large words, the real thing under them, then your sections.",
+       "words": "landing marketing feature"
+      },
+      {
+       "name": "coffer-web-prices-screen",
+       "slug": "web-prices-screen",
+       "title": "Website prices",
+       "description": "Every price, a month to add up, and what people ask.",
+       "words": "landing marketing pricing calculator faq"
+      },
+      {
+       "name": "coffer-web-story-screen",
+       "slug": "web-story-screen",
+       "title": "Website story",
+       "description": "A customer month by month, beside the rings they made.",
+       "words": "landing marketing case study article scroll"
+      },
       {
        "name": "coffer-auth-screen",
        "slug": "auth-screen",
@@ -10627,6 +11016,24 @@
    "cover": "latch-overview-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages, each about one line of a sign in box.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "latch-site-home-screen",
+      "latch-site-page-screen",
+      "latch-website",
+      "latch-website-parts",
+      "latch-box-map",
+      "latch-door-wall",
+      "latch-door-line",
+      "latch-door-lines",
+      "latch-next-line"
+     ],
+     "href": "/latch/landing"
+    },
+    {
      "id": "sign-in",
      "title": "Sign in",
      "text": "An email, then a password or a code.",
@@ -11114,6 +11521,85 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "The pages that sell the app, with parts of it to try.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "latch-site-home-screen",
+       "slug": "site-home-screen",
+       "title": "Website home",
+       "description": "A title, two buttons, and the box with its app.",
+       "words": "landing page hero marketing home"
+      },
+      {
+       "name": "latch-site-page-screen",
+       "slug": "site-page-screen",
+       "title": "Website page",
+       "description": "One line of the box, large, beside its words.",
+       "words": "landing page feature product marketing"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame, the box with its app, and a wall of pages.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "latch-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "The bar, a menu of lines, and the footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "latch-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, and a window with the app.",
+       "words": "landing feature window section"
+      },
+      {
+       "name": "latch-box-map",
+       "slug": "box-map",
+       "title": "Box and what is behind it",
+       "description": "Press a part of the box, see its page.",
+       "words": "hero sign in interactive demo lines"
+      },
+      {
+       "name": "latch-door-wall",
+       "slug": "door-wall",
+       "title": "Wall of boxes",
+       "description": "Columns of pages that climb and stop under the pointer.",
+       "words": "marquee columns gallery states"
+      },
+      {
+       "name": "latch-door-line",
+       "slug": "door-line",
+       "title": "Line of the box",
+       "description": "A field, a link or a button, in any size.",
+       "words": "field button picture"
+      },
+      {
+       "name": "latch-door-lines",
+       "slug": "door-lines",
+       "title": "Lines as links",
+       "description": "Every page under the line it is about.",
+       "words": "links menu features grid"
+      },
+      {
+       "name": "latch-next-line",
+       "slug": "next-line",
+       "title": "Next line",
+       "description": "The next page as a large line, on faint traces.",
+       "words": "next page closing call to action"
+      }
+     ]
+    },
     {
      "id": "controls",
      "title": "Buttons and choices",
@@ -12361,6 +12847,21 @@
    "cover": "alcove-feed-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Nine pages that sell it, with the real app in them.",
+     "words": "landing page marketing website home hero menu footer pricing gallery",
+     "parts": [
+      "alcove-web-home-screen",
+      "alcove-web-page-screen",
+      "alcove-website",
+      "alcove-website-parts",
+      "alcove-band",
+      "alcove-trail"
+     ],
+     "href": "/alcove/landing"
+    },
+    {
      "id": "sign-up",
      "title": "Sign up",
      "text": "An email, a few questions about taste, then people to follow.",
@@ -12870,6 +13371,20 @@
        "title": "Covered picture",
        "description": "Says why a picture is covered, and shows it after a press.",
        "words": "sensitive content warning blur nsfw spoiler"
+      },
+      {
+       "name": "alcove-band",
+       "slug": "band",
+       "title": "Band of pictures",
+       "description": "Many pictures as thin slices. Point at one and it opens.",
+       "words": "accordion slices carousel strip hero spectrum colour color"
+      },
+      {
+       "name": "alcove-trail",
+       "slug": "trail",
+       "title": "One leads to the next",
+       "description": "A large picture, what looks like it, and the way back.",
+       "words": "similar related explore grow visual"
       }
      ]
     },
@@ -13076,6 +13591,20 @@
        "title": "First steps",
        "description": "The first few things to do, ticked off by themselves.",
        "words": "onboarding checklist getting started"
+      },
+      {
+       "name": "alcove-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "A menu of pictures, a phone menu and a footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "alcove-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A title, a link, and a window on the app.",
+       "words": "landing feature product window section"
       }
      ]
     },
@@ -13282,6 +13811,20 @@
        "title": "Help",
        "description": "Answers in groups, one answer, and a message to you.",
        "words": "support faq contact knowledge base"
+      },
+      {
+       "name": "alcove-web-home-screen",
+       "slug": "web-home-screen",
+       "title": "Website home",
+       "description": "Pictures by colour, and the app that finds the open one.",
+       "words": "landing marketing home hero"
+      },
+      {
+       "name": "alcove-web-page-screen",
+       "slug": "web-page-screen",
+       "title": "Website page",
+       "description": "Large words, a part to try, then your sections.",
+       "words": "landing marketing feature"
       }
      ]
     }
@@ -13295,6 +13838,27 @@
    "href": "/weft",
    "cover": "weft-overview-screen",
    "flows": [
+    {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages, each about one thing that somebody will do.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "weft-site-home-screen",
+      "weft-site-page-screen",
+      "weft-website",
+      "weft-website-parts",
+      "weft-caught",
+      "weft-someone",
+      "weft-browser-price",
+      "weft-how-strict",
+      "weft-file-wall",
+      "weft-comma",
+      "weft-terminal",
+      "weft-said-again"
+     ],
+     "href": "/weft/landing"
+    },
     {
      "id": "sign-up",
      "title": "Sign up",
@@ -13774,6 +14338,106 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "The pages that sell the app, with parts of it to try.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "weft-site-home-screen",
+       "slug": "site-home-screen",
+       "title": "Website home",
+       "description": "A bug in a shop, the line behind it, the app.",
+       "words": "landing page hero marketing home"
+      },
+      {
+       "name": "weft-site-page-screen",
+       "slug": "site-page-screen",
+       "title": "Website page",
+       "description": "One thing somebody will do as the title, struck once solved.",
+       "words": "landing page feature product marketing"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame, the thread, and things to try before signing up.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "weft-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "The bar, a menu as one sentence, and the footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "weft-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, struck words, and a window with the app.",
+       "words": "landing feature strike window section"
+      },
+      {
+       "name": "weft-caught",
+       "slug": "caught",
+       "title": "Caught before it ships",
+       "description": "A shop charges twice. A thread leads to the line.",
+       "words": "hero bug fix payment demo thread"
+      },
+      {
+       "name": "weft-someone",
+       "slug": "someone",
+       "title": "Someone will",
+       "description": "The other pages as one sentence, struck when read.",
+       "words": "next page closing footer progress visited"
+      },
+      {
+       "name": "weft-browser-price",
+       "slug": "browser-price",
+       "title": "Price from the browser",
+       "description": "Change a price and see what the shop takes.",
+       "words": "security checkout input demo"
+      },
+      {
+       "name": "weft-how-strict",
+       "slug": "how-strict",
+       "title": "How much it says",
+       "description": "Pick quiet or strict, and comments come and go.",
+       "words": "level toggle comments demo"
+      },
+      {
+       "name": "weft-file-wall",
+       "slug": "file-wall",
+       "title": "Wall of files",
+       "description": "Forty files, and a number on the five to read.",
+       "words": "diff list order tour highlight"
+      },
+      {
+       "name": "weft-comma",
+       "slug": "comma",
+       "title": "One comma",
+       "description": "The smallest change, and who has to approve it.",
+       "words": "approval wait automatic demo"
+      },
+      {
+       "name": "weft-terminal",
+       "slug": "terminal",
+       "title": "Terminal to try",
+       "description": "Type a command, or press the next one.",
+       "words": "command line cli console demo"
+      },
+      {
+       "name": "weft-said-again",
+       "slug": "said-again",
+       "title": "Said again",
+       "description": "The same comment three times, until it is a rule.",
+       "words": "repeat comment learn rule"
+      }
+     ]
+    },
     {
      "id": "buttons",
      "title": "Buttons and choices",
@@ -14725,6 +15389,26 @@
    "cover": "sorrel-visit-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages, each with an answer to what a patient says.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "sorrel-site-home-screen",
+      "sorrel-site-page-screen",
+      "sorrel-website",
+      "sorrel-website-parts",
+      "sorrel-talk",
+      "sorrel-waiting-room",
+      "sorrel-last-word",
+      "sorrel-readers",
+      "sorrel-ask-first",
+      "sorrel-shapes",
+      "sorrel-kept"
+     ],
+     "href": "/sorrel/landing"
+    },
+    {
      "id": "sign-up",
      "title": "Sign up",
      "text": "Email, a password, the code and the clinic.",
@@ -15474,6 +16158,99 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "The pages that sell the app, with parts of it to try.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "sorrel-site-home-screen",
+       "slug": "site-home-screen",
+       "title": "Website home",
+       "description": "The title over a talk that becomes a note, then the app.",
+       "words": "landing page hero marketing home"
+      },
+      {
+       "name": "sorrel-site-page-screen",
+       "slug": "site-page-screen",
+       "title": "Website page",
+       "description": "What a patient says as the title, and the answer under it.",
+       "words": "landing page feature product marketing"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame, the marker, and things to try before signing up.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "sorrel-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "The bar, a menu of patients, the phone menu and the footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "sorrel-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, marked words, a face, and a window with the app.",
+       "words": "landing feature highlight marker window section"
+      },
+      {
+       "name": "sorrel-talk",
+       "slug": "talk",
+       "title": "Talk to note",
+       "description": "A talk is marked word by word and becomes a note.",
+       "words": "conversation transcript hero highlight typing demo"
+      },
+      {
+       "name": "sorrel-waiting-room",
+       "slug": "waiting-room",
+       "title": "Waiting room",
+       "description": "The next page as a patient, and a tick on those seen.",
+       "words": "next page closing footer progress visited"
+      },
+      {
+       "name": "sorrel-last-word",
+       "slug": "last-word",
+       "title": "The last word",
+       "description": "One unsure word to settle before the note can be approved.",
+       "words": "review approve uncertain confidence correct"
+      },
+      {
+       "name": "sorrel-readers",
+       "slug": "readers",
+       "title": "Three letters",
+       "description": "Pick something that was said, and see who reads it.",
+       "words": "letter audience compare document highlight"
+      },
+      {
+       "name": "sorrel-ask-first",
+       "slug": "ask-first",
+       "title": "Ask first",
+       "description": "The words for consent, a yes or a no, then the recording.",
+       "words": "consent record permission pause demo"
+      },
+      {
+       "name": "sorrel-shapes",
+       "slug": "shapes",
+       "title": "Shapes of a note",
+       "description": "Choose how long and in which form, and the note follows.",
+       "words": "template length style format demo"
+      },
+      {
+       "name": "sorrel-kept",
+       "slug": "kept",
+       "title": "What is kept",
+       "description": "Set the days and see what is left of a visit.",
+       "words": "retention privacy delete timeline slider"
+      }
+     ]
+    },
     {
      "id": "buttons",
      "title": "Buttons and choices",
@@ -16554,6 +17331,20 @@
    "cover": "tender-payment-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Ten pages that sell it, with parts of the app to try.",
+     "words": "landing page marketing website home hero menu footer pricing",
+     "parts": [
+      "tender-web-home-screen",
+      "tender-web-page-screen",
+      "tender-website",
+      "tender-website-parts",
+      "tender-two-copies"
+     ],
+     "href": "/tender/landing"
+    },
+    {
      "id": "sign-up",
      "title": "Open an account",
      "text": "Email, name and password, the code from the email, and in.",
@@ -17221,6 +18012,57 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "What people read before they open an account.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "tender-web-home-screen",
+       "slug": "web-home-screen",
+       "title": "Website home",
+       "description": "A sale in two copies: theirs and yours.",
+       "words": "landing marketing home hero"
+      },
+      {
+       "name": "tender-web-page-screen",
+       "slug": "web-page-screen",
+       "title": "Website page",
+       "description": "One thing on a wide slip, torn off at the bottom.",
+       "words": "landing marketing feature"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame around its pages, and what stands in them.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "tender-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "Pages hang from the bar as slips. With a footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "tender-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, a paper with two copies, and a window.",
+       "words": "landing feature product window section"
+      },
+      {
+       "name": "tender-two-copies",
+       "slug": "two-copies",
+       "title": "Sale in two copies",
+       "description": "They pay on the left, and your receipt prints.",
+       "words": "hero receipt fee animated checkout"
+      }
+     ]
+    },
     {
      "id": "actions",
      "title": "Buttons and choices",
@@ -19267,6 +20109,20 @@
    "cover": "trellis-calendar-screen",
    "flows": [
     {
+     "id": "landing",
+     "title": "Website",
+     "text": "Twelve pages that sell it, with the real app in them.",
+     "words": "landing page marketing website home hero menu footer pricing salon",
+     "parts": [
+      "trellis-web-home-screen",
+      "trellis-web-page-screen",
+      "trellis-website",
+      "trellis-website-parts",
+      "trellis-day-board"
+     ],
+     "href": "/trellis/landing"
+    },
+    {
      "id": "sign-up",
      "title": "Sign up",
      "text": "Pick a side, then a name, an email and the code.",
@@ -20375,6 +21231,57 @@
     }
    ],
    "groups": [
+    {
+     "id": "website",
+     "title": "Website",
+     "text": "What people read before they sign up.",
+     "kind": "screen",
+     "parts": [
+      {
+       "name": "trellis-web-home-screen",
+       "slug": "web-home-screen",
+       "title": "Website home",
+       "description": "One sentence over a day that fills up.",
+       "words": "landing marketing home hero"
+      },
+      {
+       "name": "trellis-web-page-screen",
+       "slug": "web-page-screen",
+       "title": "Website page",
+       "description": "Opens with one large visit in the page's colour.",
+       "words": "landing marketing feature"
+      }
+     ]
+    },
+    {
+     "id": "website-parts",
+     "title": "Parts of the website",
+     "text": "The frame around its pages, and what stands in them.",
+     "kind": "block",
+     "parts": [
+      {
+       "name": "trellis-website",
+       "slug": "website",
+       "title": "Website frame",
+       "description": "A menu of pages, a phone menu and a footer.",
+       "words": "header navigation menu footer landing"
+      },
+      {
+       "name": "trellis-website-parts",
+       "slug": "website-parts",
+       "title": "Website sections",
+       "description": "A section, a link, and a window on the app.",
+       "words": "landing feature product window section"
+      },
+      {
+       "name": "trellis-day-board",
+       "slug": "day-board",
+       "title": "Day that fills up",
+       "description": "A calendar with photos, where free times get booked.",
+       "words": "hero schedule animated agenda timeline week"
+      }
+     ]
+    },
     {
      "id": "doors",
      "title": "Ways in",

@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/refunds",
     "/license",
+    "/landing-pages",
     "/components",
     "/blocks",
     "/screens",

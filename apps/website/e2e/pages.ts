@@ -43,6 +43,7 @@ export const SITE: Opened[] = [
   "/icons",
   "/icons/lock",
   "/icons/radiator",
+  "/landing-pages",
   "/gradients",
   "/gradients/sunrise",
   "/gradients/tangerine",

@@ -15,7 +15,7 @@ const REST = 50;
 export const WHOLE = { kind: WHOLE_PAGES ? "shell" : "full" } as const;
 
 /** The parts of the site that have pages. The files, the frames and the addresses of accounts are links too, and some of those do something when they are asked for. A test fails when a new part is not here. */
-export const PAGES = /^\/(?:(?:blocks|components|design-system|docs|gradients|icons|library|notify|products|screens|skills|try)(?:\/[\w/-]+)?|license|pricing|privacy|pro|refunds|terms)?$/;
+export const PAGES = /^\/(?:(?:blocks|components|design-system|docs|gradients|icons|landing-pages|library|notify|products|screens|skills|try)(?:\/[\w/-]+)?|license|pricing|privacy|pro|refunds|terms)?$/;
 
 /** People who save data get only what they ask for, and offline there is nothing to get. */
 export function saves() {
