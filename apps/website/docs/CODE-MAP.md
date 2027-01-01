@@ -79,7 +79,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   with that icon picked, so there is no page of details. That page asks for the others at `/api/icons/all`
   (`lib/listed-icons.ts`). Of an icon of Pro the bar has a picture and the way to get Pro, never code. `lib/item-icon.ts`
   has what the bar asks for, at `/api/items/icon/<name>`. A press plays the sound of an icon, and the button in the header
-  turns it off. `components/docs/icon-sound-names.ts` reads which sounds the kit supplies. The wall uses separate previews in `public/icon-sounds/` for the rest, mixed from public recordings using the names and motion descriptions.
+  turns it off. `components/docs/icon-sound-names.ts` reads which sounds the kit supplies. The wall uses separate previews in `public/icon-sounds/` for the rest. They are
+  written from the scores and recordings of Plain Pro, which stay there, so never edit one by hand.
 - `app/(app)/(library)/landing-pages/` and `lib/landing-pages.ts`: `/landing-pages`, the websites that come with the products, one card each. They are
   read from the flow with the id `landing` of each product, so a new one shows up there, in the sidebar and on the page of its product with no page to edit.
 - `app/(app)/(library)/gradients/` and `components/site/gradients/`: `/gradients`, a list like the others (`list.tsx`) whose cards open in the view

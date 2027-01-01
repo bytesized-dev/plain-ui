@@ -161,6 +161,9 @@ const ICON_PAGE: DocContent = {
         { name: "layout.tsx", code: `import { IconSounds } from "@/components/icons/icon-sounds"\n\n<IconSounds />` },
         { name: "settings.tsx", code: `const { on } = useIconSounds()\n\n<Switch checked={on} onCheckedChange={(on) => setIconSounds({ on })} />` },
         "Only a click, a tap or a key plays a sound, never the pointer passing by. `data-silent` keeps a part of the page quiet.",
+        "An icon of your own can have a sound too. Give it a `data-sound` with a name, and hand over what that name plays. A cue can use the recordings that are already there.",
+        { name: "layout.tsx", code: `<IconSounds more={() => import("./my-sounds")} />` },
+        { name: "my-sounds.ts", code: `import type { MoreSounds } from "@/components/icons/icon-player"\n\nexport const scores: MoreSounds["scores"] = {\n  "my-icon": [{ sound: "table-knock", at: 180 }],\n}` },
       ],
     },
     {

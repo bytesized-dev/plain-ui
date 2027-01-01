@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import type { MoreSounds } from "./icon-player"
+
 /*
  * Sound for the icons. Put <IconSounds /> once in your layout. It is silent
  * until someone turns it on, with setIconSounds({ on: true }) or the `on` prop,
@@ -85,21 +87,24 @@ function pressed(target: EventTarget | null) {
 
 function IconSounds({
   sounds,
+  more,
   ...props
 }: Partial<SoundSettings> & {
   /** The address of a sound file of your own by name, or false for one that stays silent. They win over the built-in ones. */
   sounds?: Readonly<Record<string, string | false>>
+  /** Gets scores and recordings of your own, such as () => import("./my-sounds"). It is asked for once, when the sound is turned on. */
+  more?: () => Promise<MoreSounds>
 }) {
   const kept = useIconSounds()
   const on = props.on ?? kept.on
   const volume = props.volume ?? kept.volume
   const player = React.useRef<typeof import("./icon-player")>(undefined)
-  const now = React.useRef({ sounds, volume })
+  const now = React.useRef({ sounds, volume, more })
 
   React.useEffect(() => {
-    now.current = { sounds, volume }
+    now.current = { sounds, volume, more }
     player.current?.setVolume(volume)
-  }, [sounds, volume])
+  }, [sounds, volume, more])
 
   React.useEffect(() => {
     if (!on) return
@@ -110,9 +115,11 @@ function IconSounds({
       if (name && own !== false) void player.current?.prepare(name, own)?.catch(() => {})
     }
     const load = () =>
-      void import("./icon-player").then(
-        (code) => {
+      /* Without the sounds that were added, the built-in ones still play. */
+      void Promise.all([import("./icon-player"), now.current.more?.().catch(() => undefined)]).then(
+        ([code, added]) => {
           if (gone) return
+          if (added) code.add(added)
           player.current = code
           code.setVolume(now.current.volume)
           /* Only prepare the control in use, even on a page with hundreds of icons. */
