@@ -2,20 +2,17 @@
 
 import * as React from "react"
 
+import { later } from "@/lib/later"
 import { looksFrom } from "@/lib/form-kit"
-import { cardOf } from "@/lib/form-share"
-import { mailOf } from "@/lib/form-mail"
-import type { FormTheme } from "@/lib/form-model"
 import { cn } from "@/lib/utils"
 import { THEMES } from "@/components/parley/app/themes"
-import { ParleyMailPreview } from "@/components/parley/blocks/mail-preview"
-import { ParleyPlayer } from "@/components/parley/blocks/player"
-import { ParleyThemeFields } from "@/components/parley/blocks/theme-fields"
-import { room, SiteApp, SiteAsk, SiteNear, SiteNext, SitePhone, SiteSection, SiteText, SiteTitle } from "@/components/parley/site/parts"
-import { contentOf, formOf } from "@/components/parley/site/sample"
+import { room, SiteApp, SiteAsk, SiteNear, SiteNext, SiteSection, SiteText, SiteTitle } from "@/components/parley/site/parts"
 import { useVisit } from "@/components/parley/site/visit"
-import { ParleyArt } from "@/components/parley/ui/art"
 import { themeStyle } from "@/components/parley/ui/theme"
+
+/* What is heavy comes in a file of its own, after the page. */
+const Everywhere = later(() => import("@/components/parley/site/looks-parts").then((file) => file.Everywhere))
+const OwnLook = later(() => import("@/components/parley/site/looks-parts").then((file) => file.OwnLook))
 
 const COLOURS = ["#c2410c", "#2f9e6e", "#1f5fd0", "#8a3fa8", "#e0a800", "#c2255c"]
 
@@ -80,48 +77,10 @@ function ParleySiteLooks() {
 
       <SiteSection>
         <SiteTitle className="max-w-[14ch]">Then change any part of it.</SiteTitle>
-        <SiteNear className="mt-12 min-h-[1579px] lg:min-h-[760px]"><OwnLook key={theme.id} start={theme} /></SiteNear>
+        <SiteNear className="mt-12 min-h-[1579px] lg:min-h-[760px]"><SiteApp><OwnLook key={theme.id} start={theme} swatches={COLOURS} /></SiteApp></SiteNear>
       </SiteSection>
       <SiteNext page="looks" />
     </>
-  )
-}
-
-/* The form, the card of its link and the email after it, all from the same theme. */
-function Everywhere({ theme }: { theme: FormTheme }) {
-  const form = React.useMemo(() => ({ ...contentOf("spring"), theme }), [theme])
-  const record = formOf("spring")
-  const card = cardOf(record.name, { ...form, welcome: record.draft.welcome, theme: { ...theme, picture: theme.picture ?? "/samples/parley/wheel.webp" } })
-  const mail = mailOf({ kind: "thanks", mail: { ...record.settings.mails!.thanks!, answers: false }, content: form, name: record.name, by: "Fernhill Studio", owner: "jo@example.com", answer: { values: { who: { first: "Ada", last: "Costa", email: "ada@example.com" } }, hidden: {} } })!
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-[330px_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-      <SitePhone role="group" aria-label="The form on a phone" className="max-lg:mx-auto"><ParleyPlayer key={theme.id} content={form} trial /></SitePhone>
-      <figure className="grid gap-4">
-        <div className="overflow-hidden rounded-[18px] bg-white text-[#1d1a1e] shadow-[0_16px_40px_-14px_rgb(0_0_0/0.4)]">
-          <div className="aspect-[1.9]"><ParleyArt src={card.picture!} /></div>
-          <div className="p-5">
-            <p className="text-[18px] font-semibold">{card.title}</p>
-            <p className="mt-1 text-[15px] text-[#5b555d]">{card.text}</p>
-          </div>
-        </div>
-        <figcaption className="text-[17px] text-ink-2">The link, in a chat</figcaption>
-      </figure>
-      <figure className="grid min-w-0 gap-4">
-        <SiteApp><ParleyMailPreview mail={mail} /></SiteApp>
-        <figcaption className="text-[17px] text-ink-2">The email, after they answer</figcaption>
-      </figure>
-    </div>
-  )
-}
-
-function OwnLook({ start }: { start: FormTheme }) {
-  const [theme, setTheme] = React.useState(start)
-  const form = React.useMemo(() => ({ ...contentOf("spring"), theme }), [theme])
-  return (
-    <div className="grid overflow-hidden rounded-[28px] border border-line lg:grid-cols-[360px_minmax(0,1fr)]">
-      <div tabIndex={0} role="group" aria-label="The parts of the look" className="bg-page p-6 focus-ring-inset lg:h-[760px] lg:overflow-y-auto"><ParleyThemeFields theme={theme} onEdit={(change) => setTheme((now) => ({ ...now, ...change }))} swatches={COLOURS} name="Your studio" /></div>
-      <div className="h-[700px] lg:h-[760px] [&_[data-scroll]]:overscroll-auto"><ParleyPlayer content={form} trial /></div>
-    </div>
   )
 }
 

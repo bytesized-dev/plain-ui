@@ -45,7 +45,7 @@ function ParleySiteHome() {
           <div role="radiogroup" aria-labelledby="need" className="flex flex-wrap gap-2">
             {NEEDS.map((one, n) => (
               <label key={one.form} className="relative flex min-h-11 cursor-pointer items-center rounded-[12px] border border-line-field px-4 text-[16px] hover:bg-hover has-checked:border-ink has-checked:bg-ink has-checked:text-page has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--focus)">
-                <input type="radio" name="need" checked={at === n} onChange={() => (setAt(n), setTouched(false))} className="absolute inset-0 size-full cursor-pointer appearance-none opacity-0" />
+                <input type="radio" name="need" checked={at === n} onChange={() => (setAt(n), setTouched(true))} className="absolute inset-0 size-full cursor-pointer appearance-none opacity-0" />
                 {one.name}
               </label>
             ))}
@@ -128,9 +128,9 @@ function Asked() {
           <li key={one.id}>
             <Link href={sitePath(one.id)} className="group grid min-h-22 grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 rounded-[14px] py-4 -mx-3 px-3 hover:bg-hover focus-ring">
               <span aria-hidden className="text-[15px] font-semibold text-brand tabular-nums">{n + 1}</span>
-              <span>
+              <span className="min-w-0">
                 <span className="block text-[clamp(21px,2vw,28px)] leading-tight font-medium tracking-[-0.02em]">{one.ask}</span>
-                {visit[one.id] && <span className="mt-1 block text-[15px] text-ink-2">You said: {visit[one.id]}</span>}
+                {visit[one.id] && <span className="mt-1 block text-[15px] wrap-anywhere text-ink-2">You said: {visit[one.id]}</span>}
               </span>
               {visit[one.id] ? <CheckIcon aria-hidden play="none" className="size-5 text-brand" /> : <ArrowRightIcon aria-hidden play="none" className="size-5 text-ink-3 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />}
             </Link>

@@ -32,7 +32,7 @@ export const FITS: Record<string, string[]> = {
 /** Prices are in cents. Change them, and what each plan gives, to your own. */
 export const PLANS: ParleyPlan[] = [
   { id: "free", name: "Free", about: "For a form now and then.", price: { monthly: 0, yearly: 0 }, features: ["100 answers a month", "As many forms as you like", "Every kind of question", "Your answers as a file"] },
-  { id: "studio", name: "Studio", about: "For one person who asks for a living.", price: { monthly: 1900, yearly: 19000 }, suggested: true, features: ["1,000 answers a month", "Your own look, without our name", "Webhooks and other apps", "Files from the people who answer"] },
+  { id: "studio", name: "Studio", about: "For one person who works with forms.", price: { monthly: 1900, yearly: 19000 }, suggested: true, features: ["1,000 answers a month", "Your own look, without our name", "Webhooks and other apps", "Files from the people who answer"] },
   { id: "team", name: "Team", about: "For everyone who works with the answers.", price: { monthly: 1500, yearly: 15000 }, perSeat: true, features: ["10,000 answers a month", "Everything in Studio, for each person", "Roles, and one bill", "Access keys"] },
 ]
 export const PLAN_LIMITS: Record<string, number> = { free: 100, studio: 1000, team: 10000 }

@@ -91,7 +91,10 @@ function ParleyPlayer({
   const { questions, endings, theme } = content
   const words = wordsFor(content.language, content.words)
   const first: ParleyPlace = content.welcome ? { at: "welcome" } : questions[0] ? { at: "question", id: questions[0].id } : { at: "ending", id: endings[0].id }
-  const [place, setPlace] = React.useState<ParleyPlace>(defaultPlace ?? first)
+  const [kept, setPlace] = React.useState<ParleyPlace>(defaultPlace ?? first)
+  /* In a preview the part that is open can be deleted, and then it starts at the first one again. */
+  const gone = kept.at === "welcome" ? !content.welcome : !(kept.at === "question" ? questions : endings).some((one) => one.id === kept.id)
+  const place = gone ? first : kept
   const [values, setValues] = React.useState<FormValues>(defaultValues ?? {})
   /* In a quiz that says it right away: what was marked. It can't be changed any more. */
   const tells = content.quiz?.by === "right" && !!content.quiz.tell

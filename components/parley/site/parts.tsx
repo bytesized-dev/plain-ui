@@ -38,7 +38,7 @@ function SiteSection({ className, ...props }: React.ComponentProps<"section">) {
  * The opening of a page: its number, its question, and the place to answer it. `onAnswer` gets what they said in words, and
  * the count at the top goes up.
  */
-function SiteAsk({ page, lang, title, text, question, value, onValueChange, children, className, aside, ...props }: Pick<ParleyQuestionProps, "onTimes" | "onPicked" | "trial"> & {
+function SiteAsk({ page, lang, title, text, question, value, onValueChange, children, className, beside, ...props }: Pick<ParleyQuestionProps, "onTimes" | "onPicked" | "trial"> & {
   page: string
   lang?: string
   title?: string
@@ -48,29 +48,27 @@ function SiteAsk({ page, lang, title, text, question, value, onValueChange, chil
   value?: FormValue
   onValueChange?: (value: FormValue | undefined) => void
   children?: (titleId: string) => React.ReactNode
-  /** Beside the answer on a wide window. */
-  aside?: React.ReactNode
+  /** What the answer changes, beside it on a wide window. */
+  beside?: React.ReactNode
   className?: string
 }) {
   const id = React.useId()
   const at = SITE_PAGES.findIndex((one) => one.id === page)
   return (
-    <section aria-labelledby={id} className={cn(room, "pt-12 md:pt-20", className)}>
-      <div className={cn(aside && "grid items-end gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]")}>
-        <div>
-          <SiteTitle as="h1" id={id} lang={lang} tabIndex={-1} className="max-w-[14ch] outline-none">
-            <span aria-hidden className="me-[0.28em] inline-block align-[0.42em] text-[max(17px,0.36em)] font-semibold tracking-normal text-brand tabular-nums">{at + 1}</span>
-            {title ?? SITE_PAGES[at].ask}
-          </SiteTitle>
-          <SiteText lang={lang} className="mt-5 md:text-[20px]">{text}</SiteText>
+    <section aria-labelledby={id} className={cn(room, "pt-12 md:pt-20", beside && "grid items-start gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]", className)}>
+      <div className="min-w-0">
+        <SiteTitle as="h1" id={id} lang={lang} tabIndex={-1} className="max-w-[14ch] outline-none">
+          <span aria-hidden className="me-[0.28em] inline-block align-[0.42em] text-[max(17px,0.36em)] font-semibold tracking-normal text-brand tabular-nums">{at + 1}</span>
+          {title ?? SITE_PAGES[at].ask}
+        </SiteTitle>
+        <SiteText lang={lang} className="mt-5 md:text-[20px]">{text}</SiteText>
+        {/* On the page itself a letter picks nothing, so none is shown. */}
+        <div className={cn("mt-9 [&_label_.uppercase]:hidden", asForm)}>
+          {question && onValueChange && <ParleyQuestion question={question} value={value} onValueChange={onValueChange} words={wordsFor(lang ?? "en")} labelledBy={id} {...props} />}
+          {children?.(id)}
         </div>
-        {aside}
       </div>
-      {/* On the page itself a letter picks nothing, so none is shown. */}
-      <div className={cn("mt-9 [&_label_.uppercase]:hidden", asForm)}>
-        {question && onValueChange && <ParleyQuestion question={question} value={value} onValueChange={onValueChange} words={wordsFor(lang ?? "en")} labelledBy={id} {...props} />}
-        {children?.(id)}
-      </div>
+      {beside}
     </section>
   )
 }
@@ -80,7 +78,7 @@ function SiteNext({ page }: { page?: string }) {
   const next = SITE_PAGES[SITE_PAGES.findIndex((one) => one.id === page) + 1]
   if (!next) return null
   return (
-    <section className={cn(room, "pt-28 md:pt-44")}>
+    <section className={cn(room, "pt-24 md:pt-32")}>
       <Link href={sitePath(next.id)} className="group block w-fit rounded-[16px] outline-offset-8 focus-ring">
         <span className="block text-[17px] text-ink-2">Next question</span>
         <span className={cn(voice, "mt-3 block max-w-[16ch] text-[clamp(36px,5.6vw,80px)] leading-[1.02]")}>
@@ -99,14 +97,14 @@ function SiteApp({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** A file that did not come can be asked for again, and the rest of the page stays. */
-class Again extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
-  state = { failed: false }
-  static getDerivedStateFromError = () => ({ failed: true })
+class Again extends React.Component<{ children: React.ReactNode }, { failed: boolean; away: boolean }> {
+  state = { failed: false, away: false }
+  static getDerivedStateFromError = (error: Error) => ({ failed: true, away: /chunk|import|fetch|load/i.test(`${error?.name} ${error?.message}`) })
   render() {
     if (!this.state.failed) return this.props.children
     return (
       <div className="grid size-full min-h-[inherit] place-items-center p-6">
-        <ParleyNotice tone="danger" title="This part did not load." action={<ParleyButton kind="outline" size="sm" onClick={() => this.setState({ failed: false })}>Try again</ParleyButton>}>Check your connection.</ParleyNotice>
+        <ParleyNotice tone="danger" title={this.state.away ? "This part did not load." : "This part stopped."} action={<ParleyButton kind="outline" size="sm" onClick={() => this.setState({ failed: false })}>Try again</ParleyButton>}>{this.state.away ? "Check your connection." : "It starts over when you try again."}</ParleyNotice>
       </div>
     )
   }

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 
 import { problemIn } from "@/lib/block-hooks"
 import { ParleyWaiting } from "@/components/parley/app/gate"
@@ -17,6 +17,12 @@ import { PanelAuthScreen, type PanelAuthStep } from "@/components/screens/panel-
 
 /** Sign in, joined to the data. Someone who is in already goes on to the app. The link in an email opens `?step=new-password`. */
 function SignInPage() {
+  return <React.Suspense fallback={<ParleyWaiting />}><SignIn /></React.Suspense>
+}
+
+function SignIn() {
+  /* Read from the router: the address of the window is still the old one while a link brings this page. */
+  const step = useSearchParams().get("step")
   const { ready, failed, data, store } = useParley()
   const router = useRouter()
   const { api } = store
@@ -41,7 +47,6 @@ function SignInPage() {
   }, [data, entering, router])
 
   if (!ready || failed || (data && !entering)) return <ParleyWaiting />
-  const step = new URLSearchParams(window.location.search).get("step")
   /* The server let them in, so who they are is loaded. The screen says when it is time to open the app. */
   async function enter(call: Promise<unknown>, email = "") {
     const answer = await call
@@ -67,6 +72,7 @@ function SignInPage() {
     )
   return (
     <PanelAuthScreen
+      key={step}
       logo={<ParleyMark bare className="text-[16px] md:text-[17px]" />}
       /* The logo stands where it does over the menu. */
       className="max-md:has-[>header]:px-4.5 [&>header_a]:gap-2.5 [&>header>div:first-child]:text-[16px] md:[&>header]:h-19 md:[&>header]:ps-2.5 md:[&>header]:pt-5 md:[&>header>div:first-child]:text-[17px]"

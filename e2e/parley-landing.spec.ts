@@ -66,6 +66,33 @@ if (touchedProduct("parley"))
       await expect(page.getByRole("group", { name: "The same form on a phone" }).getByRole("heading", { name: /What shall we make\?/ })).toBeVisible();
     });
 
+    test("every question can be deleted, and a long answer fits", async ({ page }) => {
+      await page.goto(SITE);
+      await ready(page);
+      const app = page.getByRole("group", { name: /^The app, with the form/ });
+      const phone = page.getByRole("group", { name: "The same form on a phone" });
+      await app.getByRole("button", { name: "Delete", exact: true }).click();
+      await expect(phone.getByRole("heading", { name: /How do you like to work/ })).toBeVisible();
+      for (const left of [1, 0]) {
+        await app.getByRole("button", { name: "Delete", exact: true }).click();
+        await expect(app.getByRole("region", { name: "Questions" }).getByRole("listitem")).toHaveCount(left);
+      }
+      await expect(phone.getByRole("heading")).toBeVisible();
+
+      await page.goto(`${SITE}/questions`);
+      await ready(page);
+      const ask = page.getByRole("textbox", { name: /What would you like to ask/ });
+      await ask.fill("   ");
+      await expect(page.getByRole("progressbar", { name: /^0 of 9/ })).toBeVisible();
+      await ask.fill("w".repeat(110));
+      for (const id of ["", "/prices"]) {
+        await page.goto(SITE + id);
+        await ready(page);
+        await expect(page.getByText("w".repeat(110)).first()).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id).toBe(true);
+      }
+    });
+
     test("each answer changes its page, and the last page knows them all", async ({ page }) => {
       await page.goto(`${SITE}/questions`);
       await ready(page);
@@ -129,6 +156,7 @@ if (touchedProduct("parley"))
       await expect(page.getByText("Team fits. It has room for 10,000.")).toBeVisible();
       await page.getByRole("button", { name: "Get Studio" }).click();
       await expect(page).toHaveURL(/\/parley\/sign-in\?step=sign-up&next=/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(/sign up|account/i);
       expect(await page.evaluate(() => sessionStorage.getItem("parley-plan"))).toBe("/parley/checkout?plan=studio&cycle=monthly");
     });
   });

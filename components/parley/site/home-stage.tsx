@@ -29,7 +29,7 @@ function HomeStage({ form, touched, onTouch, onNext }: { form: string; /** Someo
 function Stage({ form, touched, onTouch, onNext }: React.ComponentProps<typeof HomeStage>) {
   const [content, setContent] = React.useState<FormContent>(() => contentOf(form))
   const [answers, setAnswers] = React.useState<FormAnswer[]>(() => answersTo(form))
-  const [selected, select] = React.useState(content.questions[0].id)
+  const [selected, select] = React.useState(() => content.questions[0].id)
   const [view, setView] = React.useState<"questions" | "answers">("questions")
   const stage = React.useRef<HTMLDivElement>(null)
   const phone = React.useRef<HTMLDivElement>(null)

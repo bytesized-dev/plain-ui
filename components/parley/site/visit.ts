@@ -38,7 +38,7 @@ export function useVisit() {
   const visit = React.useSyncExternalStore(watch, read, () => NONE)
   const say = React.useCallback((page: string, text: string) => {
     const next = { ...read() }
-    if (text) next[page] = text.slice(0, 200)
+    if (text.trim()) next[page] = text.slice(0, 200)
     else delete next[page]
     if (next[page] !== read()[page]) write(next)
   }, [])

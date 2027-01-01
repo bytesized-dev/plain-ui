@@ -3,16 +3,19 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { emptyContent, makeQuestion, readQuestions, type FormKind } from "@/lib/form-model"
+import { later } from "@/lib/later"
+import { readQuestions, type FormContent, type FormKind, type FormQuestion } from "@/lib/form-model"
 import { cn } from "@/lib/utils"
 import { paths } from "@/components/parley/app/paths"
 import { TEMPLATES } from "@/components/parley/app/templates"
 import { THEMES } from "@/components/parley/app/themes"
-import { ParleyPlayer } from "@/components/parley/blocks/player"
 import { asForm, room, SiteAsk, SiteNear, SiteNext, SiteSection, SiteText, SiteTitle } from "@/components/parley/site/parts"
 import { useVisit } from "@/components/parley/site/visit"
 import { PARLEY_KINDS, ParleyKind } from "@/components/parley/ui/kind"
 import { answerLine, themeStyle } from "@/components/parley/ui/theme"
+
+/* What is heavy comes in a file of its own, after the page. */
+const OneKind = later(() => import("@/components/parley/site/questions-parts").then((file) => file.OneKind))
 
 const themeOf = (id: string) => THEMES.find((one) => one.id === id)!
 const LIST = `What is your name?
@@ -52,7 +55,7 @@ function ParleySiteQuestions() {
             </div>
           ))}
         </div>
-        <SiteNear soon className="sticky top-[68px] z-10 h-[330px] overflow-hidden rounded-[22px] bg-fill max-lg:order-first max-lg:shadow-(--elev-pop) md:top-27 lg:top-32 lg:h-[620px] lg:rounded-[28px]"><OneKind kind={kind} title={asked} /></SiteNear>
+        <SiteNear soon className="sticky top-[68px] z-10 h-[330px] overflow-hidden rounded-[22px] bg-fill max-lg:order-first max-lg:shadow-(--elev-pop) md:top-27 lg:top-32 lg:h-[560px] lg:rounded-[28px]"><OneKind kind={kind} title={asked} /></SiteNear>
       </div>
 
       <SiteSection>
@@ -89,7 +92,10 @@ function ParleySiteQuestions() {
           {TEMPLATES.map((one) => (
             <li key={one.id} className="snap-start">
               <Link href={paths.template(one.id)} style={themeStyle(one.content.theme)} className="flex h-[380px] w-[300px] flex-col justify-between rounded-[24px] p-7 shadow-[inset_0_0_0_1px_var(--line)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--focus)">
-                <span className="text-[27px] leading-[1.18] font-medium text-balance">{(one.content.welcome?.title ?? one.content.questions[0].title).replace(/,? ?\{\{[^}]+\}\}/g, "")}</span>
+                <span>
+                  <span className="block text-[25px] leading-[1.18] font-medium text-balance">{(first(one.content).title).replace(/,? ?\{\{[^}]+\}\}/g, "")}</span>
+                  <Way question={first(one.content)} />
+                </span>
                 <span className="text-[16px] text-ink-2">{one.name}</span>
               </Link>
             </li>
@@ -101,16 +107,14 @@ function ParleySiteQuestions() {
   )
 }
 
-/* What each way needs before it can be answered. */
-const NAMES = ["Very well", "Well enough", "Not so well"]
-function OneKind({ kind, title }: { kind: FormKind; title: string }) {
-  const content = React.useMemo(() => {
-    const one = makeQuestion(kind, title.trim() || "How was your first week?")
-    const options = kind === "picture" ? ["cup", "mugs", "jars", "bottles"].map((name, n) => ({ id: name, label: ["One cup", "Two mugs", "The jars", "The bottles"][n], picture: `/samples/parley/${name}.webp` })) : one.options && NAMES.map((label, n) => ({ id: String(n), label }))
-    const rows = one.rows && ["The people", "The work", "The coffee"].map((label, n) => ({ id: String(n), label }))
-    return { ...emptyContent(), numbers: false, progress: false, theme: themeOf("blush"), questions: [{ ...one, id: "one", required: false, ...(options && { options }), ...(rows && { rows }) }], endings: [{ id: "done", title: "That is all there is to it", text: "One question, answered.", again: true }] }
-  }, [kind, title])
-  return <ParleyPlayer key={kind} content={content} trial className="[&_[data-scroll]]:overscroll-auto" />
+/* The first question that has something to see, and how someone answers it. */
+const first = ({ questions }: FormContent) => questions.find((one) => one.options?.length || one.kind === "rating" || one.kind === "scale") ?? questions.find((one) => one.kind !== "statement") ?? questions[0]
+function Way({ question }: { question: FormQuestion }) {
+  if (question.options?.length)
+    return <span aria-hidden className="mt-6 grid gap-2">{question.options.slice(0, 3).map((one) => <span key={one.id} className="flex min-h-10 items-center rounded-(--corner) border border-line-field px-4 text-[15px] leading-tight text-ink">{one.label}</span>)}</span>
+  if (question.kind === "rating" || question.kind === "scale")
+    return <span aria-hidden className="mt-6 flex gap-1.5">{[1, 2, 3, 4, 5].map((n) => <span key={n} className="grid size-10 place-items-center rounded-(--corner) border border-line-field text-[15px]">{n}</span>)}</span>
+  return <span aria-hidden className="mt-14 block border-b-2 border-line-field" />
 }
 
 export { ParleySiteQuestions }

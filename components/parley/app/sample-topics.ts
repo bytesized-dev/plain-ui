@@ -12,7 +12,7 @@ const ABOUT: [name: string, words: RegExp][] = [
   ["How it felt", /slept|great|looking forward/i],
 ]
 const GOOD = /great|good|slept|come back|looking forward|love/i
-const BAD = /cold|late|allerg|slower|more time|nothing works/i
+const BAD = /cold|late|allerg|more time|nothing works/i
 
 export function sampleTopics(answers: FormAnswer[], questionId: string): FormTopic[] {
   const written = answers.flatMap((answer) => (typeof answer.values[questionId] === "string" ? [{ id: answer.id, text: answer.values[questionId] }] : []))

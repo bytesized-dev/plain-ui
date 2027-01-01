@@ -32,6 +32,8 @@ function ParleySiteFrame({ children }: { children: React.ReactNode }) {
     setOpen(undefined)
   }
   const said = SITE_PAGES.filter((one) => visit[one.id]).length
+  /* On the page about looks, the whole page wears the one that was picked. */
+  const worn = pathname === sitePath("looks") ? THEMES.find((one) => one.name === visit.looks) : undefined
 
   function close(back = false) {
     setOpen(undefined)
@@ -65,7 +67,7 @@ function ParleySiteFrame({ children }: { children: React.ReactNode }) {
   }, [open])
 
   return (
-    <div className="flex min-h-dvh flex-col bg-page">
+    <div style={worn && themeStyle(worn)} className="flex min-h-dvh flex-col bg-page transition-colors duration-500 motion-reduce:transition-none">
       <a href="#page" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-[10px] focus:bg-surface focus:px-4 focus:py-2.5">Skip to the page</a>
       <header
         ref={bar}
@@ -124,9 +126,9 @@ function Menu({ open, here, visit, onGo }: { open: string; here: string; visit: 
                 className="grid grid-cols-[28px_minmax(0,1fr)] rounded-[14px] px-2 py-2.5 hover:bg-hover focus-ring lg:px-3 lg:py-3.5"
               >
                 <span aria-hidden className="pt-1 text-[14px] font-semibold text-brand tabular-nums">{numberOf(one)}</span>
-                <span>
+                <span className="min-w-0">
                   <span className={cn(voice, "block text-[24px] leading-tight lg:text-[30px]")}>{one.name}</span>
-                  <span className="mt-1 block text-[15px] text-ink-2">{visit[one.id] ? `You said: ${visit[one.id]}` : one.about}</span>
+                  <span className="mt-1 block text-[15px] wrap-anywhere text-ink-2">{visit[one.id] ? `You said: ${visit[one.id]}` : one.about}</span>
                 </span>
               </Link>
             </li>
@@ -148,7 +150,7 @@ function Menu({ open, here, visit, onGo }: { open: string; here: string; visit: 
 /** The end of every page is the last page of a form: thank you, a way on, and who made it. */
 function Foot(props: React.ComponentProps<"footer">) {
   return (
-    <footer className="mt-28 overflow-hidden bg-(--stage) text-[#f4f1f5] md:mt-44" {...props}>
+    <footer className="mt-24 overflow-hidden bg-(--stage) text-[#f4f1f5] md:mt-32" {...props}>
       <div className={cn(room, "pt-16 md:pt-24")}>
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div>

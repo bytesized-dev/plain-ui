@@ -17621,6 +17621,41 @@
           "path": "routes/app/parley/landing/sharing/page.tsx",
           "type": "registry:page",
           "target": "app/parley/landing/sharing/page.tsx"
+        },
+        {
+          "path": "components/parley/site/answers-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/answers-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/follow-up-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/follow-up-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/looks-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/looks-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/paths-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/paths-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/questions-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/questions-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/sharing-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/sharing-parts.tsx"
+        },
+        {
+          "path": "components/parley/site/languages-parts.tsx",
+          "type": "registry:component",
+          "target": "@components/parley/site/languages-parts.tsx"
         }
       ]
     },
