@@ -173,6 +173,8 @@ type Note = Ready & { cue?: IconCue }
 const made = new Map<string, Promise<Ready>>()
 const lastPlayed = new Map<string, number>()
 let voices: Voice[] = []
+/* The ones that fade. Without something that holds on to it, Chrome can throw a recording away before it says that it has ended. */
+const fading = new Set<Voice>()
 let context: AudioContext | undefined
 let master: GainNode | undefined
 let echo: ConvolverNode | undefined
@@ -298,6 +300,7 @@ function stop(voice: Voice) {
   voice.gain.gain.setTargetAtTime(0, context.currentTime, 0.008)
   for (const source of voice.sources) source.stop(context.currentTime + 0.06)
   voices = voices.filter((one) => one !== voice)
+  fading.add(voice)
 }
 
 /** Fades out all that plays, and what was about to. */
@@ -387,6 +390,7 @@ async function play(name: string, { file, still = false }: { file?: string; stil
         if (--playing) return
         gain.disconnect()
         voices = voices.filter((other) => other !== voice)
+        fading.delete(voice)
         if (!voices.length) rest()
       }
     }

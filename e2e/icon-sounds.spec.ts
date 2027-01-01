@@ -69,7 +69,7 @@ test("a click or a key plays the sound of the icon with its motion, and pointing
   await expect.poll(async () => (await heard(page)).started).toBe(started + SCORES.heart.length + SCORES.key.length);
 });
 
-test("many fast presses share one context, never pile up and are all cleaned up", async ({ page }) => {
+test("many fast presses share one context, never pile up and are all cleaned up", async ({ page, browserName }) => {
   await listen(page);
   await open(page);
   await page.evaluate(async () => {
@@ -80,6 +80,8 @@ test("many fast presses share one context, never pile up and are all cleaned up"
     }
   });
   const during = await heard(page);
+  /* Chrome can throw away what nothing holds on to. Here it does so while the last ones play and fade. */
+  if (browserName === "chromium") await (await page.context().newCDPSession(page)).send("HeapProfiler.collectGarbage");
   expect(during.contexts).toBe(1);
   /* Three icons at once, and the ones that fade, each with two or three recordings. */
   expect(during.started - during.ended, "Recordings at once").toBeLessThanOrEqual(18);
