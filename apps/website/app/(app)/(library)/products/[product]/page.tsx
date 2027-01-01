@@ -100,8 +100,6 @@ async function Content({ params }: Props) {
         <ProductInstall item={item} free={!!product.free} />
       </div>
 
-      <Website slug={slug} title={product.title} />
-
       <section data-item-around aria-labelledby="more" className="mt-20 sm:mt-28">
         <h2 id="more" className="mb-5 text-[22px] font-medium tracking-[-0.025em] sm:mb-6">
           More products
@@ -109,6 +107,9 @@ async function Content({ params }: Props) {
         {/* There are six, so every row is full. */}
         <Showcase products={moreLike(slug)} />
       </section>
+
+      {/* Last on the page. Above the cards it pushes them away from the film at the top, and then Safari's engine can stop for good on the way back to the list. */}
+      <Website slug={slug} title={product.title} />
     </div>
   );
 }

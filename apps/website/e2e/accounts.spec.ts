@@ -1008,7 +1008,7 @@ test.describe("the menu of the picture on a phone", () => {
     await page.getByRole("button", { name: "Menu" }).tap();
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu.getByRole("link", { name: "Changelog" })).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Landing page" })).toHaveCount(0);
+    await expect(menu.getByRole("link", { name: "Landing page", exact: true })).toHaveCount(0);
   });
 
   test("what left it is in the main menu", async ({ page, context, baseURL }) => {
@@ -1020,7 +1020,7 @@ test.describe("the menu of the picture on a phone", () => {
     await expect(menu.getByRole("link", { name: "Changelog" })).toHaveAttribute("href", "/docs/changelog");
     await menu.getByRole("button", { name: "List Docs" }).tap();
     await expect(menu.getByRole("link", { name: "MCP server" })).toHaveAttribute("href", "/docs/mcp");
-    await menu.getByRole("link", { name: "Landing page" }).tap();
+    await menu.getByRole("link", { name: "Landing page", exact: true }).tap();
     await page.waitForURL("**/?landing");
     await expect(page.getByRole("heading", { level: 1, name: /^Give/ })).toBeVisible();
   });
@@ -1129,7 +1129,7 @@ test("the logo leads someone who is signed in straight to the library, and the m
   await open(page, "/components");
   await expect(logo).toHaveAttribute("href", "/");
   /* The logo leads a visitor there, so the row is only for who is signed in. */
-  await expect(page.locator("[data-sidebar]").getByRole("link", { name: "Landing page" })).toHaveCount(0);
+  await expect(page.locator("[data-sidebar]").getByRole("link", { name: "Landing page", exact: true })).toHaveCount(0);
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
   await open(page, "/components");
   /* Every address on the way. The landing page is none of them. */
@@ -1141,7 +1141,7 @@ test("the logo leads someone who is signed in straight to the library, and the m
   expect(seen).toEqual(["/library"]);
 
   const landing = page.getByRole("heading", { level: 1, name: /^Give/ });
-  await page.locator("[data-sidebar]").getByRole("link", { name: "Landing page" }).click();
+  await page.locator("[data-sidebar]").getByRole("link", { name: "Landing page", exact: true }).click();
   await page.waitForURL("**/?landing");
   await expect(landing).toBeVisible();
   await page.reload();
