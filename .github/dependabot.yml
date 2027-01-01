@@ -1,8 +1,9 @@
 # One pull request a week for each group, so updates are looked at and not piled up.
+# The kit and the website are one entry, so a group is one pull request for both.
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    directories: ["/", "/apps/website"]
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -11,19 +12,10 @@ updates:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     groups:
-      minor-and-patch:
-        update-types: [minor, patch]
-
-  - package-ecosystem: npm
-    directory: /apps/website
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    ignore:
-      # Node's types follow the Node we run (engines in package.json), not the newest Node.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-    groups:
+      # All fonts move together, big steps too. registry.json has their ranges as well and Dependabot
+      # does not change it, so for a big step set those by hand, then run pnpm registry:build.
+      fonts:
+        patterns: ["@fontsource/*", "@fontsource-variable/*"]
       minor-and-patch:
         update-types: [minor, patch]
 
