@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import type { Browser, BrowserContext, Locator, Page } from "@playwright/test";
+import type { Browser, BrowserContext, Frame, Locator, Page } from "@playwright/test";
 
 import { ON_SALE } from "../lib/pricing";
 import { PEOPLE, SIZES, expect, open, pick, ready, settled, test, wheel } from "./test";
@@ -1049,9 +1049,7 @@ test.describe("the menu of the picture on a phone", () => {
     await expect(menu.getByRole("link", { name: "Changelog" })).toHaveAttribute("href", "/docs/changelog");
     await menu.getByRole("button", { name: "List Docs" }).tap();
     await expect(menu.getByRole("link", { name: "MCP server" })).toHaveAttribute("href", "/docs/mcp");
-    await menu.getByRole("link", { name: "Landing page", exact: true }).tap();
-    await page.waitForURL("**/?landing");
-    await expect(page.getByRole("heading", { level: 1, name: /^Give/ })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Landing page", exact: true })).toHaveCount(0);
   });
 });
 
@@ -1152,51 +1150,156 @@ test("the way in and the picture keep one place at the top right, with the sideb
   await expect(page.getByRole("menu").getByText("Pro", { exact: true })).toBeVisible();
 });
 
-test("the logo leads someone who is signed in straight to the library, and the main menu has the landing page", async ({ page, context, baseURL }) => {
-  await server(page, { email: "mara@example.com" });
-  const logo = page.getByRole("link", { name: "Plain UI", exact: true }).first();
-  await open(page, "/components");
-  await expect(logo).toHaveAttribute("href", "/");
-  /* The logo leads a visitor there, so the row is only for who is signed in. */
-  await expect(page.locator("[data-sidebar]").getByRole("link", { name: "Landing page", exact: true })).toHaveCount(0);
-  await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
-  await open(page, "/components");
-  /* Every address on the way. The landing page is none of them. */
-  const seen: string[] = [];
-  page.on("framenavigated", (frame) => frame === page.mainFrame() && seen.push(new URL(frame.url()).pathname));
-  await logo.click();
-  await page.waitForURL("**/library");
-  await expect(page.getByRole("heading", { level: 1, name: "Library" })).toBeVisible();
-  expect(seen).toEqual(["/library"]);
+/*
+ * The rule: nobody who is signed in sees the landing page, and the library is their home (docs/ACCOUNTS.md). Don't loosen
+ * these to let a new link or address through.
+ */
+for (const [size, viewport] of Object.entries(SIZES)) {
+  test.describe(`signed in, the library is home, ${size}`, () => {
+    test.use({ viewport });
+    const landing = (page: Page) => page.getByRole("heading", { level: 1, name: /^Give/ });
+    const atLibrary = async (page: Page) => {
+      await expect(page).toHaveURL(/\/library$/);
+      await expect(page.getByRole("heading", { level: 1, name: "Library" })).toBeVisible();
+      await expect(landing(page)).toBeHidden();
+    };
+    const signIn = (context: BrowserContext, baseURL?: string) => context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
 
-  const landing = page.getByRole("heading", { level: 1, name: /^Give/ });
-  await page.locator("[data-sidebar]").getByRole("link", { name: "Landing page", exact: true }).click();
-  await page.waitForURL("**/?landing");
-  await expect(landing).toBeVisible();
-  await page.reload();
-  await ready(page);
-  await expect(landing).toBeVisible();
-  await expect(page).toHaveURL(/\/\?landing$/);
-  await logo.click();
-  await page.waitForURL("**/library");
-  await page.goBack();
-  await expect(landing).toBeVisible();
-  /* Any other way there still ends in the library. */
-  await open(page, "/");
-  await expect(page).toHaveURL(/\/library$/);
+    test("the logo leads to the library from every kind of page, and nothing leads to the landing page", async ({ page, context, baseURL }) => {
+      await server(page, { email: "mara@example.com" });
+      await signIn(context, baseURL);
+      for (const path of ["/pro", "/pricing", "/docs", "/components", "/account"]) {
+        await open(page, path);
+        /* Every address on the way. The landing page is none of them. */
+        const seen: string[] = [];
+        const note = (frame: Frame) => void (frame === page.mainFrame() && seen.push(new URL(frame.url()).pathname));
+        /* A link with an address of ours that is the home page, whatever it says after it. */
+        expect(await page.evaluate(() => [...document.querySelectorAll("a")].filter((one) => one.origin === location.origin && one.pathname === "/").map((one) => one.outerHTML)), path).toEqual([]);
+        page.on("framenavigated", note);
+        await page.getByRole("link", { name: "Plain UI", exact: true }).filter({ visible: true }).first().click();
+        await atLibrary(page);
+        page.off("framenavigated", note);
+        expect(new Set(seen), path).toEqual(new Set(["/library"]));
+      }
+    });
 
-  /* Signed out, the landing page is at its own address again. */
-  await open(page, "/?landing");
-  /* The answer takes the cookie away, as the real server does. Before it, the menu would go with the person. */
-  await page.route("**/api/auth/sign-out", async (route) => {
-    await context.clearCookies();
-    await route.fallback();
+    test("the page for a missing address leads to the library too", async ({ page, context, baseURL, problems }) => {
+      await server(page, { email: "mara@example.com" });
+      await signIn(context, baseURL);
+      for (const name of ["Plain UI", "Go to the home page"]) {
+        await open(page, "/nothing-here");
+        await page.getByRole("link", { name, exact: true }).filter({ visible: true }).first().click();
+        await atLibrary(page);
+      }
+      /* The address is missing on purpose, and the browser says so. */
+      problems.splice(0, problems.length, ...problems.filter((one) => !/404/.test(one)));
+    });
+
+    test("the address of the home page opens the library, and the landing page never shows on the way", async ({ page, context, baseURL }) => {
+      await server(page, { email: "mara@example.com" });
+      await signIn(context, baseURL);
+      /* What each frame of the page at "/" shows. */
+      await page.addInitScript(() => {
+        if (window !== top || location.pathname !== "/") return;
+        const look = () => {
+          if (location.pathname === "/" && document.body && getComputedStyle(document.body).visibility !== "hidden") sessionStorage.setItem("showed", location.href);
+          requestAnimationFrame(look);
+        };
+        look();
+      });
+      for (const path of ["/", "/?landing", "/#questions"]) {
+        await page.goto(path);
+        await expect(page).toHaveURL(path.includes("#") ? /\/library#questions$/ : /\/library$/);
+        await ready(page);
+        await expect(page.getByRole("heading", { level: 1, name: "Library" })).toBeVisible();
+        expect(await page.evaluate(() => sessionStorage.getItem("showed")), path).toBeNull();
+      }
+    });
+
+    test("joining on the landing page opens the library, and Back stays out of the landing page", async ({ page, context, baseURL }) => {
+      test.skip(process.env.NEXT_PUBLIC_ACCOUNTS !== "1", "Nobody can join in this build");
+      await server(page);
+      await open(page, "/pricing");
+      await open(page, "/");
+      await page.getByRole("banner").getByRole("button", { name: "Join free" }).click();
+      await page.getByRole("dialog").getByRole("textbox", { name: "Email" }).fill("mara@example.com");
+      await page.getByRole("button", { name: "Continue with email" }).click();
+      await expect(page.getByRole("textbox", { name: "6 digit code" })).toBeFocused();
+      /* The real server leaves the cookie with its answer. */
+      await signIn(context, baseURL);
+      await page.keyboard.type(CODE);
+      await page.waitForURL("**/library");
+      await ready(page);
+      await atLibrary(page);
+      await page.goBack();
+      await expect(page).toHaveURL(/\/pricing$/);
+      await page.goForward();
+      await atLibrary(page);
+    });
+
+    test("joining to buy on the landing page goes to the checkout, and Back from there opens the library", async ({ page, context, baseURL }) => {
+      test.skip(process.env.NEXT_PUBLIC_ACCOUNTS !== "1", "Nobody can join in this build");
+      await server(page);
+      let bought = 0;
+      /* No content: the browser stays on the page, as it is when it was kept for Back. */
+      await page.route("**/api/buy", (route) => (bought++, route.fulfill({ status: 204 })));
+      await open(page, "/");
+      await page.getByRole("button", { name: /^Unlock Pro once/ }).click();
+      await page.getByRole("dialog").getByRole("textbox", { name: "Email" }).fill("mara@example.com");
+      await page.getByRole("button", { name: "Continue with email" }).click();
+      await expect(page.getByRole("textbox", { name: "6 digit code" })).toBeFocused();
+      await signIn(context, baseURL);
+      await page.keyboard.type(CODE);
+      await expect.poll(() => bought).toBe(1);
+      await expect(page).toHaveURL(/:\d+\/$/);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await atLibrary(page);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
+    test("a landing page that is open leaves for the library when someone signs in from another tab, and Back can't bring it back", async ({ page, context, baseURL }) => {
+      await server(page, { email: "mara@example.com" });
+      await open(page, "/");
+      await expect(landing(page)).toBeVisible();
+      await page.getByRole("link", { name: "See pricing" }).first().click();
+      await page.waitForURL("**/pricing");
+      await signIn(context, baseURL);
+      await page.goBack();
+      await atLibrary(page);
+
+      await context.clearCookies();
+      await open(page, "/");
+      await expect(landing(page)).toBeVisible();
+      await signIn(context, baseURL);
+      /* What the browser says when someone comes back to the tab, or to a page it kept. */
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await atLibrary(page);
+    });
+
+    test("signing out brings the landing page back, with its own bar and light", async ({ page, context, baseURL }) => {
+      await server(page, { email: "mara@example.com" });
+      await signIn(context, baseURL);
+      /* The answer takes the cookie away, as the real server does. Before it, the menu would go with the person. */
+      await page.route("**/api/auth/sign-out", async (route) => {
+        await context.clearCookies();
+        await route.fallback();
+      });
+      await open(page, "/library");
+      await me(page).click();
+      await page.getByText("Sign out", { exact: true }).click();
+      await expect(page).toHaveURL(/:\d+\/$/);
+      await expect(landing(page)).toBeVisible();
+      /* Nothing lies behind the bar here, so it doesn't cut the light in two. */
+      const bar = () => page.locator("[data-site-bar]").filter({ visible: true }).evaluate((one) => getComputedStyle(one).backgroundColor);
+      expect(await bar()).toBe("rgba(0, 0, 0, 0)");
+      /* An old link to it is the same page. */
+      await open(page, "/?landing");
+      await expect(landing(page)).toBeVisible();
+      expect(await bar()).toBe("rgba(0, 0, 0, 0)");
+      await expect(page.getByRole("link", { name: "Plain UI", exact: true }).filter({ visible: true }).first()).toHaveAttribute("href", "/");
+    });
   });
-  await me(page).click();
-  await page.getByRole("menuitem", { name: "Sign out" }).click();
-  await expect(page).toHaveURL(/:\d+\/$/);
-  await expect(landing).toBeVisible();
-});
+}
 
 test("a window of the account is closed when someone comes back to the page", async ({ page, context, baseURL }) => {
   await server(page, { email: "mara@example.com", purchase: YEARLY });

@@ -1,3 +1,4 @@
+import { MEMBER_HOME } from "@/lib/accounts";
 import { onPartAddress } from "@/lib/addresses";
 import { showsSale } from "@/lib/sale-shown";
 import { note } from "@/lib/note";
@@ -109,7 +110,9 @@ export async function arrive() {
   if (account.status === 401) arriving(false);
   /* Someone who has Pro already sees it, and doesn't pay twice. */
   if (buy) return account.ok && account.data.pro ? window.location.replace("/account") : goPay(buy, sale);
-  const to = ownPage(next) ?? "/account";
+  const from = ownPage(next) ?? "/account";
+  /* Whoever joined on the landing page goes on to the library. */
+  const to = new URL(from, window.location.href).pathname === "/" ? MEMBER_HOME : from;
   /* Joining in a window: the page someone is on already only has to load again. */
   if (new URL(to, window.location.href).href === window.location.href) window.location.reload();
   else window.location.replace(to);

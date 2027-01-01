@@ -10,6 +10,7 @@ import { SettingsIcon } from "@/components/icons/settings";
 import { KeyIcon } from "@/components/icons/key";
 import { DownloadIcon } from "@/components/icons/download";
 import { CreditCardIcon } from "@/components/icons/credit-card";
+import { HomeLink } from "@/components/site/home-link";
 import { ItemCards } from "@/components/site/item/item-cards";
 import { ProBadge } from "@/components/site/pro-badge";
 import { ProPicture } from "@/components/site/pro-picture";
@@ -130,7 +131,7 @@ export function Account({ products, latest, downloads }: { products: Product[]; 
     return (
       <Middle title="Your account is deleted" text="Your name, email and what you saved are gone. The free kit still works, with no account.">
         <Button asChild size="lg">
-          <Link href="/">Back to Plain UI</Link>
+          <HomeLink>Back to Plain UI</HomeLink>
         </Button>
       </Middle>
     );
