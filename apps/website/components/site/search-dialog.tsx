@@ -167,30 +167,11 @@ function usePull(open: boolean, panel: React.RefObject<HTMLElement | null>, clos
 
 const useListPage = () => useSyncExternalStore(subscribeListPage, getListPage, () => null);
 
-/* Without a graphics card the processor draws the blur, and that takes half of the pictures of a movement. The first time it
-   opens says so, and from then on it does without. */
-let heavy = false;
-function useTiming(open: boolean) {
-  useEffect(() => {
-    if (!open || heavy) return;
-    const gaps: number[] = [];
-    let last = 0;
-    let next = requestAnimationFrame(function time(now) {
-      if (last) gaps.push(now - last);
-      last = now;
-      if (gaps.length < 8) next = requestAnimationFrame(time);
-      else heavy = gaps.sort((a, b) => a - b)[4] > 34;
-    });
-    return () => cancelAnimationFrame(next);
-  }, [open]);
-}
-
 /** What the site search opens. search.tsx loads it when it is needed. */
 export function SearchDialog(props: Props) {
   const { open, from, face, scope = "all" } = props;
   const list = useListPage();
   useCloseOnLeave(open, props.onOpenChange);
-  useTiming(open);
   useBack(open, () => props.onOpenChange(false));
   /** What had the focus before. It gets it back. */
   const before = useRef<HTMLElement | null>(null);
@@ -199,8 +180,8 @@ export function SearchDialog(props: Props) {
   return (
     <Dialog open={open} onOpenChange={props.onOpenChange}>
       <DialogPortal>
-        {/* A soft blur. A list page changes behind the search, so it stays sharp there. */}
-        <DialogOverlay className={cn("search-shade", list ? "bg-overlay/50" : cn("bg-overlay sm:backdrop-brightness-75", !heavy && "sm:backdrop-blur-[6px]"))} />
+        {/* Half of the usual dim and no blur: the page stays what it was, and the window stands out by its own edge and shadow. */}
+        <DialogOverlay className="search-shade bg-overlay/50" />
         <DialogPrimitive.Content
           data-search
           data-grows={from ? "" : undefined}
@@ -841,16 +822,23 @@ function Result({ hit: { entry, view }, layout, query, small, tall, phone }: { h
         {entry.pro && <ProBadge small />}
       </span>
     );
-  if (layout === "cards")
+  if (layout === "cards") {
+    /* There is no room for where it comes from, and the website of every product is called "Website". */
+    const website = entry.kind === "flow" && entry.href.endsWith("/flow-landing");
     return (
       <span className="block p-2">
         <span className={cn("block aspect-[1.5] overflow-hidden rounded-lg border border-line bg-page max-sm:rounded-xl", tall && "max-sm:aspect-[4/5]")}>{picture}</span>
         <span className="mt-2 flex items-center gap-1.5">
-          <span className="truncate text-[13px] max-sm:text-[15px]">{entry.title}</span>
+          <span className="truncate text-[13px] max-sm:text-[15px]">
+            {website ? entry.from.replace(/ app$/, "") : entry.title}
+            {/* Its picture says so to the eye. */}
+            {website && <span className="sr-only"> website</span>}
+          </span>
           {entry.pro && <ProBadge small />}
         </span>
       </span>
     );
+  }
   if (layout === "pages" || layout === "guides")
     return (
       <span className="flex items-start gap-3 px-2 py-2 max-sm:py-2.5">
