@@ -125,6 +125,17 @@ if (touchedProduct("parley"))
       await expect(page.getByRole("progressbar", { name: /^0 of 9/ })).toBeVisible();
     });
 
+    /* Chrome gives an open list and a small window no name of their own. */
+    test("what opens in the app on the looks page is named", async ({ page }) => {
+      await page.goto(`${SITE}/looks`);
+      await ready(page);
+      await page.getByRole("combobox", { name: "Font" }).click();
+      await expect(page.getByRole("listbox", { name: "Font" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Add a picture" }).click();
+      await expect(page.getByRole("dialog", { name: "Pick a picture" })).toBeVisible();
+    });
+
     test("the check finds the pale words and makes them dark", async ({ page }) => {
       await page.goto(`${SITE}/languages`);
       await ready(page);
