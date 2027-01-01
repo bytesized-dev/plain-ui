@@ -191,7 +191,10 @@ function answersFor({ id, content, count, age }: Plan, seed: number): FormAnswer
   }).sort((a, b) => b.startedAt.localeCompare(a.startedAt))
 }
 
-export const sampleAnswers = (): FormAnswer[] => PLANNED.flatMap((plan, n) => (plan.count ? answersFor(plan, 4211 + n * 977) : []))
+export function sampleAnswers(): FormAnswer[] {
+  const all = PLANNED.flatMap((plan, n) => (plan.count ? answersFor(plan, 4211 + n * 977) : []))
+  return all.filter((one) => !one.spam && isThisMonth(one.finishedAt)).length < 40 ? intoThisMonth(all, 40) : all
+}
 /** Fewer of them, so the free plan is a little over its limit. */
 export function fullAnswers() {
   const all = sampleAnswers()
