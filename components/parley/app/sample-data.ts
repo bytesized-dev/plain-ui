@@ -196,8 +196,19 @@ export const sampleAnswers = (): FormAnswer[] => PLANNED.flatMap((plan, n) => (p
 export function fullAnswers() {
   const all = sampleAnswers()
   const now = all.filter((one) => !one.spam && isThisMonth(one.finishedAt))
+  if (now.length < 112) return intoThisMonth(all, 112)
   const kept = new Set(now.filter((_, n) => n % Math.max(1, Math.floor(now.length / 112)) === 0).slice(0, 112))
   return all.filter((one) => !now.includes(one) || kept.has(one))
+}
+
+/** A month that just began has not had that many yet, so the newest ones are moved into it, in the same order. */
+function intoThisMonth(all: FormAnswer[], count: number) {
+  const end = Date.now()
+  const first = Date.parse(`${new Date(end).toISOString().slice(0, 7)}-01`)
+  const newest = new Set(all.filter((one) => !one.spam && one.finishedAt).sort((a, b) => b.finishedAt!.localeCompare(a.finishedAt!)).slice(0, count))
+  const share = (end - first) / (end - Math.min(...[...newest].map((one) => Date.parse(one.finishedAt!))))
+  const moved = (iso: string) => new Date(end - (end - Date.parse(iso)) * share).toISOString()
+  return all.map((one) => (newest.has(one) ? { ...one, startedAt: moved(one.startedAt), finishedAt: moved(one.finishedAt!) } : one))
 }
 
 const isThisMonth = (iso?: string) => !!iso && iso.slice(0, 7) === new Date().toISOString().slice(0, 7)

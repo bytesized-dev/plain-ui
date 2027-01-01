@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { switchPlan } from "@/lib/form-team"
 import { sampleApi } from "@/components/parley/app/sample-api"
+import { fullAnswers } from "@/components/parley/app/sample-data"
 import { PLANS } from "@/components/parley/app/options"
 import { ParleyJoin } from "@/components/parley/blocks/join"
 import { ParleyPlanChange } from "@/components/parley/blocks/plan-change"
@@ -115,6 +116,11 @@ describe("the team and the plan, in the sample server", () => {
     const stored = Object.values(localStorage).map((one) => JSON.parse(one as string)).find((one) => one?.answers)
     expect(usage.answers.used).toBeGreaterThan(usage.answers.limit)
     expect(stored.answers.length - all.length).toBe(usage.answers.used - usage.answers.limit)
+  })
+  it("has the full plan's answers in the month on its first morning too", () => {
+    vi.useFakeTimers({ now: new Date("2027-03-01T00:10:00Z"), toFake: ["Date"] })
+    expect(fullAnswers().filter((one) => !one.spam && one.finishedAt?.startsWith("2027-03"))).toHaveLength(112)
+    vi.useRealTimers()
   })
   it("counts the month to the number that the plan shows", async () => {
     const { answers } = (await data()).usage
