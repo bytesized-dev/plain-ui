@@ -111,7 +111,7 @@ test("an icon alone in the registry is in a pack, and what all of them share is 
 
 /* The products whose parts are in packs. */
 const PACKED = [...new Set(PAGES.filter((page) => page.startsWith("/products/")).map((page) => page.split("/").slice(0, 3).join("/")))];
-const AHEAD = ["/docs", "/docs/*", "/design-system", "/design-system/*", "/icons", "/gradients", ...PACKED].map((page) => `!${page}/__next.*`);
+const AHEAD = ["/icons", "/gradients", ...PACKED].map((page) => `!${page}/__next.*`);
 
 test("what a page loads ahead costs none of the free requests of the day, unless it is in a pack", () => {
   const rules: string[] = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, "")).assets.run_worker_first;
@@ -121,13 +121,15 @@ test("what a page loads ahead costs none of the free requests of the day, unless
   const file = "__next.!KGFwcCk.$d$name.__PAGE__.txt";
   for (const page of ["/docs", "/docs/mcp", "/design-system", "/design-system/colors", "/icons", "/gradients", ...PACKED]) expect(runs(`${page}/${file}`), page).toBe(false);
   for (const page of PAGES) for (const path of [page, `${page}/${file}`]) expect(runs(path), path).toBe(true);
-  for (const page of ["/", "/docs", "/docs/mcp", "/icons", "/mcp"]) expect(runs(page), page).toBe(true);
+  expect(runs("/mcp")).toBe(true);
+  /* These stay up when the free requests of the day are used. */
+  for (const page of ["/", "/docs", "/docs/mcp", "/docs/mcp.md", "/design-system/colors", "/icons", "/icons.md", "/library", "/pricing", "/components/button", "/screens", "/signin"]) expect(runs(page), page).toBe(false);
   expect(rules.length).toBeLessThanOrEqual(100);
 });
 
-test("Cloudflare runs the Worker for the MCP server, the pages in packs, the videos, the docs, the icons and what is passed on, and for nothing else", () => {
+test("Cloudflare runs the Worker for the MCP server, the pages in packs, the videos and what is passed on, and for nothing else", () => {
   const settings = JSON.parse(readFileSync("wrangler.jsonc", "utf8").replace(/^\s*\/\/.*$/gm, ""));
-  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/", "/docs", "/docs/*", "/docs.md", "/design-system", "/design-system/*", "/design-system.md", "/icons", "/icons.md", "/icons/*", "/icon-sounds/*", "/gradients/*", "/thumbs/gradient-*", "/api/items/gradient/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", "!/pro/*-loop-small.mp4", "!/pro/*-loop-phone.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
+  expect(settings.assets.run_worker_first).toEqual(["/mcp", "/icons/*", "/icon-sounds/*", "/gradients/*", "/thumbs/gradient-*", "/api/items/gradient/*", "/products/*/*", "/r/icon-*", "/api/items/icon/*", "/home/*.mp4", "/pro/*.mp4", "!/pro/*-loop-small.mp4", "!/pro/*-loop-phone.mp4", ...FORWARDED, JOIN_LIST, LEAVE_LIST, ...AHEAD]);
   /* Every folder with a video has its line. The films on the cards are loaded whole, so they need no code. */
   for (const { name, parentPath } of readdirSync("public", { recursive: true, withFileTypes: true })) if (name.endsWith(".mp4")) expect(["public/home", "public/pro"]).toContain(parentPath);
 });
@@ -212,12 +214,6 @@ test("the Worker starts without the code of the icons, and of Pro knows only the
   expect((await built.fetch(joining(), { ACCOUNTS: says("accounts") })).status).toBe(404);
   expect(await (await built.fetch(new Request("https://plain.test/api/account"), { ACCOUNTS: says("accounts") })).text()).toBe("accounts GET /api/account");
   expect((await built.fetch(new Request("https://plain.test/api/buy", { method: "POST" }), list)).status).toBe(404);
-
-  /* The home page of someone who is signed in is the library, but for a visitor, the landing page asked for, and what a page asks for by itself. */
-  const home = (address: string, more: Record<string, string> = {}) => built.fetch(new Request(`https://plain.test${address}`, { headers: { Cookie: "a=b; plain_account=pro", ...more } }), { ASSETS: says("file") });
-  const led: Response = await home("/?ref=a");
-  expect([led.status, led.headers.get("Location"), led.headers.get("Cache-Control")]).toEqual([302, "/library?ref=a", "no-store"]);
-  for (const answer of [home("/", { Cookie: "a=b" }), home("/?landing"), home("/", { "Sec-Fetch-Dest": "empty" }), home("/pricing")]) expect((await answer).status).toBe(200);
 
   /* The list of pages is finished too, so the last one is still found in its pack. */
   const asked: string[] = [];

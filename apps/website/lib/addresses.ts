@@ -63,6 +63,15 @@ export function retiredAddress({ hostname, pathname, search, hash }: URL, site =
   return `${site}${pathname === "/" ? home : pathname}${search}${hash}`;
 }
 
+/** The same for <head>, because most pages are files and never run the Worker. */
+export function retiredScript(site = SITE_URL, parts = PARTS) {
+  const main = new URL(site).hostname;
+  if (/^localhost$|\.workers\.dev$/.test(main)) return "";
+  const names = Object.entries(OLD).filter(([name]) => !parts.some((part) => new URL(part.url).hostname === `${name}.${main}`));
+  if (!names.length) return "";
+  return `(function(home,path){if(home&&!/^\\/view(\\/|$)/.test(path))location.replace("${site}"+(path==="/"?home:path)+location.search+location.hash)})(${JSON.stringify(Object.fromEntries(names.map(([name, home]) => [`${name}.${main}`, home])))}[location.hostname],location.pathname);`;
+}
+
 /*
  * What a browser keeps belongs to one address. So who is signed in, their picture and letters, and the
  * choice of light or dark go in cookies that every address can read. The name has the site's in it, because a cookie of
