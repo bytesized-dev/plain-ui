@@ -68,6 +68,7 @@ const labelIn = (list: readonly { id: string; label: string }[], id: string) => 
 /* The pages with all of a kind. */
 const LISTS = [
   ["products", "Whole products, ready to make your own."],
+  ["landing-pages", "A website for each product, with many pages."],
   ["screens", "Whole pages, with every step, error and wait."],
   ["blocks", "Parts of a page, made of components."],
   ["components", "The parts everything is made of."],
@@ -139,7 +140,7 @@ export function library(): Entry[] {
     ...COMPONENTS.map((item): Entry => ({ kind: "component", title: item.title, text: item.description, from: labelIn(CATEGORIES, item.category), href: `/components/${item.name}`, pro: false, words: "", names: NAMES.get(item.name), thumb: { name: item.name } })),
     ...PRO_COMPONENTS.map((item): Entry => ({ kind: "component", title: item.title, text: item.description, from: labelIn(CATEGORIES, "animated"), href: `/components/${item.name}`, pro: true, words: "", thumb: { name: item.name } })),
     ...ALL_ICONS.map((icon): Entry => ({ kind: "icon", title: icon.title, text: "", from: "", href: `/icons/${icon.name}`, pro: isPro(icon), words: icon.words, ...(isPro(icon) && { sheet: icon.sheet }) })),
-    ...LISTS.map(([name, text]): Entry => ({ kind: "doc", title: `All ${name}`, text, from: "", href: `/${name}`, pro: false, words: "overview library list", names: [[name, 0]] })),
+    ...LISTS.map(([name, text]): Entry => ({ kind: "doc", title: `All ${name.replace("-", " ")}`, text, from: "", href: `/${name}`, pro: false, words: "overview library list", names: [[name.replace("-", " "), 0]] })),
     ...GRADIENTS.map(({ name, title, surface, pro }): Entry => ({ kind: "doc", title, text: `A gradient background with a ${surface.toLowerCase()} surface.`, from: "Gradients", href: `/gradients/${name}`, pro, words: `gradient background ${surface}`, thumb: { name: `gradient-${name}`, mode: "dark" } })),
     ...SKILLS.map((skill): Entry => ({ kind: "doc", title: skill.title, text: skill.text, from: "Skills", href: `/skills/${skill.id}`, pro: true, words: `skills agent ai ${skill.words}`, thumb: { name: skill.id } })),
     ...DOCS_ENTRIES,

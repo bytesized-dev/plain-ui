@@ -9,6 +9,7 @@ import { COMPONENT_GROUPS } from "@/lib/component-groups";
 import { GRADIENTS, GRADIENT_KINDS } from "@/lib/gradients";
 import { ICON_CATEGORIES } from "@/lib/icons";
 import { blockGroups, screenGroups } from "@/lib/list-groups";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import { navCounts } from "@/lib/nav-counts";
 import { DESIGN_PAGES, DOC_PAGES } from "@/lib/pages";
 import type { ProductLogo } from "@/lib/product-logos";
@@ -17,7 +18,7 @@ import { PRODUCT_CARDS } from "@/lib/showcase";
 import { CHANGELOG } from "@/lib/site";
 
 export type NavLink = { href: string; title: string; logo?: ProductLogo; pro?: boolean; /** How many it has, free and Pro. */ count?: number; /** Other parts of the address after # that are in it. */ has?: string[] };
-export type NavIcon = "docs" | "design" | "pro" | "pricing" | "changelog" | "landing" | "products" | "screens" | "blocks" | "components" | "icons" | "gradients" | "skills";
+export type NavIcon = "docs" | "design" | "pro" | "pricing" | "changelog" | "landing" | "products" | "websites" | "screens" | "blocks" | "components" | "icons" | "gradients" | "skills";
 export type NavSection = { href: string; title: string; icon: NavIcon; count?: number; /** Who has Pro does not see it. */ sells?: boolean; /** Only for who is signed in. */ member?: boolean; items?: NavLink[] };
 export type AppNav = { pages: NavSection[]; library: NavSection[] };
 
@@ -47,6 +48,13 @@ export function appNav(): AppNav {
         icon: "products",
         count: count["/products"],
         items: PRODUCT_CARDS.map(({ href, title, logo }) => ({ href, title: title.replace(/ app$/, ""), logo })),
+      },
+      {
+        href: "/landing-pages",
+        title: "Landing pages",
+        icon: "websites",
+        count: count["/landing-pages"],
+        items: LANDING_PAGES.map(({ href, name, logo }) => ({ href, title: name, logo })),
       },
       { href: "/screens", title: "Screens", icon: "screens", count: count["/screens"], items: screenGroups().map(({ href, label, cards }) => ({ href, title: label, count: cards.length })) },
       { href: "/blocks", title: "Blocks", icon: "blocks", count: count["/blocks"], items: blockGroups().map(({ href, label, logo, cards }) => ({ href, title: label, logo, count: cards.length })) },

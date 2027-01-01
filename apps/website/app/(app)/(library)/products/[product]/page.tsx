@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { EyeIcon } from "@/components/icons/eye";
@@ -8,6 +9,7 @@ import { GUTTER } from "@/components/site/frame";
 import { ItemCards } from "@/components/site/item/item-cards";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
 import { ProBadge } from "@/components/site/pro-badge";
+import { PagePicture } from "@/components/site/page-picture";
 import { PieceCard } from "@/components/site/piece-card";
 import { PreviewLink } from "@/components/site/preview-link";
 import { ProductAction, ProductInstall } from "@/components/site/product-install";
@@ -16,6 +18,7 @@ import { ProductIcon } from "@/components/site/product-icon";
 import { ProductTabs } from "@/components/site/product-tabs";
 import { Showcase } from "@/components/site/showcase";
 import { Button } from "@/components/ui/button";
+import { landingPageOf } from "@/lib/landing-pages";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
 import { PRODUCT_CARDS, SHOWCASE, moreLike, startOf } from "@/lib/showcase";
@@ -97,6 +100,8 @@ async function Content({ params }: Props) {
         <ProductInstall item={item} free={!!product.free} />
       </div>
 
+      <Website slug={slug} title={product.title} />
+
       <section data-item-around aria-labelledby="more" className="mt-20 sm:mt-28">
         <h2 id="more" className="mb-5 text-[22px] font-medium tracking-[-0.025em] sm:mb-6">
           More products
@@ -105,6 +110,35 @@ async function Content({ params }: Props) {
         <Showcase products={moreLike(slug)} />
       </section>
     </div>
+  );
+}
+
+/** The website that comes with it, as a picture that opens the real one in a new tab. */
+function Website({ slug, title }: { slug: string; title: string }) {
+  const website = landingPageOf(slug);
+  if (!website) return null;
+  return (
+    <section data-item-around aria-labelledby="website" className="mt-20 grid items-center gap-x-10 gap-y-6 sm:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div>
+        <h2 id="website" className="text-[22px] font-medium tracking-[-0.025em]">
+          It comes with a website
+        </h2>
+        <p className="mt-2 max-w-sm text-[15px] text-balance text-ink-2">{website.line}</p>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <Button asChild size="md" variant="secondary">
+            <PreviewLink slug={slug} live={website.live}>
+              Open the website<span className="sr-only"> of the {title}, in a new tab</span>
+            </PreviewLink>
+          </Button>
+          <Button asChild size="md" variant="ghost">
+            <Link href="/landing-pages">All landing pages</Link>
+          </Button>
+        </div>
+      </div>
+      <PreviewLink slug={slug} live={website.live} tabIndex={-1} aria-hidden className="block rounded-xl sm:rounded-card">
+        <PagePicture pictures={website.pictures} sizes="(min-width: 1440px) 900px, (min-width: 1024px) 62vw, 92vw" />
+      </PreviewLink>
+    </section>
   );
 }
 

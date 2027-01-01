@@ -15,6 +15,7 @@ import { BookOpenIcon } from "@/components/icons/book-open";
 import { BotIcon } from "@/components/icons/bot";
 import { ChevronRightIcon } from "@/components/icons/chevron-right";
 import { ComponentIcon } from "@/components/icons/component";
+import { GlobeIcon } from "@/components/icons/globe";
 import { HistoryIcon } from "@/components/icons/history";
 import { LayersIcon } from "@/components/icons/layers";
 import { PackageIcon } from "@/components/icons/package";
@@ -45,6 +46,7 @@ const ICONS: Record<NavIcon, React.ComponentType<{ className?: string }>> = {
   /* The logo in one colour, like the icons around it. It is on every page already, so it adds nothing to load. */
   landing: ({ className }) => <PlainMark mono className={className} />,
   products: PackageIcon,
+  websites: GlobeIcon,
   screens: AppWindowIcon,
   blocks: BlocksIcon,
   components: ComponentIcon,
