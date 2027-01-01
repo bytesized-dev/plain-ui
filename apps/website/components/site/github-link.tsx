@@ -19,7 +19,7 @@ function Mark({ className }: { className?: string }) {
 /** The mark alone in a bar, with no ring and no fill, also under the mouse. The button around it is the place to press. `mark` is the size of the drawing. */
 export function GitHubLink({ className, mark }: { className?: string; mark: string }) {
   return (
-    <Button asChild variant="ghost" size="icon" className={cn("text-ink transition-opacity hover:bg-transparent hover:opacity-75", className)}>
+    <Button asChild variant="ghost" size="icon" className={cn("text-ink hover:bg-transparent hover:opacity-75", className)}>
       <a href={REPO_URL} target="_blank" rel="noopener" aria-label="Plain UI on GitHub" data-tip="GitHub">
         <Mark className={mark} />
       </a>
