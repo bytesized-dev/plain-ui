@@ -102,9 +102,9 @@ jobs:
           curl --silent --show-error --fail --head --retry 5 https://staging.plainui.dev/docs | grep -i "x-robots-tag: noindex"
           curl --silent --show-error --fail --head --retry 5 https://staging.plainui.dev/icons | grep -i "x-robots-tag: noindex"
 
-      # Old links to the two names the docs and the icons once had (lib/addresses.ts).
+      # Old links to the two names the docs and the icons once had. A script in the page leads on (retiredScript in lib/addresses.ts).
       - name: The old names lead to the site
         if: steps.order.outputs.publish
         run: |
-          curl --silent --show-error --head --retry 5 https://docs.staging.plainui.dev/ | grep -i "location: https://staging.plainui.dev/docs"
-          curl --silent --show-error --head --retry 5 https://icons.staging.plainui.dev/ | grep -i "location: https://staging.plainui.dev/icons"
+          curl --silent --show-error --fail --retry 5 https://docs.staging.plainui.dev/ | grep -cF '"docs.staging.plainui.dev":"/docs"'
+          curl --silent --show-error --fail --retry 5 https://icons.staging.plainui.dev/ | grep -cF '"icons.staging.plainui.dev":"/icons"'
