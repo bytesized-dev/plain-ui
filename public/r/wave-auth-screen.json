@@ -4,7 +4,7 @@
   "title": "Wave auth",
   "description": "Sign in over a slow ribbon of colour: password, a code from an app or a text, SSO, a passkey, sign up and a password reset.",
   "dependencies": [
-    "@fontsource-variable/hanken-grotesk@^5"
+    "@fontsource-variable/hanken-grotesk@^6"
   ],
   "registryDependencies": [
     "utils",

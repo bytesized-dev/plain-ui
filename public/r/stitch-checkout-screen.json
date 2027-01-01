@@ -4,7 +4,7 @@
   "title": "Stitch checkout",
   "description": "The checkout of a clothes shop in four steps on one page: contact, delivery or pick up, payment with gift cards, and review. A finished step folds to one line with Edit, the bag stays beside it with sizes and a promo code, and a placed order can become an account.",
   "dependencies": [
-    "@fontsource-variable/hanken-grotesk@^5"
+    "@fontsource-variable/hanken-grotesk@^6"
   ],
   "registryDependencies": [
     "utils",

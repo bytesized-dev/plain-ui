@@ -4,7 +4,7 @@
   "title": "Chunky onboarding",
   "description": "The first minutes of a learning app: a small guide asks one question at a time from a speech bubble, answers what you pick, and gets the first lesson ready.",
   "dependencies": [
-    "@fontsource-variable/baloo-2@^5"
+    "@fontsource-variable/baloo-2@^6"
   ],
   "registryDependencies": [
     "utils",

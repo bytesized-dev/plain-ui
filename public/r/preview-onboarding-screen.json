@@ -4,7 +4,7 @@
   "title": "Preview onboarding",
   "description": "Set up a workspace in five steps beside a drawing of the app, which zooms to the part being filled in and shows what is typed.",
   "dependencies": [
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",

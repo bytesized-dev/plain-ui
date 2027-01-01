@@ -4,7 +4,7 @@
   "title": "Pill auth",
   "description": "The whole way in, one question at a time: log in, sign up, a code by email, the profile and a new password.",
   "dependencies": [
-    "@fontsource-variable/figtree@^5"
+    "@fontsource-variable/figtree@^6"
   ],
   "registryDependencies": [
     "utils",

@@ -4,8 +4,8 @@
   "title": "Peach onboarding",
   "description": "Set up a workspace in a dialog over the empty app. A coloured panel holds the answers, and its white parts turn into the ones of the next step.",
   "dependencies": [
-    "@fontsource-variable/instrument-sans@^5",
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/instrument-sans@^6",
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",
