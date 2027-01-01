@@ -1,3 +1,4 @@
+import { cardFilm } from "@/lib/card-films";
 import { PRO_PRODUCTS, PRO_SETS, SCREEN_KINDS, partsOfKind, picturesOf } from "@/lib/pro";
 import { SCREENS } from "@/lib/screens";
 import { cardShots, phoneShot } from "@/lib/shots";
@@ -37,8 +38,8 @@ const amount = (all: number, free: number) => (free === all ? `${all} free scree
 
 export const screenGroups = (): ListGroup[] =>
   SCREEN_KINDS.map(({ id, label, text }) => {
-    const free = SCREENS.filter((s) => s.category === id).map((s): LibraryCard => ({ kind: "screen", title: s.title, href: `/screens/${s.name}`, pro: false, mode: s.mode, pictures: { ...cardShots(s.name, s), phone: phoneShot(s.name, s.mode) } }));
-    const paid = (PRO_SETS.find((set) => set.id === id)?.screens ?? []).map((s): LibraryCard => ({ kind: "screen", title: s.title, href: `/screens/${s.name}`, pro: true, mode: s.mode, pictures: picturesOf(s.name) }));
+    const free = SCREENS.filter((s) => s.category === id).map((s): LibraryCard => ({ kind: "screen", title: s.title, href: `/screens/${s.name}`, pro: false, mode: s.mode, pictures: { ...cardShots(s.name, s), phone: phoneShot(s.name, s.mode) }, film: cardFilm(s.name) }));
+    const paid = (PRO_SETS.find((set) => set.id === id)?.screens ?? []).map((s): LibraryCard => ({ kind: "screen", title: s.title, href: `/screens/${s.name}`, pro: true, mode: s.mode, pictures: picturesOf(s.name), film: cardFilm(s.name) }));
     const cards = [...free, ...paid];
     return { id, label, from: label, title: `${SHORT[id] ?? label} screens`, text: `${text} ${amount(cards.length, free.length)}`, href: `/screens/${id}`, pro: !free.length, mixed: !!free.length && !!paid.length, cards };
   });
@@ -46,7 +47,7 @@ export const screenGroups = (): ListGroup[] =>
 export const blockGroups = (): ListGroup[] =>
   PRODUCT_CARDS.map(({ slug, logo }) => {
     const product = PRO_PRODUCTS.find((one) => one.slug === slug)!;
-    const cards = partsOfKind(product, "block").map((part): LibraryCard => ({ kind: "block", title: part.title, href: `/products/${product.slug}/${part.slug}`, pro: !product.free, pictures: picturesOf(part.name), live: `/view/${part.name}` }));
+    const cards = partsOfKind(product, "block").map((part): LibraryCard => ({ kind: "block", title: part.title, href: `/products/${product.slug}/${part.slug}`, pro: !product.free, pictures: picturesOf(part.name), live: `/view/${part.name}`, film: cardFilm(part.name) }));
     return {
       id: product.slug,
       label: product.title.replace(/ app$/, ""),

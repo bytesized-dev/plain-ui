@@ -1,4 +1,4 @@
-import { filmFile, hasPhoneFilm } from "@/lib/films";
+import { filmAddress, isCardFilm } from "@/lib/films";
 
 /*
  * The films of the products (lib/films.ts). There is one video for each product, and it moves: from the card to the page of the
@@ -7,6 +7,9 @@ import { filmFile, hasPhoneFilm } from "@/lib/films";
  *
  * A film loads when its place is in the window and the page itself is done, and it stops where nobody looks. Someone who
  * asked for less motion or less data has the stills. After a reload it goes on from where it was.
+ *
+ * The cards of the screens and the blocks have films too, a thousand of them. Each has one place and starts at its beginning,
+ * and a long list keeps only the last few that were seen (rest).
  */
 type Size = "small" | "large" | "phone";
 type Film = {
@@ -35,6 +38,8 @@ const PAUSED = "plain-films-paused";
 const RESTS = 150;
 /** How wide the picture is that stands there after a reload. It shows for a moment. */
 const KEPT_WIDTH = 640;
+/** How many films of cards stay in memory after they left the window, which is a few rows. A browser stops at some 75 videos on a page. */
+const RESTING = 12;
 /** How long a video that loads may be hidden, in milliseconds. */
 const HIDES = 1500;
 /** How often the large one tries to be at the picture of the small one. */
@@ -97,7 +102,7 @@ export function pauseFilms(next: boolean) {
 }
 
 const sizeFor = (film: Film): Size | undefined => {
-  const size = phone?.matches ? (hasPhoneFilm(film.name) ? "phone" : undefined) : film.sharp && !film.broken.has("large") ? "large" : "small";
+  const size = phone?.matches ? (filmAddress(film.name, "phone") ? "phone" : undefined) : film.sharp && !film.broken.has("large") ? "large" : "small";
   return size && !film.broken.has(size) ? size : undefined;
 };
 
@@ -130,7 +135,7 @@ function make(film: Film, size: Size, shows: (video: HTMLVideoElement) => void) 
     tell();
   };
   video.addEventListener("error", () => fail());
-  const address = `${filmFile(film.name, size)}.mp4`;
+  const address = filmAddress(film.name, size)!;
   /* Safari's engine can fail on a large one from memory. */
   (size === "large" ? Promise.resolve(address) : whole(address)).then(
     (src) => {
@@ -165,7 +170,7 @@ function whole(address: string) {
 }
 
 function begin(film: Film, size: Size) {
-  const at = film.goal?.at ?? savedAt(film.name);
+  const at = film.goal?.at ?? (isCardFilm(film.name) ? 0 : savedAt(film.name));
   film.goal = at > 0 ? { at, tries: 3 } : undefined;
   film.size = size;
   const video = make(film, size, (el) => {
@@ -288,8 +293,8 @@ const play = (video: HTMLVideoElement) => void video.play().catch(() => {});
 /** It is here and could play. */
 const stands = (video: HTMLVideoElement) => video.paused && !!video.src && !video.hidden;
 
-/** Which file it needs, when it has to play. */
-const wanted = (film: Film) => (film.place && film.seen && filmsNow() === "play" && document.readyState === "complete" ? sizeFor(film) : undefined);
+/** Which file it needs, when it has to play. A list under something that opened out of it is inert, and nobody sees it. */
+const wanted = (film: Film) => (film.place && film.seen && !film.place.closest("main[inert]") && filmsNow() === "play" && document.readyState === "complete" ? sizeFor(film) : undefined);
 /* Not before the small one goes: in Safari's engine it can stand still for good when the large one loads just then. */
 const sharpens = (film: Film, size: Size) => size === "large" && film.size === "small" && film.video?.dataset.shows === "" && film.video.currentTime > 0.1 && !film.next;
 
@@ -317,8 +322,28 @@ function take() {
   turn = setTimeout(take, APART);
 }
 
+/** The films of cards that left the window, the one that left first in front. */
+const resting = new Set<Film>();
+function rest(film: Film) {
+  resting.delete(film);
+  resting.add(film);
+  for (const old of resting) {
+    if (resting.size <= RESTING) return;
+    resting.delete(old);
+    const address = old.size && filmAddress(old.name, old.size)!;
+    drop(old);
+    old.goal = undefined;
+    if (!address) continue;
+    /* The browser still has the file, and only its copy in memory goes. */
+    void files.get(address)?.then(URL.revokeObjectURL, () => {});
+    files.delete(address);
+  }
+}
+
 function update(film: Film) {
   const size = wanted(film);
+  if (size) resting.delete(film);
+  else if (film.video && !film.seen && isCardFilm(film.name)) rest(film);
   if (!size) {
     line.delete(film);
     /* Safari's engine can stop for good, and the page with it, on a video that is stopped just as it starts. So that one comes here again when it plays (begin). */
@@ -415,7 +440,7 @@ function comes(film: Film) {
 }
 
 function keep(film: Film) {
-  if (film.video?.dataset.shows !== "") return;
+  if (film.video?.dataset.shows !== "" || isCardFilm(film.name)) return;
   const saved = { at: film.video.currentTime, mode: "dark" };
   try {
     const shown = film.seen ? picture(film, KEPT_WIDTH)?.toDataURL("image/jpeg", 0.8) : undefined;
@@ -446,6 +471,7 @@ function start() {
     { threshold: [0, 0.25] },
   );
   const all = () => films.forEach(update);
+  new MutationObserver(all).observe(document.body, { subtree: true, attributeFilter: ["inert"] });
   if (document.readyState !== "complete") window.addEventListener("load", all, { once: true });
   for (const query of [less, lessData])
     query?.addEventListener("change", () => {

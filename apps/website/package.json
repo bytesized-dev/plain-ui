@@ -46,6 +46,7 @@
     "changelog:picture": "tsx scripts/changelog-picture.ts",
     "kit:sync": "node --no-warnings scripts/kit-sync.ts",
     "pro:files": "node --no-warnings scripts/pro-files.ts",
+    "pro:films": "node --no-warnings scripts/pro-films.ts",
     "pro:sync": "tsx scripts/pro-sync.ts",
     "pro:pictures": "tsx scripts/pro-pictures.ts",
     "pro:icons": "tsx scripts/pro-icons.ts",

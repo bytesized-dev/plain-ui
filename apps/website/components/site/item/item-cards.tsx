@@ -96,9 +96,10 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   /* The box of the card is empty while what was in it is in the view. */
   const empty = useRef<HTMLElement>(undefined);
   const fill = useCallback((box?: HTMLElement | null) => {
-    if (empty.current) empty.current.style.visibility = "";
+    if (empty.current) empty.current.style.visibility = empty.current.style.opacity = "";
     empty.current = box ?? undefined;
-    if (box) box.style.visibility = "hidden";
+    /* Safari's engine can stop for good when a film that plays is hidden with visibility. */
+    if (box) box.style[box.querySelector("video") ? "opacity" : "visibility"] = box.querySelector("video") ? "0" : "hidden";
   }, []);
 
   const cardOf = useCallback((name: string) => cards.current?.querySelector<HTMLElement>(`[data-item="${name}"]`) ?? null, []);
