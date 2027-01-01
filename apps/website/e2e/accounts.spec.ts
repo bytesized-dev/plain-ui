@@ -11,7 +11,7 @@ import { PEOPLE, SIZES, expect, open, pick, ready, settled, test, wheel } from "
 const CODE = "482913";
 const KEY = "PLAIN-SAMPLE-7F3K-92QD";
 
-type Purchase = { pro: boolean; key?: string; plan: "once" | "yearly"; renewal?: { state: string; until: string }; receipts: unknown[]; yearly?: { state: string; until: string } };
+type Purchase = { pro: boolean; key?: string; plan?: "once" | "yearly"; renewal?: { state: string; until: string }; receipts: unknown[]; yearly?: { state: string; until: string } };
 const RECEIPT = { id: "order-1", date: "2026-12-24T09:00:00Z", amount: 7900, currency: "usd", refunded: false };
 const YEARLY: Purchase = { pro: true, key: KEY, plan: "yearly", renewal: { state: "on", until: "2027-12-24T09:00:00Z" }, receipts: [RECEIPT] };
 
@@ -423,6 +423,22 @@ test("a plan that failed, stops or ended says what to do", async ({ page }) => {
     await expect(page.getByRole("button", { name: button })).toBeVisible();
   }
   await expect(page.getByRole("button", { name: "Copy key" })).toHaveCount(0);
+});
+
+test("after a refund nobody is told to keep the code", async ({ page }) => {
+  const now = await server(page, { email: "mara@example.com" });
+  const receipts = [{ ...RECEIPT, refunded: true }];
+  for (const plan of [{ plan: undefined, renewal: undefined }, { plan: "yearly" as const, renewal: { state: "ended", until: "2026-12-25T09:00:00Z" } }]) {
+    now.purchase = { ...YEARLY, ...plan, pro: false, key: undefined, receipts };
+    await open(page, "/account#billing");
+    await page.reload();
+    await expect(page.getByText("You got your money back")).toBeVisible();
+    await expect(page.getByText("delete the Pro code you have")).toBeVisible();
+    await expect(page.getByText("yours to keep")).toHaveCount(0);
+    await expect(page.getByText("Refunded")).toBeVisible();
+    await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Pay yearly" })).toBeVisible();
+  }
 });
 
 test("someone who paid once sees the yearly plan they had while it still runs, and can manage it", async ({ page }) => {

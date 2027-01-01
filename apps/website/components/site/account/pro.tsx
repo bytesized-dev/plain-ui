@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
 import { CircleAlertIcon } from "@/components/icons/circle-alert";
 import { ClockIcon } from "@/components/icons/clock";
 import { InfoIcon } from "@/components/icons/info";
+import { LEGAL_LINK } from "@/components/site/legal-page";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -85,12 +87,15 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
   const until = renewal && dateOf(renewal.until);
   const ended = !purchase.pro;
   const paid = receipts[0];
+  /* The license ends with the money, so here the code is not theirs to keep. */
+  const back = ended && !!paid?.refunded;
   /* Paying once ends the yearly plan. Until that is done it has its own line, and the button to manage it. */
   const old = plan === "once" && yearly && yearly.state !== "ended" ? yearly : undefined;
 
   const facts: [string, string][] = [];
   if (paid) facts.push(["Price", `${moneyOf(paid.amount, paid.currency)}${plan === "yearly" ? " a year" : " once"}`]);
   if (plan === "once") facts.push(old ? ["Yearly plan", `${WHEN[old.state]} ${dateOf(old.until)}`] : ["Renews", "Never"], ["Updates", ended ? "Stopped" : "Every future one"]);
+  if (back && !state) facts.push(["Updates", "Stopped"]);
   if (state && until) facts.push([WHEN[state], until], ["Updates", { on: "While it runs", off: "Until it ends", failed: "While we try your card", ended: "Stopped" }[state]]);
 
   return (
@@ -120,12 +125,23 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
       {ended && (
         <Alert className="gap-y-1.5 p-6">
           <ClockIcon />
-          <AlertTitle className="text-[17px]">{plan === "yearly" ? "Your yearly plan ended" : "Pro is off"}</AlertTitle>
-          <AlertDescription>The code you have is yours to keep. New installs and updates have stopped.</AlertDescription>
+          <AlertTitle className="text-[17px]">{back ? "You got your money back" : plan === "yearly" ? "Your yearly plan ended" : "Pro is off"}</AlertTitle>
+          <AlertDescription>
+            {back ? (
+              <>
+                Your key and your license ended, so delete the Pro code you have.{" "}
+                <Link href="/license" className={LEGAL_LINK}>
+                  Read the license
+                </Link>
+              </>
+            ) : (
+              "The code you have is yours to keep. New installs and updates have stopped."
+            )}
+          </AlertDescription>
           <div className="col-start-2 mt-3 flex flex-wrap gap-2">
             <BuyForm plan="yearly">
               <Button type="submit" size="lg">
-                Renew for a year
+                {back ? "Pay yearly" : "Renew for a year"}
               </Button>
             </BuyForm>
             <BuyForm plan="once">
@@ -150,7 +166,7 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
               )}
             </div>
             {key && <KeyRow key={key} value={key} open={replaced} />}
-            <p className="text-[13.5px] leading-relaxed text-ink-2 not-first:mt-3">{key ? "Treat it like a password." : "Renew to install again."}</p>
+            <p className="text-[13.5px] leading-relaxed text-ink-2 not-first:mt-3">{key ? "Treat it like a password." : back ? "Buy Pro again to install." : "Renew to install again."}</p>
           </Box>
           {key && (
             <Box>
