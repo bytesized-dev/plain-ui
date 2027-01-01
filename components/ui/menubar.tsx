@@ -52,7 +52,6 @@ function MenubarContent({
   alignOffset = -4,
   sideOffset = 8,
   onFocusOutside,
-  onEscapeKeyDown,
   ref,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
@@ -81,12 +80,6 @@ function MenubarContent({
         onFocusOutside={(event) => {
           onFocusOutside?.(event)
           if ((event.target as Element).closest("[data-slot=menubar-content]")) event.preventDefault()
-        }}
-        /* A menu that is fading out gets Escape before the one that is open. It presses that one's button, which closes it. */
-        onEscapeKeyDown={(event) => {
-          onEscapeKeyDown?.(event)
-          if (event.defaultPrevented || box?.dataset.state !== "closed") return
-          document.querySelector("[data-slot=menubar-trigger][data-state=open]")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
         }}
         className={cn(menuPanelClasses, "max-h-(--radix-menubar-content-available-height) max-w-(--radix-menubar-content-available-width) min-w-48 origin-(--radix-menubar-content-transform-origin)", className)}
         {...props}
