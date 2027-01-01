@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { hand, hearTaps } from "@/components/ui/taps-outside"
+
 type Host = {
   /** Where the focus was when it opened. */
   fromRef: React.RefObject<Element | null>
@@ -20,42 +22,6 @@ function wasSpared(event: Event) {
 }
 
 const PortalContainerContext = React.createContext<Host | null>(null)
-
-/* Gives `ref` the element too, and answers what to run when the element goes. */
-function hand<T>(ref: React.Ref<T> | undefined, node: T) {
-  if (typeof ref === "function") return ref(node) ?? (() => void ref(null))
-  if (ref) ref.current = node
-  return () => {
-    if (ref) ref.current = null
-  }
-}
-
-/*
- * Radix closes a popup on the click that a tap outside ends in. Safari sends no click for a tap where nothing
- * listens for one. While a menu is open Radix switches off the page behind it, so a tap lands on <html>, where
- * nothing does, and the menu would stay open. So <html> listens while a popup is open. Answers how to stop.
- */
-function hearTaps(page: Document) {
-  const heard = () => {}
-  page.documentElement.addEventListener("click", heard)
-  return () => page.documentElement.removeEventListener("click", heard)
-}
-
-/** A ref for a popup that closes on a tap outside. Dialogs and popovers have this from usePortalHost. */
-function useTapsOutside<T extends HTMLElement>(ref?: React.Ref<T>) {
-  return React.useCallback(
-    (node: T | null) => {
-      if (!node) return
-      const done = hand(ref, node)
-      const stop = hearTaps(node.ownerDocument)
-      return () => {
-        stop()
-        done()
-      }
-    },
-    [ref]
-  )
-}
 
 /* For each open element, what had the focus before it. A dialog that opens the next one and closes leaves its own behind. */
 const openedFrom = new WeakMap<Element, Element | null>()
@@ -269,4 +235,4 @@ function useScrollStop(ref: React.Ref<HTMLDivElement> | undefined) {
   return { ref: box, tabIndex: stop ? 0 : undefined }
 }
 
-export { PortalHost, usePortalContainer, usePortalHost, useScrollStop, useTapsOutside, wasSpared }
+export { PortalHost, usePortalContainer, usePortalHost, useScrollStop, wasSpared }

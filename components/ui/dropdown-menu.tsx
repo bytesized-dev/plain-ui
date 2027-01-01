@@ -6,7 +6,7 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
-import { useTapsOutside } from "@/components/ui/portal-container"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /* Shared by DropdownMenu, Select, ContextMenu and Menubar so every popup list
    looks and moves the same. It grows from its trigger (each Content sets the

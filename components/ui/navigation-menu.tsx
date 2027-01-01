@@ -5,7 +5,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
 
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
 import { cn } from "@/lib/utils"
-import { useTapsOutside } from "@/components/ui/portal-container"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /* Also the look of a plain link in the bar: pass it to NavigationMenuLink as className. */
 const triggerClasses =

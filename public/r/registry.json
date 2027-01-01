@@ -209,7 +209,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/portal-container.tsx",
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -237,7 +237,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/portal-container.tsx",
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -263,6 +263,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -452,6 +456,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -495,6 +503,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -622,6 +634,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -896,6 +912,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -927,6 +947,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -954,6 +978,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1114,6 +1142,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1156,6 +1188,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1180,7 +1216,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/portal-container.tsx",
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1226,7 +1262,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/portal-container.tsx",
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1252,7 +1288,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "components/ui/portal-container.tsx",
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]

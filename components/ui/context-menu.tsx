@@ -7,7 +7,7 @@ import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
 import { keepFocusInDialog, menuItemClasses, menuPanelClasses } from "@/components/ui/dropdown-menu"
-import { useTapsOutside } from "@/components/ui/portal-container"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /*
  * The dropdown menu, opened by a right click or a long press on whatever

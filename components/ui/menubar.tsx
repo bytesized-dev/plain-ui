@@ -7,7 +7,7 @@ import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
 import { menuItemClasses, menuPanelClasses } from "@/components/ui/dropdown-menu"
-import { useTapsOutside } from "@/components/ui/portal-container"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /*
  * A row of menus, as at the top of a desktop app: File, Edit, View. Once

@@ -10,7 +10,7 @@ import { ChevronUpIcon } from "@/components/icons/chevron-up"
 import { cn } from "@/lib/utils"
 import { fieldClasses } from "@/components/ui/input"
 import { keepFocusInDialog, menuItemClasses, menuPanelClasses } from "@/components/ui/dropdown-menu"
-import { useTapsOutside } from "@/components/ui/portal-container"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /*
  * Radix keeps a closed list and every option of it mounted, out of sight, and a page with many lists is slow to
