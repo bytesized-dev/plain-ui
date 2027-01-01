@@ -4,7 +4,7 @@
   "title": "Mosaic onboarding",
   "description": "The first minutes of an app that is a wall of pictures: a card asks a name, a gender, a country and a language, then lets you pick what you like by its picture while the dimmed wall behind it changes to match.",
   "dependencies": [
-    "@fontsource-variable/instrument-sans@^5"
+    "@fontsource-variable/instrument-sans@^6"
   ],
   "registryDependencies": [
     "utils",

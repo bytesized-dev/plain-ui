@@ -4,7 +4,7 @@
   "title": "Wallpaper board",
   "description": "A board over a full wallpaper: lists of cards you drag, colour labels, covers and dates, a card window with checklists and comments, a table, an inbox and a plan of the day.",
   "dependencies": [
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",

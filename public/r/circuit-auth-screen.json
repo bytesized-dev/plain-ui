@@ -4,7 +4,7 @@
   "title": "Circuit auth",
   "description": "A small card on a page where light runs along faint traces: email first, then a password, a code or a passkey, sign up and a password reset.",
   "dependencies": [
-    "@fontsource-variable/geist@^5"
+    "@fontsource-variable/geist@^6"
   ],
   "registryDependencies": [
     "utils",

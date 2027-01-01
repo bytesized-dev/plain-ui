@@ -4,7 +4,7 @@
   "title": "Lilac auth",
   "description": "Log in and sign up on a quiet lavender page: passkeys, a two step code, backup codes, a new password by link and a workspace to name.",
   "dependencies": [
-    "@fontsource-variable/instrument-sans@^5"
+    "@fontsource-variable/instrument-sans@^6"
   ],
   "registryDependencies": [
     "utils",

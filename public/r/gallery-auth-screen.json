@@ -4,7 +4,7 @@
   "title": "Gallery auth",
   "description": "Log in and sign up beside a wall of pictures that folds and opens again at each step: one question at a time, interests, and a new password by link.",
   "dependencies": [
-    "@fontsource-variable/geist@^5"
+    "@fontsource-variable/geist@^6"
   ],
   "registryDependencies": [
     "utils",

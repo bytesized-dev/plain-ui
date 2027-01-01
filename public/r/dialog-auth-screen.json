@@ -4,9 +4,9 @@
   "title": "Dialog auth",
   "description": "Log in, sign up and set up in a card over your blurred app, then plain cards for the password, second step, codes and reset.",
   "dependencies": [
-    "@fontsource-variable/figtree@^5",
-    "@fontsource-variable/inter@^5",
-    "@fontsource-variable/source-serif-4@^5"
+    "@fontsource-variable/figtree@^6",
+    "@fontsource-variable/inter@^6",
+    "@fontsource-variable/source-serif-4@^6"
   ],
   "registryDependencies": [
     "utils",

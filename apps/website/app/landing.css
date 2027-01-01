@@ -121,14 +121,20 @@ html:not([data-member]) .ld-bar::before {
 html:not([data-member]) .ld-bar[data-scrolled]::before {
   opacity: 1;
 }
-html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
+html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro) {
   border-color: var(--line);
   background: color-mix(in srgb, var(--fill) 72%, transparent);
   box-shadow: none;
 }
 /* Down the page anything can go by behind them. */
-html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
+html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro) {
   background: color-mix(in srgb, var(--ink) 8%, var(--page));
+}
+/* The beam runs behind the button it starts at. A thin edge and a small shadow are enough to keep that apart from the light. */
+.ld-bar [data-beam-from] {
+  box-shadow:
+    0 0 0 1px rgb(8 18 46 / 0.22),
+    0 2px 10px rgb(8 18 46 / 0.3);
 }
 @media (min-width: 1024px) {
   html:not([data-member]) .ld-bar nav :is([data-link]) {
@@ -140,20 +146,6 @@ html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], 
 }
 
 /* The hero */
-/* The button at the top is white, and so is the beam behind it. This keeps the light away from the button. It sticks to the window as the header does, so the two never part. */
-.ld-shade {
-  --deep: color-mix(in oklab, var(--brand) 38%, var(--page));
-  position: sticky;
-  display: none;
-  border-radius: 999px;
-  background: var(--deep);
-  box-shadow:
-    0 0 14px 6px color-mix(in srgb, var(--deep) 90%, transparent),
-    0 0 34px 18px color-mix(in srgb, var(--deep) 70%, transparent);
-}
-.dark .ld-shade {
-  display: block;
-}
 .ld-window::after {
   content: "";
   position: absolute;

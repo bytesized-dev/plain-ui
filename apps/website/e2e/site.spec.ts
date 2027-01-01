@@ -273,6 +273,10 @@ test.describe("desktop", () => {
       const inBar = page.getByRole("banner").getByRole("link", { name: "Plain UI on GitHub" });
       await expect(inBar).toHaveAttribute("href", REPO_URL);
       await expect(inBar).toHaveAttribute("target", "_blank");
+      /* The mark alone: no ring and no fill. */
+      for (const what of ["border-top-color", "background-color"]) await expect(inBar).toHaveCSS(what, "rgba(0, 0, 0, 0)");
+      /* Beside the logo on the sales pages, and at the other end, by the account, in the app shell. */
+      expect((await inBar.boundingBox())!.x < SIZES.desktop.width / 2, path).toBe(path === "/pricing");
       await page.setViewportSize(SIZES.phone);
       await expect(inBar).toBeHidden();
       await page.getByRole("banner").getByRole("button", { name: "Menu" }).click();
@@ -378,20 +382,16 @@ test.describe("desktop", () => {
       /* It has stopped growing. */
       await expect.poll(() => panel.evaluate((el) => el.getAnimations().length)).toBe(0);
       const menu = await box(panel);
-      expect(menu.x, `${width}`).toBeGreaterThan(logo.x + logo.width);
+      /* The menu covers neither the logo nor the mark that leads to the code beside it. */
+      const code = await box(bar.getByRole("link", { name: "Plain UI on GitHub" }));
+      expect(code.x, `${width}`).toBeGreaterThanOrEqual(logo.x + logo.width);
+      expect(menu.x, `${width}`).toBeGreaterThan(code.x + code.width);
       expect(menu.x + menu.width, `${width}`).toBeLessThan(join.x);
       expect(await box(bar.getByRole("link").first())).toEqual(logo);
       await page.keyboard.press("Escape");
     }
-    /* What keeps the light off the button is right behind it, also a little way down. */
-    const join = bar.locator("[data-beam-from]").filter({ visible: true }).first();
     const top = (await box(bar)).y;
-    for (const y of [0, 150]) {
-      await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y);
-      await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
-      const [shade, button] = [await box(page.locator(".ld-shade")), await box(join)];
-      for (const side of ["x", "y", "width", "height"] as const) expect(shade[side], `${side} at ${y}`).toBeCloseTo(button[side], 0);
-    }
+    await page.evaluate(() => scrollTo({ top: 150, behavior: "instant" }));
     /* The page fades behind the bar there, and not at the top. */
     const fade = () => bar.evaluate((el) => getComputedStyle(el, "::before").opacity);
     await expect.poll(fade).toBe("1");

@@ -4,8 +4,8 @@
   "title": "Tiles onboarding",
   "description": "Start in a product with two sides on wide grids of tiles: pick a side, say who you are, choose what to make from tiles with small colour drawings, pick a plan, then take a tour or set up a first agent.",
   "dependencies": [
-    "@fontsource-variable/inter@^5",
-    "@fontsource-variable/mona-sans@^5"
+    "@fontsource-variable/inter@^6",
+    "@fontsource-variable/mona-sans@^6"
   ],
   "registryDependencies": [
     "utils",

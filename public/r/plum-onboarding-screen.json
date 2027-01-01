@@ -4,7 +4,7 @@
   "title": "Plum onboarding",
   "description": "Set up a team workspace inside a dark plum app frame, while its empty sidebar fills in with the name, the people and the first channel.",
   "dependencies": [
-    "@fontsource-variable/commissioner@^5"
+    "@fontsource-variable/commissioner@^6"
   ],
   "registryDependencies": [
     "utils",

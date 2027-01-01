@@ -4,7 +4,7 @@
   "title": "Midnight onboarding",
   "description": "The application a company fills in for a business account: country, legal form, the company, its address, your part in it, what it does, customers, money coming in, owners with their shares, documents and a page to check it all.",
   "dependencies": [
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",

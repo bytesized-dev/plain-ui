@@ -4,7 +4,7 @@
   "title": "Dusk budget",
   "description": "One person's money: what is left this month against a steady pace, new transactions to look at, categories with budgets, what comes back every month, and accounts. Details open beside the list.",
   "dependencies": [
-    "@fontsource-variable/outfit@^5"
+    "@fontsource-variable/outfit@^6"
   ],
   "registryDependencies": [
     "utils",

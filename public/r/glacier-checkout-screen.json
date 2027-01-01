@@ -4,8 +4,8 @@
   "title": "Glacier checkout",
   "description": "A hosted page that sells one product: a fixed price, by seat, pay what you want, free or by use, with a trial, a discount, your own questions and tax. Then a page that waits, a page with the key and the files, and a customer page for orders, subscriptions and invoices.",
   "dependencies": [
-    "@fontsource-variable/geist@^5",
-    "@fontsource-variable/geist-mono@^5"
+    "@fontsource-variable/geist@^6",
+    "@fontsource-variable/geist-mono@^6"
   ],
   "registryDependencies": [
     "utils",
