@@ -46,12 +46,13 @@ export const PartGround = (picture: Omit<React.ComponentProps<typeof ProPicture>
  * A block or a component, which has a picture of any shape. It stands in the middle, and the same picture,
  * so large that only the colour at its right side shows, fills the rest. So there is no box inside a box.
  */
-export function PartPicture({ className, imageClassName, alt, ...picture }: React.ComponentProps<typeof ProPicture> & { imageClassName?: string }) {
+export function PartPicture({ className, imageClassName, alt, children, ...picture }: React.ComponentProps<typeof ProPicture> & { imageClassName?: string; /** What lies over it, such as its film. */ children?: React.ReactNode }) {
   return (
     <span className={cn("relative grid place-items-center overflow-hidden bg-fill after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-line", className)}>
       <PartGround {...picture} />
       {/* The box a part was cut out of can leave a thin line on the edge of its picture. */}
       <ProPicture {...picture} thing alt={alt} className={cn("relative min-h-0 w-auto max-w-full object-contain [clip-path:inset(3px_round_14px)]", imageClassName)} />
+      {children}
     </span>
   );
 }

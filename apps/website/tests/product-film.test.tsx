@@ -10,6 +10,7 @@ const film = () => [...document.querySelectorAll<Fake>("video")];
 const last = (place: HTMLElement) => place.querySelector("canvas");
 
 let tellSeen: (target: Element) => void;
+let tellGone: (target: Element) => void;
 let answer: () => Promise<Response>;
 let filmFor: typeof import("@/components/site/product-film").filmFor;
 
@@ -28,10 +29,11 @@ beforeEach(async () => {
   proto.load = () => {};
   HTMLCanvasElement.prototype.getContext = (() => ({ drawImage() {} })) as never;
   URL.createObjectURL = () => "blob:film";
+  URL.revokeObjectURL = () => {};
   answer = async () => new Response("film");
   vi.stubGlobal("fetch", () => answer());
   vi.stubGlobal("IntersectionObserver", class {
-    constructor(tell: (entries: object[]) => void) { tellSeen = (target) => tell([{ target, isIntersecting: true, intersectionRatio: 1 }]); }
+    constructor(tell: (entries: object[]) => void) { tellSeen = (target) => tell([{ target, isIntersecting: true, intersectionRatio: 1 }]); tellGone = (target) => tell([{ target, isIntersecting: false, intersectionRatio: 0 }]); }
     observe() {}
     unobserve() {}
   });
@@ -103,4 +105,37 @@ test("the still comes back when the fresh one can't load", async () => {
   await vi.advanceTimersByTimeAsync(300);
   expect(film().filter((el) => el.dataset.shows === "")).toEqual([]);
   expect(last(preview)).toBeNull();
+});
+
+test("a long list keeps the films of only a few cards that left the window", async () => {
+  const cards = Array.from({ length: 20 }, (_, n) => ({ at: place(), name: `part-${n}.12345678.same` }));
+  for (const { at, name } of cards) {
+    filmFor(name).show(at);
+    tellSeen(at);
+    await vi.advanceTimersByTimeAsync(400);
+    await shows(at.querySelector<Fake>("video")!);
+    tellGone(at);
+  }
+  await vi.advanceTimersByTimeAsync(100);
+  expect(film().length).toBe(12);
+  expect(film().every((el) => el.now.paused)).toBe(true);
+  /* The first one is asked for again when someone is back, and begins at its beginning. */
+  tellSeen(cards[0].at);
+  await vi.advanceTimersByTimeAsync(400);
+  expect(cards[0].at.querySelector<Fake>("video")).not.toBeNull();
+});
+
+test("the film of a card waits while something covers the list", async () => {
+  const main = document.body.appendChild(document.createElement("main"));
+  const at = main.appendChild(document.createElement("div"));
+  filmFor("part.12345678.same").show(at);
+  tellSeen(at);
+  await vi.advanceTimersByTimeAsync(400);
+  await shows(at.querySelector<Fake>("video")!);
+  main.toggleAttribute("inert", true);
+  await vi.advanceTimersByTimeAsync(300);
+  expect(at.querySelector<Fake>("video")!.now.paused).toBe(true);
+  main.toggleAttribute("inert", false);
+  await vi.advanceTimersByTimeAsync(300);
+  expect(at.querySelector<Fake>("video")!.now.paused).toBe(false);
 });

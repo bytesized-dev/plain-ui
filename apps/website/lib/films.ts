@@ -34,6 +34,23 @@ const PHONE = { width: 480, height: 960 };
 
 export const filmFile = (name: string, size: "small" | "large" | "phone") => `/pro/${name}-loop${size === "large" ? "" : `-${size}`}`;
 
+/*
+ * A screen and a block have a film on their card too. There are a thousand, and the site has no room for so many files, so Plain Pro
+ * gives them at FILMS_URL. Its name here is `<name>.<sum>.<sum of the one for a phone>`, with SAME for a block, which has one for
+ * every size. The sums change with the films, so a browser keeps what it has (lib/card-films.ts). They are as large as the small one and the phone one above.
+ */
+const FILMS_URL = process.env.NEXT_PUBLIC_FILMS_URL ?? "https://demos.plainui.dev/films";
+export const SAME = "same";
+export const isCardFilm = (name: string) => name.includes(".");
+
+/** Where the film is, or nothing when there is none in that size. */
+export function filmAddress(name: string, size: "small" | "large" | "phone") {
+  if (!isCardFilm(name)) return size === "phone" && !hasPhoneFilm(name) ? undefined : `${filmFile(name, size)}.mp4`;
+  const [own, sum, phone] = name.split(".");
+  if (size !== "phone" || phone === SAME) return `${FILMS_URL}/${own}.mp4?v=${sum}`;
+  return phone ? `${FILMS_URL}/${own}-phone.mp4?v=${phone}` : undefined;
+}
+
 /** What stands under a film until it plays, the same on a card and on the page of the product. `pictures` are the ones of a product without a film. */
 export function filmStills(name: string, pictures: Pictures = {}): Pictures {
   if (!filmOf(name)) return pictures;

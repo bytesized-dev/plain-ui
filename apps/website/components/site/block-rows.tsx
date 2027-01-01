@@ -17,7 +17,7 @@ const easyFirst = (cards: LibraryCard[]) => [...cards.filter(isEasy), ...cards.f
 
 /** The blocks by their product: a row of a few for each, with the way to all of them. Only /blocks hands it to its list, so no other list loads it. */
 export function BlockRows({ groups }: { groups: ListGroups }) {
-  const { cards: listed, visited } = useListed();
+  const { cards: listed, visited, Film } = useListed();
   const [box, columns] = useColumns<HTMLDivElement>();
   const rows = groups
     .map((group) => ({ group, all: listed.filter(({ href }) => href.startsWith(`/products/${group.id}/`)) }))
@@ -35,7 +35,7 @@ export function BlockRows({ groups }: { groups: ListGroups }) {
             </ListHeading>
             <ul role="list" className={GALLERY}>
               {cards.map((card, n) => (
-                <LibraryCardItem key={card.href} card={card} eager={row === 0 && n < 3} logo={group.logo} />
+                <LibraryCardItem key={card.href} card={card} eager={row === 0 && n < 3} Film={Film} logo={group.logo} />
               ))}
             </ul>
           </section>

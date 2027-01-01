@@ -17,6 +17,7 @@ import { ACCESS, CollectionBar, type Access } from "./collection-bar";
 import { GALLERY, GUTTER } from "./frame";
 import { ItemCards } from "./item/item-cards";
 import { useKeptPlace } from "./keep-place";
+import { useLateFilms } from "./late-films";
 import { LibraryCardItem, cardPlaceholders, nameOf } from "./library-card";
 import { ListNote } from "./list-note";
 import { Listed, type ListGroups } from "./listed";
@@ -121,6 +122,7 @@ function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListP
   }, [grown]);
   useKeptPlace(grown, setGrown);
 
+  const films = useLateFilms(cards.some(({ film }) => film));
   const mixed = cards.some(({ pro }) => pro) && cards.some(({ pro }) => !pro);
   const noun = `${kind}s`;
   return (
@@ -137,19 +139,21 @@ function List({ kind, group, cards, groups, at, rows, query, show, sort }: ListP
           ...(mixed ? [{ label: "Access", picked: show, usual: "all", choices: ACCESS, onPick: (show: string) => pick({ show }) }] : []),
           { label: "Sort", picked: sort, usual: "latest", choices: rows ? SORT_PRODUCTS : SORT, onPick: (sort: string) => pick({ sort }) },
         ]}
+        onPhone={films.onPhone}
+        end={films.end}
       />
       <section aria-label={query ? `Matches for ${query}` : `Every ${kind}`} className={cn(GUTTER, "@container pt-4")}>
         <p role="status" className={cn("text-[14px] text-ink-2 tabular-nums", query ? "mb-4" : "sr-only")}>
           {(!query || entries) && `${listed.length} ${listed.length === 1 ? kind : noun}`}
         </p>
         {listed.length > 0 ? rows && !query && sort === "latest" ? (
-          <Listed value={{ cards: listed, visited }}>{rows}</Listed>
+          <Listed value={{ cards: listed, visited, Film: films.Film }}>{rows}</Listed>
         ) : (
           <>
             <ItemCards visited={visited} kind={kind === "screen" ? "screen" : "part"} items={listed.map((card) => ({ name: nameOf(card)!, title: card.title, mode: card.mode, pro: card.pro, ...(kind === "block" && { of: "block" as const, size: card.pictures?.light }) }))} onReach={(name) => setGrown({ what, count: upTo(listed.findIndex(({ href }) => href.endsWith(`/${name}`)), STEP) })}>
               <ul role="list" className={GALLERY}>
                 {listed.slice(0, count).map((card, n) => (
-                  <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
+                  <LibraryCardItem key={card.href} card={card} eager={!query && n < 3} Film={films.Film} logo={productOf(card)?.logo} meta={productOf(card)?.label} />
                 ))}
               </ul>
             </ItemCards>

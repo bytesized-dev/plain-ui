@@ -61,6 +61,7 @@ server, so `scripts/cloudflare.ts` does those parts:
 - Cloudflare sends a file whole, and Safari plays a video only from a server that sends parts. So the
   Worker answers for the videos (`lib/ranges.ts`). A new folder with videos needs a line in `wrangler.jsonc`.
   The small films of the products go past the Worker: `components/site/product-film.ts` loads each one whole. The large one on the page of a product comes in parts.
+  The films of the screens and the blocks are not here at all. There are a thousand, so the demos give them (`lib/films.ts`), also for free.
 - The free plan runs the Worker 100,000 times a day for all sites of the account together. After that, what runs code answers 429
   until midnight UTC. The home page, the docs and `/icons` are files and stay up, and a test holds that. What a page loads ahead for its links (`__next.*.txt`) goes past the Worker, with the lines
   that start with `!` in `wrangler.jsonc`. A new product with parts needs its line there, and a test says so.

@@ -30,6 +30,9 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/product-install.tsx`: the install command under the preview and the main button beside "View preview". A free product shows the command to everyone, one of Pro only to someone who has Pro.
 - `lib/films.ts`: which products have a film for their cards, and its files and stills. `components/site/product-film.ts` has the one video of
   each product, which moves from its card to its page and plays on. `film-of.tsx` is the place it stands in, and the button that pauses them all.
+- `lib/card-films.ts`: which screens and blocks have a film for their card, from `content/pro/films.json`. `pnpm pro:films` writes that from
+  Plain Pro, whose demos give the films. They play by themselves while their card is in the window, with the same `product-film.ts`. `late-films.tsx`
+  loads it after a long list.
 - `components/site/film-place.tsx`: the last picture of a film, which stands there after a reload until the film plays.
 - `lib/screens.ts`: every screen (category, description, usage, notes, props), with its own
   categories in `SCREEN_CATEGORIES`. The screens page, the search

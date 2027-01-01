@@ -2350,6 +2350,28 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
   });
 }
 
+/* Plain Pro gives these (lib/card-films.ts). Here any film does, so the test doesn't wait for another site. */
+for (const [size, width, path, file] of [["a computer", 1440, "/screens?q=arena+booking", "arena-booking-screen"], ["a phone", 390, "/screens?q=arena+booking", "arena-booking-screen-phone"], ["a phone, for a block", 390, "/blocks/booking-app?q=time+grid", "trellis-time-grid"]] as const) {
+  test(`the film of a screen and a block plays by itself on its card, on ${size}`, { tag: "@films" }, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width, height: 900 });
+    const asked: string[] = [];
+    await page.route("**/films/*.mp4?*", (route) => (asked.push(new URL(route.request().url()).pathname), route.fulfill({ path: "public/pro/loft-loop-phone.mp4", contentType: "video/mp4", headers: { "Access-Control-Allow-Origin": "*" } })));
+    await open(page, path);
+    if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"')))) return;
+    const film = page.locator(`video[data-film^="${file.replace("-phone", "")}."]`);
+    await expect.poll(() => film.evaluate((el: HTMLVideoElement) => (el.paused || el.dataset.shows !== "" ? 0 : el.currentTime))).toBeGreaterThan(0);
+    expect(asked).toEqual([`/films/${file}.mp4`]);
+
+    /* Nobody sees the card under what opened out of it, so its film waits there. */
+    await page.locator("[data-item] a[data-item-link]").first().click();
+    await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+    await page.goBack();
+    await expect.poll(() => film.evaluate((el: HTMLVideoElement) => el.paused)).toBe(false);
+    await expect(page.locator("[data-item-box]").first()).toHaveCSS("opacity", "1");
+  });
+}
+
 test("the cards show only stills for less motion", { tag: "@films" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/products");

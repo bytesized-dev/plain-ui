@@ -24,7 +24,7 @@ const shownPictures = (pictures: Pictures, mode: LibraryCard["mode"]): Pictures 
 
 function CardPicture({ card: { kind, pictures, thumb, mode, film }, eager, Film }: { card: LibraryCard; eager?: boolean; Film?: PlaysFilm }) {
   if (pictures && kind === "block") {
-    return <PartPicture pictures={pictures} alt="" eager={eager} sizes={PICTURE_SIZES} className={cn(WIDE, "rounded-card p-3")} imageClassName="max-h-full" />;
+    return <PartPicture pictures={pictures} alt="" eager={eager} sizes={PICTURE_SIZES} className={cn(WIDE, "rounded-card p-3")} imageClassName="max-h-full">{film && Film && <Film name={film} />}</PartPicture>;
   }
   if (pictures) return <PagePicture film={film} Film={Film} pictures={shownPictures(pictures, mode)} eager={eager} sizes={PICTURE_SIZES} className={cn(!pictures.phone && WIDE)} />;
   /* A part that someone saved, which has only the small picture of the search. */
@@ -61,7 +61,7 @@ export function CardName({ href, title, logo, pro, meta, children }: { href: str
 }
 
 /** A picture with its name under it. It is the card of the library home and of the pages with every screen or block. Kept as it is while more come after it, or a long list would draw every card again. */
-export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, Film, logo, meta }: { card: LibraryCard; eager?: boolean; /** Plays the film of a product (film-of.tsx). */ Film?: PlaysFilm; logo?: ProductLogo; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
+export const LibraryCardItem = memo(function LibraryCardItem({ card, eager, late, Film, logo, meta }: { card: LibraryCard; eager?: boolean; /** Plays the film of the card (film-of.tsx). */ Film?: PlaysFilm; logo?: ProductLogo; meta?: string; /** It came after the page did, so its picture is still on its way. */ late?: boolean }) {
   const [waits, setWaits] = useState(late && !!(card.pictures ?? card.thumb));
   return (
     /* What has no picture at phone size takes the whole row on a phone. */

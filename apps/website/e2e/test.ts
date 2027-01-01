@@ -30,8 +30,8 @@ export const test = base.extend<{ problems: string[] }>({
         if (browserName === "webkit" && /[?&]_rsc=\S+ due to access control checks\.$/.test(error.message)) return;
         /* It says the same of what a page was asking for: all about a thing, its code, the drawings of icons, and the lists of the search. One that does not come is asked for again, or the view says so. */
         if (browserName === "webkit" && /\/api\/(?:(?:items|source|icons)\/\S+|library|docs-search|icon-shapes) due to access control checks\.$/.test(error.message)) return;
-        /* And of the film of a product, which product-film.ts asks for as a whole. One that does not come leaves the still, and is asked for again when its card is next seen. */
-        if (browserName === "webkit" && /\/pro\/[a-z]+-loop(?:-small|-phone)?\.mp4 due to access control checks\.$/.test(error.message)) return;
+        /* And of the film of a card, which product-film.ts asks for as a whole. One that does not come leaves the still, and is asked for again when its card is next seen. */
+        if (browserName === "webkit" && /\/(?:pro\/[a-z]+-loop(?:-small|-phone)?|films\/[\w-]+)\.mp4(?:\?v=\w+)? due to access control checks\.$/.test(error.message)) return;
         problems.push(`The page threw: ${error.message}`);
       });
       page.on("console", (message) => {
