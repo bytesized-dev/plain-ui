@@ -751,17 +751,17 @@ test.describe("desktop", () => {
   });
 
   test("the search of the docs goes on in everything with the same words, and back", async ({ page }) => {
-    /* A word of a screen that no page of the docs says, the changelog with its release included. */
+    /* What a screen is about, and not a word of its name: the changelog lists the names of what a release changed. No page of the docs says it. */
     await open(page, "/docs/theming");
     await page.keyboard.press("ControlOrMeta+k");
     const search = page.getByRole("dialog", { name: "Search docs" });
     await expect(search.getByRole("option").first()).toBeVisible();
-    await page.keyboard.type("lilac");
-    await expect(search.getByText("Nothing fits “lilac”.")).toBeVisible();
+    await page.keyboard.type("macros");
+    await expect(search.getByText("Nothing fits “macros”.")).toBeVisible();
     await expect(search.getByRole("option", { name: "Search all of Plain UI" })).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("Enter");
     await expect(search.getByRole("group", { name: "Screens" }).getByRole("option").first()).toBeVisible();
-    await expect(search.getByRole("combobox")).toHaveValue("lilac");
+    await expect(search.getByRole("combobox")).toHaveValue("macros");
     await expect(search.getByRole("combobox")).toBeFocused();
     await search.getByRole("button", { name: "Clear the search" }).click();
     await search.getByRole("button", { name: "Back to docs" }).click();
