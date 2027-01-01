@@ -40,6 +40,8 @@ export const test = base.extend<{ problems: string[] }>({
         /* It says the same of a screen that was getting ready in its frame when the reader left, and so does Safari's engine. One that does not load says so on the page. */
         if (browserName !== "chromium" && /Failed to fetch RSC payload for \S+\/view\//.test(message.text())) return;
         const missing = message.location().url;
+        /* The films of the cards are on the site of Plain Pro's demos, which a test does not need. One that does not come leaves the still. */
+        if (/\/films\/[\w-]+\.mp4\?v=\w+/.test(`${missing} ${message.text()}`)) return;
         if (message.type() === "error") problems.push(`The console says: ${message.text()}${missing.includes("_rsc=") ? ` ${missing}` : ""}`);
       });
       /*
