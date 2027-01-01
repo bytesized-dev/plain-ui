@@ -22,7 +22,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Nav library={libraryPages()} github={<GitHubLink className="size-8 max-sm:hidden" mark="size-5" />} />
         <main id={CONTENT_ID} className="flex flex-1 flex-col outline-none">{children}</main>
         {/* Someone signed in leaves the home page for the library, so it has none. On the Pro and Pricing pages everyone has it (sales.css). */}
-        <div data-footer="site" className="member-away:hidden">
+        <div data-footer="site" className="member:hidden">
           <LandingFooter />
         </div>
       </div>

@@ -88,7 +88,12 @@ A new address goes in `FORWARDED` and in `run_worker_first` in `wrangler.jsonc`.
   in on `<html>` before the first paint, from a cookie that opens nothing. Show or hide with the
   classes `member:hidden`, `visitor:hidden`, `not-free:hidden`, `pro:hidden` and `not-pro:hidden`, not with `useWho` alone, or the
   wrong one shows until the code has loaded. The session is in a cookie no script can read.
-- Someone who is signed in has `/library` for a home page. `useHome` has the right address. `/?landing` shows them the landing page, and the main menu of the app shell links to it for them.
+- **Nobody who is signed in sees the landing page.** `/library` is their home page, and there is no link, menu row or address
+  that shows them the landing page. Don't add one: the maintainer decided this. What keeps it: `useHome` and
+  `HomeLink` have the right address, so never link to `/` by hand. `MEMBER_SCRIPT` leads from `/` to the library before the first
+  paint. `member-home.tsx` does it for Back and for signing in from another tab, and `arrive()` after joining on the landing page.
+  The bar and the light of the landing page are only drawn for a visitor. Signing out brings it back. "Landing pages" in the menu is
+  something else: the websites that come with the products. `tests/member-home.test.ts` and `e2e/accounts.spec.ts` hold the rule.
 - Nobody who has Pro is asked to buy it. A `ProBadge` hides itself for them, and a price or a button to one
   takes `pro:hidden`. On the page of something in Pro, `ProInstall` is in its place. The browser asks the account again after half a day, so
   all of it comes back when a plan ends.
