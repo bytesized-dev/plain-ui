@@ -1,2 +1,2 @@
-export { cardSlideSound as shuffleSound } from "./card-slide"
+export { cardsShuffleSound as shuffleSound } from "./cards-shuffle"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

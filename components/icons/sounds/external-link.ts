@@ -1,2 +1,2 @@
-export { cardSlideSound as externalLinkSound } from "./card-slide"
+export { cardsGatherSound as externalLinkSound } from "./cards-gather"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

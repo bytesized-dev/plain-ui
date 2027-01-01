@@ -1,2 +1,2 @@
-export { cardSlideSound as minimizeSound } from "./card-slide"
+export { cardSlideSoftSound as minimizeSound } from "./card-slide-soft"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

@@ -1,2 +1,2 @@
-export { clockTickSound as zoomOutSound } from "./clock-tick"
+export { windowTapSound as zoomOutSound } from "./window-tap"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

@@ -1,2 +1,2 @@
-export { cardLaySound as dashboardSound } from "./card-lay"
+export { clockTickSound as dashboardSound } from "./clock-tick"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

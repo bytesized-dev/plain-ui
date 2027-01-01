@@ -1,2 +1,2 @@
-export { buttonPressSound as circleXSound } from "./button-press"
+export { windowTapSound as circleXSound } from "./window-tap"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

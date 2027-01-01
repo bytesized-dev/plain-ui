@@ -1,2 +1,2 @@
-export { cardSlideSound as chevronDownSound } from "./card-slide"
+export { cardDropSound as chevronDownSound } from "./card-drop"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

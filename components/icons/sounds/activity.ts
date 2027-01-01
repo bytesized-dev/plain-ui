@@ -1,2 +1,2 @@
-export { heartLubSound as activitySound } from "./heart-lub"
+export { pencilQuickSound as activitySound } from "./pencil-quick"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

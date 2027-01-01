@@ -1,2 +1,2 @@
-export { cardSlideSound as repeatSound } from "./card-slide"
+export { pageTurnSound as repeatSound } from "./page-turn"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

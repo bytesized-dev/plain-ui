@@ -1,2 +1,2 @@
-export { pencilLongSound as circleCheckSound } from "./pencil-long"
+export { coinSound as circleCheckSound } from "./coin"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

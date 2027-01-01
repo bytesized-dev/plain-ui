@@ -4022,6 +4022,106 @@
           "target": "@components/icons/sounds/LICENSE.ts"
         },
         {
+          "path": "components/icons/sounds/card-drop.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-drop.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-lift.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-lift.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-slide-long.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-slide-long.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-slide-rough.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-slide-rough.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-slide-short.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-slide-short.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-slide-soft.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-slide-soft.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-slide-stop.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-slide-stop.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-snap.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-snap.ts"
+        },
+        {
+          "path": "components/icons/sounds/card-tap.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/card-tap.ts"
+        },
+        {
+          "path": "components/icons/sounds/cards-away.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cards-away.ts"
+        },
+        {
+          "path": "components/icons/sounds/cards-gather.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cards-gather.ts"
+        },
+        {
+          "path": "components/icons/sounds/cards-push.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cards-push.ts"
+        },
+        {
+          "path": "components/icons/sounds/cards-shuffle.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cards-shuffle.ts"
+        },
+        {
+          "path": "components/icons/sounds/cards-square.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/cards-square.ts"
+        },
+        {
+          "path": "components/icons/sounds/clock-escape.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/clock-escape.ts"
+        },
+        {
+          "path": "components/icons/sounds/leather-grab.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/leather-grab.ts"
+        },
+        {
+          "path": "components/icons/sounds/pencil-firm.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/pencil-firm.ts"
+        },
+        {
+          "path": "components/icons/sounds/pencil-quick.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/pencil-quick.ts"
+        },
+        {
+          "path": "components/icons/sounds/saucer-set.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/saucer-set.ts"
+        },
+        {
+          "path": "components/icons/sounds/table-knock.ts",
+          "type": "registry:component",
+          "target": "@components/icons/sounds/table-knock.ts"
+        },
+        {
           "path": "components/icons/sounds/anvil-strike.ts",
           "type": "registry:component",
           "target": "@components/icons/sounds/anvil-strike.ts"

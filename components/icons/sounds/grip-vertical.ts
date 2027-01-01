@@ -1,2 +1,2 @@
-export { cardLaySound as gripVerticalSound } from "./card-lay"
+export { cardSnapSound as gripVerticalSound } from "./card-snap"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

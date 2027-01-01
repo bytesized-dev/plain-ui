@@ -1,9 +1,9 @@
 export const LICENSE = `
 Where the sounds of the icons come from. Keep this file with them.
 
-They are cut and mixed for Plain from recordings in the public domain (CC0 1.0). The ones that say earshot were
+They are cut and mixed for Plain, inside one small wooden box, from recordings in the public domain (CC0 1.0). The ones that say earshot were
 taken from earshot 1.0.0 by Leon Lin, distributed by @storytype/sounds-earshot 1.6.1, under the MIT License below.
-Each line has the name of a file here and the recordings it was made from.
+The wood of the box is the knock of wood-knock. Each line has the name of a file here and the recordings it was made from.
 
 - anvil-strike: through earshot: VCSL by Versilian Studios (CC0 1.0), <https://github.com/sgossner/VCSL>
 - apple-bite: through earshot: "Eat a Rusk" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/eat-a-rusk-s0407.html>
@@ -20,15 +20,30 @@ Each line has the name of a file here and the recordings it was made from.
 - book-pile: "bookPlace3" by Kenney (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
 - bubble-wrap: through earshot: "Bubble wrap: Breakouts" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/bubble-wrap-breakouts-s0462.html>
 - button-press: "bb - Smol Mechanisms (May 2021)" by Ben Burnes (CC0 1.0), <https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Click%20Button%201.wav>
+- card-drop: "card-place-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - card-lay: "card-place-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-lift: "card-slide-5" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - card-place: "card-place-2" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - card-slide: "card-slide-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-slide-long: "card-slide-6" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-slide-rough: "card-slide-4" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-slide-short: "card-slide-2" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-slide-soft: "card-slide-3" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-slide-stop: "card-slide-8" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-snap: "card-place-3" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- card-tap: "card-place-4" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- cards-away: "card-shove-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- cards-gather: "card-shove-4" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- cards-push: "card-shove-3" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - cards-riffle: "card-fan-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- cards-shuffle: "card-shuffle" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
+- cards-square: "card-shuffle" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - cat-meow: through earshot: "Meow Cat #10" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/meow-cat-10-s1898.html>; "Meow cat #7" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/meow-cat-7-s1895.html>; "Meow cat #5" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/meow-cat-5-s1893.html>; "Meow cat #3" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/meow-cat-3-s1891.html>; "Meow cat #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/meow-cat-1-s1889.html>
 - chip-lay: "chip-lay-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - chips-touch: "chips-collide-1" by Kenney (CC0 1.0), <https://kenney.nl/assets/casino-audio>
 - clave: through earshot: VCSL by Versilian Studios (CC0 1.0), <https://github.com/sgossner/VCSL>
 - clip-snap: through earshot: "Other - binder clip clicking.wav" by jodybruchon (CC0 1.0), <https://freesound.org/people/jodybruchon/sounds/433877/>
+- clock-escape: through earshot: "Clock" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/clock-s0007.html>
 - clock-tick: through earshot: "Clock Ticking" by BenjaminNelan (CC0 1.0), <https://freesound.org/people/BenjaminNelan/sounds/321084>
 - cloth-pat: "cloth2" by Kenney (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
 - cloth-rustle: through earshot: "rpg-audio/dropLeather" by Kenney (kenney.nl) (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
@@ -72,6 +87,7 @@ Each line has the name of a file here and the recordings it was made from.
 - knuckle-crack: through earshot: "Knuckle Cracking.wav" by suspensiondigital (CC0 1.0), <https://freesound.org/people/suspensiondigital/sounds/389709/>; "knuckles cracking.wav" by Reitanna (CC0 1.0), <https://freesound.org/people/Reitanna/sounds/217656/>
 - lamp-switch: through earshot: "Switch desk lamp" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-desk-lamp-s0036.html>
 - laptop-key: through earshot: "Slow MacBook keyboard #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/slow-macbook-keyboard-1-s1726.html>; "Slow MacBook Pro keyboard #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/slow-macbook-pro-keyboard-1-s1728.html>; "Slow iMac keyboard" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/slow-imac-keyboard-s1730.html>
+- leather-grab: through earshot: "rpg-audio/dropLeather" by Kenney (kenney.nl) (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
 - leather-strap: "handleSmallLeather" by Kenney (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
 - leaves-rustle: through earshot: "Feet in leaves #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/feet-in-leaves-2-s2889.html>
 - lever: "switch21" by Kenney (CC0 1.0), <https://kenney.nl/assets/ui-audio>
@@ -92,7 +108,9 @@ Each line has the name of a file here and the recordings it was made from.
 - paper-rip: through earshot: "Tearing an envelope.wav" by 16HPanskaTyllova_Terezie (CC0 1.0), <https://freesound.org/people/16HPanskaTyllova_Terezie/sounds/497337/>
 - pen-cap: through earshot: "Sharpie Marker Cap Open and Shut" by el_boss (CC0 1.0), <https://freesound.org/people/el_boss/sounds/669920>
 - pen-click: through earshot: "Pen click" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pen-click-s0613.html>; "Clicks pen" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/clicks-pen-s0810.html>
+- pencil-firm: through earshot: "Pencil #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-2-s3233.html>; "Pencil, signature #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-2-s3237.html>; "Pencil, signature #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-1-s3236.html>
 - pencil-long: through earshot: "Pencil #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-2-s3233.html>; "Pencil, signature #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-2-s3237.html>; "Pencil, signature #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-1-s3236.html>
+- pencil-quick: through earshot: "Pencil #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-2-s3233.html>; "Pencil, signature #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-2-s3237.html>; "Pencil, signature #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-1-s3236.html>
 - pencil-short: through earshot: "Pencil #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-2-s3233.html>; "Pencil, signature #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-2-s3237.html>; "Pencil, signature #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-1-s3236.html>
 - person-giggle: through earshot: "Laugh 01.wav" by ANARKYA (CC0 1.0), <https://freesound.org/people/ANARKYA/sounds/388252/>; "Laughter of Children" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/laughter-of-children-s1660.html>
 - phone-bell: through earshot: "Phone Old Landline Ringing" by robotjay (CC0 1.0), <https://freesound.org/people/robotjay/sounds/275163/>
@@ -111,8 +129,8 @@ Each line has the name of a file here and the recordings it was made from.
 - register-open: through earshot: "Cash Register Purchase" by Zott820 (CC0 1.0), <https://freesound.org/people/Zott820/sounds/209578/>; "old cash register open and close with a bing" by clubmydia+ (CC0 1.0), <https://freesound.org/people/clubmydia+/sounds/584168/>
 - relay-click: through earshot: "Electronic switch" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electronic-switch-s0025.html>
 - rim-click: through earshot: VCSL by Versilian Studios (CC0 1.0), <https://github.com/sgossner/VCSL>; Big Rusty Drums by Karoryfer Samples (CC0 1.0), <https://github.com/sfzinstruments/karoryfer.big-rusty-drums>
-- rocket-launch: through earshot: "NASA Artemis II Moon Rocket Launch" by qubodup (CC0 1.0), <https://freesound.org/people/qubodup/sounds/849949/>; "Rocket Launch.flac" by qubodup (CC0 1.0), <https://freesound.org/people/qubodup/sounds/182794/>
 - rubber-squeak: through earshot: "Squeaky Toy #1" by Breviceps (CC0 1.0), <https://freesound.org/people/Breviceps/sounds/468443/>; "Squeaky Toy 6" by qubodup (CC0 1.0), <https://freesound.org/people/qubodup/sounds/861824/>
+- saucer-set: through earshot: "Teaspoon, placed on a plate" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/teaspoon-placed-on-a-plate-s1194.html>
 - screw-turn: through earshot: "Screwing into wood" by Fwughox_Official (CC0 1.0), <https://freesound.org/people/Fwughox_Official/sounds/747175/>; "Electric screwdriver #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-screwdriver-1-s1572.html>
 - shower-run: through earshot: "Woman Takes a Shower" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/woman-takes-a-shower-s0171.html>
 - shutter-close: through earshot: "Camera shutter analogue film SLR 1/4 01 (by cabled_mess)" by cabled_mess (CC0 1.0), <https://freesound.org/people/cabled_mess/sounds/338220>; "Camera" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/camera-s0011.html>; "Camera Shutter" by roachpowder (CC0 1.0), <https://freesound.org/people/roachpowder/sounds/170229>; "Camera Shutter Click (by Kodack)" by Kodack (CC0 1.0), <https://freesound.org/people/Kodack/sounds/271010>; "Analog Camera Shutter (by Kinoton)" by Kinoton (CC0 1.0), <https://freesound.org/people/Kinoton/sounds/515652>
@@ -127,6 +145,7 @@ Each line has the name of a file here and the recordings it was made from.
 - step-heel: through earshot: "Heels #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/heels-s0166.html>
 - step-tile: through earshot: "R10-05-Footsteps on Hard Tile Floor.wav" by craigsmith (CC0 1.0), <https://freesound.org/people/craigsmith/sounds/480592/>; "Footsteps, Tile, Male Sneakers, Slow Pace.wav" by SpliceSound (CC0 1.0), <https://freesound.org/people/SpliceSound/sounds/170506>
 - string-pluck: through earshot: "bdrum_f_1.wav" by vsco (CC0 1.0), <https://github.com/sgossner/VSCO-2-CE>
+- table-knock: through earshot: "Knock on Wood.wav" by thatkellytrna (CC0 1.0), <https://freesound.org/people/thatkellytrna/sounds/425780/>
 - tom-drum: through earshot: VCSL by Versilian Studios (CC0 1.0), <https://github.com/sgossner/VCSL>; Big Rusty Drums by Karoryfer Samples (CC0 1.0), <https://github.com/sfzinstruments/karoryfer.big-rusty-drums>
 - typewriter-key: through earshot: "Typewriter snippet 03 (by cabled_mess)" by cabled_mess (CC0 1.0), <https://freesound.org/people/cabled_mess/sounds/360601>
 - washer-spin: through earshot: "Washing machine in drying mode" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/washing-machine-in-drying-mode-s0106.html>

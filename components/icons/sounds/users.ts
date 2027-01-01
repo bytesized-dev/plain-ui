@@ -1,2 +1,2 @@
-export { stepHeelSound as usersSound } from "./step-heel"
+export { stepTileSound as usersSound } from "./step-tile"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

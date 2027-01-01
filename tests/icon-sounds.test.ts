@@ -31,11 +31,13 @@ test("an install brings the player, the scores and the license, and no recording
 });
 
 test("every sound that had a file of its own can still be imported, and is a recording of its icon", async () => {
-  /* Version 1 came with these 300. A name can only go in a new major version. */
-  expect(OLD_NAMES).toHaveLength(300);
+  /* Version 1 came with a name for each of the 300 icons. A name can only go in a new major version. */
+  expect(OLD_NAMES.filter((name) => name in SCORES)).toHaveLength(300);
+  /* A recording that no icon plays any more. */
+  expect(OLD_NAMES.filter((name) => !(name in SCORES))).toEqual(["rocket-launch"]);
   for (const name of OLD_NAMES) {
     const old = (await import(`../components/icons/sounds/${name}.ts`))[`${name.replace(/-(.)/g, (_, letter) => letter.toUpperCase())}Sound`];
-    const played = await Promise.all(SCORES[name].map(({ sound }) => SOUNDS[sound]()));
+    const played = await Promise.all((SCORES[name] ?? SCORES.rocket).map(({ sound }) => SOUNDS[sound]()));
     expect(played, name).toContain(old);
   }
 });

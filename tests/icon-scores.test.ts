@@ -13,8 +13,6 @@ import { ICONS, type IconName } from "@/lib/icons";
 /* The name of a sound is the name of its icon, but for these two. */
 const ICON_OF: Record<string, string> = { unlock: "lock-open", error: "circle-alert" };
 const iconOf = (name: string) => (ICON_OF[name] ?? name) as IconName;
-const cues = (name: string) => SCORES[name].map(({ sound }) => sound);
-const rates = (name: string) => SCORES[name].map(({ rate = 1 }) => rate);
 
 /** When a part turns round, and when it is fastest, in milliseconds. A line that is drawn is heard as it appears. */
 function moments({ curve = "act", duration = 500, delay = 0, lag = 0, draw, to, frames }: IconMove): [from: number, to: number][] {
@@ -55,16 +53,38 @@ test("every score belongs to an icon, and every recording is used", () => {
   expect([...used].sort()).toEqual(Object.keys(SOUNDS).sort());
 });
 
-test("one drawing turned another way is one sound", () => {
-  for (const family of [["arrow-left", "arrow-right", "arrow-up", "arrow-down", "arrow-up-right", "arrow-down-right"], ["chevron-left", "chevron-right", "chevron-up", "chevron-down"], ["rotate-cw", "rotate-ccw"], ["plus", "x"], ["skip-back", "skip-forward"]])
-    for (const name of family) expect(cues(name), name).toEqual(cues(family[0]));
-  expect(rates("arrow-left")).toEqual(rates("arrow-right"));
-  expect(rates("arrow-up")[0]).toBeGreaterThan(rates("arrow-left")[0]);
-  expect(rates("arrow-down")[0]).toBeLessThan(rates("arrow-left")[0]);
+/* Where a sound goes: the last place of what is heard most. */
+const goesTo = (name: string) => [...SCORES[name]].sort((a, b) => (b.gain ?? 1) - (a.gain ?? 1))[0];
+
+test("what points left is heard on the left, and what points right on the right", () => {
+  const names = Object.keys(SCORES).filter((name) => /^(arrow|chevron|chevrons)-(left|right)$/.test(name));
+  expect(names).toHaveLength(6);
+  for (const name of [...names, "undo", "redo", "skip-back", "skip-forward"]) {
+    const { from = 0, pan = 0 } = goesTo(name);
+    const side = /left|undo|back/.test(name) ? -1 : 1;
+    expect(pan * side, name).toBeGreaterThanOrEqual(0.3);
+    /* It travels there. */
+    expect((pan - from) * side, name).toBeGreaterThan(0);
+  }
 });
 
-test("two ticks are the same tick twice", () => {
-  expect(cues("check-check")).toEqual([...cues("check"), ...cues("check")]);
+test("what goes up is light, and what goes down is heavy", () => {
+  for (const kind of ["arrow", "chevron"]) {
+    expect(goesTo(`${kind}-up`).weight ?? 0, kind).toBeLessThan(0);
+    expect(goesTo(`${kind}-down`).weight ?? 0, kind).toBeGreaterThan(0);
+  }
+});
+
+test("no two icons sound the same", () => {
+  /* Louder or softer is not another sound. */
+  const sounds = Object.values(SCORES).map((score) => JSON.stringify(score.map(({ sound, rate, pan, from, weight }) => [sound, rate, pan, from, weight])));
+  const twice = Object.keys(SCORES).filter((_, at) => sounds.indexOf(sounds[at]) !== at);
+  expect(twice).toEqual([]);
+});
+
+test("every place and weight is one the player knows", () => {
+  for (const [name, score] of Object.entries(SCORES))
+    for (const { pan = 0, from = 0, weight = 0 } of score) for (const value of [pan, from, weight]) expect(Math.abs(value), name).toBeLessThanOrEqual(1);
 });
 
 test("every icon has a score that fits its motion", () => {

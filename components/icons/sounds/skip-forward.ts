@@ -1,2 +1,2 @@
-export { leverSound as skipForwardSound } from "./lever"
+export { panelSwitchSound as skipForwardSound } from "./panel-switch"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

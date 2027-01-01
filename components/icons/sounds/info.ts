@@ -1,2 +1,2 @@
-export { woodKnockSound as infoSound } from "./wood-knock"
+export { gavelSound as infoSound } from "./gavel"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */
