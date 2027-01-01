@@ -194,7 +194,10 @@ function TabsTrigger({
       )}
       onMouseDown={(event) => {
         onMouseDown?.(event)
-        if (!event.defaultPrevented) event.currentTarget.dataset.pressed = ""
+        if (event.defaultPrevented) return
+        event.currentTarget.dataset.pressed = ""
+        /* Radix would focus it with the outline turned off, and Firefox then leaves it off for the arrow keys too. */
+        if (event.button === 0 && !event.ctrlKey) event.currentTarget.focus({ focusVisible: true })
       }}
       onKeyDown={(event) => {
         delete event.currentTarget.dataset.pressed
