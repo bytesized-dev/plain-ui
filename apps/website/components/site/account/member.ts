@@ -21,6 +21,9 @@ declare global {
 /** Google sends people here, signed in, before the cookie below says so. */
 let arrived = typeof window !== "undefined" && window.location.pathname === "/signin" && new URLSearchParams(window.location.search).has("done");
 
+/* A page the browser kept is back, such as from the checkout. Nothing is on its way any more. This listens before all of onWho does. */
+if (typeof window !== "undefined") window.addEventListener("pageshow", (e) => e.persisted && (arrived = false));
+
 /*
  * The account server leaves a cookie that says only this, so the header needs no question
  * to be right. It opens nothing: what belongs to someone is asked for with another cookie.

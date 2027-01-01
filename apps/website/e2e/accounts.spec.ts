@@ -1225,6 +1225,26 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await atLibrary(page);
     });
 
+    test("joining to buy on the landing page goes to the checkout, and Back from there opens the library", async ({ page, context, baseURL }) => {
+      test.skip(process.env.NEXT_PUBLIC_ACCOUNTS !== "1", "Nobody can join in this build");
+      await server(page);
+      let bought = 0;
+      /* No content: the browser stays on the page, as it is when it was kept for Back. */
+      await page.route("**/api/buy", (route) => (bought++, route.fulfill({ status: 204 })));
+      await open(page, "/");
+      await page.getByRole("button", { name: /^Unlock Pro once/ }).click();
+      await page.getByRole("dialog").getByRole("textbox", { name: "Email" }).fill("mara@example.com");
+      await page.getByRole("button", { name: "Continue with email" }).click();
+      await expect(page.getByRole("textbox", { name: "6 digit code" })).toBeFocused();
+      await signIn(context, baseURL);
+      await page.keyboard.type(CODE);
+      await expect.poll(() => bought).toBe(1);
+      await expect(page).toHaveURL(/:\d+\/$/);
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await atLibrary(page);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
     test("a landing page that is open leaves for the library when someone signs in from another tab, and Back can't bring it back", async ({ page, context, baseURL }) => {
       await server(page, { email: "mara@example.com" });
       await open(page, "/");
