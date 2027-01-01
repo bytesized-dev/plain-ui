@@ -89,6 +89,8 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
   const paid = receipts[0];
   /* The license ends with the money, so here the code is not theirs to keep. */
   const back = ended && !!paid?.refunded;
+  /* The card is tried again for weeks, and the key can be off before that is over. A new plan beside this one would be paid twice. */
+  const due = state === "failed";
   /* Paying once ends the yearly plan. Until that is done it has its own line, and the button to manage it. */
   const old = plan === "once" && yearly && yearly.state !== "ended" ? yearly : undefined;
 
@@ -96,15 +98,15 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
   if (paid) facts.push(["Price", `${moneyOf(paid.amount, paid.currency)}${plan === "yearly" ? " a year" : " once"}`]);
   if (plan === "once") facts.push(old ? ["Yearly plan", `${WHEN[old.state]} ${dateOf(old.until)}`] : ["Renews", "Never"], ["Updates", ended ? "Stopped" : "Every future one"]);
   if (back && !state) facts.push(["Updates", "Stopped"]);
-  if (state && until) facts.push([WHEN[state], until], ["Updates", { on: "While it runs", off: "Until it ends", failed: "While we try your card", ended: "Stopped" }[state]]);
+  if (state && until) facts.push([WHEN[state], until], ["Updates", { on: "While it runs", off: "Until it ends", failed: ended ? "Stopped until it is paid" : "While we try your card", ended: "Stopped" }[state]]);
 
   return (
     <div className="grid gap-4">
-      {state === "failed" && !ended && (
+      {due && (
         <Alert variant="danger">
           <CircleAlertIcon />
           <AlertTitle>Your card was declined</AlertTitle>
-          <AlertDescription>Pro didn&apos;t renew on {until}. Your key still works while we try the card again.</AlertDescription>
+          <AlertDescription>Pro didn&apos;t renew on {until}. {ended ? "Your key is off until it is paid. Update your card, and it works again." : "Your key still works while we try the card again."}</AlertDescription>
           <div className="col-start-2 mt-2.5">
             <Button onClick={openBilling}>Update card</Button>
           </div>
@@ -122,7 +124,7 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
           </div>
         </Alert>
       )}
-      {ended && (
+      {ended && !due && (
         <Alert className="gap-y-1.5 p-6">
           <ClockIcon />
           <AlertTitle className="text-[17px]">{back ? "You got your money back" : plan === "yearly" ? "Your yearly plan ended" : "Pro is off"}</AlertTitle>
@@ -166,7 +168,7 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
               )}
             </div>
             {key && <KeyRow key={key} value={key} open={replaced} />}
-            <p className="text-[13.5px] leading-relaxed text-ink-2 not-first:mt-3">{key ? "Treat it like a password." : back ? "Buy Pro again to install." : "Renew to install again."}</p>
+            <p className="text-[13.5px] leading-relaxed text-ink-2 not-first:mt-3">{key ? "Treat it like a password." : due ? "Update your card to install again." : back ? "Buy Pro again to install." : "Renew to install again."}</p>
           </Box>
           {key && (
             <Box>
@@ -207,14 +209,14 @@ function Plan({ view, purchase, products, onKey }: { view: View; purchase: Purch
                 </div>
               ))}
             </dl>
-            {plan === "yearly" && !ended && (
+            {plan === "yearly" && (!ended || due) && (
               <BuyForm plan="once" className="mt-5">
                 <Button type="submit" variant="secondary" className="w-full">
                   Pay once instead
                 </Button>
               </BuyForm>
             )}
-            {((plan === "yearly" && !ended) || old) && (
+            {((plan === "yearly" && (!ended || due)) || old) && (
               <Button variant="secondary" className={cn("w-full", old ? "mt-5" : "mt-2")} onClick={openBilling}>
                 Card and renewal
                 <ArrowUpRightIcon />

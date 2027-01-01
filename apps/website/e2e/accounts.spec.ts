@@ -425,6 +425,19 @@ test("a plan that failed, stops or ended says what to do", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Copy key" })).toHaveCount(0);
 });
 
+test("a renewal that is not paid yet asks for a card, and never for a second plan", async ({ page }) => {
+  const now = await server(page, { email: "mara@example.com" });
+  now.purchase = { ...YEARLY, pro: false, key: undefined, renewal: { state: "failed", until: "2027-12-24T09:00:00Z" } };
+  await open(page, "/account#billing");
+  await expect(page.getByText("Your key is off until it is paid")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Update card" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Card and renewal" })).toBeVisible();
+  await expect(page.getByText("Your yearly plan ended")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Renew for a year" })).toHaveCount(0);
+  await page.getByRole("tab", { name: "License" }).click();
+  await expect(page.getByText("Update your card to install again.")).toBeVisible();
+});
+
 test("after a refund nobody is told to keep the code", async ({ page }) => {
   const now = await server(page, { email: "mara@example.com" });
   const receipts = [{ ...RECEIPT, refunded: true }];
