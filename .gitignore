@@ -10,6 +10,3 @@ npm-debug.log*
 .env*
 *.tsbuildinfo
 next-env.d.ts
-# next dev writes these for coding agents
-/preview/AGENTS.md
-/preview/CLAUDE.md

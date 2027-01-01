@@ -465,7 +465,7 @@ describe("get_install_command", () => {
     const { items } = JSON.parse(readFileSync(join(process.cwd(), "registry.json"), "utf8")) as { items: { name: string; files?: { path: string }[] }[] };
     for (const item of items.filter((i) => !i.name.startsWith("icon-"))) {
       const files = (await ok("get_install_command", { names: [item.name] })).structuredContent!.files as string[];
-      for (const { path } of item.files ?? []) expect(files, item.name).toContain(path === "registry/plain/tokens.css" ? "styles/plain.css" : path.replace(/^preview\//, ""));
+      for (const { path } of item.files ?? []) expect(files, item.name).toContain(path === "registry/plain/tokens.css" ? "styles/plain.css" : path.replace(/^routes\//, ""));
       expect(files.every((f) => !/^[@~]/.test(f)), item.name).toBe(true);
     }
   });

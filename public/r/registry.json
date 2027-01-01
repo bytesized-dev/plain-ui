@@ -16575,7 +16575,7 @@
       "type": "registry:block",
       "title": "Parley app",
       "description": "The whole forms product with its pages, joined to a sample server you can replace. For Next.js.",
-      "docs": "The photos of the sample are files in preview/public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
+      "docs": "The photos of the sample are files in public/samples/parley of cjjutba/plain-ui. Copy that folder to public/samples/parley of your app to see them. Your own pictures come from your ParleyApi.",
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -17200,282 +17200,282 @@
           "target": "@components/parley/app/workspace.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/[...lost]/page.tsx",
+          "path": "routes/app/parley/(app)/[...lost]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/[...lost]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/answers/page.tsx",
+          "path": "routes/app/parley/(app)/answers/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/answers/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/automations/a/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/automations/a/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/automations/a/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/automations/new/page.tsx",
+          "path": "routes/app/parley/(app)/automations/new/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/automations/new/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/automations/page.tsx",
+          "path": "routes/app/parley/(app)/automations/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/automations/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/bin/page.tsx",
+          "path": "routes/app/parley/(app)/bin/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/bin/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/brand/k/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/brand/k/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/brand/k/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/brand/new/page.tsx",
+          "path": "routes/app/parley/(app)/brand/new/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/brand/new/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/brand/page.tsx",
+          "path": "routes/app/parley/(app)/brand/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/brand/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/connections/page.tsx",
+          "path": "routes/app/parley/(app)/connections/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/connections/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/contacts/fields/page.tsx",
+          "path": "routes/app/parley/(app)/contacts/fields/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/contacts/fields/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/contacts/import/page.tsx",
+          "path": "routes/app/parley/(app)/contacts/import/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/contacts/import/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/contacts/p/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/contacts/p/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/contacts/p/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/contacts/page.tsx",
+          "path": "routes/app/parley/(app)/contacts/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/contacts/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/help/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/help/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/help/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/help/page.tsx",
+          "path": "routes/app/parley/(app)/help/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/help/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/layout.tsx",
+          "path": "routes/app/parley/(app)/layout.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/layout.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/news/page.tsx",
+          "path": "routes/app/parley/(app)/news/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/news/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/overview/page.tsx",
+          "path": "routes/app/parley/(app)/overview/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/overview/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/page.tsx",
+          "path": "routes/app/parley/(app)/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/pages/new/page.tsx",
+          "path": "routes/app/parley/(app)/pages/new/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/pages/new/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/pages/p/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/pages/p/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/pages/p/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/pages/page.tsx",
+          "path": "routes/app/parley/(app)/pages/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/pages/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/search/page.tsx",
+          "path": "routes/app/parley/(app)/search/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/search/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/settings/[section]/page.tsx",
+          "path": "routes/app/parley/(app)/settings/[section]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/settings/[section]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/settings/page.tsx",
+          "path": "routes/app/parley/(app)/settings/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/settings/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/spaces/[id]/page.tsx",
+          "path": "routes/app/parley/(app)/spaces/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/spaces/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(app)/templates/page.tsx",
+          "path": "routes/app/parley/(app)/templates/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(app)/templates/page.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/checkout/page.tsx",
+          "path": "routes/app/parley/(paying)/checkout/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/checkout/page.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/invoices/[id]/page.tsx",
+          "path": "routes/app/parley/(paying)/invoices/[id]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/invoices/[id]/page.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/layout.tsx",
+          "path": "routes/app/parley/(paying)/layout.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/layout.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/plans/cancel/page.tsx",
+          "path": "routes/app/parley/(paying)/plans/cancel/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/plans/cancel/page.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/plans/change/page.tsx",
+          "path": "routes/app/parley/(paying)/plans/change/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/plans/change/page.tsx"
         },
         {
-          "path": "preview/app/parley/(paying)/plans/page.tsx",
+          "path": "routes/app/parley/(paying)/plans/page.tsx",
           "type": "registry:page",
           "target": "app/parley/(paying)/plans/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/answers/page.tsx",
+          "path": "routes/app/parley/f/[id]/answers/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/answers/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/build/page.tsx",
+          "path": "routes/app/parley/f/[id]/build/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/build/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/check/page.tsx",
+          "path": "routes/app/parley/f/[id]/check/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/check/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/connect/page.tsx",
+          "path": "routes/app/parley/f/[id]/connect/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/connect/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/layout.tsx",
+          "path": "routes/app/parley/f/[id]/layout.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/layout.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/logic/page.tsx",
+          "path": "routes/app/parley/f/[id]/logic/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/logic/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/look/page.tsx",
+          "path": "routes/app/parley/f/[id]/look/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/look/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/messages/page.tsx",
+          "path": "routes/app/parley/f/[id]/messages/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/messages/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/preview/page.tsx",
+          "path": "routes/app/parley/f/[id]/preview/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/preview/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/report/page.tsx",
+          "path": "routes/app/parley/f/[id]/report/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/report/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/share/page.tsx",
+          "path": "routes/app/parley/f/[id]/share/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/share/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/translate/page.tsx",
+          "path": "routes/app/parley/f/[id]/translate/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/translate/page.tsx"
         },
         {
-          "path": "preview/app/parley/f/[id]/versions/page.tsx",
+          "path": "routes/app/parley/f/[id]/versions/page.tsx",
           "type": "registry:page",
           "target": "app/parley/f/[id]/versions/page.tsx"
         },
         {
-          "path": "preview/app/parley/join/[code]/page.tsx",
+          "path": "routes/app/parley/join/[code]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/join/[code]/page.tsx"
         },
         {
-          "path": "preview/app/parley/layout.tsx",
+          "path": "routes/app/parley/layout.tsx",
           "type": "registry:page",
           "target": "app/parley/layout.tsx"
         },
         {
-          "path": "preview/app/parley/new/layout.tsx",
+          "path": "routes/app/parley/new/layout.tsx",
           "type": "registry:page",
           "target": "app/parley/new/layout.tsx"
         },
         {
-          "path": "preview/app/parley/new/page.tsx",
+          "path": "routes/app/parley/new/page.tsx",
           "type": "registry:page",
           "target": "app/parley/new/page.tsx"
         },
         {
-          "path": "preview/app/parley/page/[slug]/page.tsx",
+          "path": "routes/app/parley/page/[slug]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/page/[slug]/page.tsx"
         },
         {
-          "path": "preview/app/parley/report/[slug]/page.tsx",
+          "path": "routes/app/parley/report/[slug]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/report/[slug]/page.tsx"
         },
         {
-          "path": "preview/app/parley/sign-in/page.tsx",
+          "path": "routes/app/parley/sign-in/page.tsx",
           "type": "registry:page",
           "target": "app/parley/sign-in/page.tsx"
         },
         {
-          "path": "preview/app/parley/to/[slug]/page.tsx",
+          "path": "routes/app/parley/to/[slug]/page.tsx",
           "type": "registry:page",
           "target": "app/parley/to/[slug]/page.tsx"
         },
         {
-          "path": "preview/app/parley/welcome/page.tsx",
+          "path": "routes/app/parley/welcome/page.tsx",
           "type": "registry:page",
           "target": "app/parley/welcome/page.tsx"
         }

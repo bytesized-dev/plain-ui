@@ -18,7 +18,8 @@ const title = (page: Page, name: string | RegExp) => expect(page.getByRole("head
 const asks = (page: Page, name: string | RegExp) => expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
 /** Goes to a row of choices and picks another. The arrow keys move inside it, and Tab goes past it. */
 const pick = async (page: Page, { press, choose }: Someone, row: string, name: string | RegExp) => {
-  const group = page.locator(`[aria-label="${row}"]`);
+  /* The website keeps the page before this one, hidden, and it can have a row with the same name. */
+  const group = page.locator(`[aria-label="${row}"]`).filter({ visible: true });
   await press(group.locator("[aria-checked=true], :checked").first(), "Space");
   await choose(group.getByRole("radio", { name }));
 };

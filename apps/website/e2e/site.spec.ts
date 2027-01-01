@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import type { Locator, Page } from "@playwright/test";
+import type { Locator, Page, Request } from "@playwright/test";
 
 import { SCORES } from "@/components/icons/icon-scores";
 import { REPO_URL } from "@/lib/install";
@@ -2427,6 +2427,10 @@ test("on a phone the menu of a screen comes without moving the buttons under it"
 });
 
 test("the group of components is in the address, and a search finds one by another name", async ({ page }) => {
+  const loading = new Set<Request>();
+  page.on("request", (request) => request.resourceType() === "script" && loading.add(request));
+  page.on("requestfinished", (request) => loading.delete(request));
+  page.on("requestfailed", (request) => loading.delete(request));
   await open(page, "/components#navigation");
   const main = page.getByRole("main");
   await expect(main.locator("[data-item=tabs]")).toBeVisible();
@@ -2445,6 +2449,8 @@ test("the group of components is in the address, and a search finds one by anoth
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/\/components\?q=modal$/);
   await expect(main.locator("[data-item=button]")).toHaveCount(0);
+  /* What opening it asked for can still be on its way, and Safari's engine logs an error for a script that a reload cuts off. */
+  await expect.poll(() => loading.size).toBe(0);
   await page.reload();
   await expect(main.locator("[data-item=dialog]")).toBeVisible();
   await expect(main.locator("[data-item=button]")).toHaveCount(0);

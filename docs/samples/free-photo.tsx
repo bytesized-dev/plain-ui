@@ -1,4 +1,4 @@
-/** Where a photo of the samples is. The files are in `preview/public/photos`, and THIRD_PARTY_NOTICES.md says where they come from. */
+/** Where a photo of the samples is. The files are in `public/photos`, and THIRD_PARTY_NOTICES.md says where they come from. */
 export const photoAt = (name: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/photos/${name}.webp`;
 
 /** Where a photo of a person is: ana, femi, lena, priya, sam or theo. The people are made up. */

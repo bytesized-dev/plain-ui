@@ -30,14 +30,14 @@ You need Node 24 (the version CI uses) and pnpm. The pnpm version is pinned in
    cd plain-ui
    git switch -c fix/select-focus
    pnpm install
-   pnpm dev:kit   # http://localhost:3000
+   pnpm dev   # http://localhost:3000
    ```
 
-2. Open http://localhost:3000. It lists everything in the kit, with a search, and each part opens live.
-3. Change a part, such as `components/ui/select.tsx`. Its page follows when you save.
+2. Open http://localhost:3000. It is the website, with everything of the kit in it.
+3. Change a part, such as `components/ui/select.tsx`. Its page at `/demo/select` follows when you save.
 4. Run `pnpm check`, commit, `git push -u origin fix/select-focus`, and open a pull request.
 
-Every component is at `/components/<name>`, every screen at `/view/<name>`, every part of the forms
+Every component is at `/demo/<name>`, every screen at `/view/<name>`, every part of the forms
 app at `/parts/<name>` and every icon at `/icons`. The lists come from `lib/`, so a new part shows up
 once it is [added there](#adding-things).
 
@@ -54,7 +54,7 @@ address. It follows what you change in the kit. You need no key and no account. 
 | `pnpm check:consistency` | Checks that `registry.json`, `public/r/` and the lists of components, screens, icons, demos, examples and tokens agree |
 | `pnpm test` | The tests (vitest) |
 | `pnpm registry:build` | Writes `public/r/` from `registry.json` |
-| `pnpm build` | `registry:build` and `typecheck`, then the preview app |
+| `pnpm build` | `registry:build` and `typecheck` |
 | `pnpm check` | All of the above, in order. CI runs the same |
 | `pnpm test:browsers` | Opens the built website (`pnpm --dir apps/website build` first) in the engines of Chrome, Safari and Firefox and walks the kit's main flows. `-g button` runs only what has that name |
 | `pnpm test:install` | Installs Plain into a fresh Next app, the way a user would, and builds it. It takes minutes |
@@ -110,7 +110,7 @@ Don't change the version.
 ## Check it in the browser
 
 Every component works in light, dark and both densities. Look at each page you changed
-in all of them, and at phone width. The two buttons at the top of the preview app switch
+in all of them, and at phone width. The switches at the top of `/demo/<name>` change
 the mode and the density.
 
 ## Pull requests

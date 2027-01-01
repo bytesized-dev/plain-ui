@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Demo } from "@/components/docs/demos";
 import { Example } from "@/components/docs/example";
+import { DensitySeg, ModeHotkey, ModeSeg } from "@/components/site/look";
 import { COMPONENTS, findComponent } from "@/lib/catalog";
 import { componentDetails } from "@/lib/details";
 
@@ -46,6 +47,11 @@ async function Content({ params }: Props) {
   if (!component) notFound();
   return (
     <main className="mx-auto max-w-5xl px-5 py-8">
+      <ModeHotkey />
+      <div className="mb-8 flex flex-wrap justify-end gap-3">
+        <ModeSeg />
+        <DensitySeg />
+      </div>
       <h1 className="text-2xl font-medium">{component.title}</h1>
       <p className="mt-2 max-w-prose text-ink-2">{component.description}</p>
       <Box title="Demo">

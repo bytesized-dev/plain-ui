@@ -106,12 +106,7 @@ jobs:
         with:
           ref: ${{ needs.plan.outputs.ref }}
       - uses: ./.github/actions/kit
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: preview/.next/cache
-          key: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: preview-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}-
-      # The build runs typecheck before Next. Run it once per check.
+      # The build writes public/r and checks the types.
       - run: pnpm lint
       - run: pnpm check:consistency
       - run: pnpm test

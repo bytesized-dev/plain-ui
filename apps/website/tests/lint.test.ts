@@ -87,7 +87,7 @@ test("a new worktree starts from the newest that can be read, and changes no oth
 test("it finds in a new worktree what ESLint finds", () => {
   const root = folder();
   const [first, second] = [join(root, "first"), join(root, "second")];
-  const app = fs.existsSync("app") ? "app" : "preview/app";
+  const app = "app";
   const setUp = (to: string) => {
     fs.mkdirSync(join(to, "node_modules"));
     for (const name of fs.readdirSync("node_modules")) if (name !== ".cache") fs.symlinkSync(resolve("node_modules", name), join(to, "node_modules", name), "junction");

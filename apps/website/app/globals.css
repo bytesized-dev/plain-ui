@@ -18,7 +18,7 @@
 
 /* The free app runs in Plain Pro's demos. Here its files are only read. */
 @source not "../components/parley";
-@source not "../preview";
+@source not "../routes";
 
 @custom-variant dark (&:is(.dark *));
 /* The preview of an item, filling the screen. */

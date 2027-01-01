@@ -15,7 +15,7 @@ import { FILES, FOLDERS, inKit, local } from "./kit-files.mjs";
 const KIT = "../..";
 const DOCS = /(?<![\w/-])(@\/)?docs\/(?=(?:demos|examples|screen-demos|product-demos|samples)["/]|example\b|icon-(?:drawings|outlines)\b)/g;
 /** What ships stays as it is, to the byte. */
-const SHIPS = /^(\.changes|components\/(ui|blocks|screens|icons|parley)|preview|registry|public)\/|^registry\.json$/;
+const SHIPS = /^(\.changes|components\/(ui|blocks|screens|icons|parley)|routes|registry|public)\/|^registry\.json$/;
 
 const under = (folder: string) =>
   existsSync(folder)

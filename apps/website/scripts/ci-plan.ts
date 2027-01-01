@@ -19,7 +19,7 @@ export const CHECKS = ["Lint, types, lists, tests and build", "Install every ite
 export const RELEASE = /^(release|hotfix)\/\d+\.\d+\.\d+$/;
 
 /** What only the kit reads. Any other file outside apps/ can change the website. */
-const KIT_ONLY = /^(preview|e2e|tests|skills|\.claude|\.agents)\/|^(?!README)[^/]+\.md$|^(playwright|vitest)\.config\./;
+const KIT_ONLY = /^(e2e|tests|skills|\.claude|\.agents)\/|^(?!README)[^/]+\.md$|^(playwright|vitest)\.config\./;
 /** What only the website reads. The notes are for both, and the website checks them. */
 const SITE_ONLY = /^(apps|\.changes)\//;
 /** What of the website the kit's browser tests open (e2e/), and what builds it. */

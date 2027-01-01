@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { PRODUCTS } from "@/docs/samples/counter-orders-screen";
 import { KINDS, picture } from "@/docs/samples/mosaic-pictures";
 
-const FOLDER = "preview/public/photos";
+const FOLDER = "public/photos";
 const nameOf = (address: string) => /\/photos\/([\w-]+)\.webp/.exec(address)?.[1] ?? address;
 const inMarkup = (node: React.ReactNode) => [...renderToStaticMarkup(node).matchAll(/\/photos\/([\w-]+)\.webp/g)].map(([, name]) => name);
 

@@ -1,6 +1,6 @@
 /*
  * What a ready-made product is: a complete app with a look of its own. It lists its flows in the
- * order someone meets them, and then its parts by type. The preview app, the checks and the website
+ * order someone meets them, and then its parts by type. The checks and the website
  * read this.
  */
 export type ProductPart = {
@@ -39,7 +39,7 @@ export type Product = {
   description: string;
   /** The registry item that brings everything, with the pages. */
   app: string;
-  /** Where it runs in the preview app. */
+  /** Where it runs. */
   href: string;
   /** The screen that stands for it in the list of products. The chat screen when left out. */
   cover?: string;
