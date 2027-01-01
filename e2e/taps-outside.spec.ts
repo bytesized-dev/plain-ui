@@ -31,8 +31,9 @@ test.describe("a tap outside closes it", () => {
       const shown = page.locator(popup);
       const box = (await button.boundingBox())!;
       const middle = [box.x + box.width / 2, box.y + box.height / 2] as const;
+      /* Something else can lie over the button by then, and a context menu opens right where the press was. */
+      const covered = ["context-menu", "dialog", "sheet", "drawer"].includes(name);
       /* By place, because an open popup takes the taps of the whole page. */
-      const covered = ["dialog", "sheet", "drawer"].includes(name);
       for (const [x, y] of covered ? [[6, 6]] : [[6, 6], middle]) {
         /* Playwright has no long press. */
         if (name === "context-menu") await page.mouse.click(...middle, { button: "right" });
