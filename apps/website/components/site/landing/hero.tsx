@@ -19,7 +19,6 @@ const from = () => [...document.querySelectorAll("[data-beam-from]")].find((one)
 export function LandingHero({ children, ...words }: { /** What is in the window the light falls on. */ children: React.ReactNode } & React.ComponentProps<typeof HomeTitle>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const shade = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(false);
   const [plain, setPlain] = useState(false);
   const [card, setCard] = useState(true);
@@ -31,7 +30,6 @@ export function LandingHero({ children, ...words }: { /** What is in the window 
     const made = makeBeam(canvas.current!, {
       source: from,
       target: box.current!,
-      shade: shade.current!,
       words: [...section.querySelectorAll("[data-words]")],
       onLand: () => setLit(true),
       onPlain: () => setPlain(true),
@@ -59,9 +57,6 @@ export function LandingHero({ children, ...words }: { /** What is in the window 
       {/* It starts at the top of the page, behind the offer and the header. */}
       <div aria-hidden className={cn("pointer-events-none absolute inset-x-0 -top-[calc(var(--bar)+var(--offer))] -bottom-[200px] -z-10 overflow-hidden [mask-image:linear-gradient(black_calc(100%-420px),rgb(0_0_0/0.6)_calc(100%-270px),rgb(0_0_0/0.16)_calc(100%-110px),transparent)]", plain && "ld-plain-beam")}>
         <canvas ref={canvas} className="absolute inset-0 size-full text-brand" />
-      </div>
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-[calc(var(--bar)+var(--offer))] bottom-0 -z-10">
-        <div ref={shade} className="ld-shade opacity-0" />
       </div>
 
       <div data-start className="mx-auto flex max-w-[1184px] flex-col items-center pt-[52px] text-center sm:pt-[72px] lg:items-start lg:text-left">

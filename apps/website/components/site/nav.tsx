@@ -93,8 +93,9 @@ function Bar({ path, library: kinds, docs, menu, github }: NavProps & { path: st
             ) : (
               <>
                 {/* Over the dark that an open menu lays on the page. */}
-                <span className="relative z-10 w-fit">
+                <span className="relative z-10 flex w-fit items-center gap-3.5">
                   <Logo href={home} />
+                  {github}
                 </span>
                 <MainNav path={path} library={library} pages={pages} />
               </>
@@ -109,7 +110,6 @@ function Bar({ path, library: kinds, docs, menu, github }: NavProps & { path: st
               {!docs && <Search className="visitor:hidden" />}
               {/* "Join free" needs the room on a small phone. The menu has the themes then. */}
               <ThemeButton className={cn(ACCOUNTS_ON && "max-[359px]:hidden")} />
-              {github}
               <NavAccount className={cn("max-sm:hidden", !docs && "lg:max-xl:hidden")}>
                 <Button asChild className={cn("hidden sm:inline-flex lg:hidden", !docs && "xl:inline-flex")}>
                   <Link href="/docs/installation" data-beam-from="">
