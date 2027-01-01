@@ -26,7 +26,8 @@ const NAMES: Record<string, Set<string>> = {
 
 export function proxy(request: NextRequest) {
   const [, section, ...rest] = request.nextUrl.pathname.split("/");
-  const name = rest.join("/");
+  /* The picture of a product's shared link is under its address, and is the product's. */
+  const name = rest.join("/").replace(/\/opengraph-image[^/]*$/, "");
   /* The blocks and the skills have no markdown pages. */
   if ((name.endsWith(".md") && section !== "blocks" && section !== "skills" && section !== "gradients") || NAMES[section]?.has(name)) return NextResponse.next();
   return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
