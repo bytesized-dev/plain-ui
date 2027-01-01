@@ -34,8 +34,8 @@ test.describe("a tap outside closes it", () => {
       /* By place, because an open popup takes the taps of the whole page. */
       const covered = ["dialog", "sheet", "drawer"].includes(name);
       for (const [x, y] of covered ? [[6, 6]] : [[6, 6], middle]) {
-        /* A long press is not a tap, so this one opens with what it ends in. */
-        if (name === "context-menu") await button.dispatchEvent("contextmenu", { clientX: middle[0], clientY: middle[1] });
+        /* Playwright has no long press. */
+        if (name === "context-menu") await page.mouse.click(...middle, { button: "right" });
         else await page.touchscreen.tap(...middle);
         await expect(shown).toHaveCount(1);
         await settled(page);
