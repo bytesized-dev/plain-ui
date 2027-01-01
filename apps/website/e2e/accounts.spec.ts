@@ -1183,6 +1183,18 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       }
     });
 
+    test("the page for a missing address leads to the library too", async ({ page, context, baseURL, problems }) => {
+      await server(page, { email: "mara@example.com" });
+      await signIn(context, baseURL);
+      for (const name of ["Plain UI", "Go to the home page"]) {
+        await open(page, "/nothing-here");
+        await page.getByRole("link", { name, exact: true }).filter({ visible: true }).first().click();
+        await atLibrary(page);
+      }
+      /* The address is missing on purpose, and the browser says so. */
+      problems.splice(0, problems.length, ...problems.filter((one) => !/404/.test(one)));
+    });
+
     test("the address of the home page opens the library, and the landing page never shows on the way", async ({ page, context, baseURL }) => {
       await server(page, { email: "mara@example.com" });
       await signIn(context, baseURL);

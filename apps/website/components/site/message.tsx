@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { Button } from "@/components/ui/button";
 
-import { HomeLink } from "./home-link";
-
 const PLACES = [
   { href: "/components", title: "Components" },
   { href: "/blocks", title: "Blocks" },
@@ -22,7 +20,8 @@ export function Message({ code, title, text, action }: { code?: string; title: s
       <div className="mt-8 flex flex-wrap gap-2.5">
         {action}
         <Button asChild size="lg" variant={action ? "outline" : "default"}>
-          <HomeLink>Go to the home page</HomeLink>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a whole load, so MEMBER_SCRIPT sends who is signed in to the library before anything shows */}
+          <a href="/">Go to the home page</a>
         </Button>
       </div>
       <ul className="mt-12 grid gap-3 sm:grid-cols-2">

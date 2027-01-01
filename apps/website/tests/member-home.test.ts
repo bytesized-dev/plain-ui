@@ -39,8 +39,8 @@ test("the menus have no way to the landing page", () => {
 });
 
 test("every link to the home page asks who is here", () => {
-  /* What a whole page that broke shows is a plain link, and MEMBER_SCRIPT leads on from there. */
-  const files = globSync(["app/**/*.tsx", "components/site/**/*.tsx"]).filter((file) => file !== "app/global-error.tsx");
+  /* A plain <a> loads the page, and MEMBER_SCRIPT leads on from there. A link of Next does not. */
+  const files = globSync(["app/**/*.tsx", "components/site/**/*.tsx"]);
   expect(files.length).toBeGreaterThan(100);
-  expect(files.filter((file) => /href(=|: )\{?"\/(\?[^"]*)?"/.test(readFileSync(file, "utf8")))).toEqual([]);
+  expect(files.filter((file) => /<Link\b[^>]*\bhref=\{?"\/(\?[^"]*)?"|href: "\/(\?[^"]*)?"/.test(readFileSync(file, "utf8")))).toEqual([]);
 });
