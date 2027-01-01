@@ -7,6 +7,7 @@ import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
 import { keepFocusInDialog, menuItemClasses, menuPanelClasses } from "@/components/ui/dropdown-menu"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /*
  * The dropdown menu, opened by a right click or a long press on whatever
@@ -31,11 +32,15 @@ function ContextMenuGroup(props: React.ComponentProps<typeof ContextMenuPrimitiv
 function ContextMenuContent({
   className,
   onCloseAutoFocus,
+  ref,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+  const tapsOutside = useTapsOutside(ref)
+
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
+        ref={tapsOutside}
         data-slot="context-menu-content"
         onCloseAutoFocus={(event) => {
           onCloseAutoFocus?.(event)

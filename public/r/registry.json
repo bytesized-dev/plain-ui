@@ -207,6 +207,10 @@
         {
           "path": "components/ui/dropdown-menu.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -230,6 +234,10 @@
       "files": [
         {
           "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -255,6 +263,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -444,6 +456,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -487,6 +503,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -614,6 +634,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -888,6 +912,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -919,6 +947,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -946,6 +978,10 @@
         },
         {
           "path": "components/ui/portal-container.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1106,6 +1142,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1148,6 +1188,10 @@
         {
           "path": "components/ui/portal-container.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1169,6 +1213,10 @@
       "files": [
         {
           "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1212,6 +1260,10 @@
         {
           "path": "components/ui/navigation-menu.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1233,6 +1285,10 @@
       "files": [
         {
           "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/taps-outside.tsx",
           "type": "registry:ui"
         }
       ]

@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { hand, hearTaps } from "@/components/ui/taps-outside"
+
 type Host = {
   /** Where the focus was when it opened. */
   fromRef: React.RefObject<Element | null>
@@ -20,15 +22,6 @@ function wasSpared(event: Event) {
 }
 
 const PortalContainerContext = React.createContext<Host | null>(null)
-
-/* Gives `ref` the element too, and answers what to run when the element goes. */
-function hand<T>(ref: React.Ref<T> | undefined, node: T) {
-  if (typeof ref === "function") return ref(node) ?? (() => void ref(null))
-  if (ref) ref.current = node
-  return () => {
-    if (ref) ref.current = null
-  }
-}
 
 /* For each open element, what had the focus before it. A dialog that opens the next one and closes leaves its own behind. */
 const openedFrom = new WeakMap<Element, Element | null>()
@@ -96,6 +89,7 @@ function usePortalHost(
   const fromRef = React.useRef<Element | null>(null)
   const left = React.useRef(false)
   const popups = React.useRef(new Set<HTMLElement>())
+  const leaveRef = React.useRef<() => void>(undefined)
   const track = React.useCallback((popup: HTMLElement) => {
     const open = popups.current
     open.add(popup)
@@ -103,10 +97,11 @@ function usePortalHost(
   }, [])
   const host = React.useMemo(() => ({ fromRef, container, track }), [container, track])
 
-  /* Stable, so the element is not taken out and put back on every render. */
+  /* Stable, so the element is not taken out and put back on every render. React runs what it answers when the element
+     goes, but the package behind Drawer hands over null instead. */
   const attach = React.useCallback(
     (node: HTMLDivElement | null) => {
-      if (!node) return
+      if (!node) return leaveRef.current?.()
       setContainer(node)
       openedFrom.set(node, fromRef.current)
       const done = hand(ref, node)
@@ -119,12 +114,17 @@ function usePortalHost(
       const again = () => void (left.current = false)
       page.addEventListener("pointerdown", again, true)
       page.addEventListener("focusin", again, true)
-      return () => {
+      const stop = hearTaps(page)
+      const leave = () => {
+        leaveRef.current = undefined
+        stop()
         page.removeEventListener("pointerdown", again, true)
         page.removeEventListener("focusin", again, true)
         setContainer(null)
         done()
       }
+      leaveRef.current = leave
+      return leave
     },
     [ref]
   )

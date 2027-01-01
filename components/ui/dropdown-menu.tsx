@@ -6,6 +6,7 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon } from "@/components/icons/check"
 import { ChevronRightIcon } from "@/components/icons/chevron-right"
 import { cn } from "@/lib/utils"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /* Shared by DropdownMenu, Select, ContextMenu and Menubar so every popup list
    looks and moves the same. It grows from its trigger (each Content sets the
@@ -44,11 +45,15 @@ function DropdownMenuContent({
   align = "start",
   sideOffset = 6,
   onCloseAutoFocus,
+  ref,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+  const tapsOutside = useTapsOutside(ref)
+
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
+        ref={tapsOutside}
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         align={align}

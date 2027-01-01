@@ -5,6 +5,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
 
 import { ChevronDownIcon } from "@/components/icons/chevron-down"
 import { cn } from "@/lib/utils"
+import { useTapsOutside } from "@/components/ui/taps-outside"
 
 /* Also the look of a plain link in the bar: pass it to NavigationMenuLink as className. */
 const triggerClasses =
@@ -19,6 +20,8 @@ function NavigationMenu({
   children,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root>) {
+  const tapsOutside = useTapsOutside()
+
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -28,6 +31,7 @@ function NavigationMenu({
       {children}
       <div className="absolute start-0 top-full flex justify-center">
         <NavigationMenuPrimitive.Viewport
+          ref={tapsOutside}
           data-slot="navigation-menu-viewport"
           className="relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-xl border border-line bg-popover text-popover-foreground shadow-(--elev-pop) transition-[width,height] duration-(--motion-base) ease-plain data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.98] data-[state=closed]:duration-(--motion-fast) motion-reduce:transition-none motion-reduce:[--tw-enter-scale:1]! motion-reduce:[--tw-exit-scale:1]! sm:w-(--radix-navigation-menu-viewport-width)"
         />
