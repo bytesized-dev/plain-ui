@@ -388,11 +388,13 @@ function move(film: Film, place: HTMLElement) {
   const look = (time: number) => {
     if (film.held !== now) return;
     const past = time - begun;
-    /* It can say for a while that it is where it was, and lose that then. Near its end it goes round. */
-    const goes = !el.seeking && (at > el.duration - 2.5 ? el.currentTime !== at : el.currentTime > at + 0.02);
-    right = goes ? (right ?? time) : undefined;
+    /* A fresh one is on its way. However long that takes, and also when this one goes on after all, the picture stays until it shows or can't come. */
     const other = film.video !== el;
-    if ((right && time - right > 200) || past > 8000 || filmsNow() !== "play" || !film.place || (other ? film.video?.dataset.shows === "" : el.paused)) {
+    /* It can say for a while that it is where it was, and lose that then. Near its end it goes round. */
+    const goes = !other && !el.seeking && (at > el.duration - 2.5 ? el.currentTime !== at : el.currentTime > at + 0.02);
+    right = goes ? (right ?? time) : undefined;
+    const done = other ? film.video?.dataset.shows === "" || film.lost || !sizeFor(film) : (right && time - right > 200) || past > 8000 || el.paused;
+    if (done || filmsNow() !== "play" || !film.place) {
       film.held = undefined;
       return last.remove();
     }
