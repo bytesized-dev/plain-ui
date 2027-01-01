@@ -350,8 +350,8 @@ the same rules, plus a few of its own:
   Results are a row each, with a small picture, the name, where it is from and at most one Pro badge at the end.
   The kinds are a filter only when more than one has matches, and one kind alone shows large pictures. It grows
   out of the button in the bar in 460ms and goes back into it in 320ms, with what is in it fading in on the way. Where
-  no button shows it rises. It opens at its final height and never past it. The page behind is dark under a soft blur. On
-  the Screens and Blocks pages it is lighter and sharp, because the page follows the words. A phone is all search, and only fades.
+  no button shows it rises. It opens at its final height and never past it. The page behind
+  stays sharp under half of the usual dim, and the window stands out by its edge and shadow. A phone is all search, and only fades.
 - Resting the pointer on a flow or a screen of a product in the sidebar shows its picture
   beside the list, after 350ms. It is hidden from screen
   readers, and never on touch, on the phone or when the
