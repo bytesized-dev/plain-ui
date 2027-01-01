@@ -117,14 +117,21 @@ html:not([data-member]) .ld-bar::before {
 html:not([data-member]) .ld-bar[data-scrolled]::before {
   opacity: 1;
 }
-html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
+html:not([data-member]) .ld-bar :is(button[class*="bg-surface"], .ld-pro) {
   border-color: var(--line);
   background: color-mix(in srgb, var(--fill) 72%, transparent);
   box-shadow: none;
 }
 /* Down the page anything can go by behind them. */
-html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro, [data-bar-icon]) {
+html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], .ld-pro) {
   background: color-mix(in srgb, var(--ink) 8%, var(--page));
+}
+/* The GitHub mark has nothing behind it and the beam runs there, so it and its focus ring are near white. */
+html:not([data-member]) .ld-bar [data-bar-mark]:not(:hover) {
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+html:not([data-member]) .ld-bar [data-bar-mark] {
+  outline-color: var(--ink);
 }
 @media (min-width: 1024px) {
   html:not([data-member]) .ld-bar nav :is([data-link]) {

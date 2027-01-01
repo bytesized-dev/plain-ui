@@ -273,6 +273,8 @@ test.describe("desktop", () => {
       const inBar = page.getByRole("banner").getByRole("link", { name: "Plain UI on GitHub" });
       await expect(inBar).toHaveAttribute("href", REPO_URL);
       await expect(inBar).toHaveAttribute("target", "_blank");
+      /* The mark alone: no ring and no fill. */
+      for (const what of ["border-top-color", "background-color"]) await expect(inBar).toHaveCSS(what, "rgba(0, 0, 0, 0)");
       await page.setViewportSize(SIZES.phone);
       await expect(inBar).toBeHidden();
       await page.getByRole("banner").getByRole("button", { name: "Menu" }).click();
