@@ -19,21 +19,22 @@ const GOAL = 200;
 
 /** KB for every page under an address, or for one page alone when it ends with $. The first match counts. Lower one when its pages get smaller. docs/TARGETS.md says when to bring them closer. */
 const LIMITS: [address: string, kb: number][] = [
+  /* Radix 1.10 adds about 7 KB to every page with a popup, and a person who installs a part gets that version. */
   ["/components/", 335],
   /* The moves of the icon families come with every icon, which is 0.5 to 0.7 KB on each of these pages. */
-  ["/blocks/", 258],
-  ["/screens/", 283],
+  ["/blocks/", 265],
+  ["/screens/", 290],
   ["/view/", 365],
   /* A whole app for one page, only in the normal build. Its website shares files with it, which the bundler cuts in other places since. */
-  ["/parley", 358],
+  ["/parley", 377],
   /* A component's demo and examples alone, for trying it, only in the normal build. */
   ["/demo/", 345],
   ["/try/", 200],
   ["/icons/", 275],
-  ["/icons", 260],
+  ["/icons", 267],
   /* The landing page draws the light, the glass and the machine by itself, with no 3D library. */
-  ["/$", 305],
-  ["/", 280],
+  ["/$", 308],
+  ["/", 287],
 ];
 
 /** The same for styles. Only /view has the classes of the screens and the blocks (app/site.css). */
