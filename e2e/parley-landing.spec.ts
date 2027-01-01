@@ -67,6 +67,8 @@ if (touchedProduct("parley"))
     });
 
     test("every question can be deleted, and a long answer fits", async ({ page }) => {
+      /* The phone would answer by itself and take the app on to the next question, which is then the one deleted. */
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(SITE);
       await ready(page);
       const app = page.getByRole("group", { name: /^The app, with the form/ });
