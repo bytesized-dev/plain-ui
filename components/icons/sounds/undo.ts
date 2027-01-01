@@ -1,2 +1,2 @@
-export { cardSlideSound as undoSound } from "./card-slide"
+export { pageOverSound as undoSound } from "./page-over"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

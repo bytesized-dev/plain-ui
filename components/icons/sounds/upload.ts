@@ -1,2 +1,2 @@
-export { cardSlideSound as uploadSound } from "./card-slide"
+export { cardLiftSound as uploadSound } from "./card-lift"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

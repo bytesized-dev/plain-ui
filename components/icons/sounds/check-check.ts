@@ -1,2 +1,2 @@
-export { pencilLongSound as checkCheckSound } from "./pencil-long"
+export { pencilFirmSound as checkCheckSound } from "./pencil-firm"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

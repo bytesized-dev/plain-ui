@@ -1,2 +1,2 @@
-export { pencilLongSound as calendarCheckSound } from "./pencil-long"
+export { pageOverSound as calendarCheckSound } from "./page-over"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

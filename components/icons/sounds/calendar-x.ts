@@ -1,2 +1,2 @@
-export { buttonPressSound as calendarXSound } from "./button-press"
+export { pageOverSound as calendarXSound } from "./page-over"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

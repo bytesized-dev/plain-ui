@@ -224,17 +224,24 @@ the name of an icon only pass on a shared recording, for apps that import the ol
 - Off until the app or the visitor turns it on. Sound never says something that is not also seen.
 - Only a click, a tap or a key plays it, never the pointer passing by.
 - It is the thing itself: a shutter for the camera, a cup set down for the coffee. A person can name it within a second.
-  No rush of air.
-- Icons of one family share their recordings. Every arrow is the same card on the table, on its own side. Two ticks are
-  the same tick twice.
-- Every icon is heard in the same small room. Its echo is over in less than half a second.
+  No rush of air, no melody and no note of an instrument that is not in the picture.
+- Every thing is heard inside the same small wooden box. That is how Plain sounds. The wood is already in the
+  recordings, so an icon made from them has it too.
+- Where an icon has one movement it may bounce once as it settles: the main recording again, much softer and a little lower.
+- Icons of one family share a material, and no two of them sound the same. Each has a recording, a place or a rhythm of its
+  own, so a person can tell them apart with their eyes closed. All arrows are cards, and every arrow is another card.
+- The direction is heard. What goes left travels to the left (`from` and `pan`), and what goes right to the right. What lifts off is light and
+  what lands is heavy (`weight`), because one speaker has no up and down.
+- The room around the box is small too. Its echo is over in less than half a second and stays on the side it came from.
 - Every movement has its part of the sound. An icon that goes out and comes back is heard twice,
   the second time softer, and the hit is within 35 milliseconds of the moment the part gets there.
   Measure the motion, don't guess it. `tests/icon-scores.test.ts` finds a hit that is far from every movement, and only
   a measured or slowed down look shows that it is the right one.
-- It goes left and right with the icon. It lasts about a second, with nothing harsh, and all sounds are equally loud.
+- It lasts about a second, with nothing harsh, and all sounds are equally loud.
 - Hold it to a phone: a tone under 200 Hz needs something above it, or a small speaker plays nothing.
 - Less motion is not less sound. The icon stands still, and the sound starts at once.
+- A new icon gets its sound when it is drawn. Find its family in `icon-scores.ts`, take the material from there, and give it the
+  recording of what it shows. Use one we have before you look for another. Put the hits on its movement, then compare it with the rest of its family.
 - Use only recordings that are free for everyone to pass on and whose author is known, and add them to `sounds/LICENSE.ts`.
 
 ## Gradients

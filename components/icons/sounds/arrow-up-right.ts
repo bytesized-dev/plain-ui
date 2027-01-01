@@ -1,2 +1,2 @@
-export { cardSlideSound as arrowUpRightSound } from "./card-slide"
+export { cardsGatherSound as arrowUpRightSound } from "./cards-gather"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

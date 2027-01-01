@@ -1,2 +1,2 @@
-export { keyboardKeySound as bracesSound } from "./keyboard-key"
+export { laptopKeySound as bracesSound } from "./laptop-key"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

@@ -1,2 +1,2 @@
-export { pageTurnSound as folderSound } from "./page-turn"
+export { bookCoverSound as folderSound } from "./book-cover"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

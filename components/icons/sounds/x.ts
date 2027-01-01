@@ -1,2 +1,2 @@
-export { buttonPressSound as xSound } from "./button-press"
+export { claveSound as xSound } from "./clave"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

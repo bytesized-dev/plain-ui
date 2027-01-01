@@ -33,15 +33,30 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "book-pile": () => import("./sounds/book-pile").then((file) => file.bookPileSound),
   "bubble-wrap": () => import("./sounds/bubble-wrap").then((file) => file.bubbleWrapSound),
   "button-press": () => import("./sounds/button-press").then((file) => file.buttonPressSound),
+  "card-drop": () => import("./sounds/card-drop").then((file) => file.cardDropSound),
   "card-lay": () => import("./sounds/card-lay").then((file) => file.cardLaySound),
+  "card-lift": () => import("./sounds/card-lift").then((file) => file.cardLiftSound),
   "card-place": () => import("./sounds/card-place").then((file) => file.cardPlaceSound),
   "card-slide": () => import("./sounds/card-slide").then((file) => file.cardSlideSound),
+  "card-slide-long": () => import("./sounds/card-slide-long").then((file) => file.cardSlideLongSound),
+  "card-slide-rough": () => import("./sounds/card-slide-rough").then((file) => file.cardSlideRoughSound),
+  "card-slide-short": () => import("./sounds/card-slide-short").then((file) => file.cardSlideShortSound),
+  "card-slide-soft": () => import("./sounds/card-slide-soft").then((file) => file.cardSlideSoftSound),
+  "card-slide-stop": () => import("./sounds/card-slide-stop").then((file) => file.cardSlideStopSound),
+  "card-snap": () => import("./sounds/card-snap").then((file) => file.cardSnapSound),
+  "card-tap": () => import("./sounds/card-tap").then((file) => file.cardTapSound),
+  "cards-away": () => import("./sounds/cards-away").then((file) => file.cardsAwaySound),
+  "cards-gather": () => import("./sounds/cards-gather").then((file) => file.cardsGatherSound),
+  "cards-push": () => import("./sounds/cards-push").then((file) => file.cardsPushSound),
   "cards-riffle": () => import("./sounds/cards-riffle").then((file) => file.cardsRiffleSound),
+  "cards-shuffle": () => import("./sounds/cards-shuffle").then((file) => file.cardsShuffleSound),
+  "cards-square": () => import("./sounds/cards-square").then((file) => file.cardsSquareSound),
   "cat-meow": () => import("./sounds/cat-meow").then((file) => file.catMeowSound),
   "chip-lay": () => import("./sounds/chip-lay").then((file) => file.chipLaySound),
   "chips-touch": () => import("./sounds/chips-touch").then((file) => file.chipsTouchSound),
   clave: () => import("./sounds/clave").then((file) => file.claveSound),
   "clip-snap": () => import("./sounds/clip-snap").then((file) => file.clipSnapSound),
+  "clock-escape": () => import("./sounds/clock-escape").then((file) => file.clockEscapeSound),
   "clock-tick": () => import("./sounds/clock-tick").then((file) => file.clockTickSound),
   "cloth-pat": () => import("./sounds/cloth-pat").then((file) => file.clothPatSound),
   "cloth-rustle": () => import("./sounds/cloth-rustle").then((file) => file.clothRustleSound),
@@ -85,6 +100,7 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "knuckle-crack": () => import("./sounds/knuckle-crack").then((file) => file.knuckleCrackSound),
   "lamp-switch": () => import("./sounds/lamp-switch").then((file) => file.lampSwitchSound),
   "laptop-key": () => import("./sounds/laptop-key").then((file) => file.laptopKeySound),
+  "leather-grab": () => import("./sounds/leather-grab").then((file) => file.leatherGrabSound),
   "leather-strap": () => import("./sounds/leather-strap").then((file) => file.leatherStrapSound),
   "leaves-rustle": () => import("./sounds/leaves-rustle").then((file) => file.leavesRustleSound),
   lever: () => import("./sounds/lever").then((file) => file.leverSound),
@@ -105,7 +121,9 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "paper-rip": () => import("./sounds/paper-rip").then((file) => file.paperRipSound),
   "pen-cap": () => import("./sounds/pen-cap").then((file) => file.penCapSound),
   "pen-click": () => import("./sounds/pen-click").then((file) => file.penClickSound),
+  "pencil-firm": () => import("./sounds/pencil-firm").then((file) => file.pencilFirmSound),
   "pencil-long": () => import("./sounds/pencil-long").then((file) => file.pencilLongSound),
+  "pencil-quick": () => import("./sounds/pencil-quick").then((file) => file.pencilQuickSound),
   "pencil-short": () => import("./sounds/pencil-short").then((file) => file.pencilShortSound),
   "person-giggle": () => import("./sounds/person-giggle").then((file) => file.personGiggleSound),
   "phone-bell": () => import("./sounds/phone-bell").then((file) => file.phoneBellSound),
@@ -124,8 +142,8 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "register-open": () => import("./sounds/register-open").then((file) => file.registerOpenSound),
   "relay-click": () => import("./sounds/relay-click").then((file) => file.relayClickSound),
   "rim-click": () => import("./sounds/rim-click").then((file) => file.rimClickSound),
-  "rocket-launch": () => import("./sounds/rocket-launch").then((file) => file.rocketLaunchSound),
   "rubber-squeak": () => import("./sounds/rubber-squeak").then((file) => file.rubberSqueakSound),
+  "saucer-set": () => import("./sounds/saucer-set").then((file) => file.saucerSetSound),
   "screw-turn": () => import("./sounds/screw-turn").then((file) => file.screwTurnSound),
   "shower-run": () => import("./sounds/shower-run").then((file) => file.showerRunSound),
   "shutter-close": () => import("./sounds/shutter-close").then((file) => file.shutterCloseSound),
@@ -140,6 +158,7 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "step-heel": () => import("./sounds/step-heel").then((file) => file.stepHeelSound),
   "step-tile": () => import("./sounds/step-tile").then((file) => file.stepTileSound),
   "string-pluck": () => import("./sounds/string-pluck").then((file) => file.stringPluckSound),
+  "table-knock": () => import("./sounds/table-knock").then((file) => file.tableKnockSound),
   "tom-drum": () => import("./sounds/tom-drum").then((file) => file.tomDrumSound),
   "typewriter-key": () => import("./sounds/typewriter-key").then((file) => file.typewriterKeySound),
   "washer-spin": () => import("./sounds/washer-spin").then((file) => file.washerSpinSound),
@@ -188,7 +207,7 @@ const canPlay = () => typeof AudioContext !== "undefined" && typeof OfflineAudio
 /* The ear hears steps of a volume as even when it is squared. */
 const levelOf = (value: number) => (Number.isFinite(value) ? Math.min(1, Math.max(0, value)) ** 2 * FULL : 0)
 
-/** A small room, made here and not downloaded: 0.4 seconds, over before the next press. Each side answers on both sides. */
+/** A small room, made here and not downloaded: 0.4 seconds, over before the next press. Each side answers on both sides, and mostly on its own, so left stays left. */
 function roomOf(rate: number) {
   const long = 0.42
   const from = Math.floor(0.007 * rate)
@@ -213,7 +232,7 @@ function roomOf(rate: number) {
       data[i] = ((two - low) * Math.exp((-6.9 * t) / long) * Math.min(1, t / 0.004) * Math.min(1, (length - i) / (0.02 * rate))) / Math.sqrt(open)
       energy += data[i] ** 2
     }
-    const level = (channel === 1 || channel === 2 ? 0.434 : 0.496) / Math.sqrt(energy)
+    const level = (channel === 1 || channel === 2 ? 0.155 : 0.496) / Math.sqrt(energy)
     for (let i = from; i < length; i++) data[i] *= level
   }
   return room
@@ -338,13 +357,27 @@ function sound(now: AudioContext, note: Note, shift: number, into: GainNode) {
     source.connect(into)
     return source
   }
-  const { gain: level = 1, pan = 0 } = cue
+  const { gain: level = 1, pan = 0, from: origin, weight = 0 } = cue
+  /* When its hit is heard. */
+  const landed = start + (note.hit - from) / rate
   const gain = new GainNode(now, { gain: level })
   /* A cut in the middle would click. */
   if (from > first) gain.gain.setValueAtTime(0, start).linearRampToValueAtTime(level, start + 0.008)
-  source.connect(gain).connect(new StereoPannerNode(now, { pan })).connect(into)
+  let last: AudioNode = source.connect(gain)
+  if (weight) {
+    const light = weight < 0
+    last = last
+      .connect(new BiquadFilterNode(now, { type: "lowshelf", frequency: 420, gain: weight * (light ? 14 : 5) }))
+      .connect(new BiquadFilterNode(now, { type: "highshelf", frequency: 2200, gain: weight * (light ? -6 : -9) }))
+  }
+  const spot = new StereoPannerNode(now, { pan: origin ?? pan })
+  if (origin !== undefined) {
+    /* It is on its way while it is heard, and it has arrived just after the hit. */
+    spot.pan.setValueAtTime(origin, Math.max(start, landed - 0.07)).linearRampToValueAtTime(pan, Math.max(start + 0.01, landed + 0.045))
+  }
+  last.connect(spot).connect(into)
   if (cue.hold) {
-    const held = start + note.hit / rate + cue.hold / 1000
+    const held = landed + cue.hold / 1000
     gain.gain.setTargetAtTime(0, held, 0.03)
     source.stop(held + 0.25)
   }

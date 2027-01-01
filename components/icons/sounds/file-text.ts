@@ -1,2 +1,2 @@
-export { pencilLongSound as fileTextSound } from "./pencil-long"
+export { pencilQuickSound as fileTextSound } from "./pencil-quick"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

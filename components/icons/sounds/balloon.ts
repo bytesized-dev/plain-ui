@@ -1,2 +1,2 @@
-export { rubberSqueakSound as balloonSound } from "./rubber-squeak"
+export { knuckleCrackSound as balloonSound } from "./knuckle-crack"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

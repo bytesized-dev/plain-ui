@@ -1,2 +1,2 @@
-export { softDingSound as serviceBellSound } from "./soft-ding"
+export { buttonPressSound as serviceBellSound } from "./button-press"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */

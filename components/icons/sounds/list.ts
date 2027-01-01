@@ -1,2 +1,2 @@
-export { cardLaySound as listSound } from "./card-lay"
+export { cardPlaceSound as listSound } from "./card-place"
 /* The old name of a sound, for what still imports it. icon-scores.ts has the whole sound of this icon. */
