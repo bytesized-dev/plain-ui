@@ -87,10 +87,5 @@ export function useSignOut() {
   return async () => {
     if (!(await signOut())) return;
     if (["/account", "/library"].includes(window.location.pathname)) router.push("/");
-    /* A visitor has the landing page at "/", and whoever joins there goes on to the library. */
-    if (window.location.pathname === "/") {
-      window.history.replaceState(null, "", "/");
-      document.documentElement.removeAttribute("data-landing-open");
-    }
   };
 }

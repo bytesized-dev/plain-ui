@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { GUTTER } from "@/components/site/frame";
-import { Logo } from "@/components/site/logo";
+import { HomeLogo } from "@/components/site/home-link";
 import { NotFoundMessage } from "@/components/site/message";
 
 export const metadata: Metadata = { title: "Not found", description: "There is no page at this address.", robots: { index: false }, alternates: { canonical: null } };
@@ -14,7 +14,7 @@ export default function NotFound() {
   return (
     <div className="min-h-dvh bg-page text-ink">
       <header className={`${GUTTER} flex h-16 items-center`}>
-        <Logo />
+        <HomeLogo />
       </header>
       <main>
         <NotFoundMessage />

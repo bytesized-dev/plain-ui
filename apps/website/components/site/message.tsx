@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { Button } from "@/components/ui/button";
 
+import { HomeLink } from "./home-link";
+
 const PLACES = [
   { href: "/components", title: "Components" },
   { href: "/blocks", title: "Blocks" },
@@ -20,7 +22,7 @@ export function Message({ code, title, text, action }: { code?: string; title: s
       <div className="mt-8 flex flex-wrap gap-2.5">
         {action}
         <Button asChild size="lg" variant={action ? "outline" : "default"}>
-          <Link href="/">Go to the home page</Link>
+          <HomeLink>Go to the home page</HomeLink>
         </Button>
       </div>
       <ul className="mt-12 grid gap-3 sm:grid-cols-2">

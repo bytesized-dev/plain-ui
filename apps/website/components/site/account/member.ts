@@ -43,4 +43,7 @@ export function onWho(changed: () => void) {
   return () => all.forEach((one) => window.removeEventListener(one, changed));
 }
 
+/** From signing in until the next page opens. What someone wanted, such as the checkout, decides which one that is. */
+export const isArriving = () => arrived;
+
 export const showWho = (face: Face | null) => window.plainMember?.(arrived, face);
