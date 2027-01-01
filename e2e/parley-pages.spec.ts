@@ -40,9 +40,9 @@ const routes = readdirSync("routes/app/parley", { recursive: true, encoding: "ut
 
 const fits = (route: string) => new RegExp(`^${route.replace(/\[\.\.\.[^\]]+\]/g, ".+").replace(/\[[^\]]+\]/g, "[^/]+")}$`);
 
-/** The same rules as for the screens, in open.spec.ts. */
+/** The same rules as for the screens, in open.spec.ts. One form on the website is too pale on purpose: the page shows how the app finds and fixes that. */
 async function violations(page: Page) {
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).disableRules(["label-content-name-mismatch", "target-size"]).exclude("iframe").analyze();
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).disableRules(["label-content-name-mismatch", "target-size"]).exclude("iframe").exclude("[data-pale-example]").analyze();
   return violations.flatMap(({ id, help, nodes }) => nodes.map((node) => `${id}: ${help}. ${node.target.join(" ")}`));
 }
 

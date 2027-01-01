@@ -24,8 +24,8 @@ const LIMITS: [address: string, kb: number][] = [
   ["/blocks/", 258],
   ["/screens/", 283],
   ["/view/", 365],
-  /* A whole app for one page, only in the normal build. */
-  ["/parley", 345],
+  /* A whole app for one page, only in the normal build. Its website shares files with it, which the bundler cuts in other places since. */
+  ["/parley", 358],
   /* A component's demo and examples alone, for trying it, only in the normal build. */
   ["/demo/", 345],
   ["/try/", 200],

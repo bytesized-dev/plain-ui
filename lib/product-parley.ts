@@ -9,6 +9,7 @@ export const PARLEY: Product = {
   href: "/parley",
   cover: "parley-builder-screen",
   flows: [
+    { id: "landing", title: "Website", text: "Ten pages that sell it, and each one asks a question.", words: "landing page marketing website home pricing features saas", parts: ["parley-player", "parley-builder-screen", "parley-plans"], href: "/parley/landing" },
     { id: "sign-up", title: "Sign up", text: "An email and a password, or one of two providers.", words: "sign up register create account auth verify email sign in login password", parts: ["parley-welcome-screen"], href: "/parley/sign-in?step=sign-up" },
     { id: "welcome", title: "Onboarding", text: "A name, what the forms are for, and a first form.", words: "onboarding welcome first run setup", parts: ["parley-welcome-screen"], href: "/parley/welcome" },
     { id: "overview", title: "See how it goes", text: "The numbers of all forms, and what needs a look.", words: "dashboard home analytics overview kpi", parts: ["parley-overview-screen", "parley-pulse", "parley-notices"], href: "/parley/overview" },
