@@ -36,6 +36,17 @@ test("a server renders nothing for it, and a browser without audio still works",
   screen.getByRole("button").click();
 });
 
+test("sounds of your own are asked for when the sound is turned on, and losing them is no error", async () => {
+  const { IconSounds } = await open();
+  const more = vi.fn(() => Promise.reject(new Error("No network")));
+  const { rerender } = render(<IconSounds on={false} more={more} />);
+  expect(more).not.toHaveBeenCalled();
+  rerender(<IconSounds on more={more} />);
+  expect(more).toHaveBeenCalledTimes(1);
+  rerender(<IconSounds on volume={0.3} more={more} />);
+  expect(more).toHaveBeenCalledTimes(1);
+});
+
 test("a change in another tab counts here too", async () => {
   const { useIconSounds } = await open();
   const Show = () => <p>{JSON.stringify(useIconSounds())}</p>;

@@ -1,4 +1,4 @@
-import { SCORES, type IconCue } from "@/components/icons/icon-scores"
+import { SCORES, type IconCue, type IconScore } from "@/components/icons/icon-scores"
 
 type IconSound = {
   /** When something is heard first, in milliseconds after the press. */
@@ -7,6 +7,13 @@ type IconSound = {
   hit?: number
   /** The MP3 as text, in base64. */
   mp3: string
+}
+
+/** Sounds from outside this folder, for icons of your own. They win over the built-in ones of the same name. */
+type MoreSounds = {
+  /** What each icon plays. A cue can also use a built-in recording. */
+  scores: Readonly<Record<string, IconScore>>
+  recordings?: Readonly<Record<string, () => Promise<IconSound>>>
 }
 
 /*
@@ -172,6 +179,14 @@ const SOUNDS: Readonly<Record<string, () => Promise<IconSound>>> = {
   "wrench-click": () => import("./sounds/wrench-click").then((file) => file.wrenchClickSound),
 }
 
+let scores = SCORES
+let recordings = SOUNDS
+
+function add(more: MoreSounds) {
+  scores = { ...scores, ...more.scores }
+  recordings = { ...recordings, ...more.recordings }
+}
+
 /* More than this at once is a heap of noise. The oldest makes room. */
 const VOICES = 3
 /* The same sound again within this many milliseconds is one press that came twice. */
@@ -277,7 +292,7 @@ async function read(name: string, file: string | undefined): Promise<Ready> {
     const buffer = await reader.decodeAudioData(await answer.arrayBuffer())
     return { buffer, first: firstIn(buffer), skip: 0, hit: 0 }
   }
-  const { at, hit = at, mp3 } = await SOUNDS[name]()
+  const { at, hit = at, mp3 } = await recordings[name]()
   const buffer = await reader.decodeAudioData(Uint8Array.from(atob(mp3), (letter) => letter.charCodeAt(0)).buffer)
   const first = firstIn(buffer)
   /* Safari leaves the empty start of an MP3 in, which is 25 milliseconds. */
@@ -288,9 +303,9 @@ async function read(name: string, file: string | undefined): Promise<Ready> {
 function prepare(name: string, file?: string): Promise<Note[]> | undefined {
   if (!canPlay()) return
   const ready =
-    file || !Object.hasOwn(SCORES, name)
+    file || !Object.hasOwn(scores, name)
       ? one(name, file)?.then((only) => [only])
-      : Promise.all(SCORES[name].map(async (cue) => ({ ...(await one(cue.sound)!), cue })))
+      : Promise.all(scores[name].map(async (cue) => ({ ...(await one(cue.sound)!), cue })))
   /* Whoever plays it hears of a failure. Whoever only gets it ready need not. */
   ready?.catch(() => {})
   return ready
@@ -298,7 +313,7 @@ function prepare(name: string, file?: string): Promise<Note[]> | undefined {
 
 /** Reads one recording, once. */
 function one(name: string, file?: string) {
-  if (!file && !Object.hasOwn(SOUNDS, name)) return
+  if (!file && !Object.hasOwn(recordings, name)) return
   const key = file ?? name
   let ready = made.get(key)
   if (!ready) {
@@ -435,5 +450,5 @@ async function play(name: string, { file, still = false }: { file?: string; stil
   }
 }
 
-export { SOUNDS, hush, play, prepare, setVolume }
-export type { IconSound }
+export { SOUNDS, add, hush, play, prepare, setVolume }
+export type { IconSound, MoreSounds }

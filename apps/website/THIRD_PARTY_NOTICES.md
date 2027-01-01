@@ -49,7 +49,7 @@ it, under this license:
 ## The sounds of the icons
 
 `public/icon-sounds/` is mixed from sounds of earshot (MIT License, Copyright (c) 2026 Leon Lin) and from sounds in the public domain.
-[LICENSE.txt](public/icon-sounds/LICENSE.txt) in that folder has the whole license.
+[LICENSE.txt](public/icon-sounds/LICENSE.txt) in that folder has the whole license and where each recording comes from.
 
 ## The photos of the samples
 
