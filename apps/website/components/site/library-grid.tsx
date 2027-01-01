@@ -113,7 +113,7 @@ export function LibraryGrid({ first, total, opens = 0, Menu, Cards, sample, home
   const shown = cards && cards.length > 0 ? (
     <ul key={sample && `cards ${tab} ${price}`} role="list" className={PICTURES}>
       {cards.map((card, n) => (
-        <LibraryCardItem key={card.href} card={card} Film={sample ? undefined : FilmOf} late={!home || n >= first.length} />
+        <LibraryCardItem key={card.href} card={card} eager={home && n < 2} Film={sample ? undefined : FilmOf} late={!home || n >= first.length} />
       ))}
     </ul>
   ) : empty ? (

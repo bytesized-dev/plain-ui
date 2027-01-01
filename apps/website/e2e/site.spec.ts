@@ -3138,6 +3138,21 @@ test("the headline stands still for less motion", async ({ page }) => {
   expect(await title.textContent()).toBe(words);
 });
 
+test("a phone gets the first pictures of the landing page before the ones further down", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  const photos: string[] = [];
+  page.on("request", (request) => request.url().includes("/photos/") && photos.push(request.url()));
+  await open(page, "/");
+  /* The ones in the window of the hero don't wait for the code of the page. */
+  const first = page.locator(".ld-window [data-item-box] img").filter({ visible: true });
+  for (const n of [0, 1]) await expect(first.nth(n)).toHaveAttribute("fetchpriority", "high");
+  await expect.poll(() => first.first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  expect(photos).toEqual([]);
+  const compare = page.locator('[data-slot="compare-photos"] img');
+  await compare.first().scrollIntoViewIfNeeded();
+  await expect.poll(() => compare.evaluateAll((all) => (all as HTMLImageElement[]).map((img) => img.naturalWidth > 1))).toEqual([true, true]);
+});
+
 test("what moves by itself on the landing page waits while it is out of the window", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
   await open(page, "/");

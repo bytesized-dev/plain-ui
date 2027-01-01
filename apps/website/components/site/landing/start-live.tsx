@@ -10,6 +10,8 @@ import { QuietDial } from "@/components/ui/quiet-dial";
 import { ResponseBars, type ResponseCheck } from "@/components/ui/response-bars";
 import type { Picture } from "@/lib/pro";
 
+import { whenNear } from "./when-near";
+
 /* What moves on the cards of "Start with Plain UI". All of it is only for the eye: the card around it is one link. */
 
 const press = (el: Element | null | undefined, key: string, more?: KeyboardEventInit) => el?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...more }));
@@ -21,12 +23,19 @@ const CHECKS: ResponseCheck[] = Array.from({ length: 32 }, (_, n) => ({
 }));
 const NEXT = [52, 341, 47, 63, 38, 71];
 
+/** Nothing to see yet, and nothing to download. */
+const NO_PHOTO = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 /** Three of our components, and not pictures of them. One after the other they are used, the way a hand would. */
 export function LiveParts() {
   const [box, seen] = useSeen<HTMLDivElement>(0.4);
   const still = useLessMotion();
   /* The dial works out its marks by itself, and a server can round the last digit another way. So it is drawn here only. */
   const here = useSyncExternalStore(() => () => {}, () => true, () => false);
+  /* The photos are far down the page. From the start they would hold up the first view, which is what someone on a phone waits for. */
+  const [near, setNear] = useState(false);
+  useEffect(() => whenNear(box.current!, () => setNear(true)), [box]);
+  const photo = (name: string) => (near ? `/photos/${name}.webp` : NO_PHOTO);
   const turn = useRef(0);
   const checks = useRef(0);
   useEffect(() => {
@@ -45,13 +54,13 @@ export function LiveParts() {
       };
       frame = requestAnimationFrame(go);
     };
-    const photo = (key: string) => {
+    const slide = (key: string) => {
       const knob = box.current!.querySelector('[data-slot="compare-photos"] [role="slider"]');
       press(knob, key, { shiftKey: true });
       setTimeout(() => press(knob, key, { shiftKey: true }), 90);
     };
     const check = () => box.current!.querySelector<HTMLElement>('[data-slot="response-bars"] button')?.click();
-    const steps = [() => photo("ArrowRight"), () => dial(0, "ArrowLeft", 30), check, () => photo("ArrowLeft"), () => dial(1, "ArrowRight", 30), check, () => photo("ArrowLeft"), () => dial(0, "ArrowRight", 30), check, () => photo("ArrowRight"), () => dial(1, "ArrowLeft", 30), check];
+    const steps = [() => slide("ArrowRight"), () => dial(0, "ArrowLeft", 30), check, () => slide("ArrowLeft"), () => dial(1, "ArrowRight", 30), check, () => slide("ArrowLeft"), () => dial(0, "ArrowRight", 30), check, () => slide("ArrowRight"), () => dial(1, "ArrowLeft", 30), check];
     const every = setInterval(() => steps[turn.current++ % steps.length](), 1500);
     return () => {
       clearInterval(every);
@@ -66,7 +75,7 @@ export function LiveParts() {
   return (
     <div ref={box} inert className="ld-live light" onClick={keep}>
       <div>
-        <ComparePhotos before="/photos/harbour-dawn-grey.webp" after="/photos/harbour-dawn.webp" alt="" defaultValue={46} />
+        <ComparePhotos before={photo("harbour-dawn-grey")} after={photo("harbour-dawn")} alt="" defaultValue={46} />
       </div>
       <div>
         <div className="ld-live-tile">{here && <QuietDial defaultFrom={22 * 60 + 30} defaultTo={6 * 60 + 30} step={3} onChange={() => undefined} />}</div>
