@@ -4,7 +4,7 @@
   "title": "Record CRM",
   "description": "The records of a sales team: a table of companies you edit cell by cell, tinted columns, coloured tags, sorts, filters and saved views, a page for each company, a board of deals, tasks, notes, emails and quick actions.",
   "dependencies": [
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",

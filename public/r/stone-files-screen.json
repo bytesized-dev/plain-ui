@@ -4,8 +4,8 @@
   "title": "Stone files",
   "description": "Browse the files of a team in tiles or a list. Pick, drag, rename, upload, share and restore them, and open one on a page of its own with comments.",
   "dependencies": [
-    "@fontsource-variable/mona-sans@^5",
-    "@fontsource-variable/public-sans@^5"
+    "@fontsource-variable/mona-sans@^6",
+    "@fontsource-variable/public-sans@^6"
   ],
   "registryDependencies": [
     "utils",

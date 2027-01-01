@@ -4,9 +4,9 @@
   "title": "Slides onboarding",
   "description": "A workspace setup for a tool that makes slides, beside a row of slides that stands in space and moves: a name in giant letters, the team, what they will make, plans with seats and a first deck.",
   "dependencies": [
-    "@fontsource-variable/hanken-grotesk@^5",
-    "@fontsource-variable/inter@^5",
-    "@fontsource-variable/source-serif-4@^5"
+    "@fontsource-variable/hanken-grotesk@^6",
+    "@fontsource-variable/inter@^6",
+    "@fontsource-variable/source-serif-4@^6"
   ],
   "registryDependencies": [
     "utils",

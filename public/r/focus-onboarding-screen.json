@@ -4,7 +4,7 @@
   "title": "Focus onboarding",
   "description": "One centred column and one thing per step: a workspace, a light or dark style that changes the screen, a command menu to try with the real keys, GitHub, invites and updates.",
   "dependencies": [
-    "@fontsource-variable/inter@^5"
+    "@fontsource-variable/inter@^6"
   ],
   "registryDependencies": [
     "utils",

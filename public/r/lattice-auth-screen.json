@@ -4,8 +4,8 @@
   "title": "Lattice auth",
   "description": "Log in and sign up beside a column of woven strings and moving tiles: password, SSO, a code from an email, and a new password by link.",
   "dependencies": [
-    "@fontsource-variable/anybody@^5",
-    "@fontsource-variable/dm-sans@^5"
+    "@fontsource-variable/anybody@^6",
+    "@fontsource-variable/dm-sans@^6"
   ],
   "registryDependencies": [
     "utils",

@@ -4,7 +4,7 @@
   "title": "Rail onboarding",
   "description": "Somebody who sells a service sets up their listing beside a black rail with a tile for each chapter, and the tile fills with their own map, photo or offering.",
   "dependencies": [
-    "@fontsource-variable/wix-madefor-display@^5"
+    "@fontsource-variable/wix-madefor-display@^6"
   ],
   "registryDependencies": [
     "utils",

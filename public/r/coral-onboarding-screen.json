@@ -4,7 +4,7 @@
   "title": "Coral onboarding",
   "description": "Set up a money app: why they came, the free trial, a search for their bank, a calm questionnaire with rows that turn coral, and goals with real amounts.",
   "dependencies": [
-    "@fontsource-variable/dm-sans@^5"
+    "@fontsource-variable/dm-sans@^6"
   ],
   "registryDependencies": [
     "utils",

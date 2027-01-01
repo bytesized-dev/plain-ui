@@ -4,8 +4,8 @@
   "title": "Lime onboarding",
   "description": "Open an account at a money company: the kind of account, country, what you can do there, a phone code, a date of birth, an address and the wait while it opens.",
   "dependencies": [
-    "@fontsource-variable/inter@^5",
-    "@fontsource-variable/mona-sans@^5"
+    "@fontsource-variable/inter@^6",
+    "@fontsource-variable/mona-sans@^6"
   ],
   "registryDependencies": [
     "utils",
