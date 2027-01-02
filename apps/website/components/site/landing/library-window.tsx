@@ -12,14 +12,18 @@ import { cn } from "@/lib/utils";
 export const Lit = createContext(false);
 
 /** The page of a card that opens: its picture, and where the card is. */
-type Opened = { src: string; srcSet: string; from: string };
+type Opened = { src: string; srcSet?: string; from: string };
+
+/** A phone shows one whole app at a time, because half a card says nothing there. The same width as in landing.css. */
+const onPhone = () => matchMedia("(max-width: 639px)").matches;
 
 /**
  * The library in the window of the hero, and a pointer that uses it without end: it looks down the page, goes from
  * choice to choice and opens an app. It presses the real buttons, so what comes is what the library really has. Someone
  * can press them too, and the pointer waits a moment then. For people who ask for less motion it stands still.
+ * On a phone it starts with an app that is open, and goes from app to app.
  */
-export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { first: LibraryCard[]; total: number; saved: LibraryCard[]; bar: React.ReactNode; names: React.ReactNode; /** Classes of the room around the page, and of the one over the cards. */ room: string; gap: string }) {
+export function LibraryWindow({ start, first, total, saved, bar, names, room, gap }: { /** The app a phone starts with: its address in the library, and its picture. */ start: { href: string; src: string }; first: LibraryCard[]; total: number; saved: LibraryCard[]; bar: React.ReactNode; names: React.ReactNode; /** Classes of the room around the page, and of the one over the cards. */ room: string; gap: string }) {
   const lit = useContext(Lit);
   const [box, seen] = useSeen<HTMLDivElement>(0.25);
   const still = useLessMotion();
@@ -28,6 +32,13 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
   const sheet = useRef<HTMLDivElement>(null);
   const [opened, setOpened] = useState<Opened>();
   const [open, setOpen] = useState(false);
+  /* Nothing has happened yet, so a phone shows the app it starts with. */
+  const [fresh, setFresh] = useState(true);
+  const isFresh = useRef(true);
+  const begin = () => {
+    isFresh.current = false;
+    setFresh(false);
+  };
   /* Until when somebody else has it. */
   const theirs = useRef(0);
   const running = lit && seen && !still;
@@ -69,15 +80,21 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
       button.click();
       await wait(1150);
     };
+    const placeOf = (picture: Element) => {
+      const own = picture.getBoundingClientRect();
+      const all = page.getBoundingClientRect();
+      return `translate(${own.left - all.left}px, ${own.top - all.top}px) scale(${own.width / all.width})`;
+    };
     const visit = async (n: number) => {
       const card = sheet.current!.querySelectorAll("[data-item-box]")[n];
       const picture = card && [...card.querySelectorAll("img")].find(shown);
       if (!picture) return;
       await move(card, 0.52, 0.55);
       await press();
-      const own = picture.getBoundingClientRect();
-      const all = page.getBoundingClientRect();
-      setOpened({ src: picture.src, srcSet: picture.srcset, from: `translate(${own.left - all.left}px, ${own.top - all.top}px) scale(${own.width / all.width})` });
+      const from = placeOf(picture);
+      /* A phone has a picture of its own, of the page at phone size. */
+      if (!onPhone()) setOpened({ src: picture.src, srcSet: picture.srcset, from });
+      else setOpened({ src: card.parentElement!.querySelector(`a[href="${start.href}"]`) ? start.src : picture.currentSrc, from });
       await wait(60);
       setOpen(true);
       await wait(900);
@@ -86,11 +103,44 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
       setOpen(false);
       await wait(760);
     };
+    /* The app a phone starts with goes back to its card. */
+    const leave = async () => {
+      await wait(2600);
+      if (!isFresh.current) return;
+      const picture = [...sheet.current!.querySelectorAll(`li:has(a[href="${start.href}"]) img`)].find(shown);
+      if (picture) {
+        setOpened({ src: start.src, from: placeOf(picture) });
+        setOpen(true);
+      }
+      begin();
+      await wait(60);
+      setOpen(false);
+      await wait(900);
+    };
+    const look = async (label: string, n: number) => {
+      /* Also where nothing can be pressed, such as a page that someone left. Without it the loop would never let go. */
+      await wait(300);
+      await pick(label);
+      while (performance.now() < theirs.current) await wait(300);
+      await visit(n);
+    };
     void (async () => {
       setOpen(false);
+      if (isFresh.current && onPhone()) await leave();
+      /* A phone that is turned later goes on with the library. */
+      begin();
       await wait(700);
       hand.dataset.on = "";
       for (;;) {
+        if (onPhone()) {
+          /* It was further down while the phone was on its side. */
+          sheet.current!.style.translate = "";
+          await look("Screens", 0);
+          await look("Screens", 1);
+          await look("Latest", 1);
+          await look("Latest", 0);
+          continue;
+        }
         await move(page, 0.62, 0.62, 900);
         await scroll(430);
         await wait(500);
@@ -117,7 +167,7 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
       delete hand.dataset.on;
       delete hand.dataset.press;
     };
-  }, [running]);
+  }, [running, start.href, start.src]);
 
   return (
     <div ref={box} className="flex min-h-0 flex-1 flex-col">
@@ -137,8 +187,13 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
         aria-label="A look into the library"
         className="ld-loop relative min-h-0 flex-1 overflow-hidden bg-page text-ink"
         data-open={open || undefined}
+        data-fresh={fresh || undefined}
+        /* Someone who wants to use the library gets it at once. */
+        onFocusCapture={begin}
         onClickCapture={(e) => {
-          if (e.nativeEvent.isTrusted) theirs.current = performance.now() + 7000;
+          if (!e.nativeEvent.isTrusted) return;
+          theirs.current = performance.now() + 7000;
+          begin();
         }}
       >
         <div className="ld-real">
@@ -155,7 +210,7 @@ export function LibraryWindow({ first, total, saved, bar, names, room, gap }: { 
         {/* The app that opens out of its card. */}
         <div aria-hidden className="ld-opened" style={opened && ({ "--from": opened.from } as React.CSSProperties)}>
           {/* eslint-disable-next-line @next/next/no-img-element -- the picture of the card, in its largest size */}
-          {opened && <img src={opened.src} srcSet={opened.srcSet} sizes="1184px" alt="" className="block h-auto w-full" />}
+          {opened ? <img src={opened.src} srcSet={opened.srcSet} sizes="1184px" alt="" className="block h-auto w-full" /> : <img src={start.src} alt="" loading="lazy" className="block h-auto w-full sm:hidden" />}
         </div>
         <span ref={pointer} aria-hidden className="ld-pointer">
           <svg viewBox="0 0 24 24">
