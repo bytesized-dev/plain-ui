@@ -30,6 +30,13 @@ export const hasKeptPlace = () => !!keptPlace(window.location.pathname);
 export function useKeptPlace<Grown>(grown: Grown, setGrown: (grown: Grown) => void, /** A list that is only there to look at. */ off?: boolean) {
   const now = useRef(grown);
   const back = useRef<{ grown: Grown; y: number }>(null);
+  /* Only once the list is as long as it was can the window be where it was. */
+  const settle = (grown: Grown) => {
+    if (!back.current || JSON.stringify(grown) !== JSON.stringify(back.current.grown)) return;
+    const { y } = back.current;
+    back.current = null;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+  };
   useEffect(() => {
     now.current = grown;
   }, [grown]);
@@ -47,6 +54,8 @@ export function useKeptPlace<Grown>(grown: Grown, setGrown: (grown: Grown) => vo
       sessionStorage.removeItem(keyOf(path));
       back.current = kept;
       setGrown(kept.grown);
+      /* It can be as long as it was already, and then nothing changes that would say so. */
+      settle(now.current);
     }
     /* Someone who scrolls before the list has come is where they want to be. */
     const took = () => (back.current = null);
@@ -58,11 +67,6 @@ export function useKeptPlace<Grown>(grown: Grown, setGrown: (grown: Grown) => vo
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the list is first there
   }, []);
-  /* Only once the list is as long as it was can the window be where it was. */
-  useLayoutEffect(() => {
-    if (!back.current || JSON.stringify(grown) !== JSON.stringify(back.current.grown)) return;
-    const { y } = back.current;
-    back.current = null;
-    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
-  }, [grown]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `settle` is new each time, and only the length counts
+  useLayoutEffect(() => settle(grown), [grown]);
 }

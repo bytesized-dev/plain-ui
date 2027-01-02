@@ -3763,6 +3763,22 @@ test("the same one twice on the way, several steps at once, and a card of the pa
   expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
 });
 
+test("the list of an open view goes on by itself after the Tab key was used in it", async ({ page }) => {
+  await open(page, "/screens");
+  await page.locator("main [data-item-cards] a[data-item-link]").first().click();
+  await downTo(page, 24, "view");
+  const { links } = moreOn(page, "view");
+  await links.nth(3).focus();
+  await page.keyboard.press("Tab");
+  const before = await links.count();
+  await page.mouse.move(640, 400);
+  await expect(async () => {
+    /* A hand, and not a script: only that says that someone scrolls again. */
+    await page.mouse.wheel(0, 900);
+    expect(await links.count()).toBeGreaterThan(before + 24);
+  }).toPass();
+});
+
 test("the keyboard gets through the list and past it", async ({ page }) => {
   await open(page, "/screens/mirror-booking-screen");
   await downTo(page, 24);
