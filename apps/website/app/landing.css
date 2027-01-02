@@ -239,6 +239,19 @@ html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], 
     transform 820ms var(--ld-move),
     clip-path 820ms var(--ld-move);
 }
+/* A phone starts with an app that is already open (library-window.tsx). */
+@media (max-width: 639px) {
+  .ld-loop {
+    /* The app stays under the dark too, until the light is there. */
+    isolation: isolate;
+  }
+  .ld-loop[data-fresh] .ld-opened {
+    visibility: visible;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
 .ld-pointer {
   position: absolute;
   top: 0;
@@ -308,6 +321,26 @@ html:not([data-member]) .ld-bar[data-scrolled] :is(button[class*="bg-surface"], 
   box-shadow:
     0 0 24px 6px var(--brand),
     0 0 90px 30px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+/* On a phone the beam would run through the words, so only its two ends are there: the light at the top and the one around the window. */
+@media (max-width: 639px) {
+  .ld-plain-beam::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: 180px;
+    border-radius: 0;
+    background: radial-gradient(ellipse 100% 100% at var(--x) 0, color-mix(in srgb, var(--brand) 75%, transparent), transparent);
+    box-shadow: none;
+  }
+  .ld-plain-beam::after {
+    content: "";
+    position: absolute;
+    inset: var(--y) 16px 0;
+    border-radius: 12px;
+    box-shadow:
+      0 0 10px 2px white,
+      0 0 44px 10px var(--brand);
+  }
 }
 
 /* What the library does: quiet cards with a light of their own colour, and something at work in each. */
