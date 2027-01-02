@@ -3241,6 +3241,14 @@ for (const [size, viewport] of Object.entries(SIZES)) {
   });
 }
 
+test("the footer of the landing page fits in one view of a phone", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/");
+  const footer = page.getByRole("contentinfo");
+  expect((await footer.locator("[data-lit-top]").boundingBox())!.height).toBeLessThan(700);
+  await expect(footer.getByRole("heading").filter({ visible: true })).toHaveText(["Library", "Docs", "Plain UI"]);
+});
+
 for (const [size, viewport] of Object.entries(SIZES)) {
   test(`a page of the app shell has no footer, and its menu has the legal pages, ${size}`, async ({ page }) => {
     await page.setViewportSize(viewport);
