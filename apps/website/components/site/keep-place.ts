@@ -53,6 +53,8 @@ export function useKeptPlace<Grown>(grown: Grown, setGrown: (grown: Grown) => vo
   useEffect(() => {
     if (off) return;
     const keep = () => {
+      /* It is left again before the window was back there, so what was kept still holds. */
+      if (back.current) return;
       /* Something of the list can be open over it, and then the address is the one of that. */
       sessionStorage.setItem(keyOf(path), JSON.stringify({ grown: now.current, y: scrollY, under: location.pathname !== path } satisfies Place<Grown>));
     };
