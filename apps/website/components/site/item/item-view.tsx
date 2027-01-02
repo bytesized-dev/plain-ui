@@ -29,6 +29,7 @@ import type { DemoMenu } from "@/components/site/live-frames";
 import { LogoTile } from "@/components/site/logo-tile";
 import { Seg, useLook } from "@/components/site/look";
 import { gradientParts } from "@/components/site/gradients/ready-parts";
+import { useOpened } from "@/components/site/opened";
 import { ProBadge } from "@/components/site/pro-badge";
 import { UnlockPro } from "@/components/site/unlock-pro";
 import { Button } from "@/components/ui/button";
@@ -160,6 +161,9 @@ const GRADIENT_TALL = "h-[62.5cqw]";
  */
 export function ItemView({ ref, kind, item, product, data, state, lent, there, onAgain, onBack, place, onGo }: Props) {
   const over = state !== undefined;
+  /* The window under /try is the demo, which is counted as one. */
+  const address = kind === "part" ? `products/${item.name}` : `${kind}s/${item.name}`;
+  useOpened(kind === "part" ? (item.of ?? "screen") : kind, product || (over && state !== "open") ? undefined : address, !!item.pro);
   const inspectorId = useId();
   const inspectorRef = useRef<HTMLElement>(null);
   const hideRef = useRef<HTMLButtonElement>(null);
@@ -332,7 +336,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
     </div>
   );
 
-  const save = <SaveButton key={item.name} icon variant="ghost" title={item.title} name={product?.home.slice(1) ?? (kind === "part" ? `products/${item.name}` : `${list.slice(1)}/${item.name}`)} className={ROUND} />;
+  const save = <SaveButton key={item.name} icon variant="ghost" title={item.title} name={product?.home.slice(1) ?? address} className={ROUND} />;
 
   const showTheme = !demos || !closed || !!product || !!(view?.pictures?.light && view.pictures.dark);
   const inspectorBody =

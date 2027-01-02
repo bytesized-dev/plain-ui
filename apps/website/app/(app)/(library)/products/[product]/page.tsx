@@ -7,6 +7,7 @@ import { EyeIcon } from "@/components/icons/eye";
 import { SaveButton } from "@/components/site/account/save-button";
 import { GUTTER } from "@/components/site/frame";
 import { ItemCards } from "@/components/site/item/item-cards";
+import { Opened } from "@/components/site/opened";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
 import { ProBadge } from "@/components/site/pro-badge";
 import { PagePicture } from "@/components/site/page-picture";
@@ -60,6 +61,7 @@ async function Content({ params }: Props) {
 
   return (
     <div data-product={slug}>
+      <Opened kind="product" item={home.slice(1)} pro={!product.free} />
       <NewScript untils={[until]} />
       <header data-item-around>
         <ProductIcon slug={slug} className="mb-4 size-16 sm:mb-5 sm:size-20" />

@@ -272,6 +272,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `lib/addresses.ts`: the docs and the icons can have addresses of their own, the same site under another name. No copy
   sets one. Write a link that is read elsewhere with `addressOf`, never with `SITE_URL`.
 - `lib/keys.ts`: outlines the focus only while someone goes by keyboard.
+- `components/site/opened.ts`: counts a thing of the library once it was looked at for a second. A new kind of item page uses it.
 - `lib/note.ts`, `lib/measure.ts` and `components/site/measure.tsx`: count visits, the steps to buying and errors, without a cookie.
   `docs/MEASURING.md` says what is sent and what never is. Off without a key in the build.
 - `lib/site.ts`: the site URL, used for the registry URL, the MCP URL and

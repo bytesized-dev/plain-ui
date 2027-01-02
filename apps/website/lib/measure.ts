@@ -7,7 +7,7 @@
  * belong together, and nobody is followed to the next.
  */
 import { MEASURE_KEY, type Notes } from "./note";
-import { PRO_URL, SITE_URL } from "./site";
+import { KIT_VERSION, PRO_URL, SITE_URL } from "./site";
 
 const SEND_TO = "https://eu.i.posthog.com/i/v0/e/";
 /* A page that goes wrong again and again must not use up the month. */
@@ -44,6 +44,8 @@ function post(event: string, properties: Record<string, unknown>, at = location.
       $browser: browserOf(agent),
       $device_type: innerWidth < 640 ? "Mobile" : innerWidth < 1024 ? "Tablet" : "Desktop",
       $lib: "web",
+      /* So a chart can show what was before a release next to what came after it. */
+      release: KIT_VERSION,
       ...properties,
     },
   });
@@ -61,7 +63,8 @@ export function send<Name extends keyof Notes>(name: Name, what: Notes[Name]) {
     const words = what.words.trim().toLowerCase();
     return PLAIN_WORDS.test(words) ? post(name, { words }) : undefined;
   }
-  post(name, what);
+  /* What to save can come out of an address (?save=), so it is held to the same rule as a page. */
+  post(name, "item" in what ? { ...what, item: pathOf(`/${what.item}`).slice(1) } : what);
 }
 
 let first = true;
@@ -178,7 +181,19 @@ export function sendError(error: unknown, handled = false) {
   }
 }
 
-/** Listens for what no part of the site has to tell: copied installs, opened demos and errors. */
+/** What a press on a link to the prices came from: beside a thing of the library, the sale, the rest of a page, or the bar and the menus around it. */
+const pricesFrom = (link: Element): Notes["prices pressed"]["from"] =>
+  link.closest("[data-item-view], [data-dock], [data-product]") ? "item" : link.closest("aside[aria-label='Offer']") ? "offer" : link.closest("main") ? "page" : "menu";
+
+/** A press on a card in a list of recommendations, which has `data-recommended` around its cards. The place starts at 1. */
+function recommended(link: HTMLAnchorElement): Notes["recommendation opened"] | undefined {
+  const card = link.closest("[data-item]");
+  const list = card?.closest("[data-recommended]");
+  const item = pathOf(link.pathname).slice(1);
+  return card && list && link.matches("[data-item-link]") && item !== "other" ? { item, place: [...list.querySelectorAll("[data-item]")].indexOf(card) + 1 } : undefined;
+}
+
+/** Listens for what no part of the site has to tell: copied installs, opened demos, links to the prices, recommendations and errors. */
 export function listen() {
   const opened = (e: MouseEvent) => {
     /* 1 is the wheel, which opens a new tab. 2 only opens a menu. */
@@ -186,6 +201,10 @@ export function listen() {
     const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
     const demo = link && demoOf(link);
     if (demo) send("demo opened", { demo });
+    if (!link || link.hostname !== location.hostname) return;
+    if (link.pathname === "/pricing" && location.pathname !== "/pricing") send("prices pressed", { from: pricesFrom(link) });
+    const next = recommended(link);
+    if (next) send("recommendation opened", next);
   };
   const broke = (e: ErrorEvent) => sendError(e.error ?? e.message);
   const refused = (e: PromiseRejectionEvent) => sendError(e.reason);
