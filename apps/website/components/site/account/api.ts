@@ -98,7 +98,7 @@ export function ownPage(path: string | null | undefined, origin = window.locatio
 export async function arrive() {
   arriving(true);
   const { next, news, save, buy, sale } = takeWish();
-  await Promise.all([news && call("account/news", "PUT", { on: true }), save && call(`account/saved/${save}`, "PUT")]);
+  await Promise.all([news && call("account/news", "PUT", { on: true }), save && call(`account/saved/${save}`, "PUT").then(({ ok }) => ok && note("item saved", { item: save }))]);
   /* The answer also leaves the cookie the header reads. */
   const account = await call<Account>("account");
   if (account.ok) {

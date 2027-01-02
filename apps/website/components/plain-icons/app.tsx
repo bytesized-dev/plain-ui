@@ -16,6 +16,7 @@ import { CollectionBar } from "@/components/site/collection-bar";
 import { PILL } from "@/components/site/filter-row";
 import { GUTTER } from "@/components/site/frame";
 import { ListNote } from "@/components/site/list-note";
+import { useOpened } from "@/components/site/opened";
 import { CollectionPage } from "@/components/site/page-top";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
@@ -168,6 +169,8 @@ export function IconsApp({ listed, outlines, arrived, total, free }: {
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState(arrived?.name);
   const pickedIcon = picked ? (icons?.find((icon) => icon.name === picked) ?? (arrived?.name === picked ? arrived : undefined)) : undefined;
+
+  useOpened("icon", pickedIcon && `icons/${pickedIcon.name}`, !!(pickedIcon?.pro || pickedIcon?.sheet));
 
   const dock = useRef<HTMLElement>(null);
   /* The search of the site shows what was opened last, and an icon that was picked was. */

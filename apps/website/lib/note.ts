@@ -9,6 +9,11 @@ export const MEASURE_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || "";
 
 /** Everything there is to count. Add a line here, in docs/MEASURING.md and, if it says something new about people, on the privacy page. */
 export type Notes = {
+  /* `item` is an address without the first slash, as a saved one is: screens/pill-auth-screen. */
+  "item opened": { kind: "product" | "flow" | "screen" | "block" | "component" | "icon" | "gradient" | "skill"; item: string; pro: boolean };
+  "item saved": { item: string };
+  "recommendation opened": { item: string; place: number };
+  "prices pressed": { from: "item" | "offer" | "page" | "menu" };
   "install copied": { items: string; pro: boolean; as: "command" | "text" };
   "demo opened": { demo: string };
   "join opened": { to: "buy" | "save" | "join" };
