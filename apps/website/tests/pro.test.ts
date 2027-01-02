@@ -18,7 +18,7 @@ import { FREE_APPS, hasSmall, PAID_PRODUCTS, PRO_COMPONENTS, PRO_PRODUCTS, PRO_S
 import { SCREENS, SCREEN_CATEGORIES } from "@/lib/screens";
 import { SKILLS } from "@/lib/skills";
 import { PRODUCT_LOGOS } from "@/lib/product-logos";
-import { KINDS, SHOWCASE, moreLike } from "@/lib/showcase";
+import { KINDS, SHOWCASE, otherProducts } from "@/lib/showcase";
 import { NextRequest } from "next/server";
 
 const catalogue = JSON.parse(readFileSync("content/pro/catalogue.json", "utf8"));
@@ -142,14 +142,14 @@ test("every page the search leads to is one the site answers", () => {
     expect(proxy(new NextRequest(`http://localhost${wrong}`)).status, wrong).toBe(404);
 });
 
-test("the page of a product ends with six others, the closest ones first", () => {
+test("the page of a product goes on with all the others, the closest ones first", () => {
   for (const { slug } of PRO_PRODUCTS) {
-    const more = moreLike(slug).map((card) => card.slug);
-    expect(new Set(more).size, slug).toBe(6);
+    const more = otherProducts(slug).map((card) => card.slug);
+    expect(new Set(more).size, slug).toBe(PRO_PRODUCTS.length - 1);
     expect(more).not.toContain(slug);
   }
-  expect(moreLike("business-account-app")[0].slug).toBe("payments-app");
-  expect(moreLike("payments-app")[0].slug).toBe("business-account-app");
+  expect(otherProducts("business-account-app")[0].slug).toBe("payments-app");
+  expect(otherProducts("payments-app")[0].slug).toBe("business-account-app");
 });
 
 test("every product has a window for its preview", () => {

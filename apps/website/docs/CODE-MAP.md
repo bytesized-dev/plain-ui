@@ -195,7 +195,7 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   and `logo-tile.tsx` draw it. Draw a new one from what the product does, readable at 20px and in one colour, and like no known logo.
 - `lib/showcase.ts`: the line and the cover of each product. Its first lines
   say how to add a product. `ORDER` in it has the order and the pictures of the products page, and
-  "More products" on the page of a product. A product that is not there comes last.
+  the other products at the end of the page of one. A product that is not there comes last.
 - `lib/sale.ts`: takes the sale of `SALE` in `lib/pricing.ts` off by itself when it ends, before the first paint and on an
   open page. `lib/sale-shown.ts` is what the browser asks. `components/site/sale.tsx` shows one thing during a sale and another after it. Never write the price of a sale without it.
 - `lib/pricing.ts`: what Pro costs, once and yearly, and whether it is on sale. The maintainer
@@ -218,6 +218,11 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
   a card in the sidebar and in the menu of a small window (`offer-card.tsx`). What both call it and where they lead is in `lib/offer.ts`.
   `offer-close.tsx` closes both at once and the browser remembers that.
 - `components/site/more-on-scroll.tsx`: the end of a list that grows while someone scrolls. Use it for every such list.
+- `components/site/more/`: "More like this", the list that the page of a product, a screen or a block goes on with. `more-list.tsx` is the list, and `more-later.tsx`
+  brings it when someone gets near. `lib/more.ts` gives the points and the order, in the browser, with the weights at its top. `lib/more-data.ts` says what each
+  thing is about, which is the file at `/api/more`. In a view over a list a card opens in that same view (`pass` in `item/item-cards.tsx`), and each is a step for Back.
+- `lib/steps-script.ts`: in `<head>`, so it hears the first press on Back. It loads a page again where the history has something from before a reload, which Next
+  would show under the wrong address. `components/site/item/steps.ts` is what that something holds, and `components/site/keep-place.ts` uses it too.
 - `components/site/landing/`: the landing page, from the top. `too-slow.ts` tells when no graphics card draws its lights, which then stand still, `when-near.ts` starts a light and `rest-away.tsx` rests what is out of the window. `hero.tsx` with the beam (`beam.ts`) that falls from Join free onto a
   library that uses itself (`library-window.tsx`). On a phone there is only its light at both ends, and the window goes from one whole app to the next. Then
   come `start.tsx` with a card for each kind of thing (`start-live.tsx` has what moves on them),

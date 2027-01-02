@@ -29,7 +29,7 @@ type Show = {
   line: string;
   /** When it was finished in Plain Pro. It is new for NEW_DAYS after that (lib/new.ts). */
   added: string;
-  /** The kinds it is listed under on the products page. "More products" on a page shows the ones that share the most of these first. */
+  /** The kinds it is listed under on the products page. The page of a product goes on with the ones that share the most of these. */
   kinds: (typeof KINDS)[number]["id"][];
   /** The flow whose picture stands for it in the search, and where no other page is picked. Pick one that is easy to read when it is small. */
   cover: ProFlow["id"];
@@ -103,10 +103,9 @@ export const PRODUCT_CARDS = [...PRO_PRODUCTS]
     film: filmOf(product.name),
   }));
 
-/** The other products, the ones most like it first. */
-export function moreLike(slug: ProProduct["slug"], count = 6) {
+/** The other products, the ones most like it first. They stand at the top of what its page goes on with (components/site/more/). */
+export function otherProducts(slug: ProProduct["slug"]) {
   const shared = (other: ProProduct["slug"]) => SHOWCASE[other].kinds.filter((one) => SHOWCASE[slug].kinds.includes(one)).length;
   return PRODUCT_CARDS.filter((card) => card.slug !== slug)
-    .sort((a, b) => shared(b.slug) - shared(a.slug))
-    .slice(0, count);
+    .sort((a, b) => shared(b.slug) - shared(a.slug));
 }

@@ -57,7 +57,7 @@ export function useOptions(inspector: React.RefObject<HTMLElement | null>, state
     if (!(e.target instanceof Node && ref.current?.parentElement?.contains(e.target))) going.current = null;
   });
   const escape = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key !== "Escape" || e.defaultPrevented || !is.current || !inReach()) return;
+    if (e.key !== "Escape" || e.defaultPrevented || !is.current || !inReach() || inspector.current!.closest("main[inert]")) return;
     /* A menu, a dialog or a field closes first. */
     if (document.querySelector("[data-radix-popper-content-wrapper], [role=dialog][data-state=open]") || (e.target as Partial<Element>).closest?.("[data-escape]")) return;
     e.preventDefault();

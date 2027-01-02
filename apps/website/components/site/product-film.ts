@@ -17,6 +17,8 @@ type Film = {
   video?: HTMLVideoElement;
   size?: Size;
   place?: HTMLElement;
+  /** Places that had it before, such as the card in a list under a view that shows the same one. They get it back. */
+  under: { place: HTMLElement; sharp: boolean }[];
   sharp: boolean;
   seen: boolean;
   /** Where it has to go on from, and how often it is still asked to. Safari's engine can say it is there and stand at the beginning. */
@@ -504,12 +506,16 @@ function start() {
 /** The film of a product, by its name in Plain Pro. Call it in a layout effect, so it is there before the page is drawn. */
 export function filmFor(name: string) {
   let film = films.get(name)!;
-  if (!film) films.set(name, (film = { name, sharp: false, seen: false, broken: new Set() }));
-  return {
+  if (!film) films.set(name, (film = { name, under: [], sharp: false, seen: false, broken: new Set() }));
+  const own = {
     /** Puts it in an empty box. With `sharp` it becomes the large one, for a place as wide as the page. */
     show(place: HTMLElement, { sharp = false }: { sharp?: boolean } = {}) {
       const watch = start();
-      if (film.place && film.place !== place) watch.unobserve(film.place);
+      film.under = film.under.filter((one) => one.place !== place);
+      if (film.place && film.place !== place) {
+        watch.unobserve(film.place);
+        film.under.push({ place: film.place, sharp: film.sharp });
+      }
       /* Between a card and the preview it comes along at once. From card to card it waits until that one is seen (start): most are
          far down the page, and Safari's engine can stop for good when several move together. */
       const now = sharp || film.sharp;
@@ -527,14 +533,18 @@ export function filmFor(name: string) {
     },
     /** Gives it up, unless another place has it already. One that takes it in the same moment lets it play on. */
     leave(place: HTMLElement) {
+      film.under = film.under.filter((one) => one.place !== place);
       if (film.place !== place) return;
       watch?.unobserve(place);
       film.place = undefined;
       queueMicrotask(() => {
         if (film.place) return;
+        const before = film.under.pop();
+        if (before) return own.show(before.place, before);
         film.seen = false;
         update(film);
       });
     },
   };
+  return own;
 }

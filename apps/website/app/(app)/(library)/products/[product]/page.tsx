@@ -7,6 +7,7 @@ import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
 import { SaveButton } from "@/components/site/account/save-button";
 import { GUTTER } from "@/components/site/frame";
 import { ItemCards } from "@/components/site/item/item-cards";
+import MoreList from "@/components/site/more/more-list";
 import { Opened } from "@/components/site/opened";
 import { NewBadge, NewScript } from "@/components/site/new-badge";
 import { ProBadge } from "@/components/site/pro-badge";
@@ -17,12 +18,12 @@ import { ProductAction, ProductInstall } from "@/components/site/product-install
 import { ProductPreview } from "@/components/site/product-preview";
 import { ProductIcon } from "@/components/site/product-icon";
 import { ProductTabs } from "@/components/site/product-tabs";
-import { Showcase } from "@/components/site/showcase";
 import { Button } from "@/components/ui/button";
 import { landingPageOf } from "@/lib/landing-pages";
+import { openProduct } from "@/lib/more-data";
 import { newUntil } from "@/lib/new";
 import { PRO_PRODUCTS, findProduct, flowSlug, partsOfKind, picturesOf, piecesOf, type ProGroup, type ProPiece, type ProProduct } from "@/lib/pro";
-import { PRODUCT_CARDS, SHOWCASE, moreLike, startOf } from "@/lib/showcase";
+import { PRODUCT_CARDS, SHOWCASE, otherProducts, startOf } from "@/lib/showcase";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ product: string }> };
@@ -102,16 +103,15 @@ async function Content({ params }: Props) {
         <ProductInstall item={item} free={!!product.free} />
       </div>
 
-      <section data-item-around aria-labelledby="more" className="mt-20 sm:mt-28">
-        <h2 id="more" className="mb-5 text-[22px] font-medium tracking-[-0.025em] sm:mb-6">
-          More products
-        </h2>
-        {/* There are six, so every row is full. */}
-        <Showcase products={moreLike(slug)} />
-      </section>
-
-      {/* Last on the page. Above the cards it pushes them away from the film at the top, and then Safari's engine can stop for good on the way back to the list. */}
       <Website slug={slug} title={product.title} />
+
+      {/* The other products, and then the screens and blocks of the library that are most like this one. */}
+      <div data-item-around className="mt-20 sm:mt-28">
+        <MoreList
+          {...openProduct(slug)}
+          first={otherProducts(slug).map((other) => ({ card: { kind: "product", title: other.title, href: other.href, pro: other.pro, pictures: other.pictures, film: other.film }, logo: other.logo }))}
+        />
+      </div>
     </div>
   );
 }

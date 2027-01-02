@@ -855,7 +855,7 @@ test.describe("desktop", () => {
     await page.waitForURL("**/products/payments-app");
     await expect.poll(moves).toEqual(["in"]);
     await still();
-    const more = page.getByRole("region", { name: "More products" }).getByRole("link");
+    const more = page.getByRole("region", { name: "More like this" }).getByRole("link");
     const next = (await more.first().getAttribute("href"))!;
     await more.first().click();
     await page.waitForURL(`**${next}`);
@@ -864,7 +864,7 @@ test.describe("desktop", () => {
     /* Its card is in the row at the foot of the page before. */
     await page.goBack();
     await page.waitForURL("**/products/payments-app");
-    await expect(page.getByRole("region", { name: "More products" }).getByRole("link").first()).toBeFocused();
+    await expect(page.getByRole("region", { name: "More like this" }).getByRole("link").first()).toBeFocused();
     await page.evaluate(() => scrollTo(0, 0));
     await moves();
     await page.goBack();
@@ -1209,8 +1209,9 @@ test.describe("desktop", () => {
 
   test("the page of a product leads to more like it", async ({ page }) => {
     await open(page, "/products/business-account-app");
-    const more = page.getByRole("region", { name: "More products" }).getByRole("link");
-    await expect(more).toHaveCount(6);
+    const more = page.getByRole("region", { name: "More like this" }).getByRole("link");
+    /* The other products come first, and with the page. */
+    for (const at of [0, 9]) await expect(more.nth(at)).toHaveAttribute("href", /^\/products\/[^/]+$/);
     await more.first().click();
     await page.waitForURL("**/products/payments-app");
     await expect(page.getByRole("heading", { level: 1, name: /Payments app/ })).toBeVisible();
@@ -2913,7 +2914,7 @@ for (const [size, viewport] of Object.entries(SIZES))
     };
     const install = page.getByRole("heading", { name: "Install", exact: true });
     const key = page.getByRole("link", { name: "Your key" });
-    const more = page.getByRole("heading", { name: "More products" });
+    const more = page.getByRole("heading", { name: "More like this" });
     for (const plan of [undefined, "free", "pro"]) {
       /* The page that is open would ask too when it sees another person's cookie, just before it is left. */
       await page.goto("about:blank");
@@ -3635,4 +3636,175 @@ test("on a phone the options button opens and closes, and a swipe goes on to the
   await expect(page).toHaveURL(/\/gradients\/deep-water/);
   await swipe(page, -220);
   await expect(page).toHaveURL(/\/gradients\/sunrise/);
+});
+
+/* "More like this", which the page of a product, a screen and a block goes on with. */
+const moreOn = (page: Page, where: "page" | "view" = "page") => {
+  const list = page.locator(where === "view" ? '[data-item-view="open"] [data-recommended]' : "main [data-recommended]").filter({ visible: true });
+  return { list, cards: list.locator("li[data-item]"), links: list.locator("li[data-item] a[data-item-link]") };
+};
+const openView = (page: Page) => page.locator('[data-item-view="open"]');
+/** Goes down whatever scrolls until this many cards are there. */
+async function downTo(page: Page, count: number, where: "page" | "view" = "page") {
+  await expect(async () => {
+    await page.evaluate(() => (document.querySelector('[data-item-view="open"]') ?? document.scrollingElement!).scrollBy({ top: 1200, behavior: "instant" }));
+    expect(await moreOn(page, where).cards.count()).toBeGreaterThanOrEqual(count);
+  }).toPass();
+}
+
+for (const [size, viewport] of Object.entries(SIZES))
+  test(`a product goes on with more like it without an end in sight, and Back finds the same place, on ${size}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await open(page, "/products/booking-app");
+    await downTo(page, 72);
+    const hrefs = await moreOn(page).links.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(hrefs.filter((href) => href!.startsWith("/products/booking-app"))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+    /* One opens over the page, and the next one in its place. */
+    const link = moreOn(page).links.nth(30);
+    await link.scrollIntoViewIfNeeded();
+    const place = await page.evaluate(() => scrollY);
+    const first = (await link.getAttribute("href"))!;
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`${first}$`));
+    await expect(openView(page)).toHaveCount(1);
+    await downTo(page, 24, "view");
+    const other = moreOn(page, "view").links.nth(7);
+    await other.scrollIntoViewIfNeeded();
+    const inside = await openView(page).evaluate((view) => view.scrollTop);
+    const second = (await other.getAttribute("href"))!;
+    await other.click();
+    await expect(page).toHaveURL(new RegExp(`${second}$`));
+    await expect(openView(page)).toHaveCount(1);
+    await expect.poll(() => openView(page).evaluate((view) => view.scrollTop)).toBe(0);
+
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${first}$`));
+    await expect.poll(() => openView(page).evaluate((view) => view.scrollTop)).toBe(inside);
+    await expect(openView(page).locator(`[data-recommended] a[href="${second}"]`)).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(/\/products\/booking-app$/);
+    await expect(openView(page)).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(place);
+    await expect(page.locator(`[data-recommended] a[href="${first}"]`)).toBeFocused();
+    /* It was never another page, so nothing of product-motion.tsx lies over it. */
+    await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+    await page.goForward();
+    await expect(openView(page)).toHaveCount(1);
+    await expect(page.locator("[data-page-copy]")).toHaveCount(0);
+  });
+
+for (const [start, heading] of [["/products/booking-app", /^Booking app/], ["/screens/pill-auth-screen", /^Pill auth/], ["/screens", /^Screens/]] as const)
+  test(`a reload far along the way still leads back to ${start}, one step at a time`, async ({ page }) => {
+    const title = () => page.locator("h1, h2").filter({ visible: true }).first();
+    await open(page, start);
+    const list = start === "/screens";
+    if (list) await page.locator("main [data-item-cards] a[data-item-link]").nth(8).click();
+    else {
+      await downTo(page, 48);
+      await moreOn(page).links.nth(20).scrollIntoViewIfNeeded();
+      await moreOn(page).links.nth(20).click();
+    }
+    const first = new URL(page.url()).pathname;
+    await expect(openView(page)).toHaveCount(1);
+    const name = (await openView(page).getAttribute("aria-label"))!;
+    const place = await page.evaluate(() => scrollY);
+    await downTo(page, 24, "view");
+    await moreOn(page, "view").links.nth(2).click();
+    await expect(page).not.toHaveURL(new RegExp(`${first}$`));
+    await page.reload();
+    await ready(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${first}$`));
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await ready(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${start}$`));
+    await expect(title()).toHaveText(heading);
+    await expect(openView(page)).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(place, -2);
+  });
+
+test("the same one twice on the way, several steps at once, and a card of the page that was the start", async ({ page }) => {
+  await open(page, "/screens/pill-auth-screen");
+  await downTo(page, 24);
+  const top = () => openView(page).evaluate((view) => view.scrollTop);
+  const press = async (href: string) => {
+    const link = openView(page).locator(`[data-recommended] a[href="${href}"]`);
+    await expect(async () => {
+      await openView(page).evaluate((view) => view.scrollBy({ top: 800, behavior: "instant" }));
+      await expect(link).toBeVisible({ timeout: 200 });
+    }).toPass();
+    await link.scrollIntoViewIfNeeded();
+    const was = await top();
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect.poll(top).toBe(0);
+    return was;
+  };
+  const [a, b] = ["/screens/dialog-auth-screen", "/screens/panel-auth-screen"];
+  await moreOn(page).list.locator(`a[href="${a}"]`).click();
+  await expect(openView(page)).toHaveCount(1);
+  const was = await press(b);
+  await press(a);
+  await press("/screens/pill-auth-screen");
+  await page.evaluate(() => history.go(-3));
+  await expect(openView(page)).toHaveAccessibleName("Dialog auth");
+  await expect.poll(top).toBe(was);
+  await page.evaluate(() => history.go(3));
+  await expect(openView(page)).toHaveAccessibleName("Pill auth");
+  await page.evaluate(() => ((window as unknown as { same: boolean }).same = true));
+  await page.evaluate(() => history.go(-4));
+  await expect(openView(page)).toHaveCount(0);
+  await expect(moreOn(page).list.locator(`a[href="${a}"]`)).toBeFocused();
+  /* It closed, and did not load the page again. */
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
+});
+
+test("the list of an open view goes on by itself after the Tab key was used in it", async ({ page }) => {
+  await open(page, "/screens");
+  await page.locator("main [data-item-cards] a[data-item-link]").first().click();
+  await downTo(page, 24, "view");
+  const { links } = moreOn(page, "view");
+  await links.nth(3).focus();
+  await page.keyboard.press("Tab");
+  const before = await links.count();
+  await page.mouse.move(640, 400);
+  await expect(async () => {
+    /* A hand, and not a script: only that says that someone scrolls again. */
+    await page.mouse.wheel(0, 900);
+    expect(await links.count()).toBeGreaterThan(before + 24);
+  }).toPass();
+});
+
+test("the keyboard gets through the list and past it", async ({ page }) => {
+  await open(page, "/screens/mirror-booking-screen");
+  await downTo(page, 24);
+  /* While someone goes by Tab nothing is added in front of them, and a button brings more. */
+  await moreOn(page).links.nth(2).focus();
+  await page.keyboard.press("Tab");
+  await expect(moreOn(page).links.nth(3)).toBeFocused();
+  const count = await moreOn(page).cards.count();
+  await moreOn(page).links.last().focus();
+  await page.keyboard.press("Tab");
+  const button = moreOn(page).list.getByRole("button", { name: "Show more" });
+  await expect(button).toBeFocused();
+  expect(await moreOn(page).cards.count()).toBe(count);
+  await button.press("Enter");
+  await expect(moreOn(page).cards).toHaveCount(count + 24);
+});
+
+test("the list says when it could not load, and tries again", async ({ page }) => {
+  await page.route("**/api/more", (route) => route.fulfill({ body: "not a list" }));
+  await open(page, "/screens/pill-auth-screen");
+  const again = moreOn(page).list.getByRole("button", { name: "Try again" });
+  await expect(async () => {
+    await page.evaluate(() => scrollBy({ top: 1200, behavior: "instant" }));
+    await expect(again).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await page.unroute("**/api/more");
+  await again.click();
+  await expect(moreOn(page).cards.first()).toBeVisible();
 });

@@ -11,6 +11,8 @@ import { highlight } from "@/lib/highlight";
 import type { InSheet } from "@/lib/pro-icon-pictures";
 import { SCREEN_CATEGORIES, findScreen } from "@/lib/screens";
 import { findProComponent, findProScreen, findProduct, picturesOf, piecesOf, viewsOf, type Pictures, type ProPiece, type ProProduct } from "@/lib/pro";
+import type { About } from "@/lib/more";
+import { openPiece } from "@/lib/more-data";
 import { liveOf } from "@/lib/pro-live";
 import { PRODUCT_LOGOS, type ProductLogo } from "@/lib/product-logos";
 import { productOf } from "@/lib/showcase";
@@ -53,6 +55,8 @@ export type ItemData = {
   related: { href: string; title: string }[];
   /** The group a screen is in, and the product it is the way in to. */
   part?: { href: string; title: string; /** Of the product something is a part of. */ logo?: ProductLogo; product?: { href: string; title: string } };
+  /** What "More like this" goes by, for what is in no list of its own (lib/more.ts). */
+  about?: About;
   /** For an AI tool. `link` is short enough for an address. */
   prompt: { full: string; link: string };
 };
@@ -97,6 +101,7 @@ function partData(product: ProProduct, piece: ProPiece): ItemData {
     ...(product.free && { prompt: partPrompt(product, piece, names), source: piece.kind === "flow" ? undefined : `/api/source/${piece.part.name}` }),
     title: piece.title,
     text: piece.description,
+    ...(piece.kind !== "block" && { about: openPiece(product.slug, piece).about }),
     lists: [],
     views: [{ id: piece.slug, label: piece.title, live: liveOf(piece), pictures: picturesOf(piece.picture) }],
     part: { href: `/products/${product.slug}`, title: product.title, logo: PRODUCT_LOGOS[product.slug] },
