@@ -2357,10 +2357,14 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
     } else {
       await page.evaluate(() => scrollTo(0, 300));
       await page.getByRole("button", { name: "Filter" }).click();
+      await expect(page.getByText("Paused", { exact: true })).toBeVisible();
+      /* In Safari's engine the test itself moves the page a little before it presses a button that sticks. A finger doesn't. So it counts from here. */
+      const before = await page.evaluate(() => scrollY);
+      expect(before).toBeGreaterThan(200);
       await page.getByText("Paused", { exact: true }).click();
       await expect.poll(runs).toBe(false);
       /* The list is the same, so the page stays. */
-      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(250);
+      expect(await page.evaluate(() => scrollY)).toBe(before);
       await page.evaluate(() => scrollTo(0, 0));
       await page.getByRole("button", { name: "Filter: Paused" }).click();
       await page.getByText("Play", { exact: true }).click();
