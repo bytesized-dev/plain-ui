@@ -370,7 +370,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
 
   const out = shown?.is === "open";
   useEffect(() => {
-    if (!home && !known && !stepNow()?.item) under.current = path;
+    if (!home && !known && !stepNow()) under.current = path;
   }, [path, home, known]);
   useLayoutEffect(() => {
     if (!out || !under.current) return;
