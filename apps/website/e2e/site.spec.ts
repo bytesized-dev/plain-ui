@@ -257,6 +257,25 @@ test.describe("desktop", () => {
     await expect.poll(() => at(0)).toBe(0);
   });
 
+  test("nothing shows between the bar of the app shell and the row under it", async ({ page }) => {
+    for (const path of ["/library", "/products", "/screens", "/blocks", "/components", "/icons", "/gradients", "/skills"]) {
+      await page.setViewportSize(SIZES.phone);
+      await open(page, path);
+      for (const width of [390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+        const gaps = () =>
+          page.evaluate(() => {
+            const bar = document.querySelector("[data-site-bar]")!.getBoundingClientRect().bottom;
+            return [...document.querySelectorAll("main [data-row-stays]")].map((row) => Math.round(row.getBoundingClientRect().top - bar));
+          });
+        const all = await gaps();
+        if (["/library", "/screens", "/components"].includes(path)) expect(all, `${path} at ${width}`).toHaveLength(1);
+        for (const gap of all) expect(gap, `${path} at ${width}`).toBe(0);
+      }
+    }
+  });
+
   test("the bar of the app shell stays at the top, also on a phone", async ({ page }) => {
     await open(page, "/design-system/colour");
     for (const size of [SIZES.desktop, SIZES.phone]) {
@@ -2338,10 +2357,14 @@ for (const [size, width] of [["a computer", 1440], ["a phone", 390]] as const) {
     } else {
       await page.evaluate(() => scrollTo(0, 300));
       await page.getByRole("button", { name: "Filter" }).click();
+      await expect(page.getByText("Paused", { exact: true })).toBeVisible();
+      /* In Safari's engine the test itself moves the page a little before it presses a button that sticks. A finger doesn't. So it counts from here. */
+      const before = await page.evaluate(() => scrollY);
+      expect(before).toBeGreaterThan(200);
       await page.getByText("Paused", { exact: true }).click();
       await expect.poll(runs).toBe(false);
       /* The list is the same, so the page stays. */
-      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(250);
+      expect(await page.evaluate(() => scrollY)).toBe(before);
       await page.evaluate(() => scrollTo(0, 0));
       await page.getByRole("button", { name: "Filter: Paused" }).click();
       await page.getByText("Play", { exact: true }).click();

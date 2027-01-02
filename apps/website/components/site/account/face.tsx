@@ -76,44 +76,48 @@ export function onFace(changed: () => void) {
 }
 export const useFace = () => useSyncExternalStore(onFace, faceNow, () => null);
 
+/**
+ * The picture over the letters: the one that is kept, or else the one at its address. Where neither shows, or while the
+ * address is still loading, nothing covers the letters, so there is never an empty circle.
+ * One <img> stays while the address gives way to the kept one, so the letters don't blink in between.
+ */
+function Picture({ face }: { face: Face | null }) {
+  /* What didn't load. A new one gets its own try. */
+  const [broken, setBroken] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState<string>();
+  const from = [face?.image, face?.picture].find((one) => one && !broken.includes(one));
+  if (!from) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- it is on another server, small already
+    <img referrerPolicy="no-referrer" src={from} alt="" className={cn("absolute inset-0 size-full object-cover", /* Behind one that is see-through. */ loaded === face?.picture && "bg-fill")} onLoad={() => setLoaded(face?.picture)} onError={() => setBroken((was) => [...was, from])} />
+  );
+}
+
 /** It says nothing to a screen reader: the name or the button beside it does. */
 export function FacePicture({ face, className }: { face: Face | null; className?: string }) {
-  /* The address that didn't load. A new one gets its own try. */
-  const [broken, setBroken] = useState<string>();
   const kept = useFace();
-  const from = face?.picture && face.picture === kept?.picture ? (kept?.image ?? face.picture) : face?.picture;
-  const picture = from !== broken ? from : undefined;
   return (
     <span aria-hidden className={cn("relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-fill font-medium text-ink", className)}>
-      {/* The letters wait under the picture, so there is never an empty circle. */}
       {face?.letters || <UserIcon />}
-      {picture && (
-        // eslint-disable-next-line @next/next/no-img-element -- it is on another server, small already
-        <img src={picture} alt="" referrerPolicy="no-referrer" className="absolute inset-0 size-full bg-fill object-cover" onError={() => setBroken(picture)} />
-      )}
+      <Picture face={face?.picture && face.picture === kept?.picture ? { ...face, image: kept.image } : face} />
     </span>
   );
 }
 
 /**
- * The same for the header. What it shows is on <html> before the first paint, so it is a style
- * and is there before the code of the page. Only a picture that isn't kept yet needs an <img>.
+ * The same for the header. The letters and the picture that is kept are on <html> before the first paint, so they
+ * are a style and are there before the code of the page. A style can't say that it didn't show, so the
+ * picture comes over it as an <img> too, as in the menu.
  */
 export function HeaderFace({ face }: { face: Face | null }) {
-  const [broken, setBroken] = useState<string>();
-  const picture = face?.image ? undefined : face?.picture;
   return (
     <span aria-hidden className="absolute -inset-px flex items-center justify-center overflow-hidden rounded-full bg-fill text-[12px] font-medium text-ink before:content-(--face-letters,'')">
       {/* An account that doesn't answer still has a button to see. */}
       <span className="flex animate-in delay-1000 fill-mode-backwards fade-in-0 faced:hidden">
         <UserIcon />
       </span>
-      {picture && picture === broken && face?.letters}
       <span className="absolute inset-0 bg-(image:--face) bg-cover bg-center" />
-      {picture && picture !== broken && (
-        // eslint-disable-next-line @next/next/no-img-element -- it is on another server, small already
-        <img src={picture} alt="" referrerPolicy="no-referrer" className="absolute inset-0 size-full bg-fill object-cover" onError={() => setBroken(picture)} />
-      )}
+      <Picture face={face} />
     </span>
   );
 }
