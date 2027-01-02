@@ -48,7 +48,7 @@ export default function MoreList({ href, kind, about, first = [], within, onOpen
     /* It had grown before a reload, so the rest has to come for the page to be as long as it was. */
     if (count > STEP) want();
   }, [href, count, want]);
-  useKeptPlace(cards ? count : 0, (kept) => kept && (setCount(kept), want()), within);
+  useKeptPlace(cards ? count : 0, (kept) => kept && (setCount(kept), want()), within, href);
   const films = useLateFilms(true, true);
 
   const shown = useMemo(() => cards?.slice(0, count) ?? [], [cards, count]);

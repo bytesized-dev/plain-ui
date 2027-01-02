@@ -221,6 +221,8 @@ file that someone would have to search for, add its line here, not in `AGENTS.md
 - `components/site/more/`: "More like this", the list that the page of a product, a screen or a block goes on with. `more-list.tsx` is the list, and `more-later.tsx`
   brings it when someone gets near. `lib/more.ts` gives the points and the order, in the browser, with the weights at its top. `lib/more-data.ts` says what each
   thing is about, which is the file at `/api/more`. In a view over a list a card opens in that same view (`pass` in `item/item-cards.tsx`), and each is a step for Back.
+- `lib/steps-script.ts`: in `<head>`, so it hears the first press on Back. It loads a page again where the history has something from before a reload, which Next
+  would show under the wrong address. `components/site/item/steps.ts` is what that something holds, and `components/site/keep-place.ts` uses it too.
 - `components/site/landing/`: the landing page, from the top. `too-slow.ts` tells when no graphics card draws its lights, which then stand still, `when-near.ts` starts a light and `rest-away.tsx` rests what is out of the window. `hero.tsx` with the beam (`beam.ts`) that falls from Join free onto a
   library that uses itself (`library-window.tsx`). On a phone there is only its light at both ends, and the window goes from one whole app to the next. Then
   come `start.tsx` with a card for each kind of thing (`start-live.tsx` has what moves on them),

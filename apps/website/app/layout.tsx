@@ -15,6 +15,7 @@ import { MOVED_SCRIPT } from "@/lib/moved-script";
 import { SALE_SCRIPT } from "@/lib/sale";
 import { MEASURE_KEY } from "@/lib/note";
 import { IS_PREVIEW, SITE_URL } from "@/lib/site";
+import { STEPS_SCRIPT } from "@/lib/steps-script";
 import { STILL_SCRIPT } from "@/lib/still-script";
 import { FONTS } from "./fonts";
 import "./site.css";
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/* Leaves the old address of the test site. Then it puts the saved look, who is signed in, and whether the sale is over, on <html> before the first paint, and keeps the page where it was after a reload. */}
-        <script dangerouslySetInnerHTML={{ __html: `${MOVED_SCRIPT}${addressScript()};${LOOK_SCRIPT};${FOLD_SCRIPT};${RAIL_SCRIPT};${MEMBER_SCRIPT};${SALE_SCRIPT};${KEYS_SCRIPT};${STILL_SCRIPT}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `${MOVED_SCRIPT}${addressScript()};${STEPS_SCRIPT};${LOOK_SCRIPT};${FOLD_SCRIPT};${RAIL_SCRIPT};${MEMBER_SCRIPT};${SALE_SCRIPT};${KEYS_SCRIPT};${STILL_SCRIPT}` }} />
         {/* Sections fade in with script. Without it they are simply there. */}
         <noscript>
           {/* eslint-disable-next-line shadcn/no-inline-styles -- without scripts, what waits to be revealed is shown */}

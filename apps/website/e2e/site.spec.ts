@@ -3727,6 +3727,29 @@ for (const [start, heading] of [["/products/booking-app", /^Booking app/], ["/sc
     await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(place, -2);
   });
 
+test("Back pressed twice before the page has loaded again leads to the right page and place", async ({ page, problems }) => {
+  await open(page, "/screens/pill-auth-screen");
+  await downTo(page, 48);
+  await moreOn(page).links.nth(20).scrollIntoViewIfNeeded();
+  await moreOn(page).links.nth(20).click();
+  await expect(openView(page)).toHaveCount(1);
+  const place = await page.evaluate(() => scrollY);
+  await downTo(page, 24, "view");
+  await moreOn(page, "view").links.nth(2).click();
+  await expect(openView(page).locator("[data-recommended]")).toHaveCount(0);
+  await page.reload({ waitUntil: "commit" });
+  /* Not ready: that is the point. */
+  await page.goBack({ waitUntil: "commit" });
+  await expect(page.locator("h1").filter({ visible: true }).first()).toBeVisible();
+  await page.goBack({ waitUntil: "commit" });
+  await expect(page).toHaveURL(/\/screens\/pill-auth-screen$/);
+  await expect(page.locator("h1").filter({ visible: true })).toHaveText(["Pill auth"]);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(place, -2);
+  /* The page that was left while it loaded says that it was stopped. */
+  const stopped = problems.findIndex((problem) => problem.includes("Failed to fetch RSC payload"));
+  if (stopped >= 0) problems.splice(stopped, 1);
+});
+
 test("the same one twice on the way, several steps at once, and a card of the page that was the start", async ({ page }) => {
   await open(page, "/screens/pill-auth-screen");
   await downTo(page, 24);
