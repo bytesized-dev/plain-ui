@@ -12,7 +12,7 @@ website counts, and the key server its installs and errors.
 | `item opened` | A product, screen, block, component, icon, gradient, skill or flow was looked at for a second, on its own page or open over a list | `kind`, `item` (its address, such as `screens/pill-auth-screen`) and `pro` |
 | `item saved` | The account server kept it | `item` |
 | `recommendation opened` | A card in the list of recommendations under an item was pressed | `item` and its `place`, from 1. The page is the item it was under. The list needs `data-recommended` around its cards |
-| `prices pressed` | A link to the prices was pressed | `from`: `item` (Unlock Pro beside something), `offer` (the sale), `page` or `menu` |
+| `prices pressed` | A link to the prices was pressed | `from`: `item` (Unlock Pro beside something), `offer` (the sale), `page` or `menu` (the bar, the sidebar, a menu or the footer) |
 | `install copied` | An install command was copied, alone or in a longer text such as the prompt for an agent. Not "Copy page" | The names of the items, if one is Pro, and `command` or `text` |
 | `demo opened` | A live demo opens in its own tab | Which one |
 | `join opened` | The window to join opens | If it was to buy, to save or only to join |
