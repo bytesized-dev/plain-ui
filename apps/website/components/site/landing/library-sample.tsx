@@ -8,12 +8,16 @@ import { FIRST, LIBRARY_GAP, LIBRARY_ROOM, LIBRARY_TOP, LibraryNames } from "@/c
 import { Button } from "@/components/ui/button";
 import { latestCards, savedCards } from "@/lib/latest";
 import { library } from "@/lib/library";
+import { picturesOf } from "@/lib/pro";
 import { cn } from "@/lib/utils";
 
 import { LibraryWindow } from "./library-window";
 
 /* What the account in the window has saved: a bit of everything. */
 const SAVED = ["products/booking-app", "screens/sky-auth-screen", "screens/cobalt-stocks-screen", "products/ai-assistant-app", "screens/meadow-home-screen", "screens/till-checkout-screen", "products/business-account-app", "screens/confetti-booking-screen", "screens/wallpaper-board-screen"];
+
+/* The app the window starts with on a phone. It is the page on its card, in a sharper picture. */
+const START = { href: "/products/ai-assistant-app", src: picturesOf("loft-images-screen").phoneDark!.src };
 
 const LINK = "flex h-9 items-center gap-1 rounded-pill px-3.5 text-[14px] text-ink-2";
 const BAR = "border border-line bg-surface shadow-[inset_0_1px_0_color-mix(in_oklab,var(--ink)_7%,transparent)]";
@@ -28,6 +32,7 @@ export function LibrarySample() {
   const latest = latestCards(entries);
   return (
     <LibraryWindow
+      start={START}
       first={latest.slice(0, FIRST)}
       total={latest.length}
       saved={savedCards(entries, SAVED)}

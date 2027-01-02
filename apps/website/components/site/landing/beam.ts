@@ -2,6 +2,14 @@
  * A beam of light from a button to a window, in one small WebGL shader. Three lights are added up: the beam, the light
  * that lies on the window (how far from its edge, and how far from the beam), and the one around the button. Each has
  * a glow, which takes the colour, and a white middle. The colour is the `color` of the canvas, so give it `text-brand`.
+ *
+ * On a phone (`phone` in the shader) there is no room beside the words, so there is no beam: only the light at the top, and
+ * the one on the window as a low hill, the same on both sides. Behind the words it is dark from side to side, or the dark
+ * would look like a box.
+ *
+ * The swell in the beam has a part for each of the two lights, so there is no line where one would hand over to the other.
+ * Only what stands on the page has the ring and the pool: the button of the header goes along with the window, and would leave
+ * its light behind. This is said here because what is written in the shader is downloaded with it.
  */
 import { hasCard, timeCard, tooSlow } from "./too-slow";
 
@@ -27,7 +35,7 @@ type Parts = {
 export function makeBeam(canvas: HTMLCanvasElement, { source, target, words, beside, onLand, onPlain, onNoCard }: Parts) {
   const FRAG = `precision highp float;
 uniform vec2 size; uniform vec4 button, box, words; uniform vec3 brand, mouse;
-uniform float scale, time, fall, run, settle, grow, bloom, day, narrow, gain, low, even;
+uniform float scale, time, fall, run, settle, grow, bloom, day, narrow, gain, low, even, phone;
 uniform sampler2D grain;
 /* The grain picture is small, so its steps are rounded off by hand. */
 float n(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); return texture2D(grain, (i + f + 0.5) / 64.0).r; }
@@ -62,8 +70,7 @@ void main(){
   vec2 q = abs(p - (box.xy + box.zw) * 0.5) - (box.zw - box.xy) * 0.5 + 12.0;
   float h = max(length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 12.0, 0.0);
 
-  /* A swell of light goes down the beam and out along the window, again and again. Each of the two lights has its own
-     part of the way, so there is no line where one would hand over to the other. */
+  /* A swell of light goes down the beam and out along the window. */
   float beat = mod(time * 620.0, 3900.0) - 200.0;
   float down1 = exp(-pow((p.y - beat) / 210.0, 2.0)) * settle, out1 = exp(-pow((box.y + ax + max(-up, 0.0) - beat) / 230.0, 2.0)) * settle;
 
@@ -79,9 +86,10 @@ void main(){
   float breath = smoothstep(0.25, 0.75, n(vec2(p.y / 260.0 - time * 0.42, 1.5)));
   float reach = mix(21.0, 40.0, breath) * thin * mix(0.6, 1.0, wake) * (1.0 + 0.45 * close);
   float core = ax / max(thin, 0.02);
-  white += on * exp(-down / 46.0) * (3.4 * exp(-core * core / 50.0) + 0.5 * exp(-core * core / 24.0));
+  float line = on * (1.0 - phone);
+  white += line * exp(-down / 46.0) * (3.4 * exp(-core * core / 50.0) + 0.5 * exp(-core * core / 24.0));
   /* Three soft layers of glow: one tight, one wide, and a haze that fills the air on both sides. */
-  glow += on * ((3.4 + 2.4 * close + 1.1 * down1) * exp(-ax / max(reach, 0.5)) * exp(-down / 80.0) + (0.85 + 1.2 * close) * exp(-ax / 92.0) * exp(-down / 170.0) * mix(0.3, 1.0, bloom));
+  glow += line * (3.4 + 2.4 * close + 1.1 * down1) * exp(-ax / max(reach, 0.5)) * exp(-down / 80.0) + on * ((0.85 + 1.2 * close) * exp(-ax / 92.0) * exp(-down / 170.0) * mix(0.3, 1.0, bloom));
   glow += on * 0.30 * bloom * exp(-ax * ax / 90000.0) * smoothstep(0.0, 160.0, p.y) * exp(-down / 170.0);
 
   /* It starts at its button. Where that is the header, there is nothing over it to see. */
@@ -95,22 +103,25 @@ void main(){
   vec2 fold = vec2(n(place * 1.3 + vec2(0.0, -time * 0.10)), n(place * 1.3 + vec2(5.2, time * 0.08)));
   vec2 drift = place * 1.5 + fold * 0.62 + vec2(-time * 0.036, -time * 0.125);
   float puff = smoke(drift), body = smoothstep(0.32, 0.80, puff);
-  float rim = clamp((puff - smoke(drift - vec2(sign(dx) * 0.26, 0.10))) * 2.0, 0.0, 1.0);
+  float rim = clamp((puff - smoke(drift - vec2(mix(sign(dx), clamp(dx / 70.0, -1.0, 1.0), phone) * 0.26, 0.10))) * 2.0, 0.0, 1.0);
   float open = mix(60.0, mix(220.0, 330.0, right), bloom);
   float air = max(exp(-ax / open) * exp(-down / 260.0), 0.75 * bloom * exp(-max(h, 0.0) / 120.0) * exp(-ax / 620.0) * exp(-down / 80.0));
-  float cloud = wake * air * (0.30 + 1.45 * body) * mix(0.45, 1.0, bloom) * mix(1.0, smoothstep(0.0, 26.0, ax), smoothstep(low - 60.0, low + 40.0, p.y));
+  float cloud = wake * air * (0.30 + 1.45 * body) * mix(0.45, 1.0, bloom) * mix(1.0, smoothstep(0.0, 26.0, ax), smoothstep(low - 60.0, low + 40.0, p.y) * (1.0 - phone));
   /* Behind the words they stay low, so the words are easy to read. */
-  vec2 aside = max(abs(p - words.xy) - words.zw, 0.0) / vec2(70.0, 60.0);
+  vec2 aside = max(abs(p - words.xy) - words.zw, 0.0) / vec2(70.0, 60.0); aside.x *= 1.0 - phone;
   float quiet = 1.0 - 0.66 * exp(-dot(aside, aside));
   cloud *= quiet;
   cloud *= (1.0 + 0.9 * close) * above;
   glow += cloud * (0.95 + 0.9 * rim); cool += cloud * rim * 0.85;
 
   /* The light on the window. It runs out from the beam: low at its front, and rising behind it. */
+  if (phone > 0.5) {
+    float mid = p.x - (box.x + box.z) * 0.5; ax = sqrt(mid * mid + 6400.0) - 80.0; right = 0.5;
+  }
   float trip = ax + down * 0.8, front = mix(run * 0.8 + 1.0, 200.0, settle);
   float lit = 1.0 - smoothstep(run - front, run, trip), tall = mix(0.28, 1.0, lit) * (1.0 + 0.28 * close);
   float hh = h / tall, far = narrow > 0.5 ? 210.0 : 300.0;
-  float inside = max(smoothstep(box.x - 16.0, box.x + 120.0, p.x), even);
+  float inside = max(smoothstep(box.x - 16.0, box.x + 120.0, p.x), max(even, phone));
   float wave = 1.0 + 0.16 * sin(ax / 150.0 - time * 1.25) * settle;
   float left = 15.0 * exp(-ax / far) * exp(-hh / (62.0 * wave * mix(1.0, 0.72, narrow))) * inside * exp(-down / 70.0);
   float edge = 11.5 * exp(-ax / 400.0) * exp(-hh / 11.0) * mix(0.45, 1.0, inside);
@@ -125,12 +136,12 @@ void main(){
   white += lit * mix(edge * exp(-down / 60.0), (7.5 * exp(-hh / 10.5)) * exp(-pow(down / 120.0, 1.5)), right);
   /* Where the two meet the light is thick and bends like a bowl, which fills up. */
   float bowl = mix(0.45, 1.75, bloom);
-  white += on * lit * 22.0 * exp(-h / (33.0 * bowl)) * exp(-ax / (mix(40.0, 28.0, right) * bowl)) * mix(1.0, 0.6, narrow) * exp(-down / 16.0);
+  white += line * lit * 22.0 * exp(-h / (33.0 * bowl)) * exp(-ax / (mix(40.0, 28.0, right) * bowl)) * mix(1.0, 0.6, narrow) * exp(-down / 16.0);
   /* A line as thin as a hair on the edge itself, so it stays crisp to the last pixel. */
   white += lit * mix(3.6 * fade, 3.4 * exp(-pow(down / 300.0, 2.2)), right) * exp(-h / 2.6);
 
   /* Down the right side the light splits into bands that lean outwards. */
-  if (dx > 0.0 && down > 20.0 && h < 140.0) {
+  if (dx > 0.0 && down > 20.0 && h < 140.0 && phone < 0.5) {
     float lean = h / (7.0 + down * 0.066), sway = 0.16 * sin(time * 0.6 + down / 90.0);
     float show = smoothstep(20.0, 150.0, down) * exp(-pow(down / 350.0, 2.6)) * lit * (1.0 - smoothstep(box.w - 150.0, box.w - 10.0, p.y));
     float pale = exp(-pow((lean - 0.95 - sway) / 0.36, 2.0)), deep = exp(-pow((lean - 1.65 + sway) / 0.42, 2.0));
@@ -138,7 +149,7 @@ void main(){
     white += pale * show * 0.16;
   }
 
-  /* What the beam starts at when it is on the page: a tight ring of light around it, and a flat pool under it. The button of the header goes along with the window, so it leaves no light behind. */
+  /* What the beam starts at on the page: a ring of light around it, and a pool under it. */
   vec2 bh = (button.zw - button.xy) * 0.5; float br = min(bh.x, bh.y);
   vec2 bq = abs(p - (button.xy + button.zw) * 0.5) - bh + br;
   float ring = max(length(max(bq, 0.0)) - br, 0.0), under = p.y - button.w, there = smoothstep(button.y - 20.0, button.w + 40.0, fall) * even;
@@ -156,9 +167,9 @@ void main(){
   white += max(dust, 0.0) * (1.0 + 1.5 * close); glow += max(dust, 0.0) * 0.8;
 
   /* Only where the beam has to pass behind the words: it goes low there. */
-  vec2 away = max(abs(p - words.xy) - words.zw, 0.0) / vec2(40.0, 54.0);
+  vec2 away = max(abs(p - words.xy) - words.zw, 0.0) / vec2(40.0, 54.0); away.x *= 1.0 - phone;
   float hush = exp(-dot(away, away)) * narrow;
-  float rest = (1.0 - hush * 0.95) * gain;
+  float rest = (1.0 - hush * mix(0.95, 1.0, phone)) * gain;
   glow *= rest; white *= rest; cool = min(cool * rest, glow);
 
   /* Beside the beam the words lie in its glow. What is bright gives way there, what is dark stays as it is. */
@@ -188,7 +199,7 @@ void main(){
   const host = canvas.parentElement!;
   /* A still beam is copied onto a plain canvas. Safari drops a WebGL picture that is not drawn again and again. */
   const photo = canvas.cloneNode() as HTMLCanvasElement; photo.removeAttribute("id"); photo.style.visibility = "hidden"; canvas.after(photo);
-  let place: { size: V2; box: V4; button: V4; words: V4; narrow: number } | undefined;
+  let place: { size: V2; box: V4; button: V4; words: V4; narrow: number; phone: number } | undefined;
   const U: Record<string, WebGLUniformLocation | null> = {};
   let soft = 1, scale = 1, frame = 0, turns = 0, last = 0, clock = 0, seen = true, calm = false, day = 0, landed = false, slow: number[] = [], level = 0;
   let cardless = false, waits: ReturnType<typeof setTimeout> | undefined;
@@ -222,7 +233,7 @@ void main(){
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    for (const k of ["size", "button", "box", "words", "scale", "time", "fall", "run", "settle", "grow", "bloom", "mouse", "day", "narrow", "gain", "low", "even", "brand"]) U[k] = gl.getUniformLocation(prog, k);
+    for (const k of ["size", "button", "box", "words", "scale", "time", "fall", "run", "settle", "grow", "bloom", "mouse", "day", "narrow", "gain", "low", "even", "phone", "brand"]) U[k] = gl.getUniformLocation(prog, k);
     let r = 11; const dots = new Uint8Array(64 * 64 * 4);
     for (let i = 0; i < dots.length; i++) { r = (r * 16807) % 2147483647; dots[i] = (r >> 8) & 255; }
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -247,6 +258,7 @@ void main(){
       words: [(l + r) / 2, (t + b) / 2, (r - l) / 2, (b - t) / 2],
       /* Where the beam would run over the words it is thin and passes behind them, dimmed. */
       narrow: beside ? 0 : h.width < 761 || r > (b0 ? (b0[0] + b0[2]) / 2 : w[2] - 135) - 70 ? 1 : 0,
+      phone: !beside && h.width < 640 ? 1 : 0,
     };
     host.style.setProperty("--x", (place.button[0] + place.button[2]) / 2 + "px"); host.style.setProperty("--y", w[1] + "px");
     /* As sharp as the page itself, up to a size a small computer still draws in time. */
@@ -270,7 +282,7 @@ void main(){
   }
   function draw() {
     if (!place || !gl) return;
-    const { size, box, button, words: w, narrow } = place;
+    const { size, box, button, words: w, narrow, phone } = place;
     /* It falls for most of a second and never stops: the moment it lands it runs out along the window, fast at first and then for seconds. */
     const t = calm ? 40 : clock, u = Math.min(1, Math.max(0, (t - 0.2) / 0.92)), top = beside ? button[3] - 20 : -70, fall = top + (box[1] + 300 - top) * (0.45 * u + 0.55 * u * u * (3 - 2 * u));
     const after = fall > box[1] + 30 ? (hit ??= t, t - hit) : 0;
@@ -281,7 +293,7 @@ void main(){
     /* Under the window's top the glow goes on down beside it, so its end never shows. */
     gl.uniform1f(U.fall, fall + (calm ? 2400 : 2400 * (1 - Math.exp(-after / 0.9)))); gl.uniform1f(U.run, calm ? 1800 : 1800 * (1 - Math.exp(-after / 1.05)));
     gl.uniform1f(U.settle, smooth((after - 0.8) / 3.2)); gl.uniform1f(U.grow, 0.5 + 0.5 * smooth((t - 0.35) / 1.6)); gl.uniform1f(U.bloom, calm ? 1 : 1 - Math.exp(-after / 1.15));
-    gl.uniform3f(U.mouse, mouse.x, mouse.y, calm ? 0 : mouse.on); gl.uniform1f(U.day, day); gl.uniform1f(U.narrow, narrow); gl.uniform1f(U.low, beside ? button[3] : -1000); gl.uniform1f(U.even, beside ? 1 : 0);
+    gl.uniform3f(U.mouse, mouse.x, mouse.y, calm ? 0 : mouse.on); gl.uniform1f(U.day, day); gl.uniform1f(U.narrow, narrow); gl.uniform1f(U.low, beside ? button[3] : -1000); gl.uniform1f(U.even, beside ? 1 : 0); gl.uniform1f(U.phone, phone);
     gl.uniform3f(U.brand, ...tint()); gl.uniform1f(U.gain, calm ? 1 : smooth((t - 0.12) / 0.3) * (1 + 0.9 * after * Math.exp(-after * 3)));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     const held = calm || level > 2;
