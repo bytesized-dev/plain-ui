@@ -69,7 +69,7 @@ export function AppShell({ nav, github, children }: { nav: AppNav; github: React
   /* How a product opens. It comes after the page, so no page waits for it. */
   useEffect(() => whenQuiet(() => void import("./product-motion").then((m) => setMotion(<m.ProductMotion />), () => {})), []);
   return (
-      <div data-shell className="relative min-h-dvh bg-canvas text-ink [--bar-room:3.5rem] lg:[--bar-room:4rem]">
+      <div data-shell className="relative min-h-dvh bg-canvas text-ink [--bar-under:3.5rem] lg:[--bar-under:4rem]">
         <Suspense fallback={<div className="fixed inset-y-0 left-0 hidden w-(--rail) bg-canvas lg:block" />}>
           <AppSidebar nav={nav} />
         </Suspense>

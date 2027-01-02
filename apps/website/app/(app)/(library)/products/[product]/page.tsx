@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { EyeIcon } from "@/components/icons/eye";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
 import { SaveButton } from "@/components/site/account/save-button";
 import { GUTTER } from "@/components/site/frame";
 import { ItemCards } from "@/components/site/item/item-cards";
@@ -80,7 +80,7 @@ async function Content({ params }: Props) {
               <SaveButton icon name={home.slice(1)} title={product.title} />
               <Button asChild size="md" variant="outline" className="@max-[700px]:w-9 @max-[700px]:px-0!">
                 <PreviewLink slug={slug} live={start.live}>
-                  <EyeIcon />
+                  <ArrowUpRightIcon />
                   <span className="@max-[700px]:sr-only">View preview</span>
                   <span className="sr-only">, in a new tab</span>
                 </PreviewLink>

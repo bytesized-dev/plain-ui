@@ -19,7 +19,7 @@ export const NOTIFY = !ACCOUNTS_ON && !ON_SALE;
  * The account server leaves a cookie that says only whether someone is signed in and has Pro.
  * MEMBER_SCRIPT in member-script.ts runs in <head> before the first paint and puts it on
  * <html>, so every page opens with the right header, and the home page as the right one of its two (the `member:` and `visitor:`
- * classes of globals.css). The picture of the header comes with it, as --face, or the letters of the
+ * classes of globals.css). The picture of the header comes with it, as --face, and the letters of the
  * name. components/site/account/member.ts calls it again when someone signs in or out.
  */
 export const WHO_COOKIE = /(?:^|; )plain_account=(free|pro)(?:;|$)/;

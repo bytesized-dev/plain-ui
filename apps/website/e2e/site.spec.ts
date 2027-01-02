@@ -257,6 +257,25 @@ test.describe("desktop", () => {
     await expect.poll(() => at(0)).toBe(0);
   });
 
+  test("nothing shows between the bar of the app shell and the row under it", async ({ page }) => {
+    for (const path of ["/library", "/products", "/screens", "/blocks", "/components", "/icons", "/gradients", "/skills"]) {
+      await page.setViewportSize(SIZES.phone);
+      await open(page, path);
+      for (const width of [390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+        const gaps = () =>
+          page.evaluate(() => {
+            const bar = document.querySelector("[data-site-bar]")!.getBoundingClientRect().bottom;
+            return [...document.querySelectorAll("main [data-row-stays]")].map((row) => Math.round(row.getBoundingClientRect().top - bar));
+          });
+        const all = await gaps();
+        if (["/library", "/screens", "/components"].includes(path)) expect(all, `${path} at ${width}`).toHaveLength(1);
+        for (const gap of all) expect(gap, `${path} at ${width}`).toBe(0);
+      }
+    }
+  });
+
   test("the bar of the app shell stays at the top, also on a phone", async ({ page }) => {
     await open(page, "/design-system/colour");
     for (const size of [SIZES.desktop, SIZES.phone]) {
