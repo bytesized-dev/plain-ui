@@ -3673,24 +3673,71 @@ for (const [size, viewport] of Object.entries(SIZES))
     await expect(page.locator("[data-page-copy]")).toHaveCount(0);
   });
 
-test("the page of a screen goes on too, and a reload far along the way still leads back", async ({ page }) => {
+for (const [start, heading] of [["/products/booking-app", /^Booking app/], ["/screens/pill-auth-screen", /^Pill auth/], ["/screens", /^Screens/]] as const)
+  test(`a reload far along the way still leads back to ${start}, one step at a time`, async ({ page }) => {
+    const title = () => page.locator("h1, h2").filter({ visible: true }).first();
+    await open(page, start);
+    const list = start === "/screens";
+    if (list) await page.locator("main [data-item-cards] a[data-item-link]").nth(8).click();
+    else {
+      await downTo(page, 48);
+      await moreOn(page).links.nth(20).scrollIntoViewIfNeeded();
+      await moreOn(page).links.nth(20).click();
+    }
+    const first = new URL(page.url()).pathname;
+    await expect(openView(page)).toHaveCount(1);
+    const name = (await openView(page).getAttribute("aria-label"))!;
+    const place = await page.evaluate(() => scrollY);
+    await downTo(page, 24, "view");
+    await moreOn(page, "view").links.nth(2).click();
+    await expect(page).not.toHaveURL(new RegExp(`${first}$`));
+    await page.reload();
+    await ready(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${first}$`));
+    await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+    await ready(page);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${start}$`));
+    await expect(title()).toHaveText(heading);
+    await expect(openView(page)).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(place, -2);
+  });
+
+test("the same one twice on the way, several steps at once, and a card of the page that was the start", async ({ page }) => {
   await open(page, "/screens/pill-auth-screen");
   await downTo(page, 24);
-  const first = (await moreOn(page).links.first().getAttribute("href"))!;
-  expect(first).toMatch(/^\/screens\/.*-auth-screen$/);
-  await moreOn(page).links.first().click();
+  const top = () => openView(page).evaluate((view) => view.scrollTop);
+  const press = async (href: string) => {
+    const link = openView(page).locator(`[data-recommended] a[href="${href}"]`);
+    await expect(async () => {
+      await openView(page).evaluate((view) => view.scrollBy({ top: 800, behavior: "instant" }));
+      await expect(link).toBeVisible({ timeout: 200 });
+    }).toPass();
+    await link.scrollIntoViewIfNeeded();
+    const was = await top();
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect.poll(top).toBe(0);
+    return was;
+  };
+  const [a, b] = ["/screens/dialog-auth-screen", "/screens/panel-auth-screen"];
+  await moreOn(page).list.locator(`a[href="${a}"]`).click();
   await expect(openView(page)).toHaveCount(1);
-  await downTo(page, 24, "view");
-  const second = (await moreOn(page, "view").links.nth(2).getAttribute("href"))!;
-  await moreOn(page, "view").links.nth(2).click();
-  await expect(page).toHaveURL(new RegExp(`${second}$`));
-  await page.reload();
-  await ready(page);
-  const title = (address: string) => address.split("/").pop()!.replace("-screen", "").split("-")[0];
-  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toHaveText(new RegExp(title(second), "i"));
-  await page.goBack();
-  await expect(page).toHaveURL(new RegExp(`${first}$`));
-  await expect(page.getByRole("heading", { name: new RegExp(title(first), "i") }).filter({ visible: true }).first()).toBeVisible();
+  const was = await press(b);
+  await press(a);
+  await press("/screens/pill-auth-screen");
+  await page.evaluate(() => history.go(-3));
+  await expect(openView(page)).toHaveAccessibleName("Dialog auth");
+  await expect.poll(top).toBe(was);
+  await page.evaluate(() => history.go(3));
+  await expect(openView(page)).toHaveAccessibleName("Pill auth");
+  await page.evaluate(() => ((window as unknown as { same: boolean }).same = true));
+  await page.evaluate(() => history.go(-4));
+  await expect(openView(page)).toHaveCount(0);
+  await expect(moreOn(page).list.locator(`a[href="${a}"]`)).toBeFocused();
+  /* It closed, and did not load the page again. */
+  expect(await page.evaluate(() => (window as unknown as { same?: boolean }).same)).toBe(true);
 });
 
 test("the keyboard gets through the list and past it", async ({ page }) => {

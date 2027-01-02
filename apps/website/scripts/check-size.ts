@@ -23,8 +23,8 @@ const LIMITS: [address: string, kb: number][] = [
   ["/components/", 335],
   /* The moves of the icon families come with every icon, which is 0.5 to 0.7 KB on each of these pages. */
   ["/blocks/", 265],
-  /* "More like this" opens in the view of a screen. Its list loads later, and the way from one to the next is 0.6 KB here. */
-  ["/screens/", 291],
+  /* "More like this" opens in the view of a screen. Its list loads later, and the way from one to the next and back is 1.7 KB here. */
+  ["/screens/", 292],
   ["/view/", 365],
   /* A whole app for one page, only in the normal build. Its website shares files with it, which the bundler cuts in other places since. */
   ["/parley", 377],

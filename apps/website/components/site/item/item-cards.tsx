@@ -14,6 +14,7 @@ import { CONTENT_ID } from "@/lib/site";
 
 import { BAR, BOX, THING, corner, grow } from "./grow";
 import type { ItemView, ViewItem } from "./item-view";
+import { newStep, stepNow } from "./steps";
 
 /* The view comes in a file of its own once the list has nothing left to do, or when someone gets near a card. A press before that waits for it. */
 let here: typeof ItemView | undefined;
@@ -47,16 +48,8 @@ const ask = async (kind: ItemKind, name: string): Promise<ItemData> => {
 
 /** The cards of "More like this" (more/more-list.tsx), by address. In a view over a list one of them opens in the place of the one before. */
 export const offered = new Map<string, ListItem>();
-/* What was opened that way, by name. Its address in the history has it too, so a long way back finds it after a reload. */
+/* What was opened that way, by name. */
 const passed = new Map<string, ListItem>();
-type Passed = { passed?: { path: string; item: ListItem } };
-export function passedItem(path: string) {
-  const at = (window.history.state as Passed | null)?.passed;
-  if (at?.path !== path) return;
-  passed.set(at.item.name, at.item);
-  return at.item;
-}
-const passing = (path: string, item: ListItem): Passed => ({ passed: { path, item } });
 
 /* How long someone rests on a card before its view is made ready. */
 const REST = 60;
@@ -82,6 +75,8 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   const kindOf = useCallback((name: string) => itemNamed(name)?.kind ?? usual, [itemNamed, usual]);
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kindOf(name)}s/${name}`), [kindOf]);
   const path = usePathname();
+  /* A page can have more than one list, and each opens its own things again. */
+  const by = `${steps} ${usual} ${items[0]?.of}`;
   const [{ View }, setView] = useState(() => ({ View: own && !own.here() ? undefined : here }));
   const load = useCallback(async () => (await own?.bring().catch(() => {}), bring()), [own]);
   const need = useCallback(() => void load().then((View) => View && setView((now) => (now.View ? now : { View }))), [load]);
@@ -104,6 +99,11 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   const closing = useRef(false);
   /* Where someone left it to, since it was opened. */
   const came = useRef("");
+  /* Its number in the history (steps.ts), and the one that was opened from a card of this list. */
+  const place = useRef<number>(undefined);
+  const begun = useRef("");
+  /* The address of the list. The sidebar stays on it while something is open, or it would change behind the view on its way. */
+  const under = useRef(home);
   /* Where in the list the open one is. */
   const was = useRef(0);
   const moving = useRef<ReturnType<typeof grow>>(undefined);
@@ -179,6 +179,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     (name: string) => {
       closing.current = false;
       came.current = "";
+      begun.current = name;
       moving.current?.stop();
       giveBack();
       const card = reach(name);
@@ -209,40 +210,40 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     [reach, lends, giveBack, lend, fill, sizeOf, shrunk, items],
   );
 
-  /* Where someone was in each one they left for another, by address. */
-  const left = useRef(new Map<string, number>());
+  /* Where someone was in each one they left for another, by its number in the history. */
+  const left = useRef(new Map<number | undefined, number>());
   /** Another one comes in the place of the open one: out of its card under it, or on the way back as it was left. Each is a step for the Back button. */
   const pass = useCallback(
     (from: string, next: ListItem, card?: HTMLElement) => {
       const el = view.current!;
       const { name } = next;
-      const path = addressOf(name);
       const box = card?.querySelector<HTMLElement>(BOX);
       const thing = thingIn(card ?? null) ?? box;
       const rect = thing?.getBoundingClientRect();
       const alone = !!thing?.matches("img");
-      const place = box && { rect: box.getBoundingClientRect(), round: corner(box) };
+      const origin = box && { rect: box.getBoundingClientRect(), round: corner(box) };
       moving.current?.stop();
       moving.current = undefined;
       giveBack();
       fill();
       closing.current = false;
       came.current = "";
-      left.current.set(addressOf(from), el.scrollTop);
+      left.current.set(place.current, el.scrollTop);
       want(name);
       const mine = items.some((one) => one.name === name);
       /* What is in the list too, and was opened from it, goes back into its card at the end. */
       const after = !mine || !!card;
       flushSync(() => setShown({ name, is: "open", there: true, after, grows: !!card, picture: pictureOf(card ?? cardOf(name)) }));
       if (!card) {
-        el.scrollTo(0, left.current.get(path) ?? 0);
+        place.current = stepNow()?.id;
+        el.scrollTo(0, left.current.get(place.current) ?? 0);
         el.lastElementChild!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
         /* To the card that led away from it. */
         const back = el.querySelector<HTMLElement>(`[data-recommended] [data-item="${from}"] a[data-item-link]`);
         return (back ?? el).focus({ preventScroll: true });
       }
       el.scrollTo(0, 0);
-      const motion = grow(el, { box: place, thing: rect && { rect, scale: shrunk(name, rect, el, alone), fills: !sizeOf(name) && thing === box }, within: true });
+      const motion = grow(el, { box: origin, thing: rect && { rect, scale: shrunk(name, rect, el, alone), fills: !sizeOf(name) && thing === box }, within: true });
       moving.current = motion;
       el.focus({ preventScroll: true });
       void motion.done.then((whole) => {
@@ -252,7 +253,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
         setShown((now) => now && { ...now, grows: false });
       });
     },
-    [addressOf, giveBack, fill, want, items, cardOf, shrunk, sizeOf],
+    [giveBack, fill, want, items, cardOf, shrunk, sizeOf],
   );
 
   const close = useCallback(
@@ -287,7 +288,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
         motion.stop();
         moving.current = undefined;
         /* What left the list while it was open has no card, and in a window of another size its row can have fewer. Then the focus goes to the one before it. */
-        const still = items.findIndex((one) => one.name === name);
+        const still = items.findIndex((one) => one.name === (after ? begun.current : name));
         let at = still < 0 ? Math.min(was.current, items.length - 1) : still;
         while (at > 0 && !cardOf(items[at].name)) at--;
         cardOf(items[at]?.name)?.querySelector<HTMLElement>("a[data-item-link]")?.focus({ preventScroll: true });
@@ -318,18 +319,25 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   /* Back, Forward and the end of a close all come through the address. */
   const follow = useEffectEvent((path: string) => {
     /* The page of a group is under the same address, and is a list too. */
-    const item = items.find((one) => path === addressOf(one.name)) ?? passedItem(path);
+    const now = stepNow();
+    const isOpen = shown?.is === "open";
+    /* Another list of the page opened it. */
+    if (!isOpen && ((now && now.by !== by && document.querySelector(`[data-item-cards="${now.by}"]`)) || document.querySelector('[data-item-view="open"]'))) return;
+    const item = items.find((one) => path === addressOf(one.name)) ?? now?.item;
     const name = item?.name;
     /* The list was narrowed since, and has no card for it now. Then its page comes. */
-    if (!name && visited.has(path)) return window.location.reload();
+    if (!name && visited.has(path) && path !== under.current) return window.location.reload();
     if (name && !View) return need();
-    if (item && shown?.is === "open" && shown.name !== item.name) return pass(shown.name, item);
-    /* Another list of the page has it open. */
-    if (name && shown?.is !== "open" && document.querySelector('[data-item-view="open"]')) return;
-    if (name && shown?.is !== "open") {
+    if (item && isOpen && (shown.name !== item.name || (now && place.current !== now.id))) {
+      passed.set(item.name, item);
+      return pass(shown.name, item);
+    }
+    if (name && !isOpen) {
+      if (now?.item) passed.set(name, item);
+      place.current = now?.id;
       want(name);
       open(name);
-    } else if (!name && shown?.is === "open") close(shown.name, shown.after);
+    } else if (!name && isOpen) close(shown.name, shown.after);
   });
   /* Next can draw the list anew at the address of something in it, after a long way back. Then its items may come later than the page. */
   const known = items.some((one) => path === addressOf(one.name));
@@ -342,7 +350,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   const astray = !!home && !busy && !known && path !== home;
   useEffect(() => {
     if (!astray) return;
-    const soon = requestAnimationFrame(() => window.location.pathname === path && !passedItem(path) && window.location.reload());
+    const soon = requestAnimationFrame(() => window.location.pathname === path && !stepNow()?.item && window.location.reload());
     return () => cancelAnimationFrame(soon);
   }, [astray, path]);
   /* A Back right after the press can come before React has heard of the new address, and then nothing changed for it. The browser scrolls the list to where it was before the next frame, so it closes after that. */
@@ -361,10 +369,8 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   }, []);
 
   const out = shown?.is === "open";
-  /* The address of the list. The sidebar stays on it while something is open, or it would change behind the view on its way. */
-  const under = useRef(home);
   useEffect(() => {
-    if (!home && !known && !passedItem(path)) under.current = path;
+    if (!home && !known && !stepNow()?.item) under.current = path;
   }, [path, home, known]);
   useLayoutEffect(() => {
     if (!out || !under.current) return;
@@ -461,9 +467,9 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
       if (view.current) lend(name, view.current, thing);
       view.current?.scrollTo(0, 0);
       /* The style of an icon is in the address, and stays. */
-      window.history.replaceState(null, "", addressOf(name) + window.location.search);
+      window.history.replaceState(newStep(by, { id: place.current }), "", addressOf(name) + window.location.search);
     },
-    [reach, lends, giveBack, lend, fill, want, addressOf],
+    [reach, lends, giveBack, lend, fill, want, addressOf, by],
   );
   const step = useCallback((by: 1 | -1) => (items[at + by] ? go(items[at + by].name) : by > 0 && onMore?.()), [items, at, go, onMore]);
   const { mode } = useLook();
@@ -501,7 +507,9 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
         if (!shown || closing.current) return true;
         passed.set(other.name, other);
         pass(shown.name, other, card);
-        window.history.pushState(passing(link.pathname, other), "", link.pathname);
+        const next = newStep(by, { item: other });
+        place.current = next.plainStep.id;
+        window.history.pushState(next, "", link.pathname);
         return true;
       }
       const next = items.find(({ name }) => link.pathname === addressOf(name));
@@ -511,7 +519,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
       }
       return !!next;
     },
-    [items, addressOf, go, pass, shown],
+    [items, addressOf, go, pass, shown, by],
   );
 
   const back = useCallback(() => {
@@ -557,7 +565,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     <>
       <div
         ref={cards}
-        data-item-cards
+        data-item-cards={by}
         className={className}
         onPointerOver={near}
         onFocus={near}
@@ -573,7 +581,9 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
           /* It opens by the address once the view is here. If that does not come, its page does. */
           else void load().then((View) => (View ? setView({ View }) : window.location.assign(href)));
           /* A second press before the view is here takes the place of the first, or Back would not lead to the list. */
-          window.history[items.some((one) => window.location.pathname === addressOf(one.name)) ? "replaceState" : "pushState"](steps ? null : passing(link.pathname, items.find((one) => one.name === name)!), "", href);
+          const next = newStep(by, { item: steps ? undefined : items.find((one) => one.name === name) });
+          place.current = next.plainStep.id;
+          window.history[items.some((one) => window.location.pathname === addressOf(one.name)) ? "replaceState" : "pushState"](next, "", href);
         }}
       >
         {children}

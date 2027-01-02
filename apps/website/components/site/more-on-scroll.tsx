@@ -84,14 +84,15 @@ export function MoreOnScroll({
     const hand = () => {
       past = false;
     };
-    const scroll = () => !past && setPassed(false);
+    /* A view over a list scrolls by itself, and the window doesn't hear of that by itself. Anything else that scrolls says nothing about the list. */
+    const scroll = ({ target }: Event) => !past && target instanceof Node && target.contains(end.current) && setPassed(false);
     const hands = ["wheel", "touchmove", "pointerdown"];
     window.addEventListener("keydown", key);
-    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true, capture: true });
     for (const name of hands) window.addEventListener(name, hand, { passive: true });
     return () => {
       window.removeEventListener("keydown", key);
-      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("scroll", scroll, { capture: true });
       for (const name of hands) window.removeEventListener(name, hand);
     };
   }, []);
