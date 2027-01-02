@@ -79,6 +79,7 @@ export const useFace = () => useSyncExternalStore(onFace, faceNow, () => null);
 /**
  * The picture over the letters: the one that is kept, or else the one at its address. Where neither shows, or while the
  * address is still loading, nothing covers the letters, so there is never an empty circle.
+ * One <img> stays while the address gives way to the kept one, so the letters don't blink in between.
  */
 function Picture({ face }: { face: Face | null }) {
   /* What didn't load. A new one gets its own try. */
@@ -88,7 +89,7 @@ function Picture({ face }: { face: Face | null }) {
   if (!from) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- it is on another server, small already
-    <img key={from} referrerPolicy="no-referrer" src={from} alt="" className={cn("absolute inset-0 size-full object-cover", /* Behind one that is see-through. */ loaded === from && "bg-fill")} onLoad={() => setLoaded(from)} onError={() => setBroken((was) => [...was, from])} />
+    <img referrerPolicy="no-referrer" src={from} alt="" className={cn("absolute inset-0 size-full object-cover", /* Behind one that is see-through. */ loaded === face?.picture && "bg-fill")} onLoad={() => setLoaded(face?.picture)} onError={() => setBroken((was) => [...was, from])} />
   );
 }
 

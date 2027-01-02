@@ -1078,7 +1078,9 @@ test.describe("the circle at the top of a phone", () => {
     const shows = () => expect.poll(() => me(page).locator("img").evaluateAll((all) => all.map((one) => (one as HTMLImageElement).naturalWidth))).toEqual([2]);
     await open(page, "/library");
     await shows();
+    /* It is the same one when the kept picture takes the place of the address, so the letters don't blink. */
     await expect.poll(async () => (await drawn(page)).image).toContain("data:image/png");
+    await expect(me(page).locator("img")).toHaveAttribute("src", /^data:/);
     await page.reload();
     await shows();
     await page.getByRole("button", { name: "Menu", exact: true }).click();
