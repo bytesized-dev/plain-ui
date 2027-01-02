@@ -45,8 +45,9 @@ export function Finale({ other = { href: "/pricing", label: "See pricing" } }: {
             {other.label}
           </Link>
         </div>
-        <div data-beam-end className="mx-auto mt-9 flex w-fit max-w-full items-center gap-2 rounded-3xl border border-line bg-page py-1.5 pr-1.5 pl-5 max-sm:py-3 max-sm:pr-2.5">
-          <code className="min-w-0 text-left font-mono text-[12.5px] leading-5 [overflow-wrap:anywhere] sm:text-[13.5px]">{COMMAND}</code>
+        <div data-beam-end className="mx-auto mt-9 flex w-fit max-w-full items-center gap-2 rounded-3xl border border-line bg-page has-[code:focus-visible]:focus-outline py-1.5 pr-1.5 pl-5">
+          {/* One row, also on a phone: its end fades out there, and it can be moved sideways. The fade would cut off a focus ring, so the box has it. */}
+          <code className="min-w-0 text-left font-mono text-[12.5px] leading-5 max-sm:overflow-x-auto max-sm:whitespace-nowrap max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-36px),transparent)] max-sm:[scrollbar-width:none] max-sm:after:inline-block max-sm:after:w-9 max-sm:after:content-[''] sm:text-[13.5px] sm:[overflow-wrap:anywhere] outline-none">{COMMAND}</code>
           <CopyButton value={COMMAND} label="Copy the command" />
         </div>
       </div>

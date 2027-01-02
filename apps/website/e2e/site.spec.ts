@@ -3186,6 +3186,41 @@ test("a phone gets the first pictures of the landing page before the ones furthe
   await expect.poll(() => compare.evaluateAll((all) => (all as HTMLImageElement[]).map((img) => img.naturalWidth > 1))).toEqual([true, true]);
 });
 
+test("on a phone the window of the landing page starts with one whole app, and gives way to the library", async ({ page }) => {
+  /* It stands still then, so the app stays until someone wants the library. */
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/");
+  const look = page.getByRole("group", { name: "A look into the library" });
+  const app = look.locator(".ld-opened img");
+  await expect(app).toBeVisible();
+  const [box, all] = [(await app.boundingBox())!, (await look.boundingBox())!];
+  expect([box.x, box.y, box.width].map(Math.round)).toEqual([all.x, all.y, all.width].map(Math.round));
+  await look.click({ position: { x: 100, y: 60 } });
+  await expect(app).toBeHidden();
+  await look.getByRole("button", { name: "Screens", exact: true }).click();
+  await expect(look.getByRole("button", { name: "Screens", exact: true })).toHaveAttribute("aria-pressed", "true");
+  /* The keyboard gets the library too. */
+  await page.reload();
+  await expect(app).toBeVisible();
+  await look.getByRole("button", { name: "Latest", exact: true }).focus();
+  await expect(app).toBeHidden();
+  /* A computer starts with the library, as before. */
+  await page.setViewportSize(SIZES.desktop);
+  await page.reload();
+  await expect(look.getByRole("button", { name: "Latest", exact: true })).toBeVisible();
+  await expect(app).toBeHidden();
+});
+
+test("the command at the end of the landing page is one row on a phone, and all of it can be read", async ({ page }) => {
+  await page.setViewportSize(SIZES.phone);
+  await open(page, "/");
+  const command = page.locator("[data-beam-end] code");
+  await expect(command).toHaveText(/^npx shadcn@latest registry add .*\.json"$/);
+  expect((await command.boundingBox())!.height).toBeLessThan(30);
+  expect(await command.evaluate((one) => ((one.scrollLeft = 9999), one.scrollLeft))).toBeGreaterThan(100);
+});
+
 test("what moves by itself on the landing page waits while it is out of the window", async ({ page }) => {
   await page.setViewportSize(SIZES.desktop);
   await open(page, "/");
