@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <SkipLink />
       <ModeHotkey />
       <OfferEarly />
-      <AppShell nav={appNav()} github={<GitHubLink className="max-sm:hidden" mark="size-(--control)" />}>
+      <AppShell nav={appNav()} github={<GitHubLink className="-me-0.5 max-sm:hidden lg:-me-1" mark="size-5" />}>
         {children}
       </AppShell>
       <Tips />
