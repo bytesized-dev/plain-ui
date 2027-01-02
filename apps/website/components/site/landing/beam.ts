@@ -2,6 +2,14 @@
  * A beam of light from a button to a window, in one small WebGL shader. Three lights are added up: the beam, the light
  * that lies on the window (how far from its edge, and how far from the beam), and the one around the button. Each has
  * a glow, which takes the colour, and a white middle. The colour is the `color` of the canvas, so give it `text-brand`.
+ *
+ * On a phone (`phone` in the shader) there is no room beside the words, so there is no beam: only the light at the top, and
+ * the one on the window as a low hill, the same on both sides. Behind the words it is dark from side to side, or the dark
+ * would look like a box.
+ *
+ * The swell in the beam has a part for each of the two lights, so there is no line where one would hand over to the other.
+ * Only what stands on the page has the ring and the pool: the button of the header goes along with the window, and would leave
+ * its light behind. This is said here because what is written in the shader is downloaded with it.
  */
 import { hasCard, timeCard, tooSlow } from "./too-slow";
 
@@ -62,8 +70,7 @@ void main(){
   vec2 q = abs(p - (box.xy + box.zw) * 0.5) - (box.zw - box.xy) * 0.5 + 12.0;
   float h = max(length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 12.0, 0.0);
 
-  /* A swell of light goes down the beam and out along the window, again and again. Each of the two lights has its own
-     part of the way, so there is no line where one would hand over to the other. */
+  /* A swell of light goes down the beam and out along the window. */
   float beat = mod(time * 620.0, 3900.0) - 200.0;
   float down1 = exp(-pow((p.y - beat) / 210.0, 2.0)) * settle, out1 = exp(-pow((box.y + ax + max(-up, 0.0) - beat) / 230.0, 2.0)) * settle;
 
@@ -81,7 +88,6 @@ void main(){
   float core = ax / max(thin, 0.02);
   float line = on * (1.0 - phone);
   white += line * exp(-down / 46.0) * (3.4 * exp(-core * core / 50.0) + 0.5 * exp(-core * core / 24.0));
-  /* On a phone there is no room beside the words, so there is no beam: only the light at the top and the one on the window. */
   /* Three soft layers of glow: one tight, one wide, and a haze that fills the air on both sides. */
   glow += line * (3.4 + 2.4 * close + 1.1 * down1) * exp(-ax / max(reach, 0.5)) * exp(-down / 80.0) + on * ((0.85 + 1.2 * close) * exp(-ax / 92.0) * exp(-down / 170.0) * mix(0.3, 1.0, bloom));
   glow += on * 0.30 * bloom * exp(-ax * ax / 90000.0) * smoothstep(0.0, 160.0, p.y) * exp(-down / 170.0);
@@ -110,7 +116,6 @@ void main(){
 
   /* The light on the window. It runs out from the beam: low at its front, and rising behind it. */
   if (phone > 0.5) {
-    /* No beam lands on it there, so it is a low hill over the whole window, the same on both sides. */
     float mid = p.x - (box.x + box.z) * 0.5; ax = sqrt(mid * mid + 6400.0) - 80.0; right = 0.5;
   }
   float trip = ax + down * 0.8, front = mix(run * 0.8 + 1.0, 200.0, settle);
@@ -144,7 +149,7 @@ void main(){
     white += pale * show * 0.16;
   }
 
-  /* What the beam starts at when it is on the page: a tight ring of light around it, and a flat pool under it. The button of the header goes along with the window, so it leaves no light behind. */
+  /* What the beam starts at on the page: a ring of light around it, and a pool under it. */
   vec2 bh = (button.zw - button.xy) * 0.5; float br = min(bh.x, bh.y);
   vec2 bq = abs(p - (button.xy + button.zw) * 0.5) - bh + br;
   float ring = max(length(max(bq, 0.0)) - br, 0.0), under = p.y - button.w, there = smoothstep(button.y - 20.0, button.w + 40.0, fall) * even;
@@ -161,7 +166,7 @@ void main(){
   dust += lit * settle * step(0.0, up) * specks(vec2(mix(p.x, dx, even), -p.y), 37.0, 17.0, 0.18, 1.5) * exp(-up / 95.0) * exp(-ax / 620.0) * inside * 0.8;
   white += max(dust, 0.0) * (1.0 + 1.5 * close); glow += max(dust, 0.0) * 0.8;
 
-  /* Only where the beam has to pass behind the words: it goes low there. On a phone it is dark from side to side, or the dark would look like a box. */
+  /* Only where the beam has to pass behind the words: it goes low there. */
   vec2 away = max(abs(p - words.xy) - words.zw, 0.0) / vec2(40.0, 54.0); away.x *= 1.0 - phone;
   float hush = exp(-dot(away, away)) * narrow;
   float rest = (1.0 - hush * mix(0.95, 1.0, phone)) * gain;
