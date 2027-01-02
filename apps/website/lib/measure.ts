@@ -12,6 +12,9 @@ import { KIT_VERSION, PRO_URL, SITE_URL } from "./site";
 const SEND_TO = "https://eu.i.posthog.com/i/v0/e/";
 /* A page that goes wrong again and again must not use up the month. */
 const MOST = 200;
+/* Going through a long list leaves room for what matters more, such as the checkout and errors. */
+const MOST_LOOKS = 150;
+const LOOKS = new Set(["$pageview", "item opened"]);
 const MOST_ERRORS = 5;
 
 /** False on every copy but the one at SITE_URL, in tests, in the frames of previews, and for someone who said no in any way. */
@@ -25,7 +28,8 @@ const browserOf = (agent: string) =>
 
 let sent = 0;
 function post(event: string, properties: Record<string, unknown>, at = location.pathname) {
-  if (!MEASURE_KEY || !wanted() || ++sent > MOST) return;
+  if (!MEASURE_KEY || !wanted() || sent >= (LOOKS.has(event) ? MOST_LOOKS : MOST)) return;
+  sent++;
   const agent = navigator.userAgent;
   const path = pathOf(at);
   const body = JSON.stringify({

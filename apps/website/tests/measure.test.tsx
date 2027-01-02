@@ -183,3 +183,30 @@ it("counts an item after a second, and not one that someone only passed", async 
   await vi.waitFor(() => expect(fetched).toHaveBeenCalled());
   expect(bodies().map(({ event, properties: { kind, item, pro } }) => ({ event, kind, item, pro }))).toEqual([{ event: "item opened", kind: "screen", item: "screens/b", pro: true }]);
 });
+
+it("waits for a tab in the background", async () => {
+  await open();
+  const { Opened } = await import("@/components/site/opened");
+  await (await import("@/lib/note")).measure();
+  const seen = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+  vi.useFakeTimers();
+  const { unmount } = render(<Opened kind="icon" item="icons/check" pro={false} />);
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(fetched).not.toHaveBeenCalled();
+  seen.mockReturnValue("visible");
+  document.dispatchEvent(new Event("visibilitychange"));
+  await vi.advanceTimersByTimeAsync(1000);
+  document.dispatchEvent(new Event("visibilitychange"));
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(fetched).toHaveBeenCalledTimes(1);
+  unmount();
+  vi.useRealTimers();
+});
+
+it("keeps room for the checkout after a very long look around", async () => {
+  const { send, sendPage } = await open();
+  for (let i = 0; i < 300; i++) sendPage();
+  send("checkout started", { plan: "once" });
+  expect(fetched).toHaveBeenCalledTimes(151);
+  expect(bodies().at(-1).event).toBe("checkout started");
+});

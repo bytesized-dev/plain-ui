@@ -11,7 +11,7 @@ website counts, and the key server its installs and errors.
 | `$pageview` | A page opens | Its path. On the first one the site someone came from and `utm_source`, `utm_medium` and `utm_campaign` |
 | `item opened` | A product, screen, block, component, icon, gradient, skill or flow was looked at for a second, on its own page or open over a list | `kind`, `item` (its address, such as `screens/pill-auth-screen`) and `pro` |
 | `item saved` | The account server kept it | `item` |
-| `recommendation opened` | A card in the list of recommendations under an item was pressed | `item` and its `place`, from 1. The page is the item it was under |
+| `recommendation opened` | A card in the list of recommendations under an item was pressed | `item` and its `place`, from 1. The page is the item it was under. The list needs `data-recommended` around its cards |
 | `prices pressed` | A link to the prices was pressed | `from`: `item` (Unlock Pro beside something), `offer` (the sale), `page` or `menu` |
 | `install copied` | An install command was copied, alone or in a longer text such as the prompt for an agent. Not "Copy page" | The names of the items, if one is Pro, and `command` or `text` |
 | `demo opened` | A live demo opens in its own tab | Which one |
@@ -75,7 +75,7 @@ decides the order. That takes about 5,000 visitors a month.
 ## How much that is
 
 The free plan has 1 million events a month and then stops. Someone who visits sends about 10 to 15, so 10,000 visitors are about 150,000.
-One page load never sends more than 200.
+One page load never sends more than 200, and the last 50 of them are never page views or opened items.
 
 ## A new event
 

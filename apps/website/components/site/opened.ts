@@ -11,8 +11,22 @@ const LOOKED = 1000;
 export function useOpened(kind: Notes["item opened"]["kind"], item: string | undefined, pro: boolean) {
   useEffect(() => {
     if (!item) return;
-    const looked = setTimeout(() => note("item opened", { kind, item, pro }), LOOKED);
-    return () => clearTimeout(looked);
+    let looked: ReturnType<typeof setTimeout> | undefined;
+    /* A tab that was opened in the background is looked at once someone goes to it. */
+    const look = () => {
+      clearTimeout(looked);
+      if (document.visibilityState === "hidden") return;
+      looked = setTimeout(() => {
+        document.removeEventListener("visibilitychange", look);
+        note("item opened", { kind, item, pro });
+      }, LOOKED);
+    };
+    look();
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      clearTimeout(looked);
+      document.removeEventListener("visibilitychange", look);
+    };
   }, [kind, item, pro]);
 }
 
