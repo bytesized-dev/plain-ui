@@ -62,8 +62,8 @@ export function Choices<T extends string>({ group: { label, choices, picked, onP
   );
 }
 
-/* Right under the bar at the top, also while that comes and goes. bar-away.ts sets both variables. */
-const STUCK = "sticky top-(--bar-room,4rem) z-30 bg-page/90 backdrop-blur-md transition-[top] duration-(--bar-time,0s) ease-(--motion-out) motion-reduce:transition-none";
+/* Right under the bar at the top, also while that comes and goes: bar-away.ts sets its room and its time. In the app shell the bar stays, and app-shell.tsx says where it ends. */
+const STUCK = "sticky top-(--bar-room,var(--bar-under,4rem)) z-30 bg-page/90 backdrop-blur-md transition-[top] duration-(--bar-time,0s) ease-(--motion-out) motion-reduce:transition-none";
 
 /* On a phone the words fade out where the row goes on. The room at the end keeps the last one clear of that, and the scroll padding the picked one. */
 const FADES = "max-sm:pe-5 max-sm:scroll-pe-5 max-sm:[mask-image:linear-gradient(to_left,transparent,black_20px)]";

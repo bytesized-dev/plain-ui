@@ -761,7 +761,7 @@ test("the picture from Google is in the header, the menu and the account, and go
   await context.addCookies([{ name: "plain_account", value: "free", url: baseURL! }]);
   await open(page, "/pricing");
   const button = page.getByRole("button", { name: "Your account" });
-  await expect.poll(() => drawn(page)).toEqual({ image: "url(data:image/png;", letters: "" });
+  await expect.poll(() => drawn(page)).toEqual({ image: "url(data:image/png;", letters: '"MS"' });
   await button.click();
   const menu = page.getByRole("menu");
   await expect(menu.getByText("Mara Stone")).toBeVisible();
@@ -1063,8 +1063,56 @@ test("without a picture, or with one that doesn't load, the header shows letters
   await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
   Object.assign(now, { name: "Mara Lee Stone", picture: GONE });
   await open(page, "/account");
-  await expect(button).toContainText("MS");
+  await expect.poll(async () => (await drawn(page)).letters).toBe('"MS"');
   await expect(button.locator("img")).toHaveCount(0);
+});
+
+test.describe("the circle at the top of a phone", () => {
+  test.use({ viewport: SIZES.phone });
+
+  test("shows the picture on the first page, after a reload and on the next page, also when the kept one is broken", async ({ page, context, baseURL }) => {
+    await google(page);
+    await server(page, { email: "mara@example.com", name: "Mara Stone", picture: PICTURE });
+    await context.addCookies([{ name: "plain_account", value: "pro", url: baseURL! }]);
+    /* As an <img>, because only that knows when it doesn't load. */
+    const shows = () => expect.poll(() => me(page).locator("img").evaluateAll((all) => all.map((one) => (one as HTMLImageElement).naturalWidth))).toEqual([2]);
+    await open(page, "/library");
+    await shows();
+    /* It is the same one when the kept picture takes the place of the address, so the letters don't blink. */
+    await expect.poll(async () => (await drawn(page)).image).toContain("data:image/png");
+    await expect(me(page).locator("img")).toHaveAttribute("src", /^data:/);
+    await page.reload();
+    await shows();
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Screens" }).click();
+    await page.waitForURL("**/screens");
+    await shows();
+    await page.evaluate(() => localStorage.setItem("plain-face", JSON.stringify({ ...JSON.parse(localStorage.getItem("plain-face")!), image: "data:image/png;base64,AAAA" })));
+    await page.reload();
+    await shows();
+  });
+
+  test("shows the letters for as long as the picture doesn't arrive", async ({ page, context, baseURL }) => {
+    /* One that never answers would hold the page back too. */
+    let arrive = () => {};
+    const held = new Promise<void>((go) => (arrive = go));
+    await page.route("https://lh3.googleusercontent.com/**", async (route) => {
+      await held;
+      await route.abort().catch(() => {});
+    });
+    const now = await server(page, { email: "mara@example.com", name: "Mara Stone" });
+    await context.addCookies([{ name: "plain_account", value: "pro", url: baseURL! }]);
+    await open(page, "/library");
+    await expect.poll(async () => (await drawn(page)).letters).toBe('"MS"');
+    const letters = await me(page).screenshot();
+    now.picture = PICTURE;
+    await page.evaluate(() => localStorage.removeItem("plain-face"));
+    await page.goto("/library", { waitUntil: "domcontentloaded" });
+    await expect(me(page).locator("img")).toHaveCount(1);
+    expect(await me(page).locator("img").evaluate((one) => (one as HTMLImageElement).complete)).toBe(false);
+    expect((await me(page).screenshot()).equals(letters)).toBe(true);
+    arrive();
+  });
 });
 
 test("a visitor sees nothing about accounts while they are off", async ({ page }) => {

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           ? [
               [
                 "What we count",
-                `Which pages are opened, from which site people come, a few presses such as copying an install command or starting a checkout, the words of a search that finds nothing, errors, and which part of Pro is installed. PostHog counts it for us in the EU. It sees your internet address and browser when that is sent, and turns them into a number that changes every day. We set no cookie for it, don't know who you are and record no screen. It never gets your email, your key or what you type in a form. Our server keeps a fingerprint of a license key for a year, to know the first install from the next, and sends it to nobody. To be left out, turn on Do Not Track or Global Privacy Control in your browser.`,
+                `Which pages and items are opened, which items are saved, from which site people come, a few presses such as copying an install command or starting a checkout, the words of a search that finds nothing, errors, and which part of Pro is installed. PostHog counts it for us in the EU. It sees your internet address and browser when that is sent, and turns them into a number that changes every day. We set no cookie for it, don't know who you are and record no screen. It never gets your email, your key or what you type in a form. Our server keeps a fingerprint of a license key for a year, to know the first install from the next, and sends it to nobody. What you opened or saved is counted without your name. To be left out, turn on Do Not Track or Global Privacy Control in your browser.`,
               ] as [string, string],
             ]
           : []),

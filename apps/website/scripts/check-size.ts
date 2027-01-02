@@ -34,8 +34,9 @@ const LIMITS: [address: string, kb: number][] = [
   ["/icons/", 275],
   ["/icons", 267],
   /* The landing page draws the light, the glass and the machine by itself, with no 3D library. */
-  ["/$", 308],
-  ["/", 287],
+  /* Here and below, 1 KB is the way through "More like this", which every list whose cards open needs so that Back finds each step. */
+  ["/$", 309],
+  ["/", 288],
 ];
 
 /** The same for styles. Only /view has the classes of the screens and the blocks (app/site.css). */

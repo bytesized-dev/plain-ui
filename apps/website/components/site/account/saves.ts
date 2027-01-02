@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 
 import { toast } from "@/components/ui/toast";
 
+import { note } from "@/lib/note";
+
 import { call } from "./api";
 import { onWho, whoNow } from "./who";
 
@@ -41,6 +43,7 @@ async function tell(name: string, title: string) {
     const on = !!chosen.get(name);
     const answer = await call(`account/saved/${name}`, on ? "PUT" : "DELETE");
     if (answer.ok) there = on;
+    if (answer.ok && on) note("item saved", { item: name });
     /* Signed out since. */
     if (!chosen.has(name)) return;
     if (chosen.get(name) !== on) continue;

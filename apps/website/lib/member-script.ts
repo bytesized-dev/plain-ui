@@ -12,7 +12,7 @@ var image=face&&${IMAGE}.test(face.image)&&face.image;
 if(who)html.setAttribute("data-member",who);else html.removeAttribute("data-member");
 html.toggleAttribute("data-face",!!face);
 if(image)style.setProperty("--face","url("+image+")");else style.removeProperty("--face");
-if(face&&!face.picture)style.setProperty("--face-letters",JSON.stringify(face.letters));else style.removeProperty("--face-letters");
+if(face)style.setProperty("--face-letters",JSON.stringify(face.letters));else style.removeProperty("--face-letters");
 /* Someone who is signed in has the library for a home page, and never sees the landing page (lib/accounts.ts). */
 if(first&&who&&location.pathname==="/"){html.setAttribute("data-going-home","");location.replace("${MEMBER_HOME}"+(location.search==="?landing"?"":location.search)+location.hash)}
 if(first&&face&&face.picture&&!image){var early=new Image();early.referrerPolicy="no-referrer";early.src=face.picture}
