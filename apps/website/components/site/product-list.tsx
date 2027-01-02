@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { WHOLE_PAGES } from "@/lib/ahead";
+import type { Pictures } from "@/lib/pro";
+import type { ProductLogo } from "@/lib/product-logos";
 import { cn } from "@/lib/utils";
 
 import { CollectionBar } from "./collection-bar";
@@ -14,7 +16,6 @@ import { LogoTile } from "./logo-tile";
 import { NewBadge } from "./new-badge";
 import { PagePicture } from "./page-picture";
 import { ProBadge } from "./pro-badge";
-import type { ShowcaseItem } from "./showcase";
 
 const SORTS = [
   { id: "picks", label: "Featured" },
@@ -24,9 +25,22 @@ const SORTS = [
 ] as const;
 type Sort = (typeof SORTS)[number]["id"];
 
-export type ListedProduct = ShowcaseItem & { screens: number;
+export type ListedProduct = {
+  href: string;
+  title: string;
+  logo: ProductLogo;
+  pictures: Pictures;
+  /** The film of it (lib/films.ts). */
+  film?: string;
+  pro: boolean;
+  screens: number;
   /** What it does, in a few words. */
-  line: string; kinds: string[]; added: string; /** It is new until then (lib/new.ts). */ newUntil?: number };
+  line: string;
+  kinds: string[];
+  added: string;
+  /** It is new until then (lib/new.ts). */
+  newUntil?: number;
+};
 
 const ORDERS: Record<Exclude<Sort, "picks">, (a: ListedProduct, b: ListedProduct) => number> = {
   newest: (a, b) => Date.parse(b.added) - Date.parse(a.added),

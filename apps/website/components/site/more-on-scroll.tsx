@@ -29,6 +29,7 @@ export function MoreOnScroll({
   total,
   ready,
   failed,
+  ahead,
   onWant,
   onMore,
   grid,
@@ -42,6 +43,8 @@ export function MoreOnScroll({
   /** The next ones are here and can be shown at once. */
   ready: boolean;
   failed?: boolean;
+  /** The next ones are there before the end comes into sight, and it never waits for a press. For a list with nothing under it. */
+  ahead?: boolean;
   /** Ask for the next ones. It is called often, so it does nothing while it already asks. */
   onWant: () => void;
   /** Show them. */
@@ -64,7 +67,7 @@ export function MoreOnScroll({
   /* How many there were when the end was reached. It stops being true by itself when more are shown. */
   const [reached, setReached] = useState<number>();
   const done = shown >= total;
-  const byItself = !done && !passed && !failed && shown - since < PAUSE;
+  const byItself = !done && !passed && !failed && (ahead || shown - since < PAUSE);
   const asked = reached === shown;
 
   useEffect(() => {
@@ -96,10 +99,12 @@ export function MoreOnScroll({
   useEffect(() => {
     if (!byItself) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    /* A view over a list scrolls by itself, and room around the window counts for nothing in there. */
+    const root = end.current!.closest('[data-item-view="open"]');
     /* The next ones are asked for a little ahead, so the wait at the end is short. */
-    const near = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && !ready && onWant(), { rootMargin: "0px 0px 1200px" });
+    const near = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && !ready && onWant(), { root, rootMargin: `0px 0px ${ahead ? "2400px" : "1200px"}` });
     /* Above the window counts too: someone can jump past it. */
-    const here = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && (timer ??= setTimeout(() => setReached(shown), SHOWN_FOR)), { rootMargin: "1000000px 0px 0px" });
+    const here = new IntersectionObserver(([{ isIntersecting }]) => isIntersecting && (timer ??= setTimeout(() => setReached(shown), ahead ? 0 : SHOWN_FOR)), { root, rootMargin: `1000000px 0px ${ahead ? "1600px" : "0px"}` });
     near.observe(row.current!);
     here.observe(end.current!);
     return () => {
@@ -164,7 +169,7 @@ export function MoreOnScroll({
             {failed ? "Try again" : "Show more"}
           </Button>
         )}
-        {!done && !waits && !failed && (
+        {!done && !waits && !failed && total < Infinity && (
           <p>
             {shown} of {total}
           </p>

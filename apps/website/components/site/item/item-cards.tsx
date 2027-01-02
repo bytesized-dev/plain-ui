@@ -12,7 +12,7 @@ import type { ListItem } from "@/lib/list-item";
 import { partScale } from "@/lib/page-size";
 import { CONTENT_ID } from "@/lib/site";
 
-import { BAR, BOX, THING, grow } from "./grow";
+import { BAR, BOX, THING, corner, grow } from "./grow";
 import type { ItemView, ViewItem } from "./item-view";
 
 /* The view comes in a file of its own once the list has nothing left to do, or when someone gets near a card. A press before that waits for it. */
@@ -45,13 +45,26 @@ const ask = async (kind: ItemKind, name: string): Promise<ItemData> => {
   return ((await asked(`/api/items/product/${product}`)) as Record<string, ItemData>)[slug];
 };
 
+/** The cards of "More like this" (more/more-list.tsx), by address. In a view over a list one of them opens in the place of the one before. */
+export const offered = new Map<string, ListItem>();
+/* What was opened that way, by name. Its address in the history has it too, so a long way back finds it after a reload. */
+const passed = new Map<string, ListItem>();
+type Passed = { passed?: { path: string; item: ListItem } };
+export function passedItem(path: string) {
+  const at = (window.history.state as Passed | null)?.passed;
+  if (at?.path !== path) return;
+  passed.set(at.item.name, at.item);
+  return at.item;
+}
+const passing = (path: string, item: ListItem): Passed => ({ passed: { path, item } });
+
 /* How long someone rests on a card before its view is made ready. */
 const REST = 60;
 
 /* How many are left when a list that is still loading asks for more. */
 const AHEAD = 12;
 
-type Shown = { name: string; /** Ready and unseen, open, or on its way back into its card. */ is: "ready" | "open" | "leaving"; /** It has the live thing of its card, and needs none of its own. */ lent?: boolean; /** The picture on its card. */ picture?: string; /** It has grown to its place. */ there?: boolean };
+type Shown = { name: string; /** Ready and unseen, open, or on its way back into its card. */ is: "ready" | "open" | "leaving"; /** It has the live thing of its card, and needs none of its own. */ lent?: boolean; /** The picture on its card. */ picture?: string; /** It has grown to its place. */ there?: boolean; /** It came after another one in the same view, and is not in the list. */ after?: boolean; /** And it still grows to its place. */ grows?: boolean };
 
 /** The one that shows. A picture can be there for light and for dark. */
 const thingIn = (card: HTMLElement | null) => [...(card?.querySelectorAll<HTMLElement>(THING) ?? [])].find((el) => el.getClientRects().length);
@@ -64,8 +77,9 @@ const pictureOf = (card: HTMLElement | null) => [...(card?.querySelectorAll("img
  * a search engine get. A press changes the address at once and grows the card into the same view as that page has.
  * Back, Escape and the arrow in it put it back into its card.
  */
-export function ItemCards({ kind: usual = "screen", items, home, busy, total, onMore, onReach, visited: shared, own, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** The address of the list, when its items can come after the page. */ home?: string; /** They are not all here yet. */ busy?: boolean; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; /** Addresses that were opened, where a page has more than one of these for the same things. */ visited?: Set<string>; own?: OwnParts; className?: string; children: React.ReactNode }) {
-  const kindOf = useCallback((name: string) => items.find((one) => one.name === name)?.kind ?? usual, [items, usual]);
+export function ItemCards({ kind: usual = "screen", items, home, busy, total, onMore, onReach, visited: shared, steps = true, onOpen, own, className, children }: { /** What they are, where an item doesn't say it. */ kind?: ItemKind; /** What can be opened, in the order of the list. */ items: ListItem[]; /** The address of the list, when its items can come after the page. */ home?: string; /** They are not all here yet. */ busy?: boolean; /** How many there will be, when the list is still loading. */ total?: number; /** Someone gets near the last one that is here. */ onMore?: () => void; /** The arrows reach one whose card is not drawn yet. The list shows it, so there is a card to close into. */ onReach?: (name: string) => void; /** Addresses that were opened, where a page has more than one of these for the same things. */ visited?: Set<string>; /** The arrows go through the list. */ steps?: boolean; /** One opened, or the last one closed. */ onOpen?: (open: boolean) => void; own?: OwnParts; className?: string; children: React.ReactNode }) {
+  const itemNamed = useCallback((name: string) => items.find((one) => one.name === name) ?? passed.get(name), [items]);
+  const kindOf = useCallback((name: string) => itemNamed(name)?.kind ?? usual, [itemNamed, usual]);
   const addressOf = useCallback((name: string) => (isPart(name) ? `/products/${name}` : `/${kindOf(name)}s/${name}`), [kindOf]);
   const path = usePathname();
   const [{ View }, setView] = useState(() => ({ View: own && !own.here() ? undefined : here }));
@@ -78,11 +92,11 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   const [shown, setShown] = useState<Shown>();
   const [data, setData] = useState<Record<string, ItemData>>({});
   const [lost, setLost] = useState("");
-  const found = shown && items.find(({ name }) => name === shown.name);
+  const found = shown && !shown.after ? items.find(({ name }) => name === shown.name) : undefined;
   /* It can leave the list while it is open, as something that is no longer saved. The view still needs it to close. */
   const [last, setLast] = useState(found);
   if (found && found.name !== last?.name) setLast(found);
-  const item = found ?? (shown && last?.name === shown.name ? last : undefined);
+  const item = found ?? (shown && (shown.after ? passed.get(shown.name) : last?.name === shown.name ? last : undefined));
   const kind = item?.kind ?? usual;
   /* The live thing of a card, while it is in the view. It is the same one, so what someone typed in it stays. */
   const lent = useRef<{ name: string; node: HTMLElement; home: HTMLElement; scale: number }>(undefined);
@@ -122,7 +136,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   );
 
   /* How large a part of the live demos is in its card, next to in the view. The card is a picture of it alone, or has it with room around it (live-part.tsx). */
-  const sizeOf = useCallback((name: string) => items.find((one) => one.name === name)?.size, [items]);
+  const sizeOf = useCallback((name: string) => itemNamed(name)?.size, [itemNamed]);
   const shrunk = useCallback(
     (name: string, rect: DOMRect, el: HTMLElement, alone: boolean) => {
       const size = sizeOf(name);
@@ -172,7 +186,9 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
       /* The card of a block has no thing of its own. Its part is in the middle of its box. */
       const thing = thingIn(card) ?? (sizeOf(name) && box ? box : undefined);
       const rect = thing?.getBoundingClientRect();
-      flushSync(() => setShown({ name, is: "open", lent: lends(name) && !!thing, picture: pictureOf(card) }));
+      /* A long way back can lead to one that was opened from another one, and is not in the list. */
+      const after = !items.some((one) => one.name === name);
+      flushSync(() => setShown({ name, is: "open", after, lent: lends(name) && !!thing, picture: pictureOf(card) }));
       const el = view.current;
       if (!el) return;
       opened.current = el;
@@ -190,18 +206,65 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
         setShown((now) => now && { ...now, there: true });
       });
     },
-    [reach, lends, giveBack, lend, fill, sizeOf, shrunk],
+    [reach, lends, giveBack, lend, fill, sizeOf, shrunk, items],
+  );
+
+  /* Where someone was in each one they left for another, by address. */
+  const left = useRef(new Map<string, number>());
+  /** Another one comes in the place of the open one: out of its card under it, or on the way back as it was left. Each is a step for the Back button. */
+  const pass = useCallback(
+    (from: string, next: ListItem, card?: HTMLElement) => {
+      const el = view.current!;
+      const { name } = next;
+      const path = addressOf(name);
+      const box = card?.querySelector<HTMLElement>(BOX);
+      const thing = thingIn(card ?? null) ?? box;
+      const rect = thing?.getBoundingClientRect();
+      const alone = !!thing?.matches("img");
+      const place = box && { rect: box.getBoundingClientRect(), round: corner(box) };
+      moving.current?.stop();
+      moving.current = undefined;
+      giveBack();
+      fill();
+      closing.current = false;
+      came.current = "";
+      left.current.set(addressOf(from), el.scrollTop);
+      want(name);
+      const mine = items.some((one) => one.name === name);
+      /* What is in the list too, and was opened from it, goes back into its card at the end. */
+      const after = !mine || !!card;
+      flushSync(() => setShown({ name, is: "open", there: true, after, grows: !!card, picture: pictureOf(card ?? cardOf(name)) }));
+      if (!card) {
+        el.scrollTo(0, left.current.get(path) ?? 0);
+        el.lastElementChild!.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+        /* To the card that led away from it. */
+        const back = el.querySelector<HTMLElement>(`[data-recommended] [data-item="${from}"] a[data-item-link]`);
+        return (back ?? el).focus({ preventScroll: true });
+      }
+      el.scrollTo(0, 0);
+      const motion = grow(el, { box: place, thing: rect && { rect, scale: shrunk(name, rect, el, alone), fills: !sizeOf(name) && thing === box }, within: true });
+      moving.current = motion;
+      el.focus({ preventScroll: true });
+      void motion.done.then((whole) => {
+        if (!whole || moving.current !== motion) return;
+        motion.stop();
+        moving.current = undefined;
+        setShown((now) => now && { ...now, grows: false });
+      });
+    },
+    [addressOf, giveBack, fill, want, items, cardOf, shrunk, sizeOf],
   );
 
   const close = useCallback(
-    (name: string) => {
+    (name: string, after?: boolean) => {
       const el = view.current;
       if (!el) return setShown(undefined);
       moving.current?.stop();
       const mine = lent.current?.name === name ? lent.current : undefined;
       /* At once, because what goes back is measured below. */
-      flushSync(() => setShown({ name, is: "leaving", lent: !!mine, picture: pictureOf(cardOf(name)) }));
-      const card = cardOf(name);
+      flushSync(() => setShown({ name, is: "leaving", after, lent: !!mine, picture: pictureOf(cardOf(name)) }));
+      /* One that came after another one was not opened from a card of the list, so the list stays where it is. */
+      const card = after ? null : cardOf(name);
       const box = card?.querySelector<HTMLElement>(BOX);
       /* The arrows can lead to a card further down. Someone who went on to another place of the list since stays there. */
       const at = box?.getBoundingClientRect();
@@ -255,14 +318,18 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   /* Back, Forward and the end of a close all come through the address. */
   const follow = useEffectEvent((path: string) => {
     /* The page of a group is under the same address, and is a list too. */
-    const name = items.find((one) => path === addressOf(one.name))?.name;
+    const item = items.find((one) => path === addressOf(one.name)) ?? passedItem(path);
+    const name = item?.name;
     /* The list was narrowed since, and has no card for it now. Then its page comes. */
     if (!name && visited.has(path)) return window.location.reload();
     if (name && !View) return need();
+    if (item && shown?.is === "open" && shown.name !== item.name) return pass(shown.name, item);
+    /* Another list of the page has it open. */
+    if (name && shown?.is !== "open" && document.querySelector('[data-item-view="open"]')) return;
     if (name && shown?.is !== "open") {
       want(name);
       open(name);
-    } else if (!name && shown?.is === "open") close(shown.name);
+    } else if (!name && shown?.is === "open") close(shown.name, shown.after);
   });
   /* Next can draw the list anew at the address of something in it, after a long way back. Then its items may come later than the page. */
   const known = items.some((one) => path === addressOf(one.name));
@@ -275,7 +342,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   const astray = !!home && !busy && !known && path !== home;
   useEffect(() => {
     if (!astray) return;
-    const soon = requestAnimationFrame(() => window.location.pathname === path && window.location.reload());
+    const soon = requestAnimationFrame(() => window.location.pathname === path && !passedItem(path) && window.location.reload());
     return () => cancelAnimationFrame(soon);
   }, [astray, path]);
   /* A Back right after the press can come before React has heard of the new address, and then nothing changed for it. The browser scrolls the list to where it was before the next frame, so it closes after that. */
@@ -297,7 +364,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   /* The address of the list. The sidebar stays on it while something is open, or it would change behind the view on its way. */
   const under = useRef(home);
   useEffect(() => {
-    if (!home && !known) under.current = path;
+    if (!home && !known && !passedItem(path)) under.current = path;
   }, [path, home, known]);
   useLayoutEffect(() => {
     if (!out || !under.current) return;
@@ -366,7 +433,11 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
     [giveBack, fill],
   );
 
-  const at = found ? items.indexOf(found) : -1;
+  const opens = useEffectEvent((open: boolean) => onOpen?.(open));
+  const any = !!shown && shown.is !== "ready";
+  useEffect(() => opens(any), [any]);
+
+  const at = found && steps ? items.indexOf(found) : -1;
   useEffect(() => {
     if (out && at >= 0) was.current = at;
   }, [out, at]);
@@ -422,14 +493,25 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
   }, [shown, items, at, want, reach]);
   const follows = useCallback(
     (link: HTMLAnchorElement) => {
-      const next = link.origin === window.location.origin && !link.target && !link.hash && items.find(({ name }) => link.pathname === addressOf(name));
+      if (link.origin !== window.location.origin || link.target || link.hash) return false;
+      const card = link.closest<HTMLElement>("[data-recommended] [data-item]");
+      const other = card && offered.get(link.pathname);
+      if (other) {
+        /* A second press before the way back was done would be a step from nowhere. */
+        if (!shown || closing.current) return true;
+        passed.set(other.name, other);
+        pass(shown.name, other, card);
+        window.history.pushState(passing(link.pathname, other), "", link.pathname);
+        return true;
+      }
+      const next = items.find(({ name }) => link.pathname === addressOf(name));
       if (next) {
         go(next.name);
         view.current?.focus({ preventScroll: true });
       }
       return !!next;
     },
-    [items, addressOf, go],
+    [items, addressOf, go, pass, shown],
   );
 
   const back = useCallback(() => {
@@ -491,7 +573,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
           /* It opens by the address once the view is here. If that does not come, its page does. */
           else void load().then((View) => (View ? setView({ View }) : window.location.assign(href)));
           /* A second press before the view is here takes the place of the first, or Back would not lead to the list. */
-          window.history[items.some((one) => window.location.pathname === addressOf(one.name)) ? "replaceState" : "pushState"](null, "", href);
+          window.history[items.some((one) => window.location.pathname === addressOf(one.name)) ? "replaceState" : "pushState"](steps ? null : passing(link.pathname, items.find((one) => one.name === name)!), "", href);
         }}
       >
         {children}
@@ -507,7 +589,7 @@ export function ItemCards({ kind: usual = "screen", items, home, busy, total, on
             data={data[item.name]}
             state={shown.is}
             lent={shown.lent}
-            there={shown.there}
+            there={shown.there && !shown.grows}
             onAgain={lost === item.name ? () => want(item.name) : undefined}
             onBack={back}
             place={at < 0 ? undefined : { at, count: Math.max(total ?? 0, items.length), onStep: step, peek }}

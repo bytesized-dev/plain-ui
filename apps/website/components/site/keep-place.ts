@@ -31,7 +31,14 @@ export function useKeptPlace<Grown>(grown: Grown, setGrown: (grown: Grown) => vo
         setGrown(back.current!.grown);
       }
     }
-    return () => window.removeEventListener("pagehide", keep);
+    /* Someone who scrolls before the list has come is where they want to be. */
+    const took = () => (back.current = null);
+    const hands = ["wheel", "touchmove", "keydown", "pointerdown"];
+    for (const name of hands) window.addEventListener(name, took, { passive: true });
+    return () => {
+      window.removeEventListener("pagehide", keep);
+      for (const name of hands) window.removeEventListener(name, took);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the list is first there
   }, []);
   /* Only once the list is as long as it was can the window be where it was. */

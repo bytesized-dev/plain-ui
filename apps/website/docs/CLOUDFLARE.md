@@ -41,7 +41,7 @@ These variables are read in the build:
 server, so `scripts/cloudflare.ts` does those parts:
 
 - A file named `route.server.ts` is only in the normal build. The script writes the
-  same answers as files: the markdown pages, `/api/library`, `/api/icon-shapes`, `/api/docs-search`, the cards of the library, the code of each
+  same answers as files: the markdown pages, `/api/library`, `/api/more`, `/api/icon-shapes`, `/api/docs-search`, the cards of the library, the code of each
   screen in `/api/source/`, each screen in `/r/` with all its parts in one file and `/llms.txt`. A new
   route needs a line in the script, or a place in `cloudflare-worker.ts`.
 - `redirects()` becomes `_redirects`. A rule Cloudflare can't say stops the build.

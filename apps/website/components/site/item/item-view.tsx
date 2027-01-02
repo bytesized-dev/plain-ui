@@ -27,6 +27,7 @@ import { PILL } from "@/components/site/filter-row";
 import { WIDTH } from "@/components/site/frame";
 import type { DemoMenu } from "@/components/site/live-frames";
 import { LogoTile } from "@/components/site/logo-tile";
+import { MoreLater } from "@/components/site/more/more-later";
 import { Seg, useLook } from "@/components/site/look";
 import { gradientParts } from "@/components/site/gradients/ready-parts";
 import { ProBadge } from "@/components/site/pro-badge";
@@ -182,6 +183,8 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
   const [mode, setMode] = useState(item.mode);
   /* The page or state of a screen of Plain Pro. */
   const [asked, setAsked] = useState("");
+  /* On its own page something of the list at its end can be open over it, and what runs can be in one place only. */
+  const [covered, setCovered] = useState(false);
   const { beside: next, counting } = useSlide(stageRef, barRef, place, phoneWide && state === "open");
   /* Another one starts with its preview. */
   if (name !== item.name) {
@@ -478,7 +481,7 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
                 <p className="py-5 text-center text-[13px] text-ink-2">Linked screenshots</p>
                 {product.pictures(viewport, mode ?? look.mode)}
               </div>
-            ) : framed && state !== "ready" && (
+            ) : framed && state !== "ready" && !covered && (
               <ItemFrame
                 part={centeredFrame}
                 item={item}
@@ -569,6 +572,13 @@ export function ItemView({ ref, kind, item, product, data, state, lent, there, o
 
       {/* Simplified single-column documentation panel below the viewer */}
       {!product && <AboutPanel item={item} data={data} screen={screen} onAgain={onAgain} className={inspectorOpen ? undefined : "@5xl/viewer:mt-18"} />}
+
+      {/* A whole product has more on its own page. Over a list it comes once the view is at its place. */}
+      {!product && (kind === "screen" || kind === "part") && (!over || there) && (
+        <div className="mt-14 max-sm:px-4 sm:mt-20">
+          <MoreLater key={item.name} href={kind === "part" ? `/products/${item.name}` : `/screens/${item.name}`} kind={item.of ?? kind} about={data?.about} within={over} onOpen={setCovered} />
+        </div>
+      )}
 
       {/* It stands under the preview and never on it. Further down the page it stays in sight. */}
       <div ref={barRef} data-item-around data-item-bar className={cn("pointer-events-none sticky bottom-3 z-10 mt-3 flex justify-center max-sm:touch-pan-y max-sm:touch-pinch-zoom px-3 *:pointer-events-auto max-sm:gap-2", inspectorOpen && "@5xl/viewer:hidden")}>

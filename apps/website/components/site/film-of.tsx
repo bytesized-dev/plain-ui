@@ -28,7 +28,7 @@ export function FilmOf({ name, sharp }: { name: string; /** For a place as wide 
 const useFilms = () => useSyncExternalStore(onFilms, filmsNow, () => "play" as const);
 
 /** Pauses every film, for the end of the row above a list. On a phone it is behind the button there (useFilmChoice), and a list that loads this late gets that choice through `onChoice`. */
-export function PauseFilms({ onChoice }: { onChoice?: (groups: FilterGroup[]) => void }) {
+export function PauseFilms({ onChoice, always }: { onChoice?: (groups: FilterGroup[]) => void; /** Also on a phone. */ always?: boolean }) {
   const now = useFilms();
   useEffect(() => onChoice?.(choiceOf(now)), [now, onChoice]);
   /* Nothing moves by itself then. */
@@ -36,7 +36,7 @@ export function PauseFilms({ onChoice }: { onChoice?: (groups: FilterGroup[]) =>
   const plays = now === "play";
   const label = plays ? "Pause videos" : "Play videos";
   return (
-    <button type="button" aria-label={label} data-tip={label} onClick={() => pauseFilms(plays)} className={`${PILL} w-9 justify-center px-0 sm:px-0 max-sm:hidden motion-reduce:hidden`}>
+    <button type="button" aria-label={label} data-tip={label} onClick={() => pauseFilms(plays)} className={`${PILL} w-9 justify-center px-0 sm:px-0 ${always ? "" : "max-sm:hidden"} motion-reduce:hidden`}>
       {plays ? <PauseIcon play="none" className="size-4" /> : <PlayIcon play="none" className="size-4" />}
     </button>
   );

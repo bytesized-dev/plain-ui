@@ -43,6 +43,7 @@ import { itemData, partsData } from "../lib/item-data";
 import { SOURCES, sourceOf } from "@/lib/item-source";
 import { library } from "../lib/library";
 import { LISTED } from "../lib/listed-icons";
+import { moreFile } from "../lib/more-data";
 import { iconsZip } from "../lib/icons-zip";
 import { SCREENS } from "../lib/screens";
 import { CHANGELOG, IS_PREVIEW } from "../lib/site";
@@ -192,6 +193,7 @@ export function headers(files: string[], everywhere: Header[]) {
     ...["components", "screens", "docs", "design-system"].map((section) => lines(`/${section}/:name.md`, [...type(TYPES.md), canonical(section, ":name")])),
     ...["docs", "design-system"].map((section) => lines(`/${section}.md`, [...type(TYPES.md), { key: "Link", value: `<${addressOf(`/${section}`)}>; rel="canonical"` }])),
     lines("/api/library", type("application/json")),
+    lines("/api/more", type("application/json")),
     lines("/api/icon-shapes", type("application/json")),
     lines("/api/docs-search", type("application/json")),
     lines("/api/cards/*", type("application/json")),
@@ -272,6 +274,7 @@ async function main() {
   if (!CHANGELOG) for (const file of ["docs/changelog", "docs/changelog.html", "docs/changelog.txt"]) rmSync(join(OUT, file), { recursive: true, force: true });
   markdown();
   write("api/library", JSON.stringify(library()));
+  write("api/more", JSON.stringify(moreFile(library())));
   write("api/icon-shapes", JSON.stringify(shapesOfIcons()));
   write("api/docs-search", JSON.stringify(docsSearch()));
   for (const [name, file] of cardFiles(library())) write(`api/cards/${name}`, JSON.stringify(file));

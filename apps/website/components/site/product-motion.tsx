@@ -149,6 +149,8 @@ export function ProductMotion() {
       if (to === here || to === trip?.to || (!next && !left) || !page) return;
       /* A flow that is open over the page of its product is not another page. */
       if ((next && here.startsWith(`${to}/`)) || (left && to.startsWith(`${here}/`))) return;
+      /* And so is anything that was opened from it, which closes now (item/item-cards.tsx). */
+      if (document.documentElement.dataset.over === to) return;
       if (trip) given.add(trip.to);
       else given.clear();
       /* When the page that came has not shown yet, someone still sees the one before it, so that goes on from here. */
@@ -288,6 +290,8 @@ export function ProductMotion() {
       /* Each frame, before it is drawn: is the next page here, and does it stand still? */
       const look = (now: number) => {
         frame = requestAnimationFrame(look);
+        /* It opened over the page. */
+        if (at.current === to && document.documentElement.dataset.over === here) return mine.stop();
         /* Someone went on to something else before it came. */
         const passes = at.current !== here && at.current !== to;
         if (passes && !given.has(at.current)) return mine.stop();

@@ -139,3 +139,27 @@ test("the film of a card waits while something covers the list", async () => {
   await vi.advanceTimersByTimeAsync(300);
   expect(at.querySelector<Fake>("video")!.now.paused).toBe(false);
 });
+
+test("a card under a view gets its film back when the view goes", async () => {
+  const [card, above] = [place(), place()];
+  const part = filmFor("part.12345678.same");
+  part.show(card);
+  tellSeen(card);
+  await vi.advanceTimersByTimeAsync(400);
+  await shows(card.querySelector<Fake>("video")!);
+  part.show(above);
+  tellSeen(above);
+  await vi.advanceTimersByTimeAsync(400);
+  expect(above.querySelector("video")).not.toBeNull();
+  part.leave(above);
+  await vi.advanceTimersByTimeAsync(50);
+  tellSeen(card);
+  await vi.advanceTimersByTimeAsync(400);
+  expect(card.querySelector("video")).not.toBeNull();
+  /* A card that left the page first gets nothing back. */
+  part.show(above);
+  part.leave(card);
+  part.leave(above);
+  await vi.advanceTimersByTimeAsync(400);
+  expect(card.querySelector<Fake>("video")?.now.paused ?? true).toBe(true);
+});
